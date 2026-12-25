@@ -1,0 +1,387 @@
+---
+import Page from "../layouts/Page.astro";
+import Code from "../components/Code.astro";
+import { grammarExcerpts } from "../data/grammar-excerpts.mjs";
+
+const toc = [
+  { id: "parg", label: "PARG and the grammar source" },
+  { id: "entries", label: "The two entry points" },
+  { id: "rules", label: "The rule layer" },
+  { id: "artifact", label: "The sealed artifact" },
+  { id: "change", label: "How a grammar change is made" },
+  { id: "read", label: "Where to read it" },
+];
+
+const SOURCE_URL =
+  "https://github.com/ceradoc/ceradoc-ruby/blob/main/ceradoc/grammar/ceradoc-selagraph.parg";
+const ARTIFACT_URL =
+  "https://github.com/ceradoc/ceradoc-ruby/blob/main/ceradoc/grammar/ceradoc-selagraph.artifact.json";
+
+const fields = [
+  {
+    field: "grammar",
+    value: "CeradocSelagraph",
+    meaning: "the grammar's name",
+  },
+  {
+    field: "version",
+    value: "0.1.0",
+    meaning: "the grammar's version, as declared in the source",
+  },
+  {
+    field: "shape",
+    value: "parsanol-tree/v2",
+    meaning: "the shape of the compiled rule set",
+  },
+  {
+    field: "schema_version",
+    value: "1.0.0",
+    meaning: "the artifact envelope's schema version",
+  },
+  {
+    field: "binding_version",
+    value: "1",
+    meaning: "the binding table shape's version; the Selagraph artifact carries no table",
+  },
+  {
+    field: "entries",
+    value: "document, inline",
+    meaning: "the two entry points, each with its own root rule and rule set",
+  },
+  {
+    field: "bindings",
+    value: "null",
+    meaning: "no model-bindings table; the spoke parses through the PARG artifact lane",
+  },
+  {
+    field: "compiler_version",
+    value: "1.8.18",
+    meaning: "the Parsanol compiler that produced the artifact",
+  },
+  {
+    field: "edition",
+    value: "2",
+    meaning: "the artifact format edition",
+  },
+  {
+    field: "states",
+    value: "4",
+    meaning: "the grammar states: fence, tilde_fence, tdc, tdf",
+  },
+  {
+    field: "dynamic",
+    value: "true",
+    meaning: "the grammar reads state while matching",
+  },
+  {
+    field: "tests",
+    value: "7",
+    meaning: "the embedded accept cases",
+  },
+];
+---
+
+<Page
+  title="Grammar"
+  kicker="Grammar reference"
+  lede="Selagraph is read by a grammar, not by a table of keywords. One PARG source compiles to one sealed artifact, and the artifact is what the parser runs."
+  toc={toc}
+>
+  <h2 id="parg">PARG and the grammar source</h2>
+
+  <p>
+    PARG is Parsanol's grammar DSL: a <code>.parg</code> source that compiles to
+    a sealed artifact, and the runtime that reads the artifact is the
+    <code>parsanol</code> gem. Selagraph's grammar is one such source —
+    <a href={SOURCE_URL}>ceradoc-selagraph.parg</a>, 308 lines — and the
+    artifact it compiles to is
+    <a href={ARTIFACT_URL}>ceradoc-selagraph.artifact.json</a>. The source is
+    the single source of truth: the artifact is derived from it, and a grammar
+    change is made in the source, never in the artifact.
+  </p>
+
+  <p>
+    The grammar was derived from the only corpus that exists — the reference
+    document <code>rice.sel</code> and the sample <code>sample.sel</code> in
+    <a href="https://github.com/selagraph/selagraph">selagraph/selagraph</a>.
+    Every rule in the source is exercised by that corpus.
+  </p>
+
+  <p>The source opens with the grammar's name and version:</p>
+
+  <Code
+    excerpt={grammarExcerpts.grammar_declaration}
+    caption="ceradoc-selagraph.parg, the grammar declaration"
+  />
+
+  <h2 id="entries">The two entry points</h2>
+
+  <p>
+    The source's header states both entries, and why the block layer is written
+    the way it is:
+  </p>
+
+  <Code
+    excerpt={grammarExcerpts.grammar_header}
+    caption="ceradoc-selagraph.parg, the grammar header"
+  />
+
+  <p>
+    The entries are declared by <code>entry</code> lines inside the grammar
+    body: <code>entry document: document</code> at line 249, and
+    <code>entry inline: inline_document</code> at line 297.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Entry</th>
+        <th>Root rule</th>
+        <th>Layer</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>document</code></td>
+        <td><code>document</code></td>
+        <td>
+          the block layer — line oriented, every construct its own rule with
+          typed captures
+        </td>
+      </tr>
+      <tr>
+        <td><code>inline</code></td>
+        <td><code>inline_document</code></td>
+        <td>the inline layer, run over the text the block layer captured</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <Code
+    excerpt={grammarExcerpts.entry_document}
+    caption="ceradoc-selagraph.parg, the block-layer entry"
+  />
+
+  <Code
+    excerpt={grammarExcerpts.entry_inline}
+    caption="ceradoc-selagraph.parg, the inline-layer entry"
+  />
+
+  <p>
+    The block layer is line oriented: every construct has its own rule with
+    typed captures. A section is captured flat, with its
+    <code>level</code>, and <code>Ceradoc::Selagraph::Parser</code> nests the
+    sections into a tree. The flat capture is deliberate — depth-unrolled
+    section rules re-parse the tail of the document once per level, so the flat
+    capture keeps the block layer linear in the input.
+  </p>
+
+  <h2 id="rules">The rule layer</h2>
+
+  <h3>Terminals</h3>
+
+  <p>
+    The terminals are the alphabet the block rules are written over. Lines 31–50:
+  </p>
+
+  <Code
+    excerpt={grammarExcerpts.terminals}
+    caption="ceradoc-selagraph.parg, terminals"
+  />
+
+  <p>
+    <code>any_char</code> covers every code point the grammar accepts. A
+    <code>line_ending</code> is a line feed, a carriage-return line feed, or
+    the end of input. The identifier rules give the language its names: a
+    <code>name_segment</code> is a letter, digit, underscore or hyphen;
+    <code>dotted_name</code> captures a dot-separated path as
+    <code>name</code>; and <code>qualified_name</code> is the same path with at
+    least one dot, the shape an insertion references.
+  </p>
+
+  <h3>A block rule</h3>
+
+  <p>
+    The heading rule is representative of the block layer. Lines 137–150:
+  </p>
+
+  <Code
+    excerpt={grammarExcerpts.heading_rule}
+    caption="ceradoc-selagraph.parg, the heading rule"
+  />
+
+  <p>
+    The tilde run is captured as <code>level</code> — two through six tildes —
+    so the depth is read from the capture and not from the rule that matched.
+    <code>bare_heading</code> carries the lookahead
+    <code>&#38;(attribute_line)</code>: a bare tilde run starts a heading only
+    when an attribute line follows, which is what tells the title-less typed
+    section at <code>rice.sel</code> line 175 apart from the delimited block at
+    line 677. The comment next to the rule records that decision, as it does
+    for every ambiguous reading in the source.
+  </p>
+
+  <p>
+    At the bottom of the block layer, the document rule composes the block
+    alternatives. Lines 248–249:
+  </p>
+
+  <Code
+    excerpt={grammarExcerpts.document_rule}
+    caption="ceradoc-selagraph.parg, the document rule"
+  />
+
+  <h3>State captures</h3>
+
+  <p>
+    A delimiter that is not known until it has been matched is captured as
+    grammar state. Lines 176–185:
+  </p>
+
+  <Code
+    excerpt={grammarExcerpts.state_fences}
+    caption="ceradoc-selagraph.parg, state captures"
+  />
+
+  <p>
+    <code>set fence = …</code> records the delimiter a block opened with, and
+    <code>(state fence)</code> requires the same run to close it — so a
+    <code>++++</code> body may contain <code>++</code> without closing the
+    block early. The table rules use two states the same way:
+    <code>tdc</code> captures the cell delimiter the table declares, and
+    <code>tdf</code> the table fence. The artifact records four states and
+    <code>dynamic: true</code>, because these values are read while matching.
+  </p>
+
+  <h3>An inline rule</h3>
+
+  <p>
+    The inline layer is an ordered choice over the inline constructs, and its
+    order is load-bearing. Lines 251–254:
+  </p>
+
+  <Code
+    excerpt={grammarExcerpts.inline_intro}
+    caption="ceradoc-selagraph.parg, the inline layer"
+  />
+
+  <p>
+    The macro forms precede the emphasis forms, so <code>stem:[t_90]</code> is
+    read as a stem and never as an italic run with <code>_90</code>. The rule
+    that closes the layer is this one. Lines 288–297:
+  </p>
+
+  <Code
+    excerpt={grammarExcerpts.inline_rule}
+    caption="ceradoc-selagraph.parg, the inline rule"
+  />
+
+  <p>
+    <code>text_formatted</code> starts markup only where
+    <code>inline_chars</code> matches and the whole <code>inline</code> rule
+    matches at that position. Where it does not, <code>text_unformatted</code>
+    consumes the character as text; the guard re-runs <code>inline</code>, so
+    prose containing the word <code>stem</code> or a stray
+    <code>[</code> stays text.
+  </p>
+
+  <h3>Embedded tests</h3>
+
+  <p>
+    The source ends with an embedded test block, seven <code>accept</code>
+    cases. Lines 299–308:
+  </p>
+
+  <Code
+    excerpt={grammarExcerpts.embedded_tests}
+    caption="ceradoc-selagraph.parg, the embedded tests"
+  />
+
+  <h2 id="artifact">The sealed artifact</h2>
+
+  <p>
+    <a href={ARTIFACT_URL}>ceradoc-selagraph.artifact.json</a> is the compiled
+    form of the grammar: the rule set of both entry points in the
+    <code>parsanol-tree/v2</code> shape, the source embedded, the compiler's
+    version, and the checksums. Its fields are:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Value</th>
+        <th>Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        fields.map((row) => (
+          <tr>
+            <td class="font-mono text-[12.5px]">{row.field}</td>
+            <td class="font-mono text-[12.5px]">{row.value}</td>
+            <td>{row.meaning}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <p>
+    The artifact is sealed. It carries the hash of the source
+    (<code>source_hash</code>), a hash of the compiled semantics
+    (<code>semantics_hash</code>), a <code>checksum</code> and a
+    <code>byte_checksum</code>, so a reader can tell whether it was produced
+    from the source it claims. And it is checked: <code>rake grammar:check</code>
+    loads the artifact and aborts when <code>fresh_against?</code> finds it
+    stale against the <code>.parg</code> source, and the Selagraph parse spec
+    recompiles the source and compares <code>semantics_hash</code> and
+    <code>source_hash</code>. A stale artifact fails.
+  </p>
+
+  <h2 id="change">How a grammar change is made</h2>
+
+  <p>A grammar change is made in the source and carried through the artifact:</p>
+
+  <ol>
+    <li>
+      Edit the source. Change <code>ceradoc-selagraph.parg</code>. The
+      <code>.parg</code> is the single source of truth; the artifact is derived
+      from it.
+    </li>
+    <li>
+      Recompile the artifact. Compile the source with
+      <code>Ceradoc::Native.compile_artifact</code> and write the result to
+      <code>Ceradoc::Selagraph::Parser::ARTIFACT_PATH</code>, which is
+      <code>ceradoc-selagraph.artifact.json</code>.
+    </li>
+    <li>
+      Re-seal it. Compilation recomputes <code>source_hash</code>,
+      <code>semantics_hash</code>, <code>checksum</code> and
+      <code>byte_checksum</code>; the committed artifact must carry the seal of
+      the current source, or the staleness check fails.
+    </li>
+    <li>
+      Run the round-trip suite. The Selagraph parse, serializer and transform
+      specs, and the round-trip suite, must pass.
+    </li>
+  </ol>
+
+  <h2 id="read">Where to read it</h2>
+
+  <p>
+    The Selagraph specifications are published at
+    <a href="https://www.selagraph.org/docs/">www.selagraph.org/docs/</a>:
+    <em>Selagraph 1, Selagraph syntax</em> specifies the constructs, and
+    <em>Selagraph 2, Selagraph grammar reference</em> is the normative reference
+    this page summarizes. The sources are in
+    <a href="https://github.com/selagraph/docs">selagraph/docs</a>.
+  </p>
+
+  <p>
+    The grammar source and artifact live with the implementation, in
+    <a href="https://github.com/ceradoc/ceradoc-ruby">ceradoc/ceradoc-ruby</a>;
+    the Ceradoc specifications the syntax builds on are published at
+    <a href="https://www.ceradoc.org/docs/">www.ceradoc.org/docs/</a>.
+  </p>
+</Page>

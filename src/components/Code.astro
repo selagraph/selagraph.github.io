@@ -2,6 +2,8 @@
 import { renderListing } from "../lib/selagraph-highlight.mjs";
 
 interface Excerpt {
+  /** File the excerpt is quoted from; rice.sel when omitted. */
+  source?: string;
   lines: string;
   code: string;
 }
@@ -20,11 +22,12 @@ interface Props {
 
 const { excerpt, caption, mark = [], hideProvenance = false, class: className } = Astro.props;
 
-// The gutter shows the corpus's own line numbers, so a reader can find the
-// excerpt in rice.sel.
+// The gutter shows the source's own line numbers, so a reader can find the
+// excerpt in the file it was quoted from.
 const startLine = Number.parseInt(excerpt.lines.split("–")[0], 10) || 1;
 const listing = renderListing(excerpt.code, { startLine, mark });
-const label = caption ?? `rice.sel lines ${excerpt.lines}`;
+const source = excerpt.source ?? "rice.sel";
+const label = caption ?? `${source} lines ${excerpt.lines}`;
 ---
 
 <figure class:list={["code-figure my-6 overflow-hidden rounded-lg border border-line bg-panel", className]}>
@@ -35,7 +38,7 @@ const label = caption ?? `rice.sel lines ${excerpt.lines}`;
     {
       !hideProvenance && (
         <span class="text-faint">
-          rice.sel <span class="text-sigil">{excerpt.lines}</span>
+          {source} <span class="text-sigil">{excerpt.lines}</span>
         </span>
       )
     }
