@@ -123,12 +123,19 @@ const toc = [
 
   <Code
     excerpt={excerpts.interpolation_tc}
-    caption="What the sample writes today: a typed path, carried as text"
+    caption="A typed path in the corpus, carried as text by the released parser"
     mark={[2]}
   />
 
   <Code
     excerpt={excerpts.interpolation_list}
-    caption="A method call, carried as a node"
+    caption="The rule that derives the normative reference list, carried as a node"
   />
+
+  <p>
+    The modernized corpus replaces the former list interpolation with
+    <code>rule normative-refs</code>. The released parser carries the rule as a
+    call node; evaluation is part of what is landing in
+    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>.
+  </p>
 </Page>

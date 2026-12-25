@@ -33,7 +33,7 @@ test("every capability names where it stands and links the issue that tracks it"
   for (const capability of capabilities) {
     assert.ok(capability.where, `${capability.id} says nowhere it stands`);
     assert.match(capability.where, /^[a-z]/, `${capability.id} where-clause is not a predicate`);
-    assert.match(capability.ref, /^[a-z-]+#\d+$/, `${capability.id} ref is not an issue reference`);
+    assert.match(capability.ref, /^[a-z0-9-]+(?:\/[a-z0-9-]+)?#\d+$/, `${capability.id} ref is not an issue reference`);
     assert.match(capability.href, /^https:\/\/github\.com\//, `${capability.id} href is not a GitHub URL`);
     assert.ok(
       capability.href.endsWith(capability.ref.split("#")[1]),

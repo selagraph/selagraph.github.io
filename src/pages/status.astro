@@ -26,7 +26,7 @@ const pieces = [
   {
     name: "Reference corpus",
     where: "selagraph/selagraph — rice.sel",
-    state: `The sample document. 771 lines exercising modules, typed sections, metadata, interpolation, terms, references and a review annotation. It is ${corpus.where} in ${corpus.ref}.`,
+    state: `The sample document. 827 lines exercising modules, typed sections, metadata, interpolation, terms, references and a review annotation. It is ${corpus.where} (${corpus.ref}).`,
     href: "https://github.com/selagraph/selagraph/blob/master/rice.sel",
   },
   {
@@ -56,7 +56,7 @@ const pieces = [
   {
     name: "LML schema import",
     where: lmlImport.ref,
-    state: `${capitalise(lmlImport.where)}: importing a model schema written in LML and filling it in, so a document becomes an instance of an imported model. The Ruby lane and the corpus are in ${lmlImport.also.ref}.`,
+    state: `${capitalise(lmlImport.where)}: importing a model schema written in LML and filling it in, so a document becomes an instance of an imported model. The Ruby lane is in ${lmlImport.also.ref}.`,
     href: lmlImport.href,
   },
   {
@@ -92,7 +92,7 @@ const limits = [
     Selagraph's syntax is specified by its corpus: a complete international
     standard for rice, written in the syntax, exercising every construct this
     site describes. That document is the reference the grammar was derived
-    from.
+    from, and it now carries the Selagraph 1, edition 4 syntax.
   </p>
 
   <Code excerpt={excerpts.document_open} caption="The corpus, opening" />
@@ -168,7 +168,7 @@ const limits = [
             <strong>{capitalise(entry.name)}</strong> is {entry.where} (<a href={entry.href}>{entry.ref}</a>
             {entry.also ? (
               <>
-                ; the Ruby lane and the corpus in{" "}
+                ; further tracked in{" "}
                 <a href={entry.also.href}>{entry.also.ref}</a>
               </>
             ) : null}
@@ -248,7 +248,7 @@ const limits = [
           {entry.notYet ? `, ${entry.notYet}` : ""} (<a href={entry.href}>{entry.ref}</a>)
           {entry.also ? (
             <>
-              ; the Ruby lane and the corpus in <a href={entry.also.href}>{entry.also.ref}</a>
+              ; further tracked in <a href={entry.also.href}>{entry.also.ref}</a>
             </>
           ) : null}
           .
@@ -282,8 +282,7 @@ const limits = [
     </li>
     <li>
       <a href={lmlImport.also.href}>{lmlImport.also.ref}</a>
-      — the Ruby lane for the import, the Metanorma semantics, and the
-      modernization of <code>rice.sel</code>.
+      — the Ruby lane for the import and the Metanorma semantics.
     </li>
     <li>
       <a href="https://github.com/ceradoc/ceradoc-ruby/issues/611">ceradoc-ruby#611</a>

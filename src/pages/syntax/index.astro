@@ -23,12 +23,20 @@ const toc = [
   <h2 id="shape">The shape of a document</h2>
 
   <p>
-    The sample document opens with a shebang, a preamble mark, and the modules
-    it depends on. Nothing else is required before the document starts
-    declaring its own metadata.
+    The sample document opens with a shebang, a preamble mark, a mode
+    directive, and the modules it depends on. Nothing else is required before
+    the document starts declaring its own metadata.
   </p>
 
   <Code excerpt={excerpts.document_open} caption="Document open" />
+
+  <p>
+    The <code>mode: interpretive</code> line selects the interpretive layer,
+    which is specified and in progress in
+    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>.
+    The released parser reads the markup layer and carries the directive
+    without evaluating it.
+  </p>
 
   <p>
     The <code>use</code> lines are the whole of the syntax's dependency
@@ -87,15 +95,15 @@ const toc = [
     </tbody>
   </table>
 
-  <Code excerpt={excerpts.sigil_ladder_top} caption="Two rungs, one document" />
+  <Code excerpt={excerpts.sigil_ladder_top} caption="Two rungs, each typed" />
 
-  <Code excerpt={excerpts.sigil_ladder_deep} caption="Deeper rungs" />
+  <Code excerpt={excerpts.sigil_ladder_deep} caption="Deeper rungs, each typed" />
 
   <p>
     The ladder is structural only. Which of these sections is a
     <em>scope</em> clause, a <em>normative references</em> clause or a
-    bibliography is not a guess made from the title — it is declared, either
-    as an attribute under the sigil or as a typed reference in braces.
+    bibliography is not a guess made from the title — it is declared as a
+    <code>type:</code> attribute under the sigil.
   </p>
 
   <h2 id="constructs">Constructs in this reference</h2>
