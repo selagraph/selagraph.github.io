@@ -35,7 +35,10 @@ const { title, kicker, lede, description, toc } = Astro.props;
 
     <div
       class:list={[
-        "grid gap-x-12",
+        // The single column is minmax(0,1fr) at every width, not only from lg:
+        // an `auto` track sizes to the widest listing in the prose, which pushes
+        // the whole page past a narrow viewport.
+        "grid grid-cols-[minmax(0,1fr)] gap-x-12",
         toc ? "lg:grid-cols-[minmax(0,1fr)_14rem]" : "",
       ]}
     >
