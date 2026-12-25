@@ -66,6 +66,26 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+  # The network baseline is checked against the deployed site: this site also
+  # serves a separately generated /docs/ tree under its own origin, which a
+  # dist-only check cannot see.
+  verify:
+    name: Verify the deployed site against the network baseline
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Check the live site
+        run: npm run check:baseline
+
   # Tell the hub to rebuild so www.ribose.com/news picks up this site's
   # new articles within minutes (see riboseinc/www.ribose.com#216).
   notify-hub:
