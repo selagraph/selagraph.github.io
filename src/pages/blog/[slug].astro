@@ -1,0 +1,30 @@
+---
+import Page from "../../layouts/Page.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const isoDate = post.data.pubDate.toISOString().slice(0, 10);
+---
+
+<Page
+  title={post.data.title}
+  kicker="News"
+  lede={post.data.description}
+  description={post.data.description}
+>
+  <p slot="header-extra" class="mt-4 font-mono text-[12px] uppercase tracking-widest text-faint">
+    <time datetime={isoDate}>{isoDate}</time>
+    <span class="mx-2">·</span>
+    {post.data.author}
+  </p>
+  <Content />
+  <p class="mt-12 font-mono text-[13px]">
+    <a href="/blog/" class="text-struct hover:underline">← All news</a>
+  </p>
+</Page>
