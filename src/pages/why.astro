@@ -1,0 +1,245 @@
+---
+import Page from "../layouts/Page.astro";
+import Code from "../components/Code.astro";
+import { excerpts } from "../data/excerpts.mjs";
+
+const toc = [
+  { id: "implied", label: "The cost of implied semantics" },
+  { id: "one-document", label: "One document, six mechanisms" },
+  { id: "author", label: "What it buys an author" },
+  { id: "program", label: "The document is the program" },
+  { id: "unsettled", label: "What the sample does not settle" },
+];
+
+const callouts = [
+  {
+    line: 68,
+    mechanism: "Typed section, by reference",
+    note: "The sigil and a braced name. The block is a foreword because it says so.",
+  },
+  {
+    line: 70,
+    mechanism: "Reference to prescribed text",
+    note: "The vocabulary supplies the boilerplate; the document supplies the reference.",
+  },
+  {
+    line: 73,
+    mechanism: "Interpolation",
+    note: "Prose reads a typed path into the metadata declared thirty lines earlier.",
+  },
+  {
+    line: 77,
+    mechanism: "A call on a document object",
+    note: "skip(:edition) asks the short reference to leave the edition out.",
+  },
+  {
+    line: 85,
+    mechanism: "Interpolation of an identifier",
+    note: "The number is not repeated in prose, so it cannot drift.",
+  },
+  {
+    line: 88,
+    mechanism: "Review annotation",
+    note: "A comment with a party, a date and a target range, that is not content.",
+  },
+];
+---
+
+<Page
+  title="Declared semantics"
+  kicker="Why the split"
+  lede="Every document format can be extended by convention. The question is whether the extension is something the document says or something the processor assumes — and that difference decides who is allowed to extend, and when the mistakes surface."
+  toc={toc}
+>
+  <h2 id="implied">The cost of implied semantics</h2>
+
+  <p>
+    In a format without declared semantics, "this block is a scope clause" is
+    encoded as a convention: a block attribute standing for a semantic role, a
+    title that matches a pattern, a position in a fixed sequence. All three
+    work, and all three put the processor in charge of meaning.
+  </p>
+
+  <p>That has three consequences, and they compound:</p>
+
+  <ul>
+    <li>
+      <strong>The convention is invisible.</strong> A reader of the source sees
+      a paragraph with a role string; only the processor knows the string is
+      load-bearing.
+    </li>
+    <li>
+      <strong>The convention is not extensible.</strong> A new document family
+      means a new convention the processor has to be taught, which means a new
+      version of the processor.
+    </li>
+    <li>
+      <strong>The mistakes surface late.</strong> If meaning is inferred, a
+      wrong inference is only caught when the document is rendered — which is
+      to say, at publish time, by a human.
+    </li>
+  </ul>
+
+  <p>
+    Selagraph's position is that the semantics should be stated in the
+    document, in a vocabulary the document names. Six mechanisms carry that,
+    and the foreword of the sample document uses all of them in thirty lines.
+  </p>
+
+  <h2 id="one-document">One document, six mechanisms</h2>
+
+  <Code
+    excerpt={excerpts.foreword}
+    caption="The foreword of rice.sel, whole"
+    mark={[1, 3, 6, 10, 18, 21]}
+  />
+
+  <p>
+    The gutter carries real line numbers from <code>rice.sel</code>, so each
+    mechanism below can be found in the listing above.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Line</th>
+        <th>Mechanism</th>
+        <th>What it does here</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        callouts.map((item) => (
+          <tr>
+            <td class="font-mono text-sigil">{item.line}</td>
+            <td class="font-mono text-[12.5px]">{item.mechanism}</td>
+            <td>{item.note}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <p>
+    Two more mechanisms make those six possible, and both sit above the
+    foreword: <code>use iso-standard</code> declares the vocabulary, and the
+    <code>iso-standard &#123; … &#125;</code> block configures it. Neither is a
+    preprocessing step or a build flag — they are lines in the document, so the
+    document is the complete statement of what it needs.
+  </p>
+
+  <p>
+    Read the foreword as a reader would and it is an ordinary foreword. Read it
+    as a processor would and every load-bearing fact in it is stated rather
+    than inferred: which vocabulary applies, which type the block has, where
+    the prescribed text comes from, which metadata the prose reads, and which
+    paragraphs are a reviewer's comment.
+  </p>
+
+  <h2 id="author">What it buys an author</h2>
+
+  <p>
+    The design goals stated for the syntax put the payoff at authoring time
+    rather than publishing time. Declared semantics are what make that
+    possible, because a rule can only be checked against something that was
+    actually declared.
+  </p>
+
+  <ul>
+    <li>
+      <strong>Feedback while writing.</strong> A vocabulary that requires a
+      scope clause, or requires a term to carry a source, can say so. The
+      document can then be checked against its own declared vocabulary while it
+      is being written, instead of being corrected by an editor afterwards.
+    </li>
+    <li>
+      <strong>No template to master.</strong> Today, writing a standard in a
+      given family means obtaining a template and internalising its directives.
+      Here the directives are the module, and the module is named in the file.
+    </li>
+    <li>
+      <strong>Several publishers, one source.</strong> The same model presses
+      into different outputs, so the same article can go to more than one
+      journal with little or no change.
+    </li>
+    <li>
+      <strong>Re-publishing without re-authoring.</strong> A publisher who
+      changes an output format can re-publish existing documents, because the
+      semantics were never flattened into the previous format.
+    </li>
+    <li>
+      <strong>One representation.</strong> What you write is what others see:
+      the representation is settled at authoring time, not recomputed at
+      rendering time.
+    </li>
+  </ul>
+
+  <h2 id="program">The document is the program</h2>
+
+  <p>
+    The design goes one step further than declared types: every element in the
+    document is an object the author can address, and the syntax is intended to
+    be the same thing whether you are writing text or asking the document a
+    question.
+  </p>
+
+  <p>
+    The sample document exercises the readable half of that claim. These are
+    not template placeholders — each is a reference into a live object:
+  </p>
+
+  <Code excerpt={excerpts.interpolation_ref} caption="A call on a document object" mark={[2]} />
+
+  <Code excerpt={excerpts.interpolation_list} caption="Asking the bibliography for a list" />
+
+  <p>
+    <code class="sg-interp">&#123; this.iso-standard.meta.shortref.skip(:edition) &#125;</code>
+    calls a method on a document object with an argument.
+    <code class="sg-interp">&#123; norm_refs.as_list &#125;</code> asks a named group of
+    references to render itself. And the bibliography those references belong
+    to is built by calling into the vocabulary:
+  </p>
+
+  <Code excerpt={excerpts.typed_section_attrs} caption="Boilerplate with an argument" mark={[5]} />
+
+  <p>
+    <code>iso-standard.normref.boilerplate(only: below)</code> is a call with a
+    keyword argument, written exactly where its output belongs. There is no
+    context switch between writing the document and querying it, which is the
+    property the design calls contextual.
+  </p>
+
+  <h2 id="unsettled">What the sample does not settle</h2>
+
+  <p>
+    The sample document is the corpus the syntax is being specified from, and
+    it is honest to say where it stops. It shows the mechanisms in use; it does
+    not define all of them.
+  </p>
+
+  <ul>
+    <li>
+      <strong>Module packaging.</strong> That any party can provide a module is
+      the design's central claim; how a module is written, versioned and
+      distributed is not something a document that imports one can show.
+    </li>
+    <li>
+      <strong>Method definition.</strong> The sample calls methods on document
+      objects, but does not define one.
+    </li>
+    <li>
+      <strong>Validation rules.</strong> That author-time validation is the
+      goal is stated; the notation a module uses to express a rule is not in
+      the corpus.
+    </li>
+  </ul>
+
+  <p>
+    Those are questions for the normative specification, which is being written
+    as a documentation site in
+    <a href="https://github.com/ceradoc/docs">ceradoc/docs</a>, and for the
+    reference implementation tracked at
+    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/611">ceradoc-ruby#611</a>.
+    See <a href="/status/">Status</a> for where each of them stands.
+  </p>
+</Page>

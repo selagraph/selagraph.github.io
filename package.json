@@ -1,0 +1,24 @@
+{
+  "name": "selagraph.github.io",
+  "version": "1.0.0",
+  "description": "Selagraph — a textual document syntax with open-ended semantics",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check:conformance": "node scripts/site-conformance-check.mjs",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vue": "^7.0.0",
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.0",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.47"
+  }
+}

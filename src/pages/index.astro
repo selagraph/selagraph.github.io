@@ -1,0 +1,382 @@
+---
+import Base from "../layouts/Base.astro";
+import Code from "../components/Code.astro";
+import AnnotatedExcerpt from "../components/AnnotatedExcerpt.vue";
+import { excerpts } from "../data/excerpts.mjs";
+
+const slices = [
+  {
+    id: "import",
+    title: "Module import",
+    note: "use declares the semantic vocabularies this document draws on. Every construct below is namespaced by one of them.",
+    lines: excerpts.module_import.lines,
+    code: excerpts.module_import.code,
+    mark: [1, 2],
+  },
+  {
+    id: "metadata",
+    title: "Metadata block",
+    note: "Structured, namespaced metadata, nested inside iso-standard.meta. The document number is a number, not a string in a header line.",
+    lines: excerpts.metadata_identifier.lines,
+    code: excerpts.metadata_identifier.code,
+    mark: [1, 2],
+  },
+  {
+    id: "interpolation",
+    title: "Interpolation",
+    note: "Prose reads that document number back by typed path. It is not repeated in the text, so it cannot drift.",
+    lines: excerpts.interpolation_doc.lines,
+    code: excerpts.interpolation_doc.code,
+    mark: [1],
+  },
+  {
+    id: "typed",
+    title: "Typed section",
+    note: "The sigil gives the depth; type: gives the meaning. The title is only what a reader sees.",
+    lines: excerpts.typed_section.lines,
+    code: excerpts.typed_section.code,
+    mark: [1, 2],
+  },
+];
+
+const halves = [
+  {
+    kicker: "Selagraph",
+    role: "the syntax",
+    lines: [
+      "Declares which semantic vocabularies it uses.",
+      "Configures those vocabularies in the document.",
+      "Gives blocks explicit, namespaced semantic types.",
+      "Carries structured metadata and typed references into it.",
+      "Writes terms, cross-references and review annotations as constructs.",
+    ],
+  },
+  {
+    kicker: "Ceradoc",
+    role: "the model",
+    lines: [
+      "Ceradoc::CoreModel — the canonical document model.",
+      "Receives every syntax at the same shape: AsciiDoc, Markdown, CHAM and LaTeX.",
+      "Holds a declared semantic type as data, not as a parser branch.",
+      "Transforms, validates and serializes from one representation.",
+    ],
+  },
+];
+
+const principles = [
+  {
+    mark: "Declared dependencies",
+    body: "use iso-standard is a dependency on a named vocabulary, written in the document. A module you did not import cannot affect you.",
+  },
+  {
+    mark: "Configured in the document",
+    body: "The vocabulary is configured where it is used — annex captions, reference forms, section numbering — not in a build flag or a side file.",
+  },
+  {
+    mark: "Types, not conventions",
+    body: "A block says what it is with a qualified name. No role strings, no title patterns, no processor that knows better than the source.",
+  },
+  {
+    mark: "Typed references",
+    body: "Metadata, cross-references and interpolations name their target. The same paths drive prose, review comments and boilerplate.",
+  },
+  {
+    mark: "Reviewable in the source",
+    body: "A comment carries a party, a date and a target range, and applies to the document without becoming part of it.",
+  },
+  {
+    mark: "One representation",
+    body: "What you write is what others see. The representation is settled at authoring time, not recomputed at rendering time.",
+  },
+];
+
+const notFormat = [
+  {
+    mark: "not a text format",
+    body: "It does not grow a builtin for every document family. AsciiDoc and Markdown already do that job.",
+  },
+  {
+    mark: "not a templating language",
+    body: "It references typed values in the document model; it does not fill in a page template.",
+  },
+  {
+    mark: "not a rendering language",
+    body: "Pagination, layout and output formats belong to the model's transformers, not to the source.",
+  },
+  {
+    mark: "not a DSL",
+    body: "A document family is a module anybody can write, not a dialect of the syntax.",
+  },
+];
+
+const sections = [
+  {
+    href: "/syntax/",
+    name: "Syntax",
+    body: "The shape of a document, the sigil ladder, and every construct the corpus exercises.",
+  },
+  {
+    href: "/syntax/modules/",
+    name: "Modules",
+    body: "Importing a vocabulary and configuring it in the document.",
+  },
+  {
+    href: "/syntax/typed-sections/",
+    name: "Typed sections",
+    body: "Depth from the sigil, meaning from a declared type.",
+  },
+  {
+    href: "/syntax/metadata/",
+    name: "Metadata",
+    body: "Structured blocks, and interpolation by typed path.",
+  },
+  {
+    href: "/syntax/terms/",
+    name: "Terms",
+    body: "Term entries with named fields, notes and sources.",
+  },
+  {
+    href: "/syntax/references/",
+    name: "References",
+    body: "Anchors, cross-references, localities and bibliography entries.",
+  },
+  {
+    href: "/syntax/review/",
+    name: "Review",
+    body: "Annotations that apply to a range without modifying it.",
+  },
+  {
+    href: "/model/",
+    name: "Semantic model",
+    body: "How each construct maps onto a document model node.",
+  },
+];
+---
+
+<Base title="Selagraph — a document syntax with declared semantics">
+  <section class="mx-auto max-w-6xl px-6 pb-4 pt-16 md:pt-20">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">
+      A textual document syntax
+    </p>
+    <h1
+      class="mt-3 max-w-4xl font-mono text-4xl font-bold leading-[1.12] tracking-tight md:text-6xl"
+    >
+      Semantics you <span class="text-sigil">declare</span>,
+      <br class="hidden md:block" />
+      not semantics you infer.
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-dim">
+      Selagraph is a textual document syntax whose design makes open-ended
+      semantics native. A document declares the semantic vocabularies it uses,
+      configures them in the same file, gives its blocks explicit namespaced
+      types, and refers to its own metadata by typed path.
+    </p>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-dim">
+      Ceradoc is the model those semantics live in — the canonical document
+      model that every syntax, this one included, parses into and serializes
+      out of.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/syntax/"
+        class="rounded bg-sigil px-5 py-2.5 font-mono text-[13px] font-bold text-ground transition-colors hover:opacity-90"
+      >
+        Read the syntax reference
+      </a>
+      <a
+        href="/model/"
+        class="rounded border border-line px-5 py-2.5 font-mono text-[13px] font-medium text-ink transition-colors hover:border-line-strong"
+      >
+        The model layer
+      </a>
+      <a
+        href="/status/"
+        class="rounded border border-line px-5 py-2.5 font-mono text-[13px] font-medium text-dim transition-colors hover:border-line-strong hover:text-ink"
+      >
+        Status
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 pb-16 pt-10">
+    <Code
+      excerpt={excerpts.typed_section}
+      caption="A typed section, from the reference corpus"
+      mark={[1, 2]}
+    />
+    <p class="mt-3 max-w-3xl text-[13.5px] leading-relaxed text-faint">
+      Quoted verbatim from <code class="text-struct">rice.sel</code>, the
+      sample document. Every Selagraph listing on this site carries the line
+      numbers of that file in its gutter.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <h2 class="font-mono text-2xl font-bold tracking-tight md:text-3xl">
+      The syntax, and the model
+    </h2>
+    <p class="mt-3 max-w-3xl text-dim">
+      Selagraph and Ceradoc are two halves of one system. The syntax is where
+      an author states what a document means; the model is where that statement
+      becomes something a machine can transform, validate and render. Neither
+      interprets the other's vocabulary.
+    </p>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      {
+        halves.map((half) => (
+          <div class="rounded-lg border border-line bg-panel p-6">
+            <p class="flex flex-wrap items-baseline gap-x-3">
+              <span class="font-mono text-lg font-bold text-ink">{half.kicker}</span>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-sigil">
+                {half.role}
+              </span>
+            </p>
+            <ul class="mt-4 space-y-2">
+              {half.lines.map((line) => (
+                <li class="flex gap-3 text-[14px] leading-snug text-dim">
+                  <span class="mt-[0.55rem] h-px w-3 shrink-0 bg-sigil" aria-hidden="true" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="mt-6 max-w-3xl text-[14px] leading-relaxed text-dim">
+      A Selagraph document therefore has two models behind it: a Selagraph
+      document model, one node per construct, and the Ceradoc core document
+      model it maps onto. The mapping is what gives a declared type somewhere to
+      land. See <a href="/model/" class="text-struct hover:underline">Semantic model</a>.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <h2 class="font-mono text-2xl font-bold tracking-tight md:text-3xl">
+      One document, four mechanisms
+    </h2>
+    <p class="mt-3 max-w-3xl text-dim">
+      Four slices of the same file, in document order, with the gaps named.
+      Between the first and the last of them the document has declared a
+      vocabulary, written structured metadata, read it back in prose, and typed
+      a section — without a single line of markup that only a processor could
+      read.
+    </p>
+    <div class="mt-8">
+      <AnnotatedExcerpt client:visible slices={slices} />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <h2 class="font-mono text-2xl font-bold tracking-tight md:text-3xl">
+      Not another document format
+    </h2>
+    <p class="mt-3 max-w-3xl text-dim">
+      The syntax is deliberately narrow. What it declines to include is what
+      makes it extendable.
+    </p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {
+        notFormat.map((item) => (
+          <div class="rounded-lg border border-line bg-panel p-5">
+            <p class="font-mono text-[13px] font-bold text-sigil">{item.mark}</p>
+            <p class="mt-2 text-[14px] leading-snug text-dim">{item.body}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-6 max-w-3xl text-[14px] leading-relaxed text-dim">
+      Everything the sample document contains that a standard needs — a
+      normative-references clause, a bibliography, defect-tolerance tables,
+      formulae, annexes — arrives through a module the document imported. The
+      syntax supplies the ladder and the names; the vocabulary supplies the
+      meaning.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <h2 class="font-mono text-2xl font-bold tracking-tight md:text-3xl">
+      What the design holds to
+    </h2>
+    <p class="mt-3 max-w-3xl text-dim">
+      The stated goal is to let authors write at the speed of thought, in a
+      lightweight manner that does not hinder expression, in any language and
+      any script. Six properties carry that.
+    </p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        principles.map((item) => (
+          <div class="rounded-lg border border-line bg-panel p-5">
+            <p class="font-mono text-[13px] font-bold text-struct">{item.mark}</p>
+            <p class="mt-2 text-[13.5px] leading-snug text-dim">{item.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <h2 class="font-mono text-2xl font-bold tracking-tight md:text-3xl">
+      The reference
+    </h2>
+    <p class="mt-3 max-w-3xl text-dim">
+      Every page quotes the corpus and describes the construct at the level the
+      corpus pins down.
+    </p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {
+        sections.map((item) => (
+          <a
+            href={item.href}
+            class="group rounded-lg border border-line bg-panel p-5 transition-colors hover:border-line-strong"
+          >
+            <p class="flex items-baseline justify-between gap-3">
+              <span class="font-mono text-[14px] font-bold text-ink group-hover:text-sigil">
+                {item.name}
+              </span>
+              <span class="font-mono text-[13px] text-faint" aria-hidden="true">
+                -&gt;
+              </span>
+            </p>
+            <p class="mt-2 text-[13.5px] leading-snug text-dim">{item.body}</p>
+          </a>
+        ))
+      }
+    </div>
+    <div class="mt-6 rounded-lg border border-line bg-panel p-6">
+      <p class="font-mono text-[13px] font-bold text-ink">
+        Why the split is worth holding
+      </p>
+      <p class="mt-2 max-w-3xl text-[14px] leading-snug text-dim">
+        <a href="/why/" class="text-struct hover:underline">Declared semantics</a>
+        walks the same document through all six mechanisms, and states what they
+        cost an author who does not have them.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <div class="rounded-lg border border-line bg-panel p-6">
+      <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">
+        Status
+      </p>
+      <p class="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-dim">
+        The syntax is specified and its first implementation is in progress —
+        the grammar, the typed document model and the transforms into and out of
+        the core model. The normative specification is being written alongside
+        it. There is nothing to install yet; when there is, it will be linked
+        from <a href="/status/" class="text-struct hover:underline">Status</a>,
+        with the implementation tracked at
+        <a
+          href="https://github.com/ceradoc/ceradoc-ruby/issues/611"
+          class="text-struct hover:underline"
+        >
+          ceradoc-ruby#611
+        </a>.
+      </p>
+    </div>
+  </section>
+</Base>

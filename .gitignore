@@ -3,4 +3,16 @@ node_modules
 tmp
 artifacts
 dist
-      
+.astro
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor directories
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

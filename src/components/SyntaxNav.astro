@@ -1,0 +1,38 @@
+---
+const SECTION = [
+  { href: "/syntax/", label: "Overview" },
+  { href: "/syntax/modules/", label: "Modules" },
+  { href: "/syntax/typed-sections/", label: "Typed sections" },
+  { href: "/syntax/metadata/", label: "Metadata" },
+  { href: "/syntax/terms/", label: "Terms" },
+  { href: "/syntax/references/", label: "References" },
+  { href: "/syntax/review/", label: "Review" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") + "/";
+---
+
+<nav
+  aria-label="Syntax reference sections"
+  class="mt-6 -mb-px flex flex-wrap gap-x-5 gap-y-1 font-mono text-[12.5px]"
+>
+  {
+    SECTION.map((item) => {
+      const active = item.href === currentPath;
+      return (
+        <a
+          href={item.href}
+          aria-current={active ? "page" : undefined}
+          class:list={[
+            "border-b-2 pb-1 transition-colors",
+            active
+              ? "border-sigil font-semibold text-ink"
+              : "border-transparent text-dim hover:border-line-strong hover:text-ink",
+          ]}
+        >
+          {item.label}
+        </a>
+      );
+    })
+  }
+</nav>

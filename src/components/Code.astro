@@ -1,0 +1,45 @@
+---
+import { renderListing } from "../lib/selagraph-highlight.mjs";
+
+interface Excerpt {
+  lines: string;
+  code: string;
+}
+
+interface Props {
+  /** An entry from src/data/excerpts.mjs — verbatim text plus its provenance. */
+  excerpt: Excerpt;
+  /** Figure caption, set above the listing. */
+  caption?: string;
+  /** Excerpt-relative line numbers (1-based) to mark with the sigil rule. */
+  mark?: number[];
+  /** Hide the rice.sel provenance label. Off by default: provenance stays visible. */
+  hideProvenance?: boolean;
+  class?: string;
+}
+
+const { excerpt, caption, mark = [], hideProvenance = false, class: className } = Astro.props;
+
+// The gutter shows the corpus's own line numbers, so a reader can find the
+// excerpt in rice.sel.
+const startLine = Number.parseInt(excerpt.lines.split("–")[0], 10) || 1;
+const listing = renderListing(excerpt.code, { startLine, mark });
+const label = caption ?? `rice.sel lines ${excerpt.lines}`;
+---
+
+<figure class:list={["code-figure my-6 overflow-hidden rounded-lg border border-line bg-panel", className]}>
+  <figcaption
+    class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line px-3 py-2 font-mono text-[11px] uppercase tracking-widest text-dim"
+  >
+    <span class="text-dim">{caption ?? "Selagraph"}</span>
+    {
+      !hideProvenance && (
+        <span class="text-faint">
+          rice.sel <span class="text-sigil">{excerpt.lines}</span>
+        </span>
+      )
+    }
+  </figcaption>
+
+  <pre tabindex="0" aria-label={label} class="overflow-x-auto py-3 text-ink"><code set:html={listing} /></pre>
+</figure>

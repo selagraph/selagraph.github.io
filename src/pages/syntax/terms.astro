@@ -1,0 +1,133 @@
+---
+import Page from "../../layouts/Page.astro";
+import Code from "../../components/Code.astro";
+import SyntaxNav from "../../components/SyntaxNav.astro";
+import { excerpts } from "../../data/excerpts.mjs";
+
+const toc = [
+  { id: "entry", label: "A term entry" },
+  { id: "fields", label: "Fields" },
+  { id: "object", label: "A term as a module call" },
+  { id: "notes", label: "Notes, examples and sources" },
+];
+---
+
+<Page
+  title="Terms and definitions"
+  kicker="Syntax reference"
+  lede="A term entry is a titled block with named fields: the term, its alternatives, its abbreviation, its domain, its definition and where the definition was taken from."
+  toc={toc}
+>
+  <SyntaxNav slot="header-extra" />
+
+  <h2 id="entry">A term entry</h2>
+
+  <p>
+    Terms sit on the three-tilde rung, the same rung as a subdivision. What
+    makes a block a term rather than a subsection is the fields it carries —
+    <code>def:</code> above all.
+  </p>
+
+  <Code excerpt={excerpts.term_minimal} caption="Two term entries" />
+
+  <p>
+    The first entry is one line of definition. The second is the same shape
+    again: a sigil, a term, a blank line, then <code>def:</code> and the text.
+    No term wrapper, no indented list, no numbering — the ladder and the field
+    names are enough.
+  </p>
+
+  <h2 id="fields">Fields</h2>
+
+  <p>
+    A term can carry more than a definition. The extraneous-matter entry adds an
+    abbreviation, a domain and an example.
+  </p>
+
+  <Code excerpt={excerpts.term_fields} caption="A term with alternative, domain and example" />
+
+  <p>The fields the sample document uses are:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Holds</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>def</code></td>
+        <td>the definition</td>
+      </tr>
+      <tr>
+        <td><code>alt</code></td>
+        <td>an alternative term, or several</td>
+      </tr>
+      <tr>
+        <td><code>r</code></td>
+        <td>the reference form — the short symbol a cross-reference resolves to</td>
+      </tr>
+      <tr>
+        <td><code>domain</code></td>
+        <td>the domain the term is used in</td>
+      </tr>
+      <tr>
+        <td><code>example</code></td>
+        <td>an example of the term in use</td>
+      </tr>
+      <tr>
+        <td><code>source</code></td>
+        <td>where the definition was taken from</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    An abbreviation gets the same treatment as any other term, with
+    <code>r:</code> holding the form that prose will refer to.
+  </p>
+
+  <Code excerpt={excerpts.term_abbrev} caption="An abbreviated term" mark={[1, 2, 3]} />
+
+  <h2 id="object">A term as a module call</h2>
+
+  <p>
+    A term can also be written as a call into the vocabulary, with named
+    arguments and a nested source block. This is the same term as the ones
+    above, expressed through the module rather than through fields.
+  </p>
+
+  <Code excerpt={excerpts.term_object} caption="A term written as a module call" />
+
+  <p>
+    <code>alt = [paddy rice, rough rice]</code> is a list;
+    <code>source &#123; document = iso7301.section(3.1) &#125;</code> is a nested block
+    holding a reference to a clause of another standard. Both are the block
+    notation already used for metadata and module configuration, applied to a
+    term — one notation, reused.
+  </p>
+
+  <h2 id="notes">Notes, examples and sources</h2>
+
+  <p>
+    A term's notes and examples are marked by name rather than by a sigil run,
+    which keeps them inside the entry they belong to.
+  </p>
+
+  <Code excerpt={excerpts.term_note} caption="A term with a note" mark={[4]} />
+
+  <p>
+    <code>NOTE:</code> introduces a note; <code>example:</code> introduces an
+    example; a source is either a field or a cross-reference. The sample
+    document writes the latter as <code>source: &lt;&lt;iso20483,section 3.1&gt;&gt;</code>,
+    which is the reference form covered in
+    <a href="/syntax/references/">References</a>.
+  </p>
+
+  <p>
+    Terms cross-refer each other constantly, and the sample does it inline:
+    <em>husked rice</em> is defined in terms of <em>paddy</em>, and the
+    definition says so with a reference rather than by repeating the text.
+  </p>
+</Page>

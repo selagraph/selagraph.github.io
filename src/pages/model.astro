@@ -1,0 +1,269 @@
+---
+import Page from "../layouts/Page.astro";
+import Code from "../components/Code.astro";
+import { excerpts } from "../data/excerpts.mjs";
+
+const toc = [
+  { id: "two-models", label: "Two models, one document" },
+  { id: "mapping", label: "Construct to node" },
+  { id: "declared", label: "The semantic type is data" },
+  { id: "ocp", label: "What adding a vocabulary costs" },
+  { id: "returns", label: "What the model gives back" },
+];
+
+const stages = [
+  {
+    label: "Source",
+    note: ".sel text",
+    detail: "Sigils, names, braces — readable in any editor.",
+  },
+  {
+    label: "Selagraph document model",
+    note: "per-construct nodes",
+    detail:
+      "Module imports, module configurations, typed sections, metadata blocks, terms, references, interpolations, review annotations.",
+  },
+  {
+    label: "Ceradoc::CoreModel",
+    note: "canonical core model",
+    detail:
+      "The format-agnostic document model every syntax parses into and serializes out of.",
+  },
+];
+---
+
+<Page
+  title="Semantic model"
+  kicker="The model layer"
+  lede="Selagraph is the syntax; Ceradoc is the model. There is a Selagraph document model and a Ceradoc core document model, and the syntax maps onto both — which is where its declared semantics get a home."
+  toc={toc}
+>
+  <h2 id="two-models">Two models, one document</h2>
+
+  <p>
+    A Selagraph document is not parsed straight into output. It passes through
+    two models, and they do different jobs.
+  </p>
+
+  <div class="my-6 overflow-hidden rounded-lg border border-line bg-panel">
+    <ol class="divide-y divide-line">
+      {
+        stages.map((stage, index) => (
+          <li class="grid gap-1 px-4 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
+            <p class="font-mono text-[12.5px] font-bold text-ink">
+              <span class="text-sigil">{String(index + 1).padStart(2, "0")}</span>
+              <span class="ml-2">{stage.label}</span>
+            </p>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-widest text-struct">
+                {stage.note}
+              </p>
+              <p class="mt-1 text-[13.5px] leading-snug text-dim">{stage.detail}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="border-t border-line px-4 py-3 text-[13.5px] leading-snug text-dim">
+      From the core model, Ceradoc serializes out to HTML, DOCX, AsciiDoc,
+      Markdown and the rest — the syntax on the left and the outputs on the
+      right never meet directly.
+    </p>
+  </div>
+
+  <p>
+    The Selagraph document model is close to the text: one node per construct,
+    with the construct's own shape. The core model is deliberately further
+    away — it is the same canonical representation that AsciiDoc, Markdown,
+    CHAM and LaTeX parse into, which is what allows a Selagraph document and a
+    Markdown document to be transformed, validated and rendered by one set of
+    machinery.
+  </p>
+
+  <p>
+    Neither model interprets a semantic type. Both carry it.
+  </p>
+
+  <h2 id="mapping">Construct to node</h2>
+
+  <p>
+    The mapping is one-to-one and boring, which is the point: no construct
+    needs a special case to cross the boundary.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Construct</th>
+        <th>Surface form</th>
+        <th>Lands on</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Module import</td>
+        <td><code>use iso-standard</code></td>
+        <td>
+          A declared vocabulary reference on the document node
+          (<code>DocumentElement</code>)
+        </td>
+      </tr>
+      <tr>
+        <td>Module configuration</td>
+        <td><code>iso-standard &#123; … &#125;</code></td>
+        <td>Typed attribute entries on the document (<code>Metadata</code>)</td>
+      </tr>
+      <tr>
+        <td>Typed section</td>
+        <td><code>type: iso-standard.section.scope</code></td>
+        <td>
+          A <code>SectionElement</code> whose <code>attributes</code> carry the
+          type as data
+        </td>
+      </tr>
+      <tr>
+        <td>Metadata block</td>
+        <td><code>iso-standard.meta &#123; … &#125;</code></td>
+        <td><code>Metadata</code> holding <code>MetadataEntry</code> children</td>
+      </tr>
+      <tr>
+        <td>Interpolation</td>
+        <td><code class="sg-interp">&#123; iso-standard.meta.identifier.docnumber &#125;</code></td>
+        <td>An inline reference resolved against the typed metadata</td>
+      </tr>
+      <tr>
+        <td>Term entry</td>
+        <td><code class="sg-sigil">~~~</code> <code>waxy rice</code> + <code>def:</code></td>
+        <td><code>Term</code></td>
+      </tr>
+      <tr>
+        <td>Cross-reference</td>
+        <td><code class="sg-xref">&lt;&lt;iso20483,section 3.1&gt;&gt;</code></td>
+        <td>
+          <code>CrossReferenceElement</code>, the locality as a
+          <code>ReferenceArg</code>
+        </td>
+      </tr>
+      <tr>
+        <td>Bibliography entry</td>
+        <td><code>[[[iso3696,ISO 3696]]]</code></td>
+        <td><code>BibliographyEntry</code> inside <code>Bibliography</code></td>
+      </tr>
+      <tr>
+        <td>Review annotation</td>
+        <td><code>review(name: ISO, date: 20170101) &#123; … &#125;</code></td>
+        <td>
+          An <code>AnnotationSpan</code> on the element it addresses, with
+          <code>AnnotationParam</code> for its name and date
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    The row worth pausing on is the typed section. The semantic type does not
+    become a class of node — it becomes an attribute the node carries.
+  </p>
+
+  <Code excerpt={excerpts.typed_section} caption="The type is an attribute, not a branch" mark={[2]} />
+
+  <h2 id="declared">The semantic type is data</h2>
+
+  <p>
+    <code>type: iso-standard.section.scope</code> is a string in the source, and
+    it is still a string in the model. Nothing in the parser reads it, and
+    nothing in the model branches on it. The section node says of itself "my
+    semantic type is this qualified name", and the module that owns the name is
+    the thing that knows what it entails.
+  </p>
+
+  <p>
+    That is a deliberate loss of power for the syntax, and it buys the whole
+    design. If the parser understood <code>iso-standard.section.scope</code>,
+    then the parser would be the place a new vocabulary had to be added. Since
+    it does not, a vocabulary is a set of names plus the rules that go with
+    them — distributable, versionable and usable without anyone's permission.
+  </p>
+
+  <h2 id="ocp">What adding a vocabulary costs</h2>
+
+  <p>Compare the two designs on the same change — supporting a new document family.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Type as a parser branch</th>
+        <th>Type as declared data</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>New section type</td>
+        <td>A branch in the parser, plus a node class, plus a transformer case</td>
+        <td>A name in a module</td>
+      </tr>
+      <tr>
+        <td>New metadata field</td>
+        <td>A schema change in the format layer</td>
+        <td>A key in a metadata block</td>
+      </tr>
+      <tr>
+        <td>Who can add it</td>
+        <td>Whoever can change the parser</td>
+        <td>Any party who can write a module</td>
+      </tr>
+      <tr>
+        <td>What it costs other documents</td>
+        <td>Every user takes the new branch</td>
+        <td>Nothing: they did not import that module</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    The last row is the one that matters in practice. A document that does not
+    <code>use</code> a module is untouched by that module's existence, because
+    the dependency is declared per document rather than compiled into the
+    syntax.
+  </p>
+
+  <h2 id="returns">What the model gives back</h2>
+
+  <p>
+    Because the semantics survive into a canonical model instead of being
+    consumed on the way to one output, they are available to everything
+    downstream:
+  </p>
+
+  <ul>
+    <li>
+      <strong>Deterministic transforms.</strong> The design goal is one output
+      per document as defined. The same model produces the same document in
+      every target format, which is what lets a publisher change an output
+      format and re-publish what already exists.
+    </li>
+    <li>
+      <strong>Round-trip identity.</strong> A Selagraph document parsed into
+      the model and serialized back out is the document again, types included —
+      the semantic type is data, so it survives the trip as data.
+    </li>
+    <li>
+      <strong>Validation against the declared vocabulary.</strong> A vocabulary
+      can state what a scope clause must contain, and the check runs against
+      the model rather than against a guess made from titles.
+    </li>
+    <li>
+      <strong>One document, several publishers.</strong> The same model can be
+      pressed into different houses' outputs, which is what allows the same
+      article to go to several journals with little or no change.
+    </li>
+  </ul>
+
+  <p>
+    Ceradoc is the model that makes those properties real:
+    <a href="https://www.ceradoc.org">www.ceradoc.org</a> for the model and its
+    transformers, and <a href="/why/">Declared semantics</a> for why the split
+    is worth holding.
+  </p>
+</Page>
