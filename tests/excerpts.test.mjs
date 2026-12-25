@@ -85,10 +85,10 @@ test("sigilDepth reads the ladder and nothing else", () => {
 test("renderListing emits no whitespace of its own", () => {
   // Inside a `pre`, any newline in this string would become a blank line in
   // the listing, and any indentation would reindent the corpus.
-  const html = renderListing(excerpts.metadata_generic.code, { startLine: 37 });
+  const html = renderListing(excerpts.metadata_generic.code, { startLine: 38 });
   assert.ok(!html.includes("\n"), "renderListing emitted a newline");
   assert.ok(!html.includes("\t"), "renderListing emitted a tab");
-  assert.ok(html.includes('<span class="code-gutter" aria-hidden="true">37</span>'));
+  assert.ok(html.includes('<span class="code-gutter" aria-hidden="true">38</span>'));
 });
 
 test("renderListing escapes markup that appears in the corpus", () => {

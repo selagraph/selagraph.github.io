@@ -148,7 +148,7 @@ const toc = [
   <Code
     excerpt={excerpts.sigil_ladder}
     caption="The sigil ladder, in the amber of the grammar's structure class"
-    mark={[1, 3]}
+    mark={[1, 4]}
   />
 
   <h2 id="colours">The colours</h2>
@@ -248,7 +248,7 @@ const toc = [
   <Design snippet={design.module_decl} caption="A module, in the language it declares" />
   <p>
     <strong>LML schema import</strong> — {lmlImport.where} (<a href={lmlImport.href}>{lmlImport.ref}</a>;
-    the Ruby lane and the corpus are in <a href={lmlImport.also.href}>{lmlImport.also.ref}</a>).
+    the Ruby lane is in <a href={lmlImport.also.href}>{lmlImport.also.ref}</a>).
   </p>
 
   <h3>The document can compute over its own model</h3>
@@ -305,10 +305,11 @@ const toc = [
   <h2 id="origin">Origin and position</h2>
   <p>
     The corpus came first. <code>rice.sel</code> is a complete international
-    standard for rice written in the syntax in 2018 — 771 lines exercising
-    every construct the language has — and the grammar was derived from it.
-    The specification followed: Selagraph 1, <i>Selagraph syntax</i> (edition
-    4), with Selagraph 2, <i>Selagraph grammar reference</i>, beside it. The
+    standard for rice written in the syntax in 2018 and modernized to Selagraph
+    1, edition 4 — 827 lines exercising every construct the language has — and
+    the grammar was derived from it. The specification followed: Selagraph 1,
+    <i>Selagraph syntax</i> (edition 4), with Selagraph 2, <i>Selagraph grammar
+    reference</i>, beside it. The
     reference implementation landed at <a href={markup.href}>{markup.ref}</a>:
     a structural grammar of about 300
     lines and 49 typed document classes, with transforms into and out of the
@@ -371,7 +372,7 @@ const toc = [
           {entry.notYet ? ` — ${entry.notYet}` : ""} (<a href={entry.href}>{entry.ref}</a>)
           {entry.also ? (
             <>
-              ; the Ruby lane and the corpus are in{" "}
+              ; further tracked in{" "}
               <a href={entry.also.href}>{entry.also.ref}</a>
             </>
           ) : null}
@@ -419,7 +420,7 @@ const toc = [
     <li><a href={markup.href}>{markup.ref}</a> — the released reference implementation</li>
     <li><a href={interpretive.href}>{interpretive.ref}</a> — the interpretive layer</li>
     <li><a href={lmlImport.href}>{lmlImport.ref}</a> — LML schema import, on the engine</li>
-    <li><a href={capability("corpus").href}>{capability("corpus").ref}</a> — the Ruby lane, and the corpus modernization</li>
+    <li><a href={capability("corpus").href}>{capability("corpus").ref}</a> — the reference corpus, rewritten in Selagraph 1, edition 4</li>
     <li><a href="https://www.ceradoc.org">ceradoc.org</a> — the document model and its documentation</li>
     <li><a href="/blog/">News</a> — announcements and notes from the project</li>
   </ul>

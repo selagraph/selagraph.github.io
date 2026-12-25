@@ -6,8 +6,8 @@ import { excerpts } from "../../data/excerpts.mjs";
 
 const toc = [
   { id: "attribute", label: "A type declared as an attribute" },
-  { id: "braced", label: "A type declared by reference" },
-  { id: "untitled", label: "A section without a title line" },
+  { id: "reference", label: "A type and its prescribed text" },
+  { id: "titled", label: "A title and a type" },
   { id: "why-data", label: "Why the type is data" },
 ];
 ---
@@ -53,40 +53,47 @@ const toc = [
     identical apart from the name.
   </p>
 
-  <h2 id="braced">A type declared by reference</h2>
+  <h2 id="reference">A type and its prescribed text</h2>
 
   <p>
-    The foreword uses the other form. Here the sigil is followed by a braced
-    reference instead of a title, and the next line pulls in the boilerplate
-    that belongs to that type.
+    In edition 4 the title is written on the sigil line and the type is an
+    attribute on the next. A single-angle reference beside them inserts the
+    text the vocabulary prescribes for that type — here the foreword
+    boilerplate.
   </p>
 
-  <Code excerpt={excerpts.typed_section_ref} caption="A section typed by reference" mark={[1, 3]} />
+  <Code excerpt={excerpts.typed_section_ref} caption="A typed section with prescribed text" mark={[2, 4]} />
 
   <p>
-    <code class="sg-interp">&#123; iso-standard.foreword &#125;</code> types the section,
-    and <code class="sg-ref">&lt;iso-standard.foreword.boilerplate&gt;</code>
-    inserts the text the vocabulary prescribes for it. Both are references into
-    the module, and both are the same kind of thing as far as the syntax is
-    concerned: a name, resolved by the vocabulary that owns it.
+    The braced heading form, <code>&#123; iso-standard.foreword &#125;</code>,
+    was a shorthand for that pair and is not used by the edition-4 corpus:
+    <code>~~ Foreword</code> gives the title and
+    <code>type: iso-standard.section.foreword</code> gives the semantic type.
+    The single-angle reference
+    <code class="sg-ref">&lt;iso-standard.foreword.boilerplate&gt;</code> is a
+    separate job: it inserts the text the vocabulary prescribes. The type
+    attribute and the single-angle reference are both names resolved by the
+    vocabulary that owns them, even though one types the section and the other
+    inserts text.
   </p>
 
-  <h2 id="untitled">A section without a title line</h2>
+  <h2 id="titled">A title and a type</h2>
 
   <p>
-    A bare sigil followed by attributes is also a section. Its title arrives as
-    an attribute, which is how a document sets a title and a type without
-    putting either on the sigil line.
-  </p>
-
-  <Code excerpt={excerpts.typed_section_attrs} caption="A section typed and titled by attributes" mark={[1, 2, 3]} />
-
-  <p>
-    The block below it calls
+    The title and the type are separate pieces of data. Edition 4 writes the
+    title on the sigil line and the type as an attribute below it; the bare
+    <code>~~</code> with a <code>title:</code> attribute that earlier drafts
+    used is gone. The block below it calls
     <code>iso-standard.normref.boilerplate(only: below)</code> — the same
     vocabulary, asked for a specific piece of prescribed text with an argument.
-    Typed sections and boilerplate are one mechanism: names in a namespace the
-    document imported.
+  </p>
+
+  <Code excerpt={excerpts.typed_section_attrs} caption="A section typed and titled, with a boilerplate call" mark={[1, 2, 4]} />
+
+  <p>
+    The title is what a reader sees; the type is what the vocabulary knows; the
+    call asks for prescribed text. Typed sections and boilerplate are one
+    mechanism: names in a namespace the document imported.
   </p>
 
   <h2 id="why-data">Why the type is data</h2>

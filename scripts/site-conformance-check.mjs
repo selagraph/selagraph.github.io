@@ -56,7 +56,12 @@ const REQUIRED_ROUTES = [
     id: "syntax-typed-sections",
     route: "/syntax/typed-sections/",
     file: "syntax/typed-sections/index.html",
-    headings: ["A type declared as an attribute", "A type declared by reference", "Why the type is data"],
+    headings: [
+      "A type declared as an attribute",
+      "A type and its prescribed text",
+      "A title and a type",
+      "Why the type is data",
+    ],
   },
   {
     id: "syntax-metadata",
