@@ -17,11 +17,13 @@ const SITE = "https://www.selagraph.org";
 
 const links = [
   { href: "/syntax/", label: "Syntax" },
+  { href: "/grammar/", label: "Grammar" },
   { href: "/modes/", label: "Modes" },
   { href: "/model-authoring/", label: "Model authoring" },
   { href: "/interpretive/", label: "Interpretive" },
   { href: "/model/", label: "Semantic model" },
   { href: "/status/", label: "Status" },
+  { href: "https://www.selagraph.org/docs/", label: "Docs" },
 ];
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -215,6 +217,8 @@ function isActive(href: string) {
         <p class="mt-4 font-mono text-[13px] text-dim">
           <a href="/syntax/" class="text-struct hover:underline">Syntax reference</a>
           <span class="mx-2">·</span>
+          <a href="/grammar/" class="text-struct hover:underline">Grammar</a>
+          <span class="mx-2">·</span>
           <a href="/modes/" class="text-struct hover:underline">Two modes</a>
           <span class="mx-2">·</span>
           <a href="/model-authoring/" class="text-struct hover:underline">Model authoring</a>
@@ -228,14 +232,23 @@ function isActive(href: string) {
           <a href="https://www.ceradoc.org" class="text-struct hover:underline">Ceradoc</a>
           <span class="mx-2">·</span>
           <a href="/status/" class="text-struct hover:underline">Implementation status</a>
+          <span class="mx-2">·</span>
+          <a href="https://www.selagraph.org/docs/" class="text-struct hover:underline">Docs</a>
         </p>
         <p class="mt-2 font-mono text-[13px] text-dim">
-          Every Selagraph excerpt on this site is quoted verbatim from
+          Every Selagraph syntax excerpt on this site is quoted verbatim from
           <a
             href="https://github.com/selagraph/selagraph/blob/master/rice.sel"
             class="text-struct hover:underline"
           >
             rice.sel
+          </a>;
+          the grammar excerpts are quoted from
+          <a
+            href="https://github.com/ceradoc/ceradoc-ruby/blob/main/ceradoc/grammar/ceradoc-selagraph.parg"
+            class="text-struct hover:underline"
+          >
+            ceradoc-selagraph.parg
           </a>
           <span class="mx-2">·</span>
           Reference implementation:
@@ -247,8 +260,8 @@ function isActive(href: string) {
           </a>
           <span class="mx-2">·</span>
           Specification:
-          <a href="https://www.ceradoc.org/docs/" class="text-struct hover:underline">
-            Ceradoc CD 7
+          <a href="https://www.selagraph.org/docs/" class="text-struct hover:underline">
+            Selagraph specifications
           </a>
         </p>
       </div>
