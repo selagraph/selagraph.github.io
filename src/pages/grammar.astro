@@ -333,10 +333,11 @@ const fields = [
     (<code>semantics_hash</code>), a <code>checksum</code> and a
     <code>byte_checksum</code>, so a reader can tell whether it was produced
     from the source it claims. And it is checked: <code>rake grammar:check</code>
-    loads the artifact and aborts when <code>fresh_against?</code> finds it
-    stale against the <code>.parg</code> source, and the Selagraph parse spec
-    recompiles the source and compares <code>semantics_hash</code> and
-    <code>source_hash</code>. A stale artifact fails.
+    is the task that fails a stale artifact — it loads a compiled artifact and
+    aborts when <code>fresh_against?</code> finds it stale against its
+    <code>.parg</code> source — and for Selagraph the parse spec makes the same
+    check, by recompiling the source and comparing <code>semantics_hash</code>
+    and <code>source_hash</code>. A stale artifact fails.
   </p>
 
   <h2 id="change">How a grammar change is made</h2>
