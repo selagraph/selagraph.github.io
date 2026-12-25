@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title,
-  description = "Selagraph is a textual document syntax whose design makes open-ended semantics native: a document declares the semantic vocabularies it uses, configures them, types its blocks, and interpolates typed references. Ceradoc is the document model those semantics live in.",
+  description = "Selagraph is a model-authoring language with two modes: markup, an inert document readable in any editor, and interpretive, where the document is also a program over its own model. Ceradoc is the document model those documents map onto.",
   kicker,
 } = Astro.props;
 
@@ -17,8 +17,10 @@ const SITE = "https://www.selagraph.org";
 
 const links = [
   { href: "/syntax/", label: "Syntax" },
+  { href: "/modes/", label: "Modes" },
+  { href: "/model-authoring/", label: "Model authoring" },
+  { href: "/interpretive/", label: "Interpretive" },
   { href: "/model/", label: "Semantic model" },
-  { href: "/why/", label: "Declared semantics" },
   { href: "/status/", label: "Status" },
 ];
 
@@ -207,13 +209,21 @@ function isActive(href: string) {
         <p class="font-mono text-base font-bold">
           <span class="text-sigil">~~</span> selagraph
           <span class="ml-2 font-body text-sm font-normal text-dim">
-            — the syntax. Ceradoc is the model.
+            — a model-authoring language. Ceradoc is the model.
           </span>
         </p>
         <p class="mt-4 font-mono text-[13px] text-dim">
           <a href="/syntax/" class="text-struct hover:underline">Syntax reference</a>
           <span class="mx-2">·</span>
+          <a href="/modes/" class="text-struct hover:underline">Two modes</a>
+          <span class="mx-2">·</span>
+          <a href="/model-authoring/" class="text-struct hover:underline">Model authoring</a>
+          <span class="mx-2">·</span>
+          <a href="/interpretive/" class="text-struct hover:underline">Interpretive layer</a>
+          <span class="mx-2">·</span>
           <a href="/model/" class="text-struct hover:underline">Semantic model</a>
+          <span class="mx-2">·</span>
+          <a href="/why/" class="text-struct hover:underline">Declared semantics</a>
           <span class="mx-2">·</span>
           <a href="https://www.ceradoc.org" class="text-struct hover:underline">Ceradoc</a>
           <span class="mx-2">·</span>

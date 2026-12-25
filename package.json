@@ -1,7 +1,7 @@
 {
   "name": "selagraph.github.io",
   "version": "1.0.0",
-  "description": "Selagraph — a textual document syntax with open-ended semantics",
+  "description": "Selagraph — a model-authoring language with two modes",
   "type": "module",
   "scripts": {
     "dev": "astro dev",

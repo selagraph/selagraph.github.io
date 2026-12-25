@@ -17,6 +17,7 @@ import { join, relative, resolve, extname } from "node:path";
 import { parseArgs } from "node:util";
 
 import { excerpts } from "../src/data/excerpts.mjs";
+import { design } from "../src/data/design.mjs";
 
 // Every route the site promises, with the headings that must appear on it.
 // `headings` are matched as substrings of the page's text content.
@@ -26,7 +27,10 @@ const REQUIRED_ROUTES = [
     route: "/",
     file: "index.html",
     headings: [
-      "Semantics you",
+      "model-authoring language",
+      "two modes",
+      "Two modes, one artifact",
+      "The model is authored in the same language",
       "The syntax, and the model",
       "One document, four mechanisms",
       "Not another document format",
@@ -76,16 +80,65 @@ const REQUIRED_ROUTES = [
     headings: ["The form of an annotation", "Why it is a node"],
   },
   {
+    id: "modes",
+    route: "/modes/",
+    file: "modes/index.html",
+    headings: [
+      "Markup and interpretive",
+      "Why the default is inert",
+      "What the swap buys",
+      "Where the modes stand",
+      "ceradoc-ruby#630",
+    ],
+  },
+  {
+    id: "model-authoring",
+    route: "/model-authoring/",
+    file: "model-authoring/index.html",
+    headings: [
+      "A vocabulary is a Selagraph document",
+      "Declaring a semantic type",
+      "Declaring a metadata vocabulary",
+      "Declaring a function signature",
+      "Why authoring it in the language matters",
+      "ceradoc-ruby#630",
+    ],
+  },
+  {
+    id: "interpretive",
+    route: "/interpretive/",
+    file: "interpretive/index.html",
+    headings: [
+      "Evaluation",
+      "Contexts",
+      "Introspection",
+      "Rules and derivation",
+      "Executable conformance",
+      "Purity",
+      "What is landing in ceradoc-ruby#630",
+    ],
+  },
+  {
     id: "model",
     route: "/model/",
     file: "model/index.html",
-    headings: ["Two models, one document", "Construct to node", "The semantic type is data"],
+    headings: [
+      "Two models, one document",
+      "Construct to node",
+      "The semantic type is data",
+      "The model, authored and evaluated",
+    ],
   },
   {
     id: "why",
     route: "/why/",
     file: "why/index.html",
-    headings: ["The cost of implied semantics", "One document, six mechanisms", "What the sample does not settle"],
+    headings: [
+      "The cost of implied semantics",
+      "One document, six mechanisms",
+      "What the sample does not settle",
+      "ceradoc-ruby#630",
+    ],
   },
   {
     id: "status",
@@ -93,10 +146,14 @@ const REQUIRED_ROUTES = [
     file: "status/index.html",
     headings: [
       "Where the syntax stands",
+      "Implemented, and landing in ceradoc-ruby#630",
+      "Implemented today",
+      "Landing in ceradoc-ruby#630",
       "What the implementation normalises",
       "What does not exist yet",
       "How to follow it",
       "ceradoc-ruby#614",
+      "ceradoc-ruby#630",
     ],
   },
 ];
@@ -113,9 +170,11 @@ const REQUIRED_FILES = [
 
 // Claims the site must never make, in either direction. There is no package
 // named selagraph — the implementation ships inside ceradoc — so no install
-// command may name it. And the implementation is released (ceradoc-ruby#614,
-// in the ceradoc gem from 3.0.25), so copy that still calls it unreleased or
-// in progress has drifted from the implementation's real state just as surely.
+// command may name it. And the markup layer is released (ceradoc-ruby#614, in
+// the ceradoc gem from 3.0.25), so copy that still calls it unreleased or in
+// progress has drifted from the implementation's real state. The interpretive
+// layer is a separate matter: it is specified and in progress in
+// ceradoc-ruby#630, and the copy must not claim it ships.
 const FORBIDDEN_PATTERNS = [
   { re: /gem install\s+selagraph/i, label: "an install command (gem)" },
   { re: /npm (?:install|i)\s+selagraph/i, label: "an install command (npm)" },
@@ -123,9 +182,20 @@ const FORBIDDEN_PATTERNS = [
   { re: /implementation is in progress/i, label: "a stale in-progress claim" },
   { re: /no released parser/i, label: "a stale nothing-released claim" },
   { re: /nothing to install yet/i, label: "a stale nothing-to-install claim" },
+  {
+    re: /interpretive (?:mode|layer)[^.]{0,24}(?:is released|is shipped|is available|ships today)/i,
+    label: "a claim that the interpretive layer ships",
+  },
   { re: /Co-authored-by:/i, label: "attribution trailers" },
   { re: /Generated with/i, label: "tooling attribution" },
 ];
+
+// The design-contract snippets tracked at ceradoc-ruby#630 — not slices of
+// rice.sel. They are rendered with `design-line` (never `code-line`), and this
+// check holds them to the contract byte for byte.
+const KNOWN_DESIGN = new Set(Object.values(design).map((snippet) => snippet.code));
+const DESIGN_LINE =
+  /<span class="design-line[^"]*" data-design-line="(\d+)"><span class="code-text">([\s\S]*?)<\/span><\/span>/g;
 
 // Every page but the 404 must put real Selagraph on the page: highlighted
 // tokens, and the line-numbered gutter that ties a listing back to rice.sel.
@@ -135,6 +205,8 @@ const GROUP_ROUTES = "Required routes and headings";
 const GROUP_FILES = "Required files";
 const GROUP_LISTINGS = "Listings are on the page";
 const GROUP_VERBATIM = "Listings are verbatim";
+const GROUP_DESIGN = "Design contracts are verbatim";
+const GROUP_HONESTY = "Interpretive claims stay honest";
 const GROUP_LINKS = "Internal link integrity";
 const GROUP_COPY = "Copy stays within what exists";
 
@@ -187,6 +259,12 @@ function walk(dir, found = []) {
     else found.push(full);
   }
   return found;
+}
+
+/** Visible text of the document body: the page's own copy, not the chrome. */
+function mainText(html) {
+  const main = /<main[^>]*>([\s\S]*?)<\/main>/i.exec(html);
+  return pageText(main ? main[1] : html);
 }
 
 // 1. Required routes, and the headings that prove they rendered.
@@ -294,12 +372,12 @@ function decodeEntities(text) {
     .replace(/&amp;/g, "&");
 }
 
-/** Group rendered lines back into listings, splitting where line numbers jump. */
-function collectListings(html) {
+/** Group rendered lines into listings, splitting where line numbers jump. */
+function groupLinesBy(pattern, html) {
   const listings = [];
   let current = null;
   let previous = null;
-  for (const match of html.matchAll(CODE_LINE)) {
+  for (const match of html.matchAll(pattern)) {
     const number = Number(match[1]);
     const text = decodeEntities(match[2]);
     if (!current || previous === null || number !== previous + 1) {
@@ -310,6 +388,14 @@ function collectListings(html) {
     previous = number;
   }
   return listings.map((lines) => lines.join("\n"));
+}
+
+function collectListings(html) {
+  return groupLinesBy(CODE_LINE, html);
+}
+
+function collectDesignListings(html) {
+  return groupLinesBy(DESIGN_LINE, html);
 }
 
 {
@@ -329,6 +415,61 @@ function collectListings(html) {
     fail(GROUP_VERBATIM, "every listing matches its excerpt", "no listings found");
   } else {
     pass(GROUP_VERBATIM, "every listing matches its excerpt", `${checked} listings`);
+  }
+}
+
+// 3c. Design contracts are verbatim too. These snippets are the language's
+// specified design — the contract at ceradoc-ruby#630 — and not slices of
+// rice.sel: they are rendered as `design-line`, so the corpus check above
+// never sees them. This check holds each one to the contract byte for byte.
+{
+  let checked = 0;
+  const altered = [];
+  for (const file of LISTING_PAGES) {
+    const full = join(siteDir, file);
+    if (!existsSync(full)) continue;
+    for (const listing of collectDesignListings(readFileSync(full, "utf8"))) {
+      checked += 1;
+      if (!KNOWN_DESIGN.has(listing)) {
+        altered.push(`${file}: ${JSON.stringify(listing.slice(0, 60))}`);
+      }
+    }
+  }
+  if (altered.length) {
+    fail(GROUP_DESIGN, "every design listing matches its contract", altered.slice(0, 6).join(" | "));
+  } else if (checked === 0) {
+    fail(GROUP_DESIGN, "every design listing matches its contract", "no design listings found");
+  } else {
+    pass(GROUP_DESIGN, "every design listing matches its contract", `${checked} design listings`);
+  }
+}
+
+// 3d. Design material says where it is landing. A page that shows a design
+// contract must label it as design; any page that talks about interpretive
+// mode or the interpretive layer must say it is in progress and link
+// ceradoc-ruby#630 — a design snippet is never allowed to read as shipped.
+{
+  const problems = [];
+  for (const file of LISTING_PAGES) {
+    const full = join(siteDir, file);
+    if (!existsSync(full)) continue;
+    const html = readFileSync(full, "utf8");
+    const text = mainText(html);
+    const designListings = collectDesignListings(html).length;
+    const mentionsInterpretive = /interpretive (?:mode|layer)/i.test(text);
+    if (!designListings && !mentionsInterpretive) continue;
+    if (designListings && !text.includes("design contract")) {
+      problems.push(`${file}: design listing not labelled as design`);
+    }
+    if (!text.includes("in progress")) problems.push(`${file}: does not say in progress`);
+    if (!html.includes("https://github.com/ceradoc/ceradoc-ruby/issues/630")) {
+      problems.push(`${file}: no link to ceradoc-ruby#630`);
+    }
+  }
+  if (problems.length) {
+    fail(GROUP_HONESTY, "interpretive material is labelled and links ceradoc-ruby#630", problems.slice(0, 8).join(" | "));
+  } else {
+    pass(GROUP_HONESTY, "interpretive material is labelled and links ceradoc-ruby#630", "every interpretive page");
   }
 }
 
@@ -381,6 +522,8 @@ const order = [
   GROUP_FILES,
   GROUP_LISTINGS,
   GROUP_VERBATIM,
+  GROUP_DESIGN,
+  GROUP_HONESTY,
   GROUP_LINKS,
   GROUP_COPY,
 ];

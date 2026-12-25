@@ -1,0 +1,144 @@
+---
+import Page from "../layouts/Page.astro";
+import Code from "../components/Code.astro";
+import Design from "../components/Design.astro";
+import { excerpts } from "../data/excerpts.mjs";
+import { design } from "../data/design.mjs";
+
+const toc = [
+  { id: "vocabulary", label: "A vocabulary is a Selagraph document" },
+  { id: "type", label: "Declaring a semantic type" },
+  { id: "meta", label: "Declaring a metadata vocabulary" },
+  { id: "fn", label: "Declaring a function signature" },
+  { id: "why", label: "Why authoring it in the language matters" },
+];
+---
+
+<Page
+  title="Authoring a model"
+  kicker="The language"
+  lede="A vocabulary is itself a Selagraph document. A module declares its semantic types, its metadata vocabulary and its function signatures in the same syntax a document is written in — reviewable, diffable, and read by the same parser."
+  toc={toc}
+>
+  <h2 id="vocabulary">A vocabulary is a Selagraph document</h2>
+
+  <p>
+    Today a document consumes a vocabulary: <code>use iso-standard</code>
+    imports one, and a module block configures it. Authoring a model is the
+    other direction — declaring the vocabulary itself, in the same language.
+  </p>
+
+  <Design snippet={design.module_decl} caption="A module, in the language it declares" />
+
+  <p>
+    Three declarations do the work. <code>type</code> declares a semantic type,
+    <code>meta</code> declares a metadata vocabulary, and <code>fn</code>
+    declares a function signature — and each is written in the syntax the
+    document already uses.
+  </p>
+
+  <h2 id="type">Declaring a semantic type</h2>
+
+  <p>
+    <code>type &lt;name&gt; [extends &lt;name&gt;] &#123; requires, allows, title &#125;</code>
+    declares a semantic type with slots, permitted content and inheritance.
+  </p>
+
+  <p>
+    In the module above, <code>clause</code> extends <code>section</code>,
+    requires a <code>title</code>, and allows a <code>paragraph</code> or a
+    <code>list</code>. A block that carries
+    <code>type: iso-standard.clause</code> is then checkable against its
+    declared type: a clause without a title is something the implementation can
+    name.
+  </p>
+
+  <Code excerpt={excerpts.typed_section} caption="A block carrying a declared type" mark={[2]} />
+
+  <h2 id="meta">Declaring a metadata vocabulary</h2>
+
+  <p>
+    <code>meta &lt;group&gt; &#123; field: primitive &#125;</code> declares a
+    metadata vocabulary. In the module above,
+    <code>meta identifier &#123; docnumber: string, edition: integer &#125;</code>
+    says that an <code>identifier</code> group carries a <code>docnumber</code>
+    string and an <code>edition</code> integer — a typed metadata block, checked
+    rather than guessed.
+  </p>
+
+  <Code
+    excerpt={excerpts.metadata_identifier}
+    caption="An identifier block, as the document writes it today"
+    mark={[1, 2]}
+  />
+
+  <h2 id="fn">Declaring a function signature</h2>
+
+  <p>
+    <code>fn &lt;name&gt;(&lt;params&gt;) -&gt; &lt;result&gt;</code> declares a
+    function signature.
+    <code>fn boilerplate(only: below|above) -&gt; block</code> says the
+    vocabulary exposes <code>boilerplate</code>, takes a keyword argument
+    <code>only</code> with two values, and returns a <code>block</code>.
+  </p>
+
+  <p>
+    The sample document already calls it —
+    <code>iso-standard.normref.boilerplate(only: below)</code>. This is where
+    that call is declared.
+  </p>
+
+  <Code
+    excerpt={excerpts.typed_section_attrs}
+    caption="A vocabulary function, called in the document"
+    mark={[5]}
+  />
+
+  <h2 id="why">Why authoring it in the language matters</h2>
+
+  <p>
+    Adding semantics becomes writing a module in the same syntax — reviewable
+    and diffable like any other document, machine-readable by the same parser,
+    with no schema file outside the language.
+  </p>
+
+  <ul>
+    <li>
+      <strong>Reviewable.</strong> A vocabulary is a document you can read in
+      a diff.
+    </li>
+    <li>
+      <strong>Diffable.</strong> A change to a type, a metadata field or a
+      signature is a text diff.
+    </li>
+    <li>
+      <strong>Publishable.</strong> A module is distributed the way any
+      document is.
+    </li>
+    <li>
+      <strong>One parser.</strong> The same syntax reads the vocabulary and the
+      document; there is no second grammar for schemas.
+    </li>
+    <li>
+      <strong>No schema file outside the language.</strong> A semantic type is
+      data, not a parser change — the superset principle, true without an
+      external schema.
+    </li>
+  </ul>
+
+  <p>
+    This is what makes Selagraph a model-authoring language rather than a
+    model-consuming one. The declared module is also a schema the document can
+    be validated against: a type's <code>requires</code> and
+    <code>allows</code> say what a block must and may contain.
+  </p>
+
+  <p>
+    Module declaration is specified and in progress in
+    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>;
+    the released implementation consumes vocabularies but does not yet declare
+    them. See <a href="/interpretive/">The interpretive layer</a> for what the
+    declared model lets a document do, and <a href="/model/">Semantic model</a>
+    for where a declared type lands.
+  </p>
+</Page>

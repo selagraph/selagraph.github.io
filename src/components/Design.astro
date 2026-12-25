@@ -1,0 +1,44 @@
+---
+import { renderDesignListing } from "../lib/selagraph-highlight.mjs";
+
+interface Props {
+  /** An entry from src/data/design.mjs — verbatim design text. */
+  snippet: { code: string };
+  /** Figure caption, set above the listing. */
+  caption?: string;
+  /** Line numbers (1-based) to mark with the sigil rule. */
+  mark?: number[];
+  class?: string;
+}
+
+const { snippet, caption, mark = [], class: className } = Astro.props;
+
+const listing = renderDesignListing(snippet.code, { mark });
+const label = caption ?? "Selagraph design contract";
+---
+
+<figure
+  class:list={[
+    "design-figure code-figure my-6 overflow-hidden rounded-lg border border-line bg-panel",
+    className,
+  ]}
+>
+  <figcaption
+    class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line px-3 py-2 font-mono text-[11px] uppercase tracking-widest text-dim"
+  >
+    <span class="text-dim">{caption ?? "Design contract"}</span>
+    <span class="text-faint">
+      design contract <span class="text-sigil">in progress</span>
+    </span>
+  </figcaption>
+
+  <pre tabindex="0" aria-label={label} class="overflow-x-auto py-3 text-ink"><code set:html={listing} /></pre>
+
+  <p class="border-t border-line px-3 py-2 text-[12px] leading-snug text-faint">
+    The language's design, not a released construct — specified and in
+    progress in <a
+      href="https://github.com/ceradoc/ceradoc-ruby/issues/630"
+      class="text-struct hover:underline">ceradoc-ruby#630</a
+    >.
+  </p>
+</figure>

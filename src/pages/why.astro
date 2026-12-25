@@ -209,6 +209,14 @@ const callouts = [
     property the design calls contextual.
   </p>
 
+  <p>
+    That is the layer the design calls interpretive mode — a document that
+    evaluates its own model. It is specified and in progress in
+    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>;
+    see <a href="/interpretive/">The interpretive layer</a> and
+    <a href="/modes/">The two modes</a>.
+  </p>
+
   <h2 id="unsettled">What the sample does not settle</h2>
 
   <p>
@@ -221,16 +229,20 @@ const callouts = [
     <li>
       <strong>Module packaging.</strong> That any party can provide a module is
       the design's central claim; how a module is written, versioned and
-      distributed is not something a document that imports one can show.
+      distributed is not something a document that imports one can show. The
+      design declares one in the same syntax — see
+      <a href="/model-authoring/">Authoring a model</a>.
     </li>
     <li>
       <strong>Method definition.</strong> The sample calls methods on document
-      objects, but does not define one.
+      objects, but does not define one. The design's <code>fn</code> signature
+      is on <a href="/model-authoring/#fn">Authoring a model</a>.
     </li>
     <li>
       <strong>Validation rules.</strong> That author-time validation is the
       goal is stated; the notation a module uses to express a rule is not in
-      the corpus.
+      the corpus. The design's <code>rule</code> and <code>assert</code> are on
+      <a href="/interpretive/#assert">The interpretive layer</a>.
     </li>
   </ul>
 
@@ -240,7 +252,9 @@ const callouts = [
     with its sources in
     <a href="https://github.com/ceradoc/docs">ceradoc/docs</a> — and for the
     reference implementation, released at
-    <a href="https://github.com/ceradoc/ceradoc-ruby/pull/614">ceradoc-ruby#614</a>.
+    <a href="https://github.com/ceradoc/ceradoc-ruby/pull/614">ceradoc-ruby#614</a>,
+    with the interpretive design in progress at
+    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>.
     See <a href="/status/">Status</a> for where each of them stands.
   </p>
 </Page>
