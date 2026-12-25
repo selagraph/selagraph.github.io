@@ -1,0 +1,110 @@
+---
+import Page from "../../layouts/Page.astro";
+import Code from "../../components/Code.astro";
+import SyntaxNav from "../../components/SyntaxNav.astro";
+import { excerpts } from "../../data/excerpts.mjs";
+
+const toc = [
+  { id: "attribute", label: "A type declared as an attribute" },
+  { id: "braced", label: "A type declared by reference" },
+  { id: "untitled", label: "A section without a title line" },
+  { id: "why-data", label: "Why the type is data" },
+];
+---
+
+<Page
+  title="Typed sections"
+  kicker="Syntax reference"
+  lede="A section carries an explicit, namespaced semantic type. The sigil says how deep the block sits; the type says what the block means. Neither is inferred from the other."
+  toc={toc}
+>
+  <SyntaxNav slot="header-extra" />
+
+  <h2 id="attribute">A type declared as an attribute</h2>
+
+  <p>
+    The scope clause of the sample document is introduced by a two-tilde
+    sigil and a title, and then typed on the next line.
+  </p>
+
+  <Code excerpt={excerpts.typed_section} caption="A typed section" mark={[1, 2]} />
+
+  <p>
+    Three separate things are stated there, and only one of them is prose:
+  </p>
+
+  <ul>
+    <li>
+      <code class="sg-sigil">~~</code> — the block is a top-level section;
+    </li>
+    <li><code>Scope</code> — its title, as a reader sees it;</li>
+    <li>
+      <code>type: iso-standard.section.scope</code> — its semantic type,
+      namespaced by the module that defines it.
+    </li>
+  </ul>
+
+  <p>
+    The type is a dotted, qualified name. <code>iso-standard</code> says which
+    vocabulary it comes from, <code>section</code> says what kind of thing it
+    is, and <code>scope</code> says which one. Nothing in the title is doing
+    semantic work: a document in another vocabulary could type the same rung
+    <code>some-other-module.section.summary</code> and the source would look
+    identical apart from the name.
+  </p>
+
+  <h2 id="braced">A type declared by reference</h2>
+
+  <p>
+    The foreword uses the other form. Here the sigil is followed by a braced
+    reference instead of a title, and the next line pulls in the boilerplate
+    that belongs to that type.
+  </p>
+
+  <Code excerpt={excerpts.typed_section_ref} caption="A section typed by reference" mark={[1, 3]} />
+
+  <p>
+    <code class="sg-interp">&#123; iso-standard.foreword &#125;</code> types the section,
+    and <code class="sg-ref">&lt;iso-standard.foreword.boilerplate&gt;</code>
+    inserts the text the vocabulary prescribes for it. Both are references into
+    the module, and both are the same kind of thing as far as the syntax is
+    concerned: a name, resolved by the vocabulary that owns it.
+  </p>
+
+  <h2 id="untitled">A section without a title line</h2>
+
+  <p>
+    A bare sigil followed by attributes is also a section. Its title arrives as
+    an attribute, which is how a document sets a title and a type without
+    putting either on the sigil line.
+  </p>
+
+  <Code excerpt={excerpts.typed_section_attrs} caption="A section typed and titled by attributes" mark={[1, 2, 3]} />
+
+  <p>
+    The block below it calls
+    <code>iso-standard.normref.boilerplate(only: below)</code> — the same
+    vocabulary, asked for a specific piece of prescribed text with an argument.
+    Typed sections and boilerplate are one mechanism: names in a namespace the
+    document imported.
+  </p>
+
+  <h2 id="why-data">Why the type is data</h2>
+
+  <p>
+    In a format without declared types, "this block is a scope clause" has to
+    be encoded somewhere else — a positional convention, a naming pattern, an
+    attribute string that a processor recognises. Every one of those makes the
+    processor the authority on what a block means, and every new document
+    family a change to the processor.
+  </p>
+
+  <p>
+    Here the type is a value in the document. The syntax does not know what
+    <code>iso-standard.section.scope</code> means; it knows that a block
+    carries a qualified name, and that the module which owns the name decides
+    what it entails. Adding a vocabulary adds names, not parser branches —
+    which is the property <a href="/model/">Semantic model</a> describes and
+    <a href="/why/">Declared semantics</a> argues for.
+  </p>
+</Page>

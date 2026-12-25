@@ -1,0 +1,134 @@
+---
+import Page from "../layouts/Page.astro";
+import Code from "../components/Code.astro";
+import { excerpts } from "../data/excerpts.mjs";
+
+const toc = [
+  { id: "stands", label: "Where the syntax stands" },
+  { id: "pieces", label: "The pieces" },
+  { id: "not-yet", label: "What does not exist yet" },
+  { id: "follow", label: "How to follow it" },
+];
+
+const pieces = [
+  {
+    name: "Reference corpus",
+    where: "selagraph/selagraph — rice.sel",
+    state: "The sample document. 771 lines exercising modules, typed sections, metadata, interpolation, terms, references and a review annotation.",
+    href: "https://github.com/selagraph/selagraph/blob/master/rice.sel",
+  },
+  {
+    name: "Design statement",
+    where: "selagraph/selagraph — README.adoc",
+    state: "The goals and principles: author at the speed of thought, one representation, extensible by any party, reviewable.",
+    href: "https://github.com/selagraph/selagraph/blob/master/README.adoc",
+  },
+  {
+    name: "Normative specification",
+    where: "ceradoc/docs",
+    state: "Being written as a documentation site: the constructs, their grammar and the rules a module may state.",
+    href: "https://github.com/ceradoc/docs",
+  },
+  {
+    name: "Reference implementation",
+    where: "ceradoc/ceradoc-ruby#611",
+    state: "In progress: a grammar for the syntax, a typed document model, and transforms into and out of the core model.",
+    href: "https://github.com/ceradoc/ceradoc-ruby/issues/611",
+  },
+  {
+    name: "Document model",
+    where: "Ceradoc — CoreModel",
+    state: "The canonical document model the syntax maps onto, shared with AsciiDoc, Markdown, CHAM and LaTeX.",
+    href: "https://www.ceradoc.org",
+  },
+];
+---
+
+<Page
+  title="Status"
+  kicker="Implementation"
+  lede="The syntax is specified and its first implementation is in progress. This page says what exists, what is being built, and where to watch — nothing more."
+  toc={toc}
+>
+  <h2 id="stands">Where the syntax stands</h2>
+
+  <p>
+    Selagraph's syntax is specified by its corpus: a complete international
+    standard for rice, written in the syntax, exercising every construct this
+    site describes. That document is the reference the grammar is being derived
+    from.
+  </p>
+
+  <Code excerpt={excerpts.document_open} caption="The corpus, opening" />
+
+  <p>
+    The normative specification is being written as a documentation site, and
+    the reference implementation — grammar, document model, transforms — is
+    being built in Ceradoc. The two are moving together: the specification
+    writes down what the corpus shows, and the implementation is held to it.
+  </p>
+
+  <h2 id="pieces">The pieces</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Piece</th>
+        <th>Where</th>
+        <th>State</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        pieces.map((piece) => (
+          <tr>
+            <td class="font-mono text-[12.5px]">{piece.name}</td>
+            <td>
+              <a href={piece.href}>{piece.where}</a>
+            </td>
+            <td>{piece.state}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="not-yet">What does not exist yet</h2>
+
+  <p>Stated plainly, so nobody goes looking for it:</p>
+
+  <ul>
+    <li>no released parser to run;</li>
+    <li>no version number;</li>
+    <li>no package to install, in any language;</li>
+    <li>no changelog, because there is nothing released to change.</li>
+  </ul>
+
+  <p>
+    This site will link each of those from this page as it appears. Until then
+    the syntax is documented here from its corpus, and the work is public in
+    the repositories above.
+  </p>
+
+  <h2 id="follow">How to follow it</h2>
+
+  <ul>
+    <li>
+      <a href="https://github.com/ceradoc/ceradoc-ruby/issues/611">ceradoc-ruby#611</a>
+      — the reference implementation: grammar, typed document model, transforms
+      into and out of the core model.
+    </li>
+    <li>
+      <a href="https://github.com/ceradoc/docs">ceradoc/docs</a> — the normative
+      specification, as a documentation site.
+    </li>
+    <li>
+      <a href="https://www.ceradoc.org">www.ceradoc.org</a> — the model layer:
+      the canonical core document model and its transformers.
+    </li>
+    <li>
+      <a href="https://github.com/selagraph/selagraph">selagraph/selagraph</a>
+      — the corpus and the design statement.
+    </li>
+  </ul>
+</Page>

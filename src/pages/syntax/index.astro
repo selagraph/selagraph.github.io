@@ -1,0 +1,197 @@
+---
+import Page from "../../layouts/Page.astro";
+import Code from "../../components/Code.astro";
+import SyntaxNav from "../../components/SyntaxNav.astro";
+import { excerpts } from "../../data/excerpts.mjs";
+
+const toc = [
+  { id: "shape", label: "The shape of a document" },
+  { id: "ladder", label: "The sigil ladder" },
+  { id: "constructs", label: "Constructs in this reference" },
+  { id: "not", label: "What the syntax is not" },
+];
+---
+
+<Page
+  title="Syntax"
+  kicker="Syntax reference"
+  lede="A Selagraph document is a sequence of blocks that say what they are. Structure is marked by sigils, semantics by declared names, and the two are independent: the same block can carry any semantic type a module provides."
+  toc={toc}
+>
+  <SyntaxNav slot="header-extra" />
+
+  <h2 id="shape">The shape of a document</h2>
+
+  <p>
+    The sample document opens with a shebang, a preamble mark, and the modules
+    it depends on. Nothing else is required before the document starts
+    declaring its own metadata.
+  </p>
+
+  <Code excerpt={excerpts.document_open} caption="Document open" />
+
+  <p>
+    The <code>use</code> lines are the whole of the syntax's dependency
+    mechanism: they name the semantic vocabularies the rest of the document
+    may draw on. After them come metadata blocks — first the ones a module
+    defines, then the document's own — and then the module's configuration.
+  </p>
+
+  <Code excerpt={excerpts.document_config} caption="The document's own block" />
+
+  <p>
+    What follows the preamble is the body: a ladder of sections, terms and
+    blocks, each of which may name a semantic type from a module imported
+    above. The order observed in <code>rice.sel</code> is preamble, imports,
+    metadata, module configuration, body — and the constructs below are the
+    ones that document exercises.
+  </p>
+
+  <h2 id="ladder">The sigil ladder</h2>
+
+  <p>
+    Depth is written with tildes. A block's level is not inferred from context
+    or indentation: it is the count of tildes in front of it, which is why the
+    ladder stays readable in the plainest text editor.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sigil</th>
+        <th>Opens</th>
+        <th>In the sample document</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="sg-sigil">~~</code></td>
+        <td>a section</td>
+        <td><code>~~ Scope</code></td>
+      </tr>
+      <tr>
+        <td><code class="sg-sigil">~~~</code></td>
+        <td>a subdivision — also a term entry</td>
+        <td><code>~~~ Patent Notice</code>, <code>~~~ waxy rice</code></td>
+      </tr>
+      <tr>
+        <td><code class="sg-sigil">~~~~</code></td>
+        <td>a further subdivision</td>
+        <td><code>~~~~ Determination</code></td>
+      </tr>
+      <tr>
+        <td><code class="sg-sigil">~~~~~</code></td>
+        <td>the deepest level the sample uses</td>
+        <td><code>~~~~~ Interlaboratory test</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <Code excerpt={excerpts.sigil_ladder_top} caption="Two rungs, one document" />
+
+  <Code excerpt={excerpts.sigil_ladder_deep} caption="Deeper rungs" />
+
+  <p>
+    The ladder is structural only. Which of these sections is a
+    <em>scope</em> clause, a <em>normative references</em> clause or a
+    bibliography is not a guess made from the title — it is declared, either
+    as an attribute under the sigil or as a typed reference in braces.
+  </p>
+
+  <h2 id="constructs">Constructs in this reference</h2>
+
+  <p>
+    Each page quotes the sample document and describes the construct at the
+    level the sample pins down.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Construct</th>
+        <th>Surface form</th>
+        <th>Page</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Module import</td>
+        <td><code>use iso-standard</code></td>
+        <td><a href="/syntax/modules/">Modules</a></td>
+      </tr>
+      <tr>
+        <td>Module configuration</td>
+        <td><code>iso-standard &#123; … &#125;</code></td>
+        <td><a href="/syntax/modules/">Modules</a></td>
+      </tr>
+      <tr>
+        <td>Typed section</td>
+        <td><code>type: iso-standard.section.scope</code></td>
+        <td><a href="/syntax/typed-sections/">Typed sections</a></td>
+      </tr>
+      <tr>
+        <td>Metadata block</td>
+        <td><code>iso-standard.meta &#123; … &#125;</code></td>
+        <td><a href="/syntax/metadata/">Metadata</a></td>
+      </tr>
+      <tr>
+        <td>Interpolation</td>
+        <td><code class="sg-interp">&#123; iso-standard.meta.identifier.docnumber &#125;</code></td>
+        <td><a href="/syntax/metadata/">Metadata</a></td>
+      </tr>
+      <tr>
+        <td>Term entry</td>
+        <td><code class="sg-sigil">~~~</code> <code>waxy rice</code></td>
+        <td><a href="/syntax/terms/">Terms</a></td>
+      </tr>
+      <tr>
+        <td>Cross-reference</td>
+        <td><code class="sg-xref">&lt;&lt;AnnexA&gt;&gt;</code>, <code class="sg-ref">&lt;hdk&gt;</code></td>
+        <td><a href="/syntax/references/">References</a></td>
+      </tr>
+      <tr>
+        <td>Review annotation</td>
+        <td><code>review(name: ISO, date: 20170101) &#123; … &#125;</code></td>
+        <td><a href="/syntax/review/">Review</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="not">What the syntax is not</h2>
+
+  <p>
+    The sample document is a complete international standard: foreword,
+    normative references, terms, tables, figures, formulae, annexes and a
+    bibliography. None of that is a Selagraph builtin. The syntax supplies the
+    ladder, the names and the braces; the modules supply what a scope clause
+    is, what a bibliography entry is, and what a table of defect tolerances
+    must contain.
+  </p>
+
+  <p>That division is the design. Selagraph is deliberately not:</p>
+
+  <ul>
+    <li>
+      <strong>a text format</strong> in the sense of AsciiDoc or Markdown — it
+      does not grow a builtin construct for every document family;
+    </li>
+    <li>
+      <strong>a templating language</strong> — it does not interpolate into a
+      page template, it references typed values in the document model;
+    </li>
+    <li>
+      <strong>a rendering language</strong> — layout, pagination and output
+      formats belong to the model's transformers, not to the source;
+    </li>
+    <li>
+      <strong>a domain-specific language</strong> — a document family is a
+      module anybody can write, not a dialect of the syntax.
+    </li>
+  </ul>
+
+  <p>
+    See <a href="/model/">Semantic model</a> for what receives these
+    constructs, and <a href="/why/">Declared semantics</a> for why the
+    division is worth holding.
+  </p>
+</Page>

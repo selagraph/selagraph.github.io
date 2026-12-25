@@ -1,0 +1,86 @@
+---
+import Page from "../../layouts/Page.astro";
+import Code from "../../components/Code.astro";
+import SyntaxNav from "../../components/SyntaxNav.astro";
+import { excerpts } from "../../data/excerpts.mjs";
+
+const toc = [
+  { id: "form", label: "The form of an annotation" },
+  { id: "target", label: "What it attaches to" },
+  { id: "separate", label: "Why it is a node" },
+];
+---
+
+<Page
+  title="Review annotations"
+  kicker="Syntax reference"
+  lede="A review comment is written in the document, addressed to a range of it, and is not part of the content. The annotation applies to the document without modifying it."
+  toc={toc}
+>
+  <SyntaxNav slot="header-extra" />
+
+  <h2 id="form">The form of an annotation</h2>
+
+  <p>
+    The sample document carries one review annotation, on the foreword. It is a
+    call with named arguments, followed by a braced block of comment text.
+  </p>
+
+  <Code excerpt={excerpts.review_annotation} caption="A review annotation on the foreword" mark={[1, 2, 3, 4, 5, 6, 7]} />
+
+  <p>The argument list says who, when and where:</p>
+
+  <ul>
+    <li>
+      <code>name: ISO</code> — the party the comment belongs to, not a free-text
+      author field;
+    </li>
+    <li><code>date: 20170101</code> — when it was made;</li>
+    <li>
+      <code>from: this.foreword</code> and <code>to: this.foreword</code> — the
+      range it applies to, expressed as the same paths used for interpolation.
+    </li>
+  </ul>
+
+  <p>
+    The block holds the comment itself, and it is ordinary text: a paragraph, a
+    list, an emphasised reference to another document. Anything writable in the
+    document is writable in a comment, because the comment is a block like any
+    other.
+  </p>
+
+  <h2 id="target">What it attaches to</h2>
+
+  <p>
+    The <code>from</code> and <code>to</code> arguments are typed references
+    into the document — <code>this.foreword</code> resolves relative to the
+    block being read, exactly as <code>this.iso-standard.meta.author.tc</code>
+    does in an interpolation. The annotation therefore names its target in the
+    document's own terms rather than by line number or by quoted text, so it
+    survives the edits that would invalidate either.
+  </p>
+
+  <p>
+    A range and a point are the same form: the sample sets both ends to the same
+    block. Narrowing the comment to one paragraph would be a change to the two
+    paths, not a new construct.
+  </p>
+
+  <h2 id="separate">Why it is a node</h2>
+
+  <p>
+    The design intent stated for the syntax is that review metadata should
+    apply to the document without modifying it — the way a comment in a word
+    processor applies to a range without becoming part of the text. Written as
+    a construct, that has a consequence: the comment can be extracted,
+    distributed and answered separately from the document, which is what a
+    committee editing session needs when comments travel instead of being
+    typed into the file.
+  </p>
+
+  <p>
+    It also means the comment has a place in the document model to land. See
+    <a href="/model/">Semantic model</a> — an annotation is a node, not a
+    decoration on the text it addresses.
+  </p>
+</Page>

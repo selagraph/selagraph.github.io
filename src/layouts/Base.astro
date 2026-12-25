@@ -1,0 +1,312 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  kicker?: string;
+}
+
+const {
+  title,
+  description = "Selagraph is a textual document syntax whose design makes open-ended semantics native: a document declares the semantic vocabularies it uses, configures them, types its blocks, and interpolates typed references. Ceradoc is the document model those semantics live in.",
+  kicker,
+} = Astro.props;
+
+const SITE = "https://www.selagraph.org";
+
+const links = [
+  { href: "/syntax/", label: "Syntax" },
+  { href: "/model/", label: "Semantic model" },
+  { href: "/why/", label: "Declared semantics" },
+  { href: "/status/", label: "Status" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isNotFound = currentPath.endsWith("404") || currentPath.endsWith("404.html");
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? SITE).href;
+
+function isActive(href: string) {
+  const target = href.replace(/\/$/, "") || "/";
+  return currentPath === target || currentPath.startsWith(`${target}/`);
+}
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!isNotFound && <link rel="canonical" href={canonicalUrl} />}
+    {!isNotFound && <meta property="og:title" content={title} />}
+    {!isNotFound && <meta property="og:description" content={description} />}
+    {!isNotFound && <meta property="og:type" content="website" />}
+    {!isNotFound && <meta property="og:url" content={canonicalUrl} />}
+    {!isNotFound && <meta property="og:site_name" content="Selagraph" />}
+    {!isNotFound && <meta name="twitter:card" content="summary" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0e1116" />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-ground text-ink antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-panel focus:px-4 focus:py-2 focus:font-semibold focus:text-ink"
+    >
+      Skip to content
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-line bg-ground/90 backdrop-blur">
+      <nav
+        class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6"
+        aria-label="Primary navigation"
+      >
+        <a href="/" class="flex items-baseline gap-2" aria-label="Selagraph home">
+          <span class="font-mono text-lg font-bold tracking-tight">
+            <span class="text-sigil">~~</span> selagraph
+          </span>
+        </a>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden items-center gap-6 lg:flex">
+            {
+              links.map((link) => (
+                <a
+                  href={link.href}
+                  class:list={[
+                    "font-mono text-[13px] transition-colors",
+                    isActive(link.href)
+                      ? "font-semibold text-ink"
+                      : "text-dim hover:text-ink",
+                  ]}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                >
+                  {link.label}
+                </a>
+              ))
+            }
+            <a
+              href="https://github.com/selagraph/selagraph"
+              class="font-mono text-[13px] text-dim transition-colors hover:text-ink"
+            >
+              Source
+            </a>
+          </div>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            class="inline-flex h-8 w-8 items-center justify-center rounded border border-line text-dim transition-colors hover:border-line-strong hover:text-ink"
+            aria-label="Toggle color theme"
+            aria-pressed="false"
+          >
+            <svg
+              class="hidden h-4 w-4 [[data-theme=light]_&]:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg
+              class="block h-4 w-4 [[data-theme=light]_&]:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              ></path>
+            </svg>
+          </button>
+
+          <button
+            id="mobile-nav-toggle"
+            type="button"
+            class="inline-flex h-8 w-8 items-center justify-center rounded border border-line text-dim transition-colors hover:border-line-strong hover:text-ink lg:hidden"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-menu"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobile-nav-menu" class="hidden border-t border-line bg-ground px-6 py-4 lg:hidden">
+        <div class="flex flex-col gap-3 font-mono text-[13px]">
+          {
+            links.map((link) => (
+              <a
+                href={link.href}
+                class:list={[
+                  "py-1",
+                  isActive(link.href) ? "font-semibold text-ink" : "text-dim hover:text-ink",
+                ]}
+                aria-current={isActive(link.href) ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            ))
+          }
+          <a
+            href="https://github.com/selagraph/selagraph"
+            class="py-1 text-dim hover:text-ink"
+          >
+            Source
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      {kicker && <div class="sigil-rule" aria-hidden="true"></div>}
+      <slot />
+    </main>
+
+    <footer class="mt-24 border-t border-line py-10">
+      <div class="mx-auto max-w-6xl px-6">
+        <p class="font-mono text-base font-bold">
+          <span class="text-sigil">~~</span> selagraph
+          <span class="ml-2 font-body text-sm font-normal text-dim">
+            — the syntax. Ceradoc is the model.
+          </span>
+        </p>
+        <p class="mt-4 font-mono text-[13px] text-dim">
+          <a href="/syntax/" class="text-struct hover:underline">Syntax reference</a>
+          <span class="mx-2">·</span>
+          <a href="/model/" class="text-struct hover:underline">Semantic model</a>
+          <span class="mx-2">·</span>
+          <a href="https://www.ceradoc.org" class="text-struct hover:underline">Ceradoc</a>
+          <span class="mx-2">·</span>
+          <a href="/status/" class="text-struct hover:underline">Implementation status</a>
+        </p>
+        <p class="mt-2 font-mono text-[13px] text-dim">
+          Every Selagraph excerpt on this site is quoted verbatim from
+          <a
+            href="https://github.com/selagraph/selagraph/blob/master/rice.sel"
+            class="text-struct hover:underline"
+          >
+            rice.sel
+          </a>
+          <span class="mx-2">·</span>
+          Reference implementation:
+          <a
+            href="https://github.com/ceradoc/ceradoc-ruby/issues/611"
+            class="text-struct hover:underline"
+          >
+            ceradoc-ruby#611
+          </a>
+          <span class="mx-2">·</span>
+          Specification:
+          <a href="https://github.com/ceradoc/docs" class="text-struct hover:underline">
+            ceradoc/docs
+          </a>
+        </p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var themeBtn = document.getElementById("theme-toggle");
+        var meta = document.querySelector('meta[name="theme-color"]');
+
+        function themeMeta(theme) {
+          return theme === "light" ? "#f7f5f0" : "#0e1116";
+        }
+
+        function applyTheme(theme, persist) {
+          root.setAttribute("data-theme", theme);
+          if (meta) meta.setAttribute("content", themeMeta(theme));
+          if (themeBtn) themeBtn.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+          if (persist) {
+            try {
+              localStorage.setItem("theme", theme);
+            } catch (_) {}
+          }
+        }
+
+        if (themeBtn) {
+          applyTheme(root.getAttribute("data-theme") || "dark", false);
+          themeBtn.addEventListener("click", function () {
+            var current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+            applyTheme(current === "light" ? "dark" : "light", true);
+          });
+        }
+
+        try {
+          var mq = window.matchMedia("(prefers-color-scheme: light)");
+          mq.addEventListener("change", function (e) {
+            var stored = null;
+            try {
+              stored = localStorage.getItem("theme");
+            } catch (_) {}
+            if (!stored) applyTheme(e.matches ? "light" : "dark", false);
+          });
+        } catch (_) {}
+
+        var navBtn = document.getElementById("mobile-nav-toggle");
+        var navMenu = document.getElementById("mobile-nav-menu");
+        if (navBtn && navMenu) {
+          navBtn.addEventListener("click", function () {
+            var expanded = navBtn.getAttribute("aria-expanded") === "true";
+            navBtn.setAttribute("aria-expanded", expanded ? "false" : "true");
+            navMenu.classList.toggle("hidden", expanded);
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && navBtn.getAttribute("aria-expanded") === "true") {
+              navBtn.setAttribute("aria-expanded", "false");
+              navMenu.classList.add("hidden");
+              navBtn.focus();
+            }
+          });
+          navMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+              navBtn.setAttribute("aria-expanded", "false");
+              navMenu.classList.add("hidden");
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

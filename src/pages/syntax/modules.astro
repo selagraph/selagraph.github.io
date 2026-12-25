@@ -1,0 +1,111 @@
+---
+import Page from "../../layouts/Page.astro";
+import Code from "../../components/Code.astro";
+import SyntaxNav from "../../components/SyntaxNav.astro";
+import { excerpts } from "../../data/excerpts.mjs";
+
+const toc = [
+  { id: "import", label: "Module import" },
+  { id: "configure", label: "Module configuration" },
+  { id: "in-document", label: "Why configuration lives in the document" },
+];
+---
+
+<Page
+  title="Modules"
+  kicker="Syntax reference"
+  lede="A document declares which semantic vocabularies it uses, then configures them. Extension is a named dependency written in the source, not a convention layered on top of a fixed set of block types."
+  toc={toc}
+>
+  <SyntaxNav slot="header-extra" />
+
+  <h2 id="import">Module import</h2>
+
+  <p>
+    <code>use</code> names a module and brings its vocabulary into the
+    document. The sample document needs two: <code>iso-standard</code>, which
+    supplies what an ISO standard is made of, and <code>stem</code>, which
+    supplies scientific notation.
+  </p>
+
+  <Code excerpt={excerpts.module_import} caption="Module import" mark={[1, 2]} />
+
+  <p>
+    Everything the document later types, configures or interpolates is
+    namespaced by one of those two names. <code>iso-standard.meta</code>,
+    <code>iso-standard.section.scope</code> and
+    <code>iso-standard.term</code> are all reached through the module the
+    document asked for; a module it did not import has no names to offer.
+  </p>
+
+  <p>
+    This is the whole of the extension mechanism, and it is why the syntax does
+    not need a builtin for every document family. A vocabulary for journal
+    articles or for dictionaries is a module, not a new parser.
+  </p>
+
+  <h2 id="configure">Module configuration</h2>
+
+  <p>
+    Importing a vocabulary is not the same as accepting its defaults. The
+    module block sets, in the document, how the vocabulary behaves here.
+  </p>
+
+  <Code excerpt={excerpts.module_config} caption="Configuring the iso-standard module" />
+
+  <p>Four kinds of setting appear in that block:</p>
+
+  <ul>
+    <li>
+      <strong>Nested groupings.</strong> <code>contributor</code> holds the
+      technical committee, subcommittee and working group responsible for the
+      document, each value carrying both a number and a name.
+    </li>
+    <li>
+      <strong>Sub-blocks.</strong> <code>appendix:</code> followed by
+      <code>caption:</code> and <code>refsig:</code> sets how annexes are
+      captioned and how they are referenced.
+    </li>
+    <li>
+      <strong>Dotted settings.</strong> <code>section.refsig</code>,
+      <code>table.caption</code> and <code>example.caption</code> reach a
+      specific aspect of the vocabulary rather than the whole of it.
+    </li>
+    <li>
+      <strong>Plain values.</strong> <code>Clause</code>, <code>Table</code>
+      and <code>Figure</code> are unquoted strings; <code>34</code> is a
+      number. Nothing is wrapped in markup.
+    </li>
+  </ul>
+
+  <p>
+    The settings are ordinary data, which is what lets the same syntax cover
+    different document families. A vocabulary that captions its annexes
+    <em>Appendix</em> instead of <em>Annex</em> is a one-line change in the
+    document, not a fork of the syntax.
+  </p>
+
+  <h2 id="in-document">Why configuration lives in the document</h2>
+
+  <p>
+    The configuration is authored beside the content it governs, in the same
+    file, in the same notation. A reader of the source sees both what the
+    document is and how its vocabulary was set, with no second file to find
+    and no environment to reconstruct.
+  </p>
+
+  <p>
+    That placement is also what makes the document reproducible: the same
+    source yields the same document regardless of who processes it, because
+    the vocabulary choice and its settings travel with the text. The design
+    goal stated for the syntax is exactly that — deterministic, one output per
+    document as it was defined.
+  </p>
+
+  <p>
+    On the model side, a module import is a declared dependency on a named
+    vocabulary, and a module block is configuration data for that dependency —
+    neither is a parser branch. <a href="/model/">Semantic model</a> follows
+    that through.
+  </p>
+</Page>

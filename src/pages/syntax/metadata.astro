@@ -1,0 +1,135 @@
+---
+import Page from "../../layouts/Page.astro";
+import Code from "../../components/Code.astro";
+import SyntaxNav from "../../components/SyntaxNav.astro";
+import { excerpts } from "../../data/excerpts.mjs";
+
+const toc = [
+  { id: "blocks", label: "Metadata blocks" },
+  { id: "scalars", label: "Scalars, nesting and namespacing" },
+  { id: "interpolation", label: "Interpolation" },
+  { id: "paths", label: "What a path can reach" },
+  { id: "why-typed", label: "Why the metadata is typed" },
+];
+---
+
+<Page
+  title="Metadata and interpolation"
+  kicker="Syntax reference"
+  lede="Metadata is written as structured, namespaced blocks, and the body refers to it by typed paths. What a document knows about itself is data the document declares, not a string-keyed header."
+  toc={toc}
+>
+  <SyntaxNav slot="header-extra" />
+
+  <h2 id="blocks">Metadata blocks</h2>
+
+  <p>
+    The sample document's first metadata block is namespaced by the module that
+    defines it. It holds a multilingual title and a set of identifiers, nested
+    three deep.
+  </p>
+
+  <Code excerpt={excerpts.metadata_named} caption="Namespaced metadata" />
+
+  <p>
+    Note what is not there: no quoting, no delimiter escapes, no separate
+    front-matter language. <code>Cereals and pulses</code> is a title string
+    written as itself; <code>17301</code> is a number written as itself. The
+    nesting is the structure — <code>lang.en</code> and <code>lang.fr</code>
+    are parallel keys holding parallel content, so the document states its own
+    bilingualism rather than leaving it to a side file.
+  </p>
+
+  <h2 id="scalars">Scalars, nesting and namespacing</h2>
+
+  <p>
+    The same block closes with plain scalars, and the document then declares a
+    second block of its own — unnamespaced, for values that belong to the
+    document rather than to a vocabulary.
+  </p>
+
+  <Code excerpt={excerpts.metadata_scalars} caption="Scalars closing a metadata block" />
+
+  <Code excerpt={excerpts.metadata_generic} caption="The document's own metadata" />
+
+  <p>
+    Three blocks therefore coexist in the preamble, distinguished only by their
+    names: <code>iso-standard.meta</code> for what the vocabulary defines,
+    <code>meta</code> for what the document says about itself, and
+    <code>document</code> for how it is to be processed —
+    <code>sectnumlevels: 7</code> and <code>xrefstyle: short</code> are
+    instructions, <code>language: en</code> is a fact, and
+    <code>docnumber: 17301</code> is an identifier. All three are the same
+    syntactic object, which is why a module can add metadata without adding
+    syntax.
+  </p>
+
+  <h2 id="interpolation">Interpolation</h2>
+
+  <p>
+    A braced path inside prose is a reference into that metadata, resolved
+    against the document. The foreword of the sample document uses it four
+    times.
+  </p>
+
+  <Code excerpt={excerpts.interpolation_tc} caption="Interpolating a typed path" mark={[2, 3]} />
+
+  <Code excerpt={excerpts.interpolation_doc} caption="Interpolating an identifier" mark={[1]} />
+
+  <p>
+    <code class="sg-interp">&#123; iso-standard.meta.identifier.docnumber &#125;</code>
+    reads the <code>docnumber</code> the document declared thirty lines earlier.
+    The prose does not repeat the number, so the number cannot drift: change the
+    metadata and every mention of it changes with it.
+  </p>
+
+  <h2 id="paths">What a path can reach</h2>
+
+  <p>Three forms of path appear in the sample, and they differ in reach:</p>
+
+  <ul>
+    <li>
+      <strong>From the document root.</strong>
+      <code class="sg-interp">&#123; iso-standard.meta.identifier.docnumber &#125;</code>
+      names the module, the block and the field.
+    </li>
+    <li>
+      <strong>From the current block.</strong>
+      <code class="sg-interp">&#123; this.iso-standard.meta.author.tc &#125;</code> — the
+      <code>this.</code> prefix resolves relative to the block being read.
+    </li>
+    <li>
+      <strong>Bare.</strong> <code class="sg-interp">&#123;docnumber&#125;</code> and
+      <code class="sg-interp">&#123;partnumber&#125;</code> appear in the test-report
+      clause as short forms, and <code class="sg-interp">&#123; norm_refs.as_list &#125;</code>
+      asks the bibliography for a rendered list.
+    </li>
+  </ul>
+
+  <Code excerpt={excerpts.interpolation_bare} caption="Bare interpolation" />
+
+  <p>
+    A path can also carry an argument.
+    <code class="sg-interp">&#123; this.iso-standard.meta.shortref.skip(:edition) &#125;</code>
+    asks for the short reference with the edition left out — the vocabulary
+    decides what such an argument means.
+  </p>
+
+  <h2 id="why-typed">Why the metadata is typed</h2>
+
+  <p>
+    Because the path is a reference into a structure and not a lookup in a
+    string map, the values keep their types all the way through:
+    <code>docstage: 30</code> is a number, <code>draft: true</code> is a
+    boolean, and <code>revdate: 2016-05-01</code> is a date. A consumer that
+    needs the document number reads the document number; it does not parse a
+    header line to find it.
+  </p>
+
+  <p>
+    That is also what makes the metadata validatable. A vocabulary that
+    requires <code>docnumber</code> can say so, and the document can be checked
+    against its own declared vocabulary — the check happens against data the
+    document supplied, not against a guess.
+  </p>
+</Page>

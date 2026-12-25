@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import Code from "../components/Code.astro";
+import { excerpts } from "../data/excerpts.mjs";
+
+const links = [
+  { href: "/syntax/", label: "Syntax reference" },
+  { href: "/model/", label: "Semantic model" },
+  { href: "/why/", label: "Declared semantics" },
+  { href: "/status/", label: "Status" },
+];
+---
+
+<Base title="Not found — Selagraph">
+  <div class="mx-auto max-w-3xl px-6 py-24">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">404</p>
+    <h1 class="mt-3 font-mono text-3xl font-bold tracking-tight md:text-4xl">
+      There is no block here.
+    </h1>
+    <p class="mt-4 text-lg leading-relaxed text-dim">
+      The address does not resolve to anything on this site. If you followed a
+      reference to get here, it has no anchor — which, in a Selagraph document,
+      would be a check the vocabulary could make.
+    </p>
+
+    <Code
+      excerpt={excerpts.anchor_block}
+      caption="An anchor is what a reference resolves to"
+      mark={[1]}
+      class="mt-8"
+    />
+
+    <ul class="mt-8 space-y-2 font-mono text-[13px]">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} class="text-struct hover:underline">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

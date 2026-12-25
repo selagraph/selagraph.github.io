@@ -1,0 +1,126 @@
+---
+import Page from "../../layouts/Page.astro";
+import Code from "../../components/Code.astro";
+import SyntaxNav from "../../components/SyntaxNav.astro";
+import { excerpts } from "../../data/excerpts.mjs";
+
+const toc = [
+  { id: "two-forms", label: "Two forms" },
+  { id: "cross", label: "Cross-references" },
+  { id: "locality", label: "A reference with a locality" },
+  { id: "anchors", label: "Anchors" },
+  { id: "bibliography", label: "Bibliography entries" },
+];
+---
+
+<Page
+  title="References"
+  kicker="Syntax reference"
+  lede="References are typed in the source: one angle form for a single name, two for a cross-reference. Both name their target instead of describing it, so what they resolve to is decided by the document, not by the surrounding prose."
+  toc={toc}
+>
+  <SyntaxNav slot="header-extra" />
+
+  <h2 id="two-forms">Two forms</h2>
+
+  <p>
+    The sample document uses two angle forms, and they do different jobs:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Form</th>
+        <th>Refers to</th>
+        <th>In the sample document</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="sg-ref">&lt;…&gt;</code></td>
+        <td>a single name — prescribed text, a term's reference form</td>
+        <td><code>&lt;iso-standard.foreword.boilerplate&gt;</code>, <code>&lt;hdk&gt;</code></td>
+      </tr>
+      <tr>
+        <td><code class="sg-xref">&lt;&lt;…&gt;&gt;</code></td>
+        <td>a cross-reference to an anchor, an entity, or a locality within one</td>
+        <td><code>&lt;&lt;AnnexA&gt;&gt;</code>, <code>&lt;&lt;iso20483,section 3.1&gt;&gt;</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <Code excerpt={excerpts.typed_section_ref} caption="A single-angle reference" mark={[3]} />
+
+  <h2 id="cross">Cross-references</h2>
+
+  <p>
+    A double-angle reference names its target directly. The patent notice of the
+    sample document points at an annex and at a figure inside it.
+  </p>
+
+  <Code excerpt={excerpts.xref_annex} caption="Cross-references to an annex and a figure" mark={[6]} />
+
+  <p>
+    Neither reference says what <em>kind</em> of thing it points at. There is no
+    "see figure 1" or "see Annex A" spelled out in the source: the vocabulary
+    decides how an annex is captioned and numbered — recall
+    <code>appendix:</code> with <code>caption: Annex</code> and
+    <code>refsig: Annex</code> in the module configuration — and the reference
+    resolves to whatever that produces.
+  </p>
+
+  <Code excerpt={excerpts.xref_figure} caption="Cross-references to figures" />
+
+  <h2 id="locality">A reference with a locality</h2>
+
+  <p>
+    A comma inside the reference narrows it to a place inside the target: a
+    clause, a table, a section of another standard.
+  </p>
+
+  <Code excerpt={excerpts.xref_locality} caption="A reference to a locality in another standard" mark={[1]} />
+
+  <Code excerpt={excerpts.xref_table} caption="A reference to a table in another standard" mark={[1]} />
+
+  <p>
+    The target may be an entity the document cited elsewhere rather than a
+    block in this document — <code>iso20483</code> and <code>iso7301</code> are
+    bibliography entries, and the reference reaches into them. A single source
+    form therefore covers internal and external targets, with the comma doing
+    the work that a separate syntax for each would otherwise do.
+  </p>
+
+  <h2 id="anchors">Anchors</h2>
+
+  <p>
+    A block is given a name by a double-bracket anchor, which may be followed by
+    a block attribute line before the section it belongs to.
+  </p>
+
+  <Code excerpt={excerpts.anchor_block} caption="An anchor and an attribute before a section" mark={[1, 2]} />
+
+  <p>
+    Three lines do three separate jobs: <code>[[AnnexA]]</code> names the block
+    so <code>&lt;&lt;AnnexA&gt;&gt;</code> can find it,
+    <code>[appendix,obligation=normative]</code> states what kind of annex it
+    is, and the sigil line opens the section itself. Renaming the annex means
+    changing one anchor, and every reference to it follows.
+  </p>
+
+  <h2 id="bibliography">Bibliography entries</h2>
+
+  <p>
+    Bibliography entries are anchored with a triple-bracket form that carries
+    both an identifier and the label a reader should see.
+  </p>
+
+  <Code excerpt={excerpts.xref_bibliography} caption="A bibliography entry with its identifier and label" mark={[4]} />
+
+  <p>
+    <code>[[[iso3696,ISO 3696]]]</code> binds the short identifier
+    <code>iso3696</code> to the rendered label <code>ISO 3696</code>. That
+    pairing is why the body can write <code>&lt;&lt;iso3696&gt;&gt;</code> and
+    let the vocabulary decide whether the reader sees the number, the full
+    title, or both.
+  </p>
+</Page>
