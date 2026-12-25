@@ -17,6 +17,7 @@ import { join, relative, resolve, extname } from "node:path";
 import { parseArgs } from "node:util";
 
 import { excerpts } from "../src/data/excerpts.mjs";
+import { grammarExcerpts } from "../src/data/grammar-excerpts.mjs";
 import { design } from "../src/data/design.mjs";
 
 // Every route the site promises, with the headings that must appear on it.
@@ -116,6 +117,19 @@ const REQUIRED_ROUTES = [
       "Executable conformance",
       "Purity",
       "What is landing in ceradoc-ruby#630",
+    ],
+  },
+  {
+    id: "grammar",
+    route: "/grammar/",
+    file: "grammar/index.html",
+    headings: [
+      "PARG and the grammar source",
+      "The two entry points",
+      "The rule layer",
+      "The sealed artifact",
+      "How a grammar change is made",
+      "Where to read it",
     ],
   },
   {
@@ -335,14 +349,17 @@ for (const required of REQUIRED_FILES) {
 // 3. Listings: real Selagraph, highlighted, with its provenance gutter. Not
 // every construct uses the tilde ladder — a metadata block or a module
 // configuration has no `~~` — so the check is for highlighted tokens of any
-// class, not for sigils specifically.
+// class, not for sigils specifically. Syntax pages quote rice.sel; the grammar
+// page quotes ceradoc-selagraph.parg.
+const GRAMMAR_PROVENANCE = /ceradoc-selagraph\.parg/;
+
 for (const file of LISTING_PAGES) {
   const full = join(siteDir, file);
   if (!existsSync(full)) continue; // already failed above
   const html = readFileSync(full, "utf8");
   const tokens = (html.match(/class="sg-[a-z]+"/g) || []).length;
   const gutters = (html.match(/code-gutter/g) || []).length;
-  const provenance = /rice\.sel/.test(html);
+  const provenance = (file === "grammar/index.html" ? GRAMMAR_PROVENANCE : /rice\.sel/).test(html);
   if (tokens === 0 || gutters === 0 || !provenance) {
     fail(
       GROUP_LISTINGS,
@@ -357,8 +374,11 @@ for (const file of LISTING_PAGES) {
 // 3b. Every listing is verbatim. The corpus is quoted, so the rendered text of
 // a listing must equal an excerpt byte for byte — including its indentation.
 // This is the check that catches a template's own whitespace leaking into a
-// `pre` and quietly reindenting the source document.
-const KNOWN_EXCERPTS = new Set(Object.values(excerpts).map((excerpt) => excerpt.code));
+// `pre` and quietly reindenting the source document. The grammar page quotes
+// the grammar source the same way.
+const KNOWN_EXCERPTS = new Set(
+  [...Object.values(excerpts), ...Object.values(grammarExcerpts)].map((excerpt) => excerpt.code)
+);
 const CODE_LINE =
   /<span class="code-line[^"]*" data-line="(\d+)"><span class="code-gutter"[^>]*>\d+<\/span><span class="code-text">([\s\S]*?)<\/span><\/span>/g;
 
