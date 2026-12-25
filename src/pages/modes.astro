@@ -1,0 +1,127 @@
+---
+import Page from "../layouts/Page.astro";
+import Code from "../components/Code.astro";
+import Design from "../components/Design.astro";
+import { excerpts } from "../data/excerpts.mjs";
+import { design } from "../data/design.mjs";
+
+const toc = [
+  { id: "two-modes", label: "Markup and interpretive" },
+  { id: "default", label: "Why the default is inert" },
+  { id: "swap", label: "What the swap buys" },
+  { id: "stand", label: "Where the modes stand" },
+];
+---
+
+<Page
+  title="Two modes"
+  kicker="The language"
+  lede="A Selagraph document states its own mode in the preamble: markup, the default, or interpretive. Markup is inert — the characters are literal and nothing computes. Interpretive makes the same document a program over its own model. A reader can tell from the first lines which document they are holding."
+  toc={toc}
+>
+  <h2 id="two-modes">Markup and interpretive</h2>
+
+  <p>
+    Selagraph has two modes, chosen by a preamble directive.
+    <code>mode: markup</code> is the default, and it is inert:
+    <code>&#123;</code>, <code>(</code> and the tilde sigils are literal text,
+    and nothing evaluates. <code>mode: interpretive</code> reads the same
+    constructs as live: <code>&#123; … &#125;</code> is a real expression over
+    the document's own model.
+  </p>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Design snippet={design.mode_markup} caption="The default — nothing evaluates" />
+    <Design snippet={design.mode_interpretive} caption="The swap — the document computes" />
+  </div>
+
+  <p>
+    The mode is a property of the document, stated by the document — not a
+    flag on the processor, a build option or a convention. The sample document
+    writes a typed path in prose:
+  </p>
+
+  <Code excerpt={excerpts.interpolation_doc} caption="A typed path in the sample document" mark={[1]} />
+
+  <p>
+    In markup mode its braces are punctuation: the path is carried as text and
+    nothing evaluates. In interpretive mode the same line is an expression,
+    resolved against the model the document has authored.
+  </p>
+
+  <h2 id="default">Why the default is inert</h2>
+
+  <p>
+    Because <code>markup</code> is the default, every document written before
+    the interpretive layer existed stays valid, and its text means what it
+    looks like. Nothing computes unless a document says it does.
+  </p>
+
+  <p>
+    That default is also a guarantee. A reader can tell from a document's
+    first lines whether it computes anything, and two readers of the same file
+    see the same thing. The mode is not inferred from the contents of the
+    document, and not set by the tool that opens it.
+  </p>
+
+  <p>
+    The default costs nothing to adopt: the tilde ladder, the metadata blocks
+    and the typed names are the same in both modes. The swap changes what the
+    braces mean, not how a document is written.
+  </p>
+
+  <h2 id="swap">What the swap buys</h2>
+
+  <p>
+    One artifact is both a human-readable document and a program. Open it in
+    an editor and it reads as a document; interpret it and it derives content
+    from its own model — in the sense that XSLT is a program, except that here
+    the program and its input are the same document.
+  </p>
+
+  <ul>
+    <li>
+      <strong>A program with no query language.</strong> Expressions read the
+      document's own tree, its types and its modules — path steps
+      <code>a.b.c</code>, axes <code>this</code>, <code>parent</code>,
+      <code>root</code>, <code>doc</code>, <code>modules</code> and
+      <code>types</code>, and predicates such as
+      <code>sections[type ~= "*.clause"]</code>.
+    </li>
+    <li>
+      <strong>Derivation that round-trips.</strong> A rule's product is spliced
+      as if authored, so a derived document round-trips to the same model — see
+      <a href="/interpretive/#rules">Rules and derivation</a>.
+    </li>
+    <li>
+      <strong>Documents that check themselves.</strong> An <code>assert</code>
+      states a property of the document and the implementation checks it — see
+      <a href="/interpretive/#assert">Executable conformance</a>.
+    </li>
+    <li>
+      <strong>Evaluation that is pure.</strong> A pure function of
+      <code>(document, modules, options)</code> to a model: no I/O, no clock,
+      no randomness, so what is derived is reproducible.
+    </li>
+  </ul>
+
+  <h2 id="stand">Where the modes stand</h2>
+
+  <p>
+    Today's implementation reads documents as markup. The released grammar in
+    the <code>ceradoc</code> gem from 3.0.25 carries modules imported and
+    configured, typed sections, metadata blocks, interpolation carried as text,
+    method calls carried as nodes, review annotations, terms, cross-references
+    and tables — and nothing evaluates.
+  </p>
+
+  <p>
+    The <code>mode</code> directive itself, and everything that runs in
+    interpretive mode — module declaration, evaluation, contexts,
+    introspection, rules and <code>assert</code> — is specified and in progress
+    in
+    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>.
+    The design is on <a href="/interpretive/">The interpretive layer</a>; the
+    implementation state is on <a href="/status/">Status</a>.
+  </p>
+</Page>

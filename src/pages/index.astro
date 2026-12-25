@@ -1,8 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import Code from "../components/Code.astro";
+import Design from "../components/Design.astro";
 import AnnotatedExcerpt from "../components/AnnotatedExcerpt.vue";
 import { excerpts } from "../data/excerpts.mjs";
+import { design } from "../data/design.mjs";
 
 const slices = [
   {
@@ -39,16 +41,37 @@ const slices = [
   },
 ];
 
+const modes = [
+  {
+    kicker: "mode: markup",
+    role: "the default",
+    lines: [
+      "A human-readable document: the text you write is the text you ship.",
+      "{, ( and the tilde sigils are literal; nothing evaluates.",
+      "Every existing document stays valid and inert.",
+    ],
+  },
+  {
+    kicker: "mode: interpretive",
+    role: "a program",
+    lines: [
+      "The same document computes: it derives content from its own model.",
+      "It introspects its own types and modules, and checks its own conformance.",
+      "As XSLT is a program over its input — except the program and the input are one document.",
+    ],
+  },
+];
+
 const halves = [
   {
     kicker: "Selagraph",
-    role: "the syntax",
+    role: "the language",
     lines: [
-      "Declares which semantic vocabularies it uses.",
-      "Configures those vocabularies in the document.",
+      "A model-authoring language with two modes: markup and interpretive.",
+      "Declares which semantic vocabularies it uses, and configures them.",
       "Gives blocks explicit, namespaced semantic types.",
       "Carries structured metadata and typed references into it.",
-      "Writes terms, cross-references and review annotations as constructs.",
+      "Authors a vocabulary — type, meta, fn — in the same syntax.",
     ],
   },
   {
@@ -64,6 +87,14 @@ const halves = [
 ];
 
 const principles = [
+  {
+    mark: "Two modes",
+    body: "A preamble directive names the mode. mode: markup is the default and inert; mode: interpretive makes the same document a program over its own model.",
+  },
+  {
+    mark: "Model-authoring",
+    body: "A vocabulary is a Selagraph document — type, meta, fn in the same syntax. Reviewable, diffable, and read by the same parser.",
+  },
   {
     mark: "Declared dependencies",
     body: "use iso-standard is a dependency on a named vocabulary, written in the document. A module you did not import cannot affect you.",
@@ -111,6 +142,21 @@ const notFormat = [
 
 const sections = [
   {
+    href: "/modes/",
+    name: "Two modes",
+    body: "Markup and interpretive — and why the default is inert.",
+  },
+  {
+    href: "/model-authoring/",
+    name: "Model authoring",
+    body: "A vocabulary is a Selagraph document: module, type, meta, fn.",
+  },
+  {
+    href: "/interpretive/",
+    name: "Interpretive layer",
+    body: "Evaluation, contexts, introspection, rules and executable conformance.",
+  },
+  {
     href: "/syntax/",
     name: "Syntax",
     body: "The shape of a document, the sigil ladder, and every construct the corpus exercises.",
@@ -153,42 +199,50 @@ const sections = [
 ];
 ---
 
-<Base title="Selagraph — a document syntax with declared semantics">
+<Base title="Selagraph — a model-authoring language with two modes">
   <section class="mx-auto max-w-6xl px-6 pb-4 pt-16 md:pt-20">
     <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">
-      A textual document syntax
+      A model-authoring language
     </p>
     <h1
       class="mt-3 max-w-4xl font-mono text-4xl font-bold leading-[1.12] tracking-tight md:text-6xl"
     >
-      Semantics you <span class="text-sigil">declare</span>,
+      The model and the document,
       <br class="hidden md:block" />
-      not semantics you infer.
+      <span class="text-sigil">one language</span>, two modes.
     </h1>
     <p class="mt-6 max-w-2xl text-lg leading-relaxed text-dim">
-      Selagraph is a textual document syntax whose design makes open-ended
-      semantics native. A document declares the semantic vocabularies it uses,
-      configures them in the same file, gives its blocks explicit namespaced
-      types, and refers to its own metadata by typed path.
+      Selagraph is a model-authoring language with two modes. A vocabulary is
+      itself a Selagraph document — its types, its metadata fields and its
+      function signatures are written in the same syntax as the document that
+      uses them. In markup mode the document is inert and reads as plain text;
+      in interpretive mode it is also a program, deriving content from its own
+      model.
     </p>
     <p class="mt-4 max-w-2xl text-lg leading-relaxed text-dim">
-      Ceradoc is the model those semantics live in — the canonical document
-      model that every syntax, this one included, parses into and serializes
-      out of.
+      A preamble directive selects the mode — <code>mode: markup</code>, the
+      default, or <code>mode: interpretive</code> — so a reader can tell from
+      the first lines whether a document computes anything.
     </p>
 
     <div class="mt-8 flex flex-wrap gap-3">
       <a
-        href="/syntax/"
+        href="/modes/"
         class="rounded bg-sigil px-5 py-2.5 font-mono text-[13px] font-bold text-ground transition-colors hover:opacity-90"
       >
-        Read the syntax reference
+        The two modes
       </a>
       <a
-        href="/model/"
+        href="/model-authoring/"
         class="rounded border border-line px-5 py-2.5 font-mono text-[13px] font-medium text-ink transition-colors hover:border-line-strong"
       >
-        The model layer
+        Author a model
+      </a>
+      <a
+        href="/syntax/"
+        class="rounded border border-line px-5 py-2.5 font-mono text-[13px] font-medium text-dim transition-colors hover:border-line-strong hover:text-ink"
+      >
+        Read the syntax reference
       </a>
       <a
         href="/status/"
@@ -214,13 +268,79 @@ const sections = [
 
   <section class="mx-auto max-w-6xl px-6 py-14">
     <h2 class="font-mono text-2xl font-bold tracking-tight md:text-3xl">
+      Two modes, one artifact
+    </h2>
+    <p class="mt-3 max-w-3xl text-dim">
+      A preamble directive declares the document's mode. <code>mode: markup</code>
+      is the default and is inert — <code>&#123;</code>, <code>(</code> and the
+      tilde sigils are literal text, and nothing evaluates.
+      <code>mode: interpretive</code> makes the same document a program.
+    </p>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      {
+        modes.map((mode) => (
+          <div class="rounded-lg border border-line bg-panel p-6">
+            <p class="flex flex-wrap items-baseline gap-x-3">
+              <span class="font-mono text-lg font-bold text-ink">{mode.kicker}</span>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-sigil">
+                {mode.role}
+              </span>
+            </p>
+            <ul class="mt-4 space-y-2">
+              {mode.lines.map((line) => (
+                <li class="flex gap-3 text-[14px] leading-snug text-dim">
+                  <span class="mt-[0.55rem] h-px w-3 shrink-0 bg-sigil" aria-hidden="true" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="mt-6 max-w-3xl text-[14px] leading-relaxed text-dim">
+      The swap is the point: one artifact is a human-readable document and a
+      program in one. Read
+      <a href="/modes/" class="text-struct hover:underline">The two modes</a>
+      for what changes — and what stays the same.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <h2 class="font-mono text-2xl font-bold tracking-tight md:text-3xl">
+      The model is authored in the same language
+    </h2>
+    <p class="mt-3 max-w-3xl text-dim">
+      A vocabulary is itself a Selagraph document. A module declares semantic
+      types, a metadata vocabulary and function signatures — <code>type</code>,
+      <code>meta</code>, <code>fn</code> — in the same syntax a document is
+      written in.
+    </p>
+
+    <div class="mt-6 max-w-3xl">
+      <Design snippet={design.module_decl} caption="A module, in the language it declares" />
+    </div>
+
+    <p class="mt-3 max-w-3xl text-[14px] leading-relaxed text-dim">
+      Adding semantics becomes writing a module: reviewable and diffable like
+      any other document, machine-readable by the same parser, with no schema
+      file outside the language.
+      <a href="/model-authoring/" class="text-struct hover:underline">Authoring a model</a>.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <h2 class="font-mono text-2xl font-bold tracking-tight md:text-3xl">
       The syntax, and the model
     </h2>
     <p class="mt-3 max-w-3xl text-dim">
-      Selagraph and Ceradoc are two halves of one system. The syntax is where
-      an author states what a document means; the model is where that statement
-      becomes something a machine can transform, validate and render. Neither
-      interprets the other's vocabulary.
+      Selagraph is the language; Ceradoc is the model it maps onto. The syntax
+      is where an author declares a vocabulary and states what a document
+      means; the model is where that statement becomes something a machine can
+      transform, validate and render. Interpretation belongs to the
+      interpretive layer — the document reading its own model — not to either.
     </p>
 
     <div class="mt-8 grid gap-4 md:grid-cols-2">
@@ -251,6 +371,10 @@ const sections = [
       document model, one node per construct, and the Ceradoc core document
       model it maps onto. The mapping is what gives a declared type somewhere to
       land. See <a href="/model/" class="text-struct hover:underline">Semantic model</a>.
+      Where a type is declared is
+      <a href="/model-authoring/" class="text-struct hover:underline">Authoring a model</a>;
+      what evaluates it is
+      <a href="/interpretive/" class="text-struct hover:underline">The interpretive layer</a>.
     </p>
   </section>
 
@@ -304,7 +428,7 @@ const sections = [
     <p class="mt-3 max-w-3xl text-dim">
       The stated goal is to let authors write at the speed of thought, in a
       lightweight manner that does not hinder expression, in any language and
-      any script. Six properties carry that.
+      any script. Eight properties carry that.
     </p>
     <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
@@ -364,19 +488,24 @@ const sections = [
         Status
       </p>
       <p class="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-dim">
-        The syntax is specified and its reference implementation is released —
-        the grammar, the typed document model and the transforms into and out of
-        the core model, shipped in the <code>ceradoc</code> gem from 3.0.25. The
-        normative specification is published as Ceradoc specification CD 7.
-        What exists, what it normalises, and where to run it is on
-        <a href="/status/" class="text-struct hover:underline">Status</a>, with
-        the implementation landed at
+        The markup layer is specified and released — the grammar, the typed
+        document model and the transforms into and out of the core model,
+        shipped in the <code>ceradoc</code> gem from 3.0.25 and landed at
         <a
           href="https://github.com/ceradoc/ceradoc-ruby/pull/614"
           class="text-struct hover:underline"
         >
-          ceradoc-ruby#614
-        </a>.
+          ceradoc-ruby#614</a
+        >. The interpretive layer — the mode directive, module declaration,
+        evaluation, contexts, introspection, rules and <code>assert</code> — is
+        specified and in progress in
+        <a
+          href="https://github.com/ceradoc/ceradoc-ruby/issues/630"
+          class="text-struct hover:underline"
+        >
+          ceradoc-ruby#630</a
+        >. <a href="/status/" class="text-struct hover:underline">Status</a> has
+        the full inventory.
       </p>
     </div>
   </section>

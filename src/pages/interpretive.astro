@@ -1,0 +1,133 @@
+---
+import Page from "../layouts/Page.astro";
+import Code from "../components/Code.astro";
+import Design from "../components/Design.astro";
+import { excerpts } from "../data/excerpts.mjs";
+import { design } from "../data/design.mjs";
+
+const toc = [
+  { id: "evaluation", label: "Evaluation" },
+  { id: "contexts", label: "Contexts" },
+  { id: "introspection", label: "Introspection" },
+  { id: "rules", label: "Rules and derivation" },
+  { id: "assert", label: "Executable conformance" },
+  { id: "purity", label: "Purity" },
+  { id: "landing", label: "What is landing in ceradoc-ruby#630" },
+];
+---
+
+<Page
+  title="The interpretive layer"
+  kicker="The language"
+  lede="In interpretive mode a Selagraph document is also a program: expressions read its own model, contexts name where the program is standing, introspection asks what the document contains, rules derive content, and assert checks the document against its own statements. The design is specified and in progress in ceradoc-ruby#630."
+  toc={toc}
+>
+  <h2 id="evaluation">Evaluation</h2>
+
+  <p>
+    In interpretive mode, <code>&#123; … &#125;</code> is a real expression with
+    defined semantics — not a placeholder. An expression evaluates to a node, a
+    list or a scalar, and an unresolved path yields a diagnostic, never silent
+    loss.
+  </p>
+
+  <ul>
+    <li>
+      <strong>Path steps</strong> — <code>a.b.c</code>.
+    </li>
+    <li>
+      <strong>Axes</strong> — <code>this</code>, <code>parent</code>,
+      <code>root</code>, <code>doc</code>, <code>modules</code>,
+      <code>types</code>.
+    </li>
+    <li>
+      <strong>Predicates</strong> — <code>sections[type ~= "*.clause"]</code>.
+    </li>
+    <li>
+      <strong>A result algebra</strong> — node | list | scalar.
+    </li>
+  </ul>
+
+  <Design snippet={design.predicate} caption="A predicate over the document's own nodes" />
+
+  <h2 id="contexts">Contexts</h2>
+
+  <p>
+    Evaluation happens in an explicit, immutable context stack: document →
+    module → section → block → annotation. <code>this</code> is the current
+    node. Name resolution is lexical — innermost module scope outward — never
+    dynamic.
+  </p>
+
+  <h2 id="introspection">Introspection</h2>
+
+  <p>
+    Built-in typed queries over the document's own model:
+    <code>types.available</code>, <code>modules.loaded</code>,
+    <code>this.path</code>, <code>this.type</code>,
+    <code>model.describe(&lt;type&gt;)</code>. A document can generate its own
+    index, check its own structure, or emit its own schema.
+  </p>
+
+  <h2 id="rules">Rules and derivation</h2>
+
+  <Design snippet={design.rule_toc} caption="A rule that derives a table of contents" />
+
+  <p>
+    A rule declares a match over the document and a product. The product is
+    spliced as if authored, so a derived document round-trips to the same
+    model — the program and its output are the same document. Recursion is
+    permitted with an explicit depth bound.
+  </p>
+
+  <h2 id="assert">Executable conformance</h2>
+
+  <Design snippet={design.assert_count} caption="A document states a property of itself" />
+
+  <p>
+    <code>assert count(sections[type ~= "*.clause"]) &gt; 0</code> states a
+    property of the document, and the implementation checks it. A specification
+    that verifies its own conformance is the distinctive capability this
+    language can offer and no other spoke has.
+  </p>
+
+  <h2 id="purity">Purity</h2>
+
+  <p>
+    Evaluation is a pure function of
+    <code>(document, modules, options) -&gt; model</code>: no I/O, no clock, no
+    randomness. That is what makes it cacheable, incremental-friendly and
+    Ractor-safe.
+  </p>
+
+  <h2 id="landing">What is landing in ceradoc-ruby#630</h2>
+
+  <p>
+    This page is the design contract, not a description of a released feature.
+    The implementation in the <code>ceradoc</code> gem from 3.0.25 reads markup
+    mode: modules imported and configured, typed sections, metadata blocks,
+    interpolation carried as text, method calls carried as nodes, review
+    annotations, terms, cross-references and tables — and nothing evaluates.
+  </p>
+
+  <p>
+    Landing in
+    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>:
+    the <code>mode</code> directive, module declaration, evaluation, contexts,
+    introspection, rules and <code>assert</code>. It is specified and in
+    progress there; <a href="/status/">Status</a> keeps the inventory and
+    <a href="/model-authoring/">Authoring a model</a> covers the declaration
+    side.
+  </p>
+
+  <Code
+    excerpt={excerpts.interpolation_tc}
+    caption="What the sample writes today: a typed path, carried as text"
+    mark={[2]}
+  />
+
+  <Code
+    excerpt={excerpts.interpolation_list}
+    caption="A method call, carried as a node"
+  />
+</Page>

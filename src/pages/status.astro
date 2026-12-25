@@ -5,6 +5,7 @@ import { excerpts } from "../data/excerpts.mjs";
 
 const toc = [
   { id: "stands", label: "Where the syntax stands" },
+  { id: "interpretive", label: "Implemented, and landing in #630" },
   { id: "pieces", label: "The pieces" },
   { id: "limits", label: "What the implementation normalises" },
   { id: "not-yet", label: "What does not exist yet" },
@@ -37,6 +38,12 @@ const pieces = [
     href: "https://github.com/ceradoc/ceradoc-ruby/pull/614",
   },
   {
+    name: "Interpretive layer",
+    where: "ceradoc/ceradoc-ruby#630",
+    state: "Specified, in progress. The mode directive, module declaration, evaluation, contexts, introspection, rules and assert.",
+    href: "https://github.com/ceradoc/ceradoc-ruby/issues/630",
+  },
+  {
     name: "Where to run it",
     where: "the ceradoc gem",
     state: "Shipped in ceradoc from 3.0.25; the current release is 3.0.26.",
@@ -60,7 +67,7 @@ const limits = [
 <Page
   title="Status"
   kicker="Implementation"
-  lede="The syntax is specified, and its reference implementation is released inside the ceradoc gem. This page says what exists, what it normalises, and where to watch — nothing more."
+  lede="The syntax is specified, its markup layer is released inside the ceradoc gem, and its interpretive layer is in progress. This page says what exists, what it normalises, and where to watch — nothing more."
   toc={toc}
 >
   <h2 id="stands">Where the syntax stands</h2>
@@ -84,11 +91,56 @@ const limits = [
   </p>
 
   <p>
+    That implementation reads Selagraph in markup mode: a document imports and
+    configures its vocabulary, types its blocks, and nothing evaluates. The
+    model-authoring and interpretive layer is specified separately, and is in
+    progress — see below.
+  </p>
+
+  <p>
     Because the syntax is a Ceradoc format rather than a separate tool, a
     Selagraph document reaches every other format the hub presses:
     <code>gem install ceradoc</code>, then parse and convert. Ceradoc's own
     <a href="https://www.ceradoc.org/guide/">documentation</a> covers the API,
     the command line, and the runtimes it publishes.
+  </p>
+
+  <h2 id="interpretive">Implemented, and landing in ceradoc-ruby#630</h2>
+
+  <p>
+    Selagraph is a model-authoring language with two modes. The released
+    implementation reads documents in markup mode; the interpretive layer is
+    specified and in progress. Kept to what exists, the inventory is:
+  </p>
+
+  <h3>Implemented today — the ceradoc gem from 3.0.25</h3>
+
+  <ul>
+    <li>module import (<code>use</code>) and module configuration;</li>
+    <li>typed sections, declared by attribute and by reference;</li>
+    <li>metadata blocks;</li>
+    <li>interpolation, carried as text;</li>
+    <li>method calls, carried as nodes;</li>
+    <li>review annotations;</li>
+    <li>terms, cross-references and tables.</li>
+  </ul>
+
+  <h3>Landing in <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a></h3>
+
+  <ul>
+    <li>the <code>mode</code> preamble directive;</li>
+    <li>module declaration — <code>type</code>, <code>meta</code>, <code>fn</code>;</li>
+    <li>evaluation — path steps, axes, predicates and the result algebra;</li>
+    <li>contexts;</li>
+    <li>introspection;</li>
+    <li>rules and derivation;</li>
+    <li><code>assert</code> — executable conformance.</li>
+  </ul>
+
+  <p>
+    The design is on <a href="/interpretive/">The interpretive layer</a> and
+    <a href="/model-authoring/">Authoring a model</a>; the mode swap is on
+    <a href="/modes/">The two modes</a>.
   </p>
 
   <h2 id="pieces">The pieces</h2>
@@ -144,7 +196,12 @@ const limits = [
     <li>no package of its own — the implementation ships inside <code>ceradoc</code>;</li>
     <li>no version number of its own — it moves with ceradoc's releases;</li>
     <li>no changelog of its own — its changes are recorded in ceradoc's;</li>
-    <li>no tooling beyond what Ceradoc itself provides.</li>
+    <li>no tooling beyond what Ceradoc itself provides;</li>
+    <li>
+      no interpretive mode yet — the mode directive, evaluation, contexts,
+      introspection, rules and <code>assert</code> are in progress at
+      <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>.
+    </li>
   </ul>
 
   <p>
@@ -159,6 +216,11 @@ const limits = [
       <a href="https://github.com/ceradoc/ceradoc-ruby/pull/614">ceradoc-ruby#614</a>
       — the reference implementation as it landed: grammar, typed document
       model, transforms into and out of the core model.
+    </li>
+    <li>
+      <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>
+      — the interpretive layer as specified and in progress: the mode directive,
+      module declaration, evaluation, contexts, introspection, rules and assert.
     </li>
     <li>
       <a href="https://github.com/ceradoc/ceradoc-ruby/issues/611">ceradoc-ruby#611</a>

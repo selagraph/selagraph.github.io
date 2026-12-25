@@ -131,7 +131,8 @@ body {
   tab-size: 2;
 }
 
-.code-line {
+.code-line,
+.design-line {
   display: block;
   padding-inline: 0.75rem;
 }
@@ -145,11 +146,13 @@ body {
   user-select: none;
 }
 
-.code-line .code-text {
+.code-line .code-text,
+.design-line .code-text {
   white-space: pre;
 }
 
-.code-line.is-marked {
+.code-line.is-marked,
+.design-line.is-marked {
   background: color-mix(in oklab, var(--color-sigil) 10%, transparent);
   box-shadow: inset 2px 0 0 var(--color-sigil);
 }

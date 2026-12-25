@@ -9,6 +9,7 @@ const toc = [
   { id: "declared", label: "The semantic type is data" },
   { id: "ocp", label: "What adding a vocabulary costs" },
   { id: "returns", label: "What the model gives back" },
+  { id: "connects", label: "The model, authored and evaluated" },
 ];
 
 const stages = [
@@ -35,7 +36,7 @@ const stages = [
 <Page
   title="Semantic model"
   kicker="The model layer"
-  lede="Selagraph is the syntax; Ceradoc is the model. There is a Selagraph document model and a Ceradoc core document model, and the syntax maps onto both — which is where its declared semantics get a home."
+  lede="Selagraph is the language; Ceradoc is the model. There is a Selagraph document model and a Ceradoc core document model, and the syntax maps onto both — which is where a declared semantic type gets a home. This page covers that mapping; a model is authored on Authoring a model and evaluated on The interpretive layer."
   toc={toc}
 >
   <h2 id="two-models">Two models, one document</h2>
@@ -81,7 +82,9 @@ const stages = [
   </p>
 
   <p>
-    Neither model interprets a semantic type. Both carry it.
+    Neither model interprets a semantic type. Both carry it; interpretation is
+    evaluation's job, in interpretive mode — see
+    <a href="/interpretive/">The interpretive layer</a>.
   </p>
 
   <h2 id="mapping">Construct to node</h2>
@@ -185,6 +188,13 @@ const stages = [
     them — distributable, versionable and usable without anyone's permission.
   </p>
 
+  <p>
+    A vocabulary is itself a Selagraph document — its <code>type</code>,
+    <code>meta</code> and <code>fn</code> declarations are written in the same
+    syntax the document is written in, and read by the same parser. See
+    <a href="/model-authoring/">Authoring a model</a>.
+  </p>
+
   <h2 id="ocp">What adding a vocabulary costs</h2>
 
   <p>Compare the two designs on the same change — supporting a new document family.</p>
@@ -265,5 +275,36 @@ const stages = [
     <a href="https://www.ceradoc.org">www.ceradoc.org</a> for the model and its
     transformers, and <a href="/why/">Declared semantics</a> for why the split
     is worth holding.
+  </p>
+
+  <h2 id="connects">The model, authored and evaluated</h2>
+
+  <p>
+    This page is the mapping: what each construct lands on. The rest of the
+    language is documented where it belongs rather than repeated here.
+  </p>
+
+  <ul>
+    <li>
+      <a href="/modes/">The two modes</a> — markup and interpretive, and what
+      the swap between them buys.
+    </li>
+    <li>
+      <a href="/model-authoring/">Authoring a model</a> — a vocabulary is itself
+      a Selagraph document: <code>module</code>, <code>type</code>,
+      <code>meta</code>, <code>fn</code>.
+    </li>
+    <li>
+      <a href="/interpretive/">The interpretive layer</a> — contexts,
+      introspection, rules and <code>assert</code>, evaluated over this model.
+    </li>
+  </ul>
+
+  <p>
+    The type is data here, and it stays data: the model carries it, and the
+    evaluator is what reads it in interpretive mode. A vocabulary is authored in
+    the same syntax it types — there is no schema file outside the language.
+    The interpretive design is specified and in progress in
+    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>.
   </p>
 </Page>
