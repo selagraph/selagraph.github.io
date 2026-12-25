@@ -1,5 +1,6 @@
 ---
 import { renderDesignListing } from "../lib/selagraph-highlight.mjs";
+import { capabilities, IN_PROGRESS } from "../data/status.mjs";
 
 interface Props {
   /** An entry from src/data/design.mjs — verbatim design text. */
@@ -15,6 +16,10 @@ const { snippet, caption, mark = [], class: className } = Astro.props;
 
 const listing = renderDesignListing(snippet.code, { mark });
 const label = caption ?? "Selagraph design contract";
+
+// A design figure is a statement about what exists, so its status line is read
+// from the one place that knows: src/data/status.mjs.
+const interpretive = capabilities.find((entry) => entry.id === "interpretive");
 ---
 
 <figure
@@ -28,17 +33,32 @@ const label = caption ?? "Selagraph design contract";
   >
     <span class="text-dim">{caption ?? "Design contract"}</span>
     <span class="text-faint">
-      design contract <span class="text-sigil">in progress</span>
+      design contract <span class="text-sigil">{interpretive.state}</span>
     </span>
   </figcaption>
 
   <pre tabindex="0" aria-label={label} class="overflow-x-auto py-3 text-ink"><code set:html={listing} /></pre>
 
   <p class="border-t border-line px-3 py-2 text-[12px] leading-snug text-faint">
-    The language's design, not a released construct — specified and in
-    progress in <a
-      href="https://github.com/ceradoc/ceradoc-ruby/issues/630"
-      class="text-struct hover:underline">ceradoc-ruby#630</a
-    >.
+    {
+      interpretive.state === IN_PROGRESS ? (
+        <>
+          The language's design, not a released construct — it is{" "}
+          {interpretive.where}, {interpretive.notYet}:{" "}
+          <a href={interpretive.href} class="text-struct hover:underline">
+            {interpretive.ref}
+          </a>
+          .
+        </>
+      ) : (
+        <>
+          Released:{" "}
+          <a href={interpretive.href} class="text-struct hover:underline">
+            {interpretive.ref}
+          </a>
+          .
+        </>
+      )
+    }
   </p>
 </figure>

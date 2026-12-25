@@ -1,15 +1,31 @@
 ---
 import Page from "../layouts/Page.astro";
+import Code from "../components/Code.astro";
+import Design from "../components/Design.astro";
+import { excerpts } from "../data/excerpts.mjs";
+import { design } from "../data/design.mjs";
+import { brand } from "../data/brand.mjs";
+import { capabilities, gem, landing, shipped } from "../data/status.mjs";
+
+const capability = (id) => capabilities.find((entry) => entry.id === id);
+const capitalise = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
+const markup = capability("markup");
+const interpretive = capability("interpretive");
+const lmlImport = capability("lml-import");
 
 const toc = [
   { id: "what", label: "What Selagraph is" },
-  { id: "problem", label: "The problem" },
-  { id: "how", label: "How it works" },
-  { id: "name", label: "The name and the mark" },
-  { id: "model", label: "The model behind it" },
+  { id: "name", label: "The name" },
+  { id: "mark", label: "The mark" },
+  { id: "colours", label: "The colours" },
+  { id: "modes", label: "The two modes" },
+  { id: "problem", label: "The problem it answers" },
+  { id: "art", label: "Why it is state of the art" },
+  { id: "origin", label: "Origin and position" },
+  { id: "model", label: "The model behind it: Ceradoc" },
+  { id: "status", label: "Status" },
   { id: "who", label: "Who builds it" },
   { id: "licence", label: "Licence" },
-  { id: "status", label: "Status" },
   { id: "links", label: "Where to find it" },
 ];
 ---
@@ -17,9 +33,30 @@ const toc = [
 <Page
   title="About Selagraph"
   kicker="About"
-  lede="Selagraph is a model-authoring language for textual documents with declared semantics, with two modes. Ceradoc is the document model those documents map onto."
+  lede="Sela — light; graph — write: Selagraph is writing with light. A model-authoring language for textual documents with declared semantics, with two modes: markup by default, interpretive on demand. Ceradoc is the document model those documents map onto."
   toc={toc}
 >
+  <div slot="header-extra" class="mt-8 max-w-3xl border-t border-line pt-6">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-faint">The name</p>
+    <dl class="mt-3 grid grid-cols-2 gap-x-8">
+      {
+        brand.name.morphemes.map((morpheme) => (
+          <div>
+            <dt class="font-mono text-3xl font-bold leading-none tracking-tight text-sigil md:text-4xl">
+              {morpheme.form}
+            </dt>
+            <dd class="mt-2 font-mono text-sm uppercase tracking-widest text-dim">
+              {morpheme.gloss}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="mt-5 text-xl leading-snug text-ink md:text-2xl">
+      <span class="font-mono font-bold">{brand.name.word}</span> is <strong>{brand.name.phrase}</strong>: {brand.name.thesis}
+    </p>
+  </div>
+
   <h2 id="what">What Selagraph is</h2>
   <p>
     Selagraph is a model-authoring language for textual documents. A document
@@ -27,17 +64,149 @@ const toc = [
     file, gives its blocks explicit namespaced types, and refers to its own
     metadata by typed path. The language has two modes, chosen by the
     document: <strong>markup</strong>, where it is an inert text readable in
-    any editor, and <strong>interpretive</strong>, where the same document
-    is also a program over its own model.
+    any editor, and <strong>interpretive</strong>, where the same document is
+    also a program over its own model.
   </p>
   <p>
-    Ceradoc is the model those semantics live in: the canonical document
-    model that receives every syntax at the same shape — Selagraph, AsciiDoc,
-    Markdown, CHAM, LaTeX and others — and transforms, validates and
-    serializes from one representation.
+    It is the syntax half of a pair: <a href="https://www.ceradoc.org">Ceradoc</a> is the document
+    model the syntax maps onto — the canonical document model that receives
+    every syntax at the same shape and transforms, validates and serializes
+    from one representation. The two are separate projects; <a href="#model">the model behind it</a> says how they meet.
   </p>
 
-  <h2 id="problem">The problem</h2>
+  <h2 id="name">The name</h2>
+  <p>
+    <strong>{brand.name.word}</strong> is <strong>sela</strong> +
+    <strong>graph</strong> — light, and write. The name is the proposition the
+    language makes: <strong>{brand.name.phrase}</strong>, programmative writing
+    that is native and fast. Both halves are load-bearing.
+  </p>
+  <dl class="my-6 grid gap-4 sm:grid-cols-2">
+    {
+      brand.name.morphemes.map((morpheme) => (
+        <div class="rounded-lg border border-line bg-panel p-5">
+          <dt class="font-mono text-lg font-bold text-ink">
+            <span class="text-sigil">{morpheme.form}</span>
+            <span class="ml-2 text-sm font-normal text-dim">{morpheme.gloss}</span>
+          </dt>
+          {morpheme.means.map((line) => (
+            <dd class="mt-2 text-[15px] leading-relaxed text-dim">{line}</dd>
+          ))}
+        </div>
+      ))
+    }
+  </dl>
+  <p>
+    Together: <strong>writing with light</strong> — programmative writing that
+    is native and fast, because the program is the document's own model rather
+    than something layered over it. In interpretive mode a document is
+    simultaneously a marked-up document and a program in the sense XSLT is a
+    program over its input — except that the program and the input are one
+    document, and the document can introspect itself and its contexts.
+  </p>
+  <p>The name is also the two modes in one word:</p>
+  <ul>
+    {
+      brand.name.modes.map((entry) => (
+        <li>
+          <strong>{entry.form}</strong> is <a href="/modes/">{entry.mode}</a> — {entry.says}.
+        </li>
+      ))
+    }
+  </ul>
+  <p>
+    The name is the project's own, and it is the syntax it names. The two modes
+    are the <a href="/modes/">Two modes</a> page; why the semantics live in the
+    document at all is <a href="/why/">Declared semantics</a>.
+  </p>
+
+  <h2 id="mark">The mark</h2>
+  <p>
+    The mark on this site is the sigil <code>{brand.mark.sigil}</code> beside
+    the wordmark — {brand.mark.form}. {brand.mark.why}
+  </p>
+  <figure class="my-6 flex flex-wrap items-center gap-6 rounded-lg border border-line bg-panel px-6 py-6">
+    <img
+      src="/favicon.svg"
+      alt="The Selagraph favicon: two amber strokes on a dark rounded square"
+      width="56"
+      height="56"
+      class="h-14 w-14"
+    />
+    <figcaption class="font-mono text-sm leading-relaxed text-dim">
+      <span class="block text-lg font-bold tracking-tight text-ink">
+        <span class="text-sigil">{brand.mark.sigil}</span> selagraph
+      </span>
+      The first rung of the ladder, as the emblem — and two strokes, as the
+      favicon.
+    </figcaption>
+  </figure>
+  <p>
+    The ladder is drawn as a ladder: each further tilde is set one step dimmer,
+    so the depth is legible from the sigil alone.
+  </p>
+  <Code
+    excerpt={excerpts.sigil_ladder}
+    caption="The sigil ladder, in the amber of the grammar's structure class"
+    mark={[1, 3]}
+  />
+
+  <h2 id="colours">The colours</h2>
+  <p>
+    The palette is the site's, and nothing in it is decoration: each accent is
+    one of the grammar's own token classes, so a colour here means the same
+    thing it means in a document. A reader who learns the palette once can read
+    every listing on this site.
+  </p>
+  <div class="my-6 grid gap-3 sm:grid-cols-2">
+    {
+      brand.palette.map((colour) => (
+        <div class="flex items-start gap-3 rounded-lg border border-line bg-panel p-4">
+          <span
+            class="mt-0.5 h-8 w-8 shrink-0 rounded border border-line-strong"
+            style={`background-color: var(--color-${colour.token})`}
+            aria-hidden="true"
+          />
+          <span class="min-w-0">
+            <strong class="block font-mono text-sm text-ink">{colour.name}</strong>
+            <span class="block text-sm leading-snug text-dim">{colour.means}</span>
+            <span class="mt-1 block font-mono text-[11px] text-faint">
+              --color-{colour.token} · dark {colour.dark} · light {colour.light}
+            </span>
+          </span>
+        </div>
+      ))
+    }
+  </div>
+  <p>
+    Every value above is the token the stylesheet already uses — the same amber
+    for the structure class, the same teal for a declared name, the same rose
+    for a typed reference — in both the dark and the light theme.
+  </p>
+
+  <h2 id="modes">The two modes</h2>
+  <p>
+    A preamble directive names the document's mode. <code>mode: markup</code> is
+    the default and is inert: <code>&#123;</code>, <code>(</code> and the tilde
+    sigils are literal text, and nothing evaluates.
+    <code>mode: interpretive</code> reads the same constructs as live: <code>&#123; … &#125;</code> is
+    a real expression over the document's own model.
+  </p>
+  <Code
+    excerpt={excerpts.interpolation_doc}
+    caption="A typed path in prose — the same lines in either mode"
+    mark={[1]}
+  />
+  <p>
+    In markup mode the braces are punctuation and the path is carried as text;
+    in interpretive mode the same line is an expression. The mode is a property
+    of the document, stated by the document, so a reader can tell from its
+    first lines whether it computes anything. The swap changes what the braces
+    mean, not how a document is written.
+    <a href="/modes/">The two modes</a> page gives the full account.
+  </p>
+
+  <h2 id="problem">The problem it answers</h2>
   <p>
     Every document format can be extended by convention: a block attribute
     standing for a semantic role, a title that matches a pattern, a fixed
@@ -52,79 +221,183 @@ const toc = [
     format is flattened into, the same content is written again for each
     publisher and no copy is the source of the others. Selagraph states the
     semantics in the document instead, and Ceradoc carries them as typed
-    data through every output.
+    data through every output. <a href="/why/">Declared semantics</a> is the
+    long form of this argument.
   </p>
 
-  <h2 id="how">How it works</h2>
+  <h2 id="art">Why it is state of the art</h2>
+  <p>
+    State of the art is a claim about position, not a superlative: it says what
+    the language does that nothing else does, and why. Three things — and no
+    other document language offers them together.
+  </p>
+
+  <h3>The model is authored in the same language as the document</h3>
+  <p>
+    A vocabulary is itself a Selagraph document — its types, its metadata
+    vocabulary and its function signatures are written in the same syntax as
+    the document that uses them. Adding semantics is writing a module, not
+    forking a parser: there is no second grammar for schemas and no schema
+    file outside the language, one parser reads the vocabulary and the
+    document, and a change to a type is a text diff. A document then <em>fills</em> a model
+    schema: a schema declared in Selagraph, or one
+    imported from LML — the LutaML Model Language — so that the document is an
+    instance of an imported model. <a href="/model-authoring/">Authoring a
+    model</a> is the declaration side.
+  </p>
+  <Design snippet={design.module_decl} caption="A module, in the language it declares" />
+  <p>
+    <strong>LML schema import</strong> — {lmlImport.where} (<a href={lmlImport.href}>{lmlImport.ref}</a>;
+    the Ruby lane and the corpus are in <a href={lmlImport.also.href}>{lmlImport.also.ref}</a>).
+  </p>
+
+  <h3>The document can compute over its own model</h3>
+  <p>
+    In interpretive mode the document is also a program over its own model — in
+    the sense that XSLT is a program over its input, except that here the
+    program and the input are one document. Contexts name where the program
+    stands: an explicit, immutable stack — document → module → section → block
+    → annotation — in which <code>this</code>, <code>parent</code>, <code>root</code>, <code>doc</code>, <code>modules</code> and <code>types</code> mean
+    something. The document introspects its own
+    structure, its types and its modules; rules derive content that is spliced
+    as if authored, so a derived document round-trips to the same model.
+    <a href="/interpretive/">The interpretive layer</a> is the design.
+  </p>
+
+  <h3>It can state and check properties of itself</h3>
+  <p>
+    An <code>assert</code> states a property of the document, and the
+    implementation checks it — executable conformance. A specification that
+    verifies its own conformance is the distinctive capability this language
+    can offer and no other spoke has.
+  </p>
+  <Design snippet={design.assert_count} caption="A document states a property of itself" />
+
+  <p>
+    What makes the three state of the art is that they are one mechanism in
+    three places: the vocabulary is written in the language, the document is
+    the program over the model, and the assertion is the document checking its
+    own statement. That is what <strong>native</strong> means here — the
+    programmatic side is not a layer added to the text by a processor that
+    infers meaning; it is the document's own model, read in the syntax the
+    document was written in. And it is what <strong>fast</strong> means: the
+    semantics are read from the model the parser already built, not
+    reconstructed by a second pass over the text; evaluation is a pure function
+    of <code>(document, modules, options)</code> — no I/O, no clock, no
+    randomness — so a result can be cached and documents can be evaluated in
+    parallel; and the grammar is compiled to a sealed artifact whose block
+    layer stays linear in the input. Native and fast is the point, not an
+    adjective.
+  </p>
+  <p>
+    The three are the specified design, not a shipped feature set: {
+      landing.map((entry, index) => (
+        <>
+          {index > 0 && (index === landing.length - 1 ? " and " : ", ")}
+          <strong>{entry.name}</strong> is {entry.where}
+          {entry.notYet ? ` — ${entry.notYet}` : ""} (<a href={entry.href}>{entry.ref}</a>)
+        </>
+      ))
+    }. What the released implementation reads today is markup mode; the <a href="/status/">Status</a> page
+    keeps the inventory.
+  </p>
+
+  <h2 id="origin">Origin and position</h2>
+  <p>
+    The corpus came first. <code>rice.sel</code> is a complete international
+    standard for rice written in the syntax in 2018 — 771 lines exercising
+    every construct the language has — and the grammar was derived from it.
+    The specification followed: Selagraph 1, <i>Selagraph syntax</i> (edition
+    4), with Selagraph 2, <i>Selagraph grammar reference</i>, beside it. The
+    reference implementation landed at <a href={markup.href}>{markup.ref}</a>:
+    a structural grammar of about 300
+    lines and 49 typed document classes, with transforms into and out of the
+    canonical document model.
+  </p>
+  <p>
+    Selagraph is the syntax half of a pair, and a spoke of the Ceradoc hub:
+    AsciiDoc, Markdown, CHAM, LaTeX, reStructuredText and Selagraph all map
+    onto the core document model at the same shape, so a Selagraph document
+    reaches every output Ceradoc presses. It is the newest spoke — and the one
+    that is a language in its own right: a model-authoring language with two
+    modes, a document that states what it means.
+  </p>
+
+  <h2 id="model">The model behind it: Ceradoc</h2>
+  <p>
+    Selagraph is the syntax; <a href="https://www.ceradoc.org">Ceradoc</a> is
+    the document model the syntax maps onto. They are separate projects —
+    selagraph carries the language, its corpus and this site; ceradoc carries
+    the document model, the reference implementation and the specifications —
+    and the split is the design: the syntax states what a document means, and
+    the model is where that statement becomes something a machine can
+    transform, validate and render. A Selagraph document therefore has two
+    models behind it: a Selagraph document model, one node per construct, and
+    the Ceradoc core document model it maps onto; Ceradoc holds a declared
+    semantic type as data, not as a parser branch. Selagraph syntax is
+    published as Ceradoc specification CD 7.
+  </p>
+
+  <h2 id="status">Status</h2>
+  <p>
+    Selagraph's syntax is specified — Selagraph 1, <i>Selagraph syntax</i>, and
+    Selagraph 2, <i>Selagraph grammar reference</i> — and its markup layer is
+    released inside the <code>{gem.name}</code> gem from {gem.fromVersion},
+    following <a href={markup.href}>{markup.ref}</a>; the current release is {gem.currentVersion}.
+  </p>
+
+  <h3>Implemented today — the ceradoc gem from 3.0.25</h3>
   <ul>
-    <li>
-      <strong>Declared vocabularies.</strong> <code>use</code> lines name the
-      semantic vocabularies the document may draw on; a module block
-      configures them in the same file.
-    </li>
-    <li>
-      <strong>Typed blocks.</strong> The sigil ladder (<code>~~</code>,
-      <code>~~~</code>, <code>~~~~</code>) carries structure only; a block
-      says what it is by qualified type (<code>type:
-      iso-standard.section.scope</code>), not by its title.
-    </li>
-    <li>
-      <strong>Typed metadata and references.</strong> Metadata blocks are
-      structured and namespaced; prose reads them back by typed path, so a
-      value stated once cannot drift.
-    </li>
-    <li>
-      <strong>Two modes.</strong> <code>mode: markup</code> is the default and
-      is inert. <code>mode: interpretive</code> makes the document a program
-      over its own model: expressions, contexts, introspection, rules and
-      derivation, and executable <code>assert</code> conformance.
-    </li>
-    <li>
-      <strong>Model authoring.</strong> The vocabulary itself is written in
-      the language — <code>type</code> declares a semantic type,
-      <code>meta</code> a metadata vocabulary, <code>fn</code> a function
-      signature — so a module is reviewable, diffable and parsed by the same
-      parser as the document.
-    </li>
+    {
+      shipped.map((entry) => (
+        <li>
+          <strong>{capitalise(entry.name)}</strong> is {entry.where} from {gem.fromVersion} (<a href={entry.href}>{entry.ref}</a>).
+          <ul>
+            {entry.what.map((line) => (
+              <li set:html={line} />
+            ))}
+          </ul>
+        </li>
+      ))
+    }
   </ul>
-  <p>
-    The site's <a href="/syntax/">Syntax</a>, <a href="/modes/">Two modes</a>,
-    <a href="/model-authoring/">Model authoring</a> and
-    <a href="/interpretive/">Interpretive layer</a> pages give the full
-    account, with excerpts quoted verbatim from the reference corpus.
-  </p>
 
-  <h2 id="name">The name and the mark</h2>
-  <p>
-    The mark on this site is the sigil <code>~~</code> beside the wordmark:
-    the two tildes that open a section in a Selagraph document. The syntax
-    is a ladder of such sigils — <code>~~</code> for a section,
-    <code>~~~</code> for a subdivision — and the mark takes the first rung
-    as its emblem, in the same amber the site uses wherever a sigil appears.
-  </p>
-  <p>
-    The name is the project's own. What it names is the syntax: a textual
-    language in which a document states what it means — and, when it says so,
-    computes over that statement.
-  </p>
+  <h3>In progress</h3>
+  <ul>
+    {
+      landing.map((entry) => (
+        <li>
+          <strong>{capitalise(entry.name)}</strong> is {entry.where}
+          {entry.notYet ? ` — ${entry.notYet}` : ""} (<a href={entry.href}>{entry.ref}</a>)
+          {entry.also ? (
+            <>
+              ; the Ruby lane and the corpus are in{" "}
+              <a href={entry.also.href}>{entry.also.ref}</a>
+            </>
+          ) : null}
+          .
+          <ul>
+            {entry.what.map((line) => (
+              <li set:html={line} />
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
 
-  <h2 id="model">The model behind it</h2>
   <p>
-    Selagraph is a Ceradoc format rather than a separate tool. A Selagraph
-    document has two models behind it: a Selagraph document model, one node
-    per construct, and the <a href="https://www.ceradoc.org">Ceradoc</a> core
-    document model it maps onto. Ceradoc holds a declared semantic type as
-    data, not as a parser branch, and presses one representation into HTML,
-    DOCX, PDF and other syntaxes. Selagraph syntax is published as Ceradoc
-    specification CD 7.
+    The <a href="/status/">Status</a> page keeps the full inventory: what the
+    implementation normalises, what does not exist yet, and where to follow
+    the rest.
   </p>
 
   <h2 id="who">Who builds it</h2>
   <p>
-    Selagraph is an open-source project of
-    <a href="https://www.ribose.com">Ribose Inc.</a> The work is carried in
-    two GitHub organisations: <a href="https://github.com/selagraph">selagraph</a>
-    carries the syntax, the reference corpus (<code>rice.sel</code>) and this
+    Selagraph is an open-source project of <a href="https://www.ribose.com">Ribose Inc.</a> The work is
+    carried in two GitHub organisations: <a href="https://github.com/selagraph">selagraph</a> carries
+    the syntax, the
+    reference corpus (<code>rice.sel</code>) and this
     site; <a href="https://github.com/ceradoc">ceradoc</a> carries the document
     model, the reference implementation and the specifications.
   </p>
@@ -133,28 +406,20 @@ const toc = [
   <p>
     The reference implementation ships in the <code>ceradoc</code> gem and is
     MIT-licensed. The documentation and prose on this site — the syntax
-    reference, the guides and the news articles — are licensed under
-    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-    unless otherwise noted. The Selagraph and Ceradoc names and marks remain
+    reference, the guides and the news articles — are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> unless
+    otherwise noted. The Selagraph and Ceradoc names and marks remain
     the property of Ribose Inc.
-  </p>
-
-  <h2 id="status">Status</h2>
-  <p>
-    Selagraph's syntax is specified; its markup layer is released inside the
-    <code>ceradoc</code> gem from 3.0.25 (current release 3.0.26, following
-    ceradoc-ruby#614); and its interpretive layer is specified and in progress
-    in ceradoc-ruby#630. The <a href="/status/">Status</a> page keeps the
-    inventory of what exists, what the implementation normalises, and what
-    does not exist yet.
   </p>
 
   <h2 id="links">Where to find it</h2>
   <ul>
     <li><a href="https://github.com/selagraph/selagraph">selagraph/selagraph</a> — the design statement and the reference corpus</li>
+    <li><a href="https://www.selagraph.org/docs/">Selagraph specifications</a> — Selagraph 1, Selagraph syntax, and Selagraph 2, Selagraph grammar reference</li>
     <li><a href="https://www.ceradoc.org/docs/">Ceradoc CD 7</a> — the normative specification</li>
-    <li><a href="https://github.com/ceradoc/ceradoc-ruby/pull/614">ceradoc-ruby#614</a> — the released reference implementation</li>
-    <li><a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a> — the interpretive layer, specified and in progress</li>
+    <li><a href={markup.href}>{markup.ref}</a> — the released reference implementation</li>
+    <li><a href={interpretive.href}>{interpretive.ref}</a> — the interpretive layer</li>
+    <li><a href={lmlImport.href}>{lmlImport.ref}</a> — LML schema import, on the engine</li>
+    <li><a href={capability("corpus").href}>{capability("corpus").ref}</a> — the Ruby lane, and the corpus modernization</li>
     <li><a href="https://www.ceradoc.org">ceradoc.org</a> — the document model and its documentation</li>
     <li><a href="/blog/">News</a> — announcements and notes from the project</li>
   </ul>

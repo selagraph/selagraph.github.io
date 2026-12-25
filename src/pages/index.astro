@@ -199,30 +199,39 @@ const sections = [
 ];
 ---
 
-<Base title="Selagraph — a model-authoring language with two modes">
+<Base
+  title="Selagraph — a model-authoring language with two modes"
+  description="Selagraph — sela, light; graph, write: writing with light. A model-authoring language with two modes: markup, an inert document readable in any editor, and interpretive, where the document is also a program over its own model."
+>
   <section class="mx-auto max-w-6xl px-6 pb-4 pt-16 md:pt-20">
     <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">
-      A model-authoring language
+      A model-authoring language · sela — light · graph — write
     </p>
     <h1
       class="mt-3 max-w-4xl font-mono text-4xl font-bold leading-[1.12] tracking-tight md:text-6xl"
     >
-      The model and the document,
+      <span class="text-sigil">Writing with light</span>:
+      <br class="hidden md:block" />
+      the model and the document,
       <br class="hidden md:block" />
       <span class="text-sigil">one language</span>, two modes.
     </h1>
     <p class="mt-6 max-w-2xl text-lg leading-relaxed text-dim">
-      Selagraph is a model-authoring language with two modes. A vocabulary is
-      itself a Selagraph document — its types, its metadata fields and its
-      function signatures are written in the same syntax as the document that
-      uses them. In markup mode the document is inert and reads as plain text;
-      in interpretive mode it is also a program, deriving content from its own
-      model.
+      Selagraph is a model-authoring language with two modes. The name is the
+      proposition: <em>sela</em> — light, <em>graph</em> — write.
+      <a href="/about/#name" class="text-struct hover:underline">Writing with
+      light</a> is programmatic writing that is native and fast, because the
+      program is the document's own model rather than a layer added to it. A
+      vocabulary is itself a Selagraph document — its types, its metadata
+      fields and its function signatures are written in the same syntax as the
+      document that uses them.
     </p>
     <p class="mt-4 max-w-2xl text-lg leading-relaxed text-dim">
-      A preamble directive selects the mode — <code>mode: markup</code>, the
-      default, or <code>mode: interpretive</code> — so a reader can tell from
-      the first lines whether a document computes anything.
+      In markup mode the document is inert and reads as plain text; in
+      interpretive mode it is also a program, deriving content from its own
+      model. A preamble directive selects the mode — <code>mode: markup</code>, the
+      default, or <code>mode: interpretive</code> — so a reader can tell from the
+      first lines whether a document computes anything.
     </p>
 
     <div class="mt-8 flex flex-wrap gap-3">
