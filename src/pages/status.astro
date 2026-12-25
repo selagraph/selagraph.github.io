@@ -6,6 +6,7 @@ import { excerpts } from "../data/excerpts.mjs";
 const toc = [
   { id: "stands", label: "Where the syntax stands" },
   { id: "pieces", label: "The pieces" },
+  { id: "limits", label: "What the implementation normalises" },
   { id: "not-yet", label: "What does not exist yet" },
   { id: "follow", label: "How to follow it" },
 ];
@@ -25,29 +26,41 @@ const pieces = [
   },
   {
     name: "Normative specification",
-    where: "ceradoc/docs",
-    state: "Being written as a documentation site: the constructs, their grammar and the rules a module may state.",
-    href: "https://github.com/ceradoc/docs",
+    where: "Ceradoc specifications — CD 7",
+    state: "Published. Selagraph syntax is the seventh Ceradoc specification, alongside the superset principle it rests on.",
+    href: "https://www.ceradoc.org/docs/",
   },
   {
     name: "Reference implementation",
-    where: "ceradoc/ceradoc-ruby#611",
-    state: "In progress: a grammar for the syntax, a typed document model, and transforms into and out of the core model.",
-    href: "https://github.com/ceradoc/ceradoc-ruby/issues/611",
+    where: "ceradoc/ceradoc-ruby#614",
+    state: "Released. A structural grammar of about 300 lines and 49 typed classes, with transforms into and out of the core model — the first implementation anywhere.",
+    href: "https://github.com/ceradoc/ceradoc-ruby/pull/614",
+  },
+  {
+    name: "Where to run it",
+    where: "the ceradoc gem",
+    state: "Shipped in ceradoc from 3.0.25; the current release is 3.0.26.",
+    href: "https://rubygems.org/gems/ceradoc",
   },
   {
     name: "Document model",
     where: "Ceradoc — CoreModel",
-    state: "The canonical document model the syntax maps onto, shared with AsciiDoc, Markdown, CHAM and LaTeX.",
+    state: "The canonical document model the syntax maps onto, shared with AsciiDoc, Markdown, CHAM, LaTeX, reStructuredText and every other Ceradoc format.",
     href: "https://www.ceradoc.org",
   },
+];
+
+const limits = [
+  "Metadata nesting is normalised to nested-key form.",
+  "Constructor-form terms return in field form.",
+  "The [%inline-header] attribute is carried, but its run-in behaviour is not applied.",
 ];
 ---
 
 <Page
   title="Status"
   kicker="Implementation"
-  lede="The syntax is specified and its first implementation is in progress. This page says what exists, what is being built, and where to watch — nothing more."
+  lede="The syntax is specified, and its reference implementation is released inside the ceradoc gem. This page says what exists, what it normalises, and where to watch — nothing more."
   toc={toc}
 >
   <h2 id="stands">Where the syntax stands</h2>
@@ -55,17 +68,27 @@ const pieces = [
   <p>
     Selagraph's syntax is specified by its corpus: a complete international
     standard for rice, written in the syntax, exercising every construct this
-    site describes. That document is the reference the grammar is being derived
+    site describes. That document is the reference the grammar was derived
     from.
   </p>
 
   <Code excerpt={excerpts.document_open} caption="The corpus, opening" />
 
   <p>
-    The normative specification is being written as a documentation site, and
-    the reference implementation — grammar, document model, transforms — is
-    being built in Ceradoc. The two are moving together: the specification
-    writes down what the corpus shows, and the implementation is held to it.
+    The normative specification is published as a documentation site —
+    <a href="https://www.ceradoc.org/docs/">Selagraph syntax is Ceradoc
+    specification CD 7</a> — and the reference implementation is released: a
+    structural grammar of about 300 lines and 49 typed document classes, with
+    transforms into and out of the canonical core model. It landed in
+    ceradoc-ruby#614 and ships in the <code>ceradoc</code> gem from 3.0.25.
+  </p>
+
+  <p>
+    Because the syntax is a Ceradoc format rather than a separate tool, a
+    Selagraph document reaches every other format the hub presses:
+    <code>gem install ceradoc</code>, then parse and convert. Ceradoc's own
+    <a href="https://www.ceradoc.org/guide/">documentation</a> covers the API,
+    the command line, and the runtimes it publishes.
   </p>
 
   <h2 id="pieces">The pieces</h2>
@@ -93,38 +116,64 @@ const pieces = [
     </tbody>
   </table>
 
+  <h2 id="limits">What the implementation normalises</h2>
+
+  <p>
+    A round trip is not always an identity. These three are known, deliberate,
+    and stated here rather than left to be discovered:
+  </p>
+
+  <ul>
+    {limits.map((limit) => <li>{limit}</li>)}
+  </ul>
+
+  <p>
+    One limit is not Selagraph's own. The engine's declarative bindings lane
+    needs hooks that live in the Rust core — tracked as
+    <a href="https://github.com/ceradoc/ceradoc-rs/issues/30">ceradoc-rs#30</a>
+    — so Selagraph, like LaTeX, parses through the Parsanol PARG artifact lane
+    until they land. The grammar and the core-model transforms are the same
+    either way.
+  </p>
+
   <h2 id="not-yet">What does not exist yet</h2>
 
   <p>Stated plainly, so nobody goes looking for it:</p>
 
   <ul>
-    <li>no released parser to run;</li>
-    <li>no version number;</li>
-    <li>no package to install, in any language;</li>
-    <li>no changelog, because there is nothing released to change.</li>
+    <li>no package of its own — the implementation ships inside <code>ceradoc</code>;</li>
+    <li>no version number of its own — it moves with ceradoc's releases;</li>
+    <li>no changelog of its own — its changes are recorded in ceradoc's;</li>
+    <li>no tooling beyond what Ceradoc itself provides.</li>
   </ul>
 
   <p>
-    This site will link each of those from this page as it appears. Until then
-    the syntax is documented here from its corpus, and the work is public in
-    the repositories above.
+    None of those is a gap in the implementation. They are what it means for a
+    syntax to be a format of a hub rather than a project of its own.
   </p>
 
   <h2 id="follow">How to follow it</h2>
 
   <ul>
     <li>
-      <a href="https://github.com/ceradoc/ceradoc-ruby/issues/611">ceradoc-ruby#611</a>
-      — the reference implementation: grammar, typed document model, transforms
-      into and out of the core model.
+      <a href="https://github.com/ceradoc/ceradoc-ruby/pull/614">ceradoc-ruby#614</a>
+      — the reference implementation as it landed: grammar, typed document
+      model, transforms into and out of the core model.
     </li>
     <li>
-      <a href="https://github.com/ceradoc/docs">ceradoc/docs</a> — the normative
-      specification, as a documentation site.
+      <a href="https://github.com/ceradoc/ceradoc-ruby/issues/611">ceradoc-ruby#611</a>
+      — the closed tracking issue, for the design discussion behind it.
+    </li>
+    <li>
+      <a href="https://www.ceradoc.org/docs/">www.ceradoc.org/docs/</a> — the
+      Ceradoc specifications, CD 1–CD 7, including <i>Selagraph syntax</i>;
+      <a href="https://github.com/ceradoc/docs">ceradoc/docs</a> holds the
+      sources.
     </li>
     <li>
       <a href="https://www.ceradoc.org">www.ceradoc.org</a> — the model layer:
-      the canonical core document model and its transformers.
+      the canonical core document model, its transformers, and the runtimes it
+      publishes.
     </li>
     <li>
       <a href="https://github.com/selagraph/selagraph">selagraph/selagraph</a>

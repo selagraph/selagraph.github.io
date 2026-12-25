@@ -91,7 +91,13 @@ const REQUIRED_ROUTES = [
     id: "status",
     route: "/status/",
     file: "status/index.html",
-    headings: ["Where the syntax stands", "What does not exist yet", "How to follow it"],
+    headings: [
+      "Where the syntax stands",
+      "What the implementation normalises",
+      "What does not exist yet",
+      "How to follow it",
+      "ceradoc-ruby#614",
+    ],
   },
 ];
 
@@ -105,13 +111,18 @@ const REQUIRED_FILES = [
   { file: "CNAME", min: 4, label: "custom domain (CNAME)", contains: ["www.selagraph.org"] },
 ];
 
-// Claims the site must never make: there is no released parser, no version
-// number and nothing to install yet. If one of these appears in built HTML,
-// the copy has drifted from the implementation's real state.
+// Claims the site must never make, in either direction. There is no package
+// named selagraph — the implementation ships inside ceradoc — so no install
+// command may name it. And the implementation is released (ceradoc-ruby#614,
+// in the ceradoc gem from 3.0.25), so copy that still calls it unreleased or
+// in progress has drifted from the implementation's real state just as surely.
 const FORBIDDEN_PATTERNS = [
   { re: /gem install\s+selagraph/i, label: "an install command (gem)" },
   { re: /npm (?:install|i)\s+selagraph/i, label: "an install command (npm)" },
   { re: /pip install\s+selagraph/i, label: "an install command (pip)" },
+  { re: /implementation is in progress/i, label: "a stale in-progress claim" },
+  { re: /no released parser/i, label: "a stale nothing-released claim" },
+  { re: /nothing to install yet/i, label: "a stale nothing-to-install claim" },
   { re: /Co-authored-by:/i, label: "attribution trailers" },
   { re: /Generated with/i, label: "tooling attribution" },
 ];
