@@ -1,0 +1,161 @@
+---
+import Page from "../layouts/Page.astro";
+
+const toc = [
+  { id: "what", label: "What Selagraph is" },
+  { id: "problem", label: "The problem" },
+  { id: "how", label: "How it works" },
+  { id: "name", label: "The name and the mark" },
+  { id: "model", label: "The model behind it" },
+  { id: "who", label: "Who builds it" },
+  { id: "licence", label: "Licence" },
+  { id: "status", label: "Status" },
+  { id: "links", label: "Where to find it" },
+];
+---
+
+<Page
+  title="About Selagraph"
+  kicker="About"
+  lede="Selagraph is a model-authoring language for textual documents with declared semantics, with two modes. Ceradoc is the document model those documents map onto."
+  toc={toc}
+>
+  <h2 id="what">What Selagraph is</h2>
+  <p>
+    Selagraph is a model-authoring language for textual documents. A document
+    declares the semantic vocabularies it uses, configures them in the same
+    file, gives its blocks explicit namespaced types, and refers to its own
+    metadata by typed path. The language has two modes, chosen by the
+    document: <strong>markup</strong>, where it is an inert text readable in
+    any editor, and <strong>interpretive</strong>, where the same document
+    is also a program over its own model.
+  </p>
+  <p>
+    Ceradoc is the model those semantics live in: the canonical document
+    model that receives every syntax at the same shape — Selagraph, AsciiDoc,
+    Markdown, CHAM, LaTeX and others — and transforms, validates and
+    serializes from one representation.
+  </p>
+
+  <h2 id="problem">The problem</h2>
+  <p>
+    Every document format can be extended by convention: a block attribute
+    standing for a semantic role, a title that matches a pattern, a fixed
+    sequence of sections. Those conventions work, and they put the processor
+    in charge of meaning. The convention is invisible to a reader of the
+    source; it is not extensible without teaching the processor a new
+    version; and a wrong inference is caught only at render time, by a
+    human.
+  </p>
+  <p>
+    A second cost is duplication. When one syntax is the hub every other
+    format is flattened into, the same content is written again for each
+    publisher and no copy is the source of the others. Selagraph states the
+    semantics in the document instead, and Ceradoc carries them as typed
+    data through every output.
+  </p>
+
+  <h2 id="how">How it works</h2>
+  <ul>
+    <li>
+      <strong>Declared vocabularies.</strong> <code>use</code> lines name the
+      semantic vocabularies the document may draw on; a module block
+      configures them in the same file.
+    </li>
+    <li>
+      <strong>Typed blocks.</strong> The sigil ladder (<code>~~</code>,
+      <code>~~~</code>, <code>~~~~</code>) carries structure only; a block
+      says what it is by qualified type (<code>type:
+      iso-standard.section.scope</code>), not by its title.
+    </li>
+    <li>
+      <strong>Typed metadata and references.</strong> Metadata blocks are
+      structured and namespaced; prose reads them back by typed path, so a
+      value stated once cannot drift.
+    </li>
+    <li>
+      <strong>Two modes.</strong> <code>mode: markup</code> is the default and
+      is inert. <code>mode: interpretive</code> makes the document a program
+      over its own model: expressions, contexts, introspection, rules and
+      derivation, and executable <code>assert</code> conformance.
+    </li>
+    <li>
+      <strong>Model authoring.</strong> The vocabulary itself is written in
+      the language — <code>type</code> declares a semantic type,
+      <code>meta</code> a metadata vocabulary, <code>fn</code> a function
+      signature — so a module is reviewable, diffable and parsed by the same
+      parser as the document.
+    </li>
+  </ul>
+  <p>
+    The site's <a href="/syntax/">Syntax</a>, <a href="/modes/">Two modes</a>,
+    <a href="/model-authoring/">Model authoring</a> and
+    <a href="/interpretive/">Interpretive layer</a> pages give the full
+    account, with excerpts quoted verbatim from the reference corpus.
+  </p>
+
+  <h2 id="name">The name and the mark</h2>
+  <p>
+    The mark on this site is the sigil <code>~~</code> beside the wordmark:
+    the two tildes that open a section in a Selagraph document. The syntax
+    is a ladder of such sigils — <code>~~</code> for a section,
+    <code>~~~</code> for a subdivision — and the mark takes the first rung
+    as its emblem, in the same amber the site uses wherever a sigil appears.
+  </p>
+  <p>
+    The name is the project's own. What it names is the syntax: a textual
+    language in which a document states what it means — and, when it says so,
+    computes over that statement.
+  </p>
+
+  <h2 id="model">The model behind it</h2>
+  <p>
+    Selagraph is a Ceradoc format rather than a separate tool. A Selagraph
+    document has two models behind it: a Selagraph document model, one node
+    per construct, and the <a href="https://www.ceradoc.org">Ceradoc</a> core
+    document model it maps onto. Ceradoc holds a declared semantic type as
+    data, not as a parser branch, and presses one representation into HTML,
+    DOCX, PDF and other syntaxes. Selagraph syntax is published as Ceradoc
+    specification CD 7.
+  </p>
+
+  <h2 id="who">Who builds it</h2>
+  <p>
+    Selagraph is an open-source project of
+    <a href="https://www.ribose.com">Ribose Inc.</a> The work is carried in
+    two GitHub organisations: <a href="https://github.com/selagraph">selagraph</a>
+    carries the syntax, the reference corpus (<code>rice.sel</code>) and this
+    site; <a href="https://github.com/ceradoc">ceradoc</a> carries the document
+    model, the reference implementation and the specifications.
+  </p>
+
+  <h2 id="licence">Licence</h2>
+  <p>
+    The reference implementation ships in the <code>ceradoc</code> gem and is
+    MIT-licensed. The documentation and prose on this site — the syntax
+    reference, the guides and the news articles — are licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    unless otherwise noted. The Selagraph and Ceradoc names and marks remain
+    the property of Ribose Inc.
+  </p>
+
+  <h2 id="status">Status</h2>
+  <p>
+    Selagraph's syntax is specified; its markup layer is released inside the
+    <code>ceradoc</code> gem from 3.0.25 (current release 3.0.26, following
+    ceradoc-ruby#614); and its interpretive layer is specified and in progress
+    in ceradoc-ruby#630. The <a href="/status/">Status</a> page keeps the
+    inventory of what exists, what the implementation normalises, and what
+    does not exist yet.
+  </p>
+
+  <h2 id="links">Where to find it</h2>
+  <ul>
+    <li><a href="https://github.com/selagraph/selagraph">selagraph/selagraph</a> — the design statement and the reference corpus</li>
+    <li><a href="https://www.ceradoc.org/docs/">Ceradoc CD 7</a> — the normative specification</li>
+    <li><a href="https://github.com/ceradoc/ceradoc-ruby/pull/614">ceradoc-ruby#614</a> — the released reference implementation</li>
+    <li><a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a> — the interpretive layer, specified and in progress</li>
+    <li><a href="https://www.ceradoc.org">ceradoc.org</a> — the document model and its documentation</li>
+    <li><a href="/blog/">News</a> — announcements and notes from the project</li>
+  </ul>
+</Page>

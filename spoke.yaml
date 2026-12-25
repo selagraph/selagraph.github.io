@@ -1,0 +1,6 @@
+id: selagraph
+siteId: selagraph-org
+name: Selagraph
+base: https://www.selagraph.org
+contentDir: src/content/blog
+outDir: dist/news-data
