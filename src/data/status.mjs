@@ -81,7 +81,7 @@ export const capabilities = [
     ref: "ceradoc-rs#33",
     href: "https://github.com/ceradoc/ceradoc-rs/issues/33",
     mention: "\\bLML\\b",
-    where: "specified in Selagraph 1, edition 4, and in progress on the engine",
+    where: "specified in Selagraph 4, The model layer, and in progress on the engine",
     notYetClause: "no LML schema import yet",
     what: [
       "importing a model schema written in LML — the LutaML Model Language",
@@ -102,7 +102,7 @@ export const capabilities = [
     notYet: "the parser does not carry every edition-4 markup construct yet",
     notYetClause: "no complete edition-4 markup parser yet",
     what: [
-      "<code>rice.sel</code> is the modernized corpus — 827 lines of a complete international standard for rice, rewritten in Selagraph 1, edition 4",
+      "<code>rice.sel</code> is the modernized corpus — 827 lines of a complete international standard for rice, rewritten in the syntax of edition 4",
       "its untyped headings now carry declared section types, and its metadata, module import and configuration are written as the serializers write them",
       "every excerpt on this site is a byte-exact slice of it",
     ],

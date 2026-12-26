@@ -305,11 +305,14 @@ const toc = [
   <h2 id="origin">Origin and position</h2>
   <p>
     The corpus came first. <code>rice.sel</code> is a complete international
-    standard for rice written in the syntax in 2018 and modernized to Selagraph
-    1, edition 4 — 827 lines exercising every construct the language has — and
-    the grammar was derived from it. The specification followed: Selagraph 1,
-    <i>Selagraph syntax</i> (edition 4), with Selagraph 2, <i>Selagraph grammar
-    reference</i>, beside it. The
+    standard for rice written in the syntax in 2018 and modernized to the
+    syntax of edition 4 — 827 lines exercising every construct the language
+    has — and the grammar was derived from it. The specification followed:
+    the edition-5 series of 24 documents, published at
+    <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a> and
+    <a href="/specifications/">indexed here</a>, beginning with Selagraph 1,
+    <i>Concepts and design</i>, and carrying the syntax in Selagraph 2 and the
+    grammar reference in Selagraph 3. The
     reference implementation landed at <a href={markup.href}>{markup.ref}</a>:
     a structural grammar of about 300
     lines and 49 typed document classes, with transforms into and out of the
@@ -335,14 +338,15 @@ const toc = [
     transform, validate and render. A Selagraph document therefore has two
     models behind it: a Selagraph document model, one node per construct, and
     the Ceradoc core document model it maps onto; Ceradoc holds a declared
-    semantic type as data, not as a parser branch. Selagraph syntax is
-    published as Ceradoc specification CD 7.
+    semantic type as data, not as a parser branch. Selagraph syntax was first
+    published as Ceradoc specification CD 7; the series now lives at
+    <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a>.
   </p>
 
   <h2 id="status">Status</h2>
   <p>
-    Selagraph's syntax is specified — Selagraph 1, <i>Selagraph syntax</i>, and
-    Selagraph 2, <i>Selagraph grammar reference</i> — and its markup layer is
+    Selagraph's syntax is specified — the edition-5 series of 24 documents,
+    <a href="/specifications/">indexed here</a> — and its markup layer is
     released inside the <code>{gem.name}</code> gem from {gem.fromVersion},
     following <a href={markup.href}>{markup.ref}</a>; the current release is {gem.currentVersion}.
   </p>
@@ -415,12 +419,13 @@ const toc = [
   <h2 id="links">Where to find it</h2>
   <ul>
     <li><a href="https://github.com/selagraph/selagraph">selagraph/selagraph</a> — the design statement and the reference corpus</li>
-    <li><a href="https://www.selagraph.org/docs/">Selagraph specifications</a> — Selagraph 1, Selagraph syntax, and Selagraph 2, Selagraph grammar reference</li>
-    <li><a href="https://www.ceradoc.org/docs/">Ceradoc CD 7</a> — the normative specification</li>
+    <li><a href="/specifications/">Selagraph specifications</a> — the edition-5 series of 24 documents, with the references R1–R6 and the guides G1–G4</li>
+    <li><a href="https://github.com/selagraph/docs">selagraph/docs</a> — the sources of the series, published at <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a></li>
+    <li><a href="https://www.ceradoc.org/docs/">Ceradoc specifications</a> — the specifications Selagraph builds on</li>
     <li><a href={markup.href}>{markup.ref}</a> — the released reference implementation</li>
     <li><a href={interpretive.href}>{interpretive.ref}</a> — the interpretive layer</li>
     <li><a href={lmlImport.href}>{lmlImport.ref}</a> — LML schema import, on the engine</li>
-    <li><a href={capability("corpus").href}>{capability("corpus").ref}</a> — the reference corpus, rewritten in Selagraph 1, edition 4</li>
+    <li><a href={capability("corpus").href}>{capability("corpus").ref}</a> — the reference corpus, rewritten in the syntax of edition 4</li>
     <li><a href="https://www.ceradoc.org">ceradoc.org</a> — the document model and its documentation</li>
     <li><a href="/blog/">News</a> — announcements and notes from the project</li>
   </ul>

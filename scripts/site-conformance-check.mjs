@@ -140,6 +140,18 @@ const REQUIRED_ROUTES = [
     ],
   },
   {
+    id: "specifications",
+    route: "/specifications/",
+    file: "specifications/index.html",
+    headings: [
+      "The specification series",
+      "References and guides",
+      "The sample corpus",
+      "Reading order",
+      "Where the sources live",
+    ],
+  },
+  {
     id: "model",
     route: "/model/",
     file: "model/index.html",
