@@ -17,15 +17,15 @@ const toc = [
 ---
 
 <Page
-  title="The interpretive layer"
+  title="Evaluation"
   kicker="The language"
-  lede="In interpretive mode a Selagraph document is also a program: expressions read its own model, contexts name where the program is standing, introspection asks what the document contains, rules derive content, and assert checks the document against its own statements. The design is specified and in progress in ceradoc-ruby#630."
+  lede="A Selagraph document is also a program over its own model graph: expressions read the graph, contexts name where the program is standing, introspection asks what the document contains, rules derive content, and assert checks the document against its own statements. The design is specified and in progress in ceradoc-ruby#630."
   toc={toc}
 >
   <h2 id="evaluation">Evaluation</h2>
 
   <p>
-    In interpretive mode, <code>&#123; … &#125;</code> is a real expression with
+    In evaluation, <code>&#123; … &#125;</code> is a real expression with
     defined semantics — not a placeholder. An expression evaluates to a node, a
     list or a scalar, and an unresolved path yields a diagnostic, never silent
     loss.
@@ -41,7 +41,7 @@ const toc = [
       <code>types</code>.
     </li>
     <li>
-      <strong>Predicates</strong> — <code>sections[type ~= "*.clause"]</code>.
+      <strong>Predicates</strong> — <code>sections[? type ~= "*.clause"]</code>.
     </li>
     <li>
       <strong>A result algebra</strong> — node | list | scalar.
@@ -104,10 +104,11 @@ const toc = [
 
   <p>
     This page is the design contract, not a description of a released feature.
-    The implementation in the <code>ceradoc</code> gem from 3.0.25 reads markup
-    mode: modules imported and configured, typed sections, metadata blocks,
-    interpolation carried as text, method calls carried as nodes, review
-    annotations, terms, cross-references and tables — and nothing evaluates.
+    The implementation in the <code>ceradoc</code> gem from 3.0.25 reads the
+    declarative constructs: modules imported and configured, typed sections,
+    metadata blocks, interpolation carried as text, method calls carried as
+    nodes, review annotations, terms, cross-references and tables — and
+    nothing evaluates.
   </p>
 
   <p>

@@ -10,4 +10,8 @@ export default defineConfig({
   integrations: [vue(), sitemap()],
   vite: { plugins: [tailwindcss()] },
   site: "https://www.selagraph.org",
+  redirects: {
+    "/modes": "/model-graph/",
+    "/modes/": "/model-graph/",
+  },
 });

@@ -31,8 +31,8 @@ const REQUIRED_ROUTES = [
     file: "index.html",
     headings: [
       "model-authoring language",
-      "two modes",
-      "Two modes, one artifact",
+      "model graph",
+      "One graph, many projections",
       "The model is authored in the same language",
       "The syntax, and the model",
       "One document, four mechanisms",
@@ -88,14 +88,14 @@ const REQUIRED_ROUTES = [
     headings: ["The form of an annotation", "Why it is a node"],
   },
   {
-    id: "modes",
-    route: "/modes/",
-    file: "modes/index.html",
+    id: "model-graph",
+    route: "/model-graph/",
+    file: "model-graph/index.html",
     headings: [
-      "Markup and interpretive",
-      "Why the default is inert",
-      "What the swap buys",
-      "Where the modes stand",
+      "One graph, many models",
+      "A programmable graph",
+      "Projection and flattening",
+      "Where the design stands",
       "ceradoc-ruby#630",
     ],
   },
@@ -182,7 +182,7 @@ const REQUIRED_ROUTES = [
       "The name",
       "The mark",
       "The colours",
-      "The two modes",
+      "The model graph",
       "The problem it answers",
       "Why it is state of the art",
       "The model is authored in the same language as the document",
@@ -714,9 +714,9 @@ for (const file of STATUS_PAGES) {
     // The About page has to hand the reader on from its own copy — the footer
     // links these too, so the check reads the body.
     for (const [needle, label] of [
-      ['href="/modes/"', "the two modes"],
+      ['href="/model-graph/"', "the model graph"],
       ['href="/why/"', "declared semantics"],
-      ['href="/interpretive/"', "the interpretive layer"],
+      ['href="/interpretive/"', "evaluation"],
       ['href="/model-authoring/"', "model authoring"],
       ['href="https://www.ceradoc.org"', "Ceradoc"],
       ['href="/status/"', "status"],
@@ -741,7 +741,10 @@ for (const file of STATUS_PAGES) {
   // Every page carries the name's meaning in its footer tagline.
   const withoutGloss = [];
   for (const file of htmlFiles) {
-    const footer = /<footer[\s\S]*?<\/footer>/i.exec(readFileSync(file, "utf8"));
+    const html = readFileSync(file, "utf8");
+    // A generated redirect page (e.g. /modes/ -> /model-graph/) is not a page.
+    if (/http-equiv="refresh"/i.test(html)) continue;
+    const footer = /<footer[\s\S]*?<\/footer>/i.exec(html);
     if (!footer || !says(pageText(footer[0]), gloss)) withoutGloss.push(relative(siteDir, file));
   }
   if (withoutGloss.length) {
@@ -765,12 +768,12 @@ for (const file of STATUS_PAGES) {
 
 // 3i. The name is reachable where it comes up: every reference page that uses
 // the name links to the page that says what it means, and /about/ links back
-// to them. A reader who meets "Selagraph" on /modes/ can get to the etymology
+// to them. A reader who meets "Selagraph" on /model-graph/ can get to the etymology
 // in one click.
 {
   const REFERENCE_PAGES = [
     "why/index.html",
-    "modes/index.html",
+    "model-graph/index.html",
     "interpretive/index.html",
     "model-authoring/index.html",
   ];

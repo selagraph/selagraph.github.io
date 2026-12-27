@@ -1,0 +1,101 @@
+---
+import Page from "../layouts/Page.astro";
+import Code from "../components/Code.astro";
+import Design from "../components/Design.astro";
+import { excerpts } from "../data/excerpts.mjs";
+import { design } from "../data/design.mjs";
+
+const toc = [
+  { id: "graph", label: "One graph, many models" },
+  { id: "programmable", label: "A programmable graph" },
+  { id: "projection", label: "Projection and flattening" },
+  { id: "stand", label: "Where the design stands" },
+];
+---
+
+<Page
+  title="The model graph"
+  kicker="The language"
+  lede="A Selagraph document is a model graph: the text model, the LutaML models that type it and the models it imports as nodes of one graph, computed by a pure evaluator and projected into every output form. There is no mode switching — one language, read as one graph."
+  toc={toc}
+>
+  <h2 id="graph">One graph, many models</h2>
+
+  <p>
+    <a href="/about/#name">Selagraph</a> — <em>sela</em>, light; <em>graph</em>, write —
+    is a model graph authoring language. A document is not text with markup and
+    not a template over data: it is a typed graph of model nodes and text,
+    authored in a textual surface and computed by a pure evaluator.
+  </p>
+
+  <p>
+    The graph is not a single model. It contains the text model — text runs,
+    paragraphs, sections, inline spans; the LutaML models that type the graph,
+    written in the LutaML Model Language; and the imported models — Relaton
+    bibliographic items, glossarist concepts, pubid identifiers, CHAM
+    annotations. Text is a model too: a paragraph is a node whose content is a
+    sequence of text nodes.
+  </p>
+
+  <Code
+    excerpt={excerpts.typed_section}
+    caption="A typed section: a node of an imported model, carrying text"
+    mark={[1, 2]}
+  />
+
+  <h2 id="programmable">A programmable graph</h2>
+
+  <p>
+    The graph is programmable: expressions walk it, rules derive content from
+    it, templates construct model nodes, views select projections, and
+    assertions check properties of it. Evaluation is a pure function of the
+    document, its models, its inputs and its options — no I/O, no clock, no
+    randomness — so what is derived is reproducible.
+  </p>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Design snippet={design.predicate} caption="A predicate over the document's own nodes" />
+    <Design snippet={design.assert_count} caption="A document states a property of itself" />
+  </div>
+
+  <p>
+    Contexts name where a program stands — <code>this</code> (or
+    <code>self</code>), <code>parent</code>, <code>root</code>,
+    <code>doc</code>, <code>modules</code> and <code>types</code> — and
+    introspection asks the graph what it contains: its types, its modules, its
+    paths. See <a href="/interpretive/">Evaluation</a> for the account.
+  </p>
+
+  <h2 id="projection">Projection and flattening</h2>
+
+  <p>
+    Every output is a projection of the same graph. A <em>projection</em>
+    carries the graph to an output representation — HTML, PDF, SVG, JSON-LD;
+    a <em>flattening</em> carries it to a flat, configurable format — JSON,
+    YAML, XML, CSV, a text report — according to a declared mapping. The same
+    graph projects to every target without change to the document.
+  </p>
+
+  <p>
+    This is model-to-text programming: the model is the source, the text is a
+    projection, and the program that produces the text is written in the same
+    language that fills the model. The projection contract is specified in
+    <a href="https://www.selagraph.org/docs/documents/ext-projections/document.html">Extension 3</a>;
+    the graph itself in
+    <a href="https://www.selagraph.org/docs/documents/core-0/document.html">Core 0</a>.
+  </p>
+
+  <h2 id="stand">Where the design stands</h2>
+
+  <p>
+    Today's implementation reads the declarative constructs of Selagraph: a
+    document imports and configures its vocabulary, types its blocks and
+    carries its metadata. Evaluation, contexts, introspection, rules and
+    <code>assert</code> are specified and in progress in
+    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>;
+    the edition-5 series is published on
+    <a href="/specifications/">the specifications page</a>. The implementation
+    state is on <a href="/status/">Status</a>; the name — why writing with
+    light — is on <a href="/about/#name">About</a>.
+  </p>
+</Page>

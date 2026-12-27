@@ -21,24 +21,27 @@ test("every design contract is non-empty and free of stray whitespace", () => {
 });
 
 test("the design registry quotes the specified forms", () => {
-  assert.equal(design.mode_markup.code, "mode: markup");
-  assert.equal(design.mode_interpretive.code, "mode: interpretive");
   assert.equal(
     design.module_decl.code,
     [
-      "module iso-standard {",
-      "  type clause extends section { requires: title, allows: [paragraph, list] }",
-      "  meta identifier { docnumber: string, edition: integer }",
-      "  fn boilerplate(only: below|above) -> block",
+      "profile iso-standard {",
+      "  class Clause {",
+      "    role: section",
+      "    content: {",
+      "      requires: [title, statement]",
+      "      allows: [paragraph, list]",
+      "    }",
+      "  }",
+      "  fn boilerplate(only: below | above) -> block",
       "}",
     ].join("\n")
   );
-  assert.equal(design.predicate.code, 'sections[type ~= "*.clause"]');
+  assert.equal(design.predicate.code, 'sections[? type ~= "*.clause"]');
   assert.equal(
     design.rule_toc.code,
-    ['rule toc {', '  for s in sections where type ~= "*.clause" { entry(s.title, s.id) }', "}"].join("\n")
+    ['rule toc {', '  for s in sections[? type ~= "*.clause"] { entry(s.title, s.id) }', "}"].join("\n")
   );
-  assert.equal(design.assert_count.code, 'assert count(sections[type ~= "*.clause"]) > 0');
+  assert.equal(design.assert_count.code, 'assert count(sections[? type ~= "*.clause"]) > 0');
 });
 
 test("tokenizing a design line reproduces it character for character", () => {

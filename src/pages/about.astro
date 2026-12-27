@@ -18,7 +18,7 @@ const toc = [
   { id: "name", label: "The name" },
   { id: "mark", label: "The mark" },
   { id: "colours", label: "The colours" },
-  { id: "modes", label: "The two modes" },
+  { id: "graph", label: "The model graph" },
   { id: "problem", label: "The problem it answers" },
   { id: "art", label: "Why it is state of the art" },
   { id: "origin", label: "Origin and position" },
@@ -33,7 +33,7 @@ const toc = [
 <Page
   title="About Selagraph"
   kicker="About"
-  lede="Sela — light; graph — write: Selagraph is writing with light. A model-authoring language for textual documents with declared semantics, with two modes: markup by default, interpretive on demand. Ceradoc is the document model those documents map onto."
+  lede="Sela — light; graph — write: Selagraph is writing with light. A model graph authoring language: a document is a programmable model graph of text, LML models and imported models, projected into every output form. Ceradoc is the document model those documents map onto."
   toc={toc}
 >
   <div slot="header-extra" class="mt-8 max-w-3xl border-t border-line pt-6">
@@ -59,13 +59,13 @@ const toc = [
 
   <h2 id="what">What Selagraph is</h2>
   <p>
-    Selagraph is a model-authoring language for textual documents. A document
-    declares the semantic vocabularies it uses, configures them in the same
-    file, gives its blocks explicit namespaced types, and refers to its own
-    metadata by typed path. The language has two modes, chosen by the
-    document: <strong>markup</strong>, where it is an inert text readable in
-    any editor, and <strong>interpretive</strong>, where the same document is
-    also a program over its own model.
+    Selagraph is a model graph authoring language for textual documents. A
+    document declares the semantic vocabularies it uses, configures them in the
+    same file, gives its blocks explicit namespaced types, and refers to its own
+    metadata by typed path. A document is a model graph — the text model, the
+    LML models that type it and the models it imports — read as one graph:
+    evaluation, projection and flattening are properties of the language, not a
+    mode.
   </p>
   <p>
     It is the syntax half of a pair: <a href="https://www.ceradoc.org">Ceradoc</a> is the document
@@ -99,25 +99,25 @@ const toc = [
   <p>
     Together: <strong>writing with light</strong> — programmative writing that
     is native and fast, because the program is the document's own model rather
-    than something layered over it. In interpretive mode a document is
-    simultaneously a marked-up document and a program in the sense XSLT is a
-    program over its input — except that the program and the input are one
-    document, and the document can introspect itself and its contexts.
+    than something layered over it. A document is simultaneously a
+    marked-up document and a program in the sense XSLT is a program over its
+    input — except that the program and the input are one document, and the
+    document can introspect itself and its contexts.
   </p>
-  <p>The name is also the two modes in one word:</p>
+  <p>The name is also the two halves in one word:</p>
   <ul>
     {
-      brand.name.modes.map((entry) => (
+      brand.name.halves.map((entry) => (
         <li>
-          <strong>{entry.form}</strong> is <a href="/modes/">{entry.mode}</a> — {entry.says}.
+          <strong>{entry.form}</strong> is <a href="/model-graph/">{entry.half}</a> — {entry.says}.
         </li>
       ))
     }
   </ul>
   <p>
-    The name is the project's own, and it is the syntax it names. The two modes
-    are the <a href="/modes/">Two modes</a> page; why the semantics live in the
-    document at all is <a href="/why/">Declared semantics</a>.
+    The name is the project's own, and it is the syntax it names. The graph is
+    the <a href="/model-graph/">Model graph</a> page; why the semantics live in
+    the document at all is <a href="/why/">Declared semantics</a>.
   </p>
 
   <h2 id="mark">The mark</h2>
@@ -184,26 +184,26 @@ const toc = [
     for a typed reference — in both the dark and the light theme.
   </p>
 
-  <h2 id="modes">The two modes</h2>
+  <h2 id="graph">The model graph</h2>
   <p>
-    A preamble directive names the document's mode. <code>mode: markup</code> is
-    the default and is inert: <code>&#123;</code>, <code>(</code> and the tilde
-    sigils are literal text, and nothing evaluates.
-    <code>mode: interpretive</code> reads the same constructs as live: <code>&#123; … &#125;</code> is
-    a real expression over the document's own model.
+    A document is a model graph (Core 0). Its nodes are instances of the text
+    model, of LML models and of imported models — Relaton bibliographic items,
+    glossarist concepts, pubid identifiers — joined by containment, slot,
+    reference and relation edges. Text is a model too: a paragraph is a node
+    whose content is text.
   </p>
   <Code
     excerpt={excerpts.interpolation_doc}
-    caption="A typed path in prose — the same lines in either mode"
+    caption="A typed path in prose — an expression over the graph"
     mark={[1]}
   />
   <p>
-    In markup mode the braces are punctuation and the path is carried as text;
-    in interpretive mode the same line is an expression. The mode is a property
-    of the document, stated by the document, so a reader can tell from its
-    first lines whether it computes anything. The swap changes what the braces
-    mean, not how a document is written.
-    <a href="/modes/">The two modes</a> page gives the full account.
+    An expression walks the graph the parser already built: the path names a
+    slot chain from the current node. Nothing is inferred from the text and no
+    flag selects a dialect — evaluation is a pure function of the document, its
+    loaded models, its inputs and its options, and every output is a projection
+    of the same graph.
+    <a href="/model-graph/">The model graph</a> page gives the full account.
   </p>
 
   <h2 id="problem">The problem it answers</h2>
@@ -253,15 +253,15 @@ const toc = [
 
   <h3>The document can compute over its own model</h3>
   <p>
-    In interpretive mode the document is also a program over its own model — in
-    the sense that XSLT is a program over its input, except that here the
-    program and the input are one document. Contexts name where the program
+    The document is also a program over its own model graph — in the sense
+    that XSLT is a program over its input, except that here the program and the
+    input are one document. Contexts name where the program
     stands: an explicit, immutable stack — document → module → section → block
     → annotation — in which <code>this</code>, <code>parent</code>, <code>root</code>, <code>doc</code>, <code>modules</code> and <code>types</code> mean
     something. The document introspects its own
     structure, its types and its modules; rules derive content that is spliced
     as if authored, so a derived document round-trips to the same model.
-    <a href="/interpretive/">The interpretive layer</a> is the design.
+    <a href="/interpretive/">Evaluation</a> is the design.
   </p>
 
   <h3>It can state and check properties of itself</h3>
@@ -298,7 +298,7 @@ const toc = [
           {entry.notYet ? ` — ${entry.notYet}` : ""} (<a href={entry.href}>{entry.ref}</a>)
         </>
       ))
-    }. What the released implementation reads today is markup mode; the <a href="/status/">Status</a> page
+    }. What the released implementation reads today is the declarative constructs; the <a href="/status/">Status</a> page
     keeps the inventory.
   </p>
 
@@ -345,9 +345,9 @@ const toc = [
 
   <h2 id="status">Status</h2>
   <p>
-    Selagraph's syntax is specified — the edition-5 series of 24 documents,
-    <a href="/specifications/">indexed here</a> — and its markup layer is
-    released inside the <code>{gem.name}</code> gem from {gem.fromVersion},
+    Selagraph's syntax is specified — the Core and Extension series of 27
+    documents, <a href="/specifications/">indexed here</a> — and its declarative
+    layer is released inside the <code>{gem.name}</code> gem from {gem.fromVersion},
     following <a href={markup.href}>{markup.ref}</a>; the current release is {gem.currentVersion}.
   </p>
 

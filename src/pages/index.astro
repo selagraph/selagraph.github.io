@@ -41,23 +41,23 @@ const slices = [
   },
 ];
 
-const modes = [
+const graph = [
   {
-    kicker: "mode: markup",
-    role: "the default",
+    kicker: "the graph",
+    role: "what a document is",
     lines: [
-      "A human-readable document: the text you write is the text you ship.",
-      "{, ( and the tilde sigils are literal; nothing evaluates.",
-      "Every existing document stays valid and inert.",
+      "A typed graph of nodes: the text model, LutaML models and imported models.",
+      "Text is a model too: a paragraph is a node whose content is text.",
+      "Joined by containment, slot, reference and relation edges.",
     ],
   },
   {
-    kicker: "mode: interpretive",
-    role: "a program",
+    kicker: "the projection",
+    role: "what a reader gets",
     lines: [
-      "The same document computes: it derives content from its own model.",
-      "It introspects its own types and modules, and checks its own conformance.",
-      "As XSLT is a program over its input — except the program and the input are one document.",
+      "Every output is a projection of the same graph: HTML, PDF, SVG, JSON-LD.",
+      "A flattening carries the graph to a flat format by a declared mapping.",
+      "Evaluation is pure: the same graph and options give the same output.",
     ],
   },
 ];
@@ -67,7 +67,7 @@ const halves = [
     kicker: "Selagraph",
     role: "the language",
     lines: [
-      "A model-authoring language with two modes: markup and interpretive.",
+      "A model graph authoring language: one graph, many projections.",
       "Declares which semantic vocabularies it uses, and configures them.",
       "Gives blocks explicit, namespaced semantic types.",
       "Carries structured metadata and typed references into it.",
@@ -88,8 +88,8 @@ const halves = [
 
 const principles = [
   {
-    mark: "Two modes",
-    body: "A preamble directive names the mode. mode: markup is the default and inert; mode: interpretive makes the same document a program over its own model.",
+    mark: "Model graph",
+    body: "A document is a model graph — the text model, LutaML models and imported models — read as one graph. There is no mode switching: evaluation, projection and flattening are properties of the language, not of a flag.",
   },
   {
     mark: "Model-authoring",
@@ -142,9 +142,9 @@ const notFormat = [
 
 const sections = [
   {
-    href: "/modes/",
-    name: "Two modes",
-    body: "Markup and interpretive — and why the default is inert.",
+    href: "/model-graph/",
+    name: "Model graph",
+    body: "One graph of text, LutaML models and imported models, projected into every output form.",
   },
   {
     href: "/model-authoring/",
@@ -153,7 +153,7 @@ const sections = [
   },
   {
     href: "/interpretive/",
-    name: "Interpretive layer",
+    name: "Evaluation",
     body: "Evaluation, contexts, introspection, rules and executable conformance.",
   },
   {
@@ -200,8 +200,8 @@ const sections = [
 ---
 
 <Base
-  title="Selagraph — a model-authoring language with two modes"
-  description="Selagraph — sela, light; graph, write: writing with light. A model-authoring language with two modes: markup, an inert document readable in any editor, and interpretive, where the document is also a program over its own model."
+  title="Selagraph — a model graph authoring language"
+  description="Selagraph — sela, light; graph, write: writing with light. A model graph authoring language: a document is a programmable model graph of the text model, LutaML models and imported models, projected into every output form."
 >
   <section class="mx-auto max-w-6xl px-6 pb-4 pt-16 md:pt-20">
     <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">
@@ -214,10 +214,10 @@ const sections = [
       <br class="hidden md:block" />
       the model and the document,
       <br class="hidden md:block" />
-      <span class="text-sigil">one language</span>, two modes.
+      <span class="text-sigil">one language</span>, one graph.
     </h1>
     <p class="mt-6 max-w-2xl text-lg leading-relaxed text-dim">
-      Selagraph is a model-authoring language with two modes. The name is the
+      Selagraph is a model graph authoring language. The name is the
       proposition: <em>sela</em> — light, <em>graph</em> — write.
       <a href="/about/#name" class="text-struct hover:underline">Writing with
       light</a> is programmatic writing that is native and fast, because the
@@ -227,19 +227,19 @@ const sections = [
       document that uses them.
     </p>
     <p class="mt-4 max-w-2xl text-lg leading-relaxed text-dim">
-      In markup mode the document is inert and reads as plain text; in
-      interpretive mode it is also a program, deriving content from its own
-      model. A preamble directive selects the mode — <code>mode: markup</code>, the
-      default, or <code>mode: interpretive</code> — so a reader can tell from the
-      first lines whether a document computes anything.
+      A document is a model graph: the text model, the LutaML models that type it
+      and the models it imports — Relaton, glossarist, pubid — as nodes of one
+      graph. Expressions, rules, templates and assertions compute over that
+      graph, and every output is a projection of it. There is no mode switching:
+      one language, read as one graph.
     </p>
 
     <div class="mt-8 flex flex-wrap gap-3">
       <a
-        href="/modes/"
+        href="/model-graph/"
         class="rounded bg-sigil px-5 py-2.5 font-mono text-[13px] font-bold text-ground transition-colors hover:opacity-90"
       >
-        The two modes
+        The model graph
       </a>
       <a
         href="/model-authoring/"
@@ -277,27 +277,27 @@ const sections = [
 
   <section class="mx-auto max-w-6xl px-6 py-14">
     <h2 class="font-mono text-2xl font-bold tracking-tight md:text-3xl">
-      Two modes, one artifact
+      One graph, many projections
     </h2>
     <p class="mt-3 max-w-3xl text-dim">
-      A preamble directive declares the document's mode. <code>mode: markup</code>
-      is the default and is inert — <code>&#123;</code>, <code>(</code> and the
-      tilde sigils are literal text, and nothing evaluates.
-      <code>mode: interpretive</code> makes the same document a program.
+      A document is a model graph — text, LutaML models and imported models — and
+      every output is a projection of it. A projection carries the graph to
+      HTML, PDF or JSON-LD; a flattening carries it to JSON, YAML or a table by
+      a declared mapping.
     </p>
 
     <div class="mt-8 grid gap-4 md:grid-cols-2">
       {
-        modes.map((mode) => (
+        graph.map((card) => (
           <div class="rounded-lg border border-line bg-panel p-6">
             <p class="flex flex-wrap items-baseline gap-x-3">
-              <span class="font-mono text-lg font-bold text-ink">{mode.kicker}</span>
+              <span class="font-mono text-lg font-bold text-ink">{card.kicker}</span>
               <span class="font-mono text-[11px] uppercase tracking-widest text-sigil">
-                {mode.role}
+                {card.role}
               </span>
             </p>
             <ul class="mt-4 space-y-2">
-              {mode.lines.map((line) => (
+              {card.lines.map((line) => (
                 <li class="flex gap-3 text-[14px] leading-snug text-dim">
                   <span class="mt-[0.55rem] h-px w-3 shrink-0 bg-sigil" aria-hidden="true" />
                   <span>{line}</span>
@@ -310,10 +310,10 @@ const sections = [
     </div>
 
     <p class="mt-6 max-w-3xl text-[14px] leading-relaxed text-dim">
-      The swap is the point: one artifact is a human-readable document and a
-      program in one. Read
-      <a href="/modes/" class="text-struct hover:underline">The two modes</a>
-      for what changes — and what stays the same.
+      The graph is the point: one artifact is a human-readable document and a
+      program over its own model in one. Read
+      <a href="/model-graph/" class="text-struct hover:underline">The model graph</a>
+      for what it holds and what it projects to.
     </p>
   </section>
 
@@ -348,8 +348,8 @@ const sections = [
       Selagraph is the language; Ceradoc is the model it maps onto. The syntax
       is where an author declares a vocabulary and states what a document
       means; the model is where that statement becomes something a machine can
-      transform, validate and render. Interpretation belongs to the
-      interpretive layer — the document reading its own model — not to either.
+      transform, validate and render. Evaluation belongs to the
+      language — the document reading its own model graph — not to either.
     </p>
 
     <div class="mt-8 grid gap-4 md:grid-cols-2">
@@ -383,7 +383,7 @@ const sections = [
       Where a type is declared is
       <a href="/model-authoring/" class="text-struct hover:underline">Authoring a model</a>;
       what evaluates it is
-      <a href="/interpretive/" class="text-struct hover:underline">The interpretive layer</a>.
+      <a href="/interpretive/" class="text-struct hover:underline">Evaluation</a>.
     </p>
   </section>
 
@@ -497,7 +497,7 @@ const sections = [
         Status
       </p>
       <p class="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-dim">
-        The markup layer is specified and released — the grammar, the typed
+        The declarative layer is specified and released — the grammar, the typed
         document model and the transforms into and out of the core model,
         shipped in the <code>ceradoc</code> gem from 3.0.25 and landed at
         <a
@@ -505,8 +505,8 @@ const sections = [
           class="text-struct hover:underline"
         >
           ceradoc-ruby#614</a
-        >. The interpretive layer — the mode directive, module declaration,
-        evaluation, contexts, introspection, rules and <code>assert</code> — is
+        >. Evaluation — module declaration, contexts,
+        introspection, rules and <code>assert</code> — is
         specified and in progress in
         <a
           href="https://github.com/ceradoc/ceradoc-ruby/issues/630"

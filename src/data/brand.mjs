@@ -16,7 +16,7 @@ export const brand = {
         form: "sela",
         gloss: "light",
         means: [
-          "Illumination: light is what lets a document see itself. In interpretive mode it queries its own structure, its types and its modules, and evaluates over its own model.",
+          "Illumination: light is what lets a document see itself. In evaluation it queries its own structure, its types and its modules, and computes over its own graph.",
           "Speed: light is what is quick and unburdened. The program runs on the model the parser already built, with no second pass over the text.",
         ],
       },
@@ -25,7 +25,7 @@ export const brand = {
         gloss: "write",
         means: [
           "The graph of photography and typography, from the Greek graphein, to write. It commits the language to being written: text, in any editor, that diffs as text.",
-          "The model is written too. A vocabulary is authored in the syntax of the document that uses it, as type, meta and fn — not in a schema file beside it.",
+          "The model is written too. A vocabulary is authored in LML, the LutaML Model Language, and imported by the document that uses it — one program reads the model and the document.",
         ],
       },
     ],
@@ -34,10 +34,10 @@ export const brand = {
     /** What the phrase claims, and why it is true of this language. */
     thesis:
       "programmative writing that is native and fast, because the program is the document's own model rather than a layer added over it.",
-    /** The name is the two modes in one word. */
-    modes: [
-      { form: "graph", mode: "markup", says: "the document you write" },
-      { form: "sela", mode: "interpretive", says: "the light it can turn on itself" },
+    /** The name is the two halves in one word. */
+    halves: [
+      { form: "graph", half: "the written graph", says: "the document you write" },
+      { form: "sela", half: "the light", says: "what the document can see of itself" },
     ],
   },
 
