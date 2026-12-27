@@ -1,8 +1,8 @@
 // The Selagraph specification series, in one place.
 //
-// The series is published by selagraph/docs as a Metanorma site. Every link
-// below resolves to a document of that site; the sources are in the docs
-// repository. The page that renders this data is /specifications/.
+// The Core and its Extension documents, with the references and guides, are
+// published by selagraph/docs as a Metanorma site. Every link below resolves to
+// a document of that site; the sources are in the docs repository.
 
 export const DOCS = "https://www.selagraph.org/docs/";
 export const SOURCES = "https://github.com/selagraph/docs";
@@ -16,220 +16,109 @@ export const source = (id) => `${SOURCES}/blob/main/sources/${id}/document.adoc`
 
 export const groups = [
   {
-    id: "foundations",
-    label: "Foundations",
-    range: "1–8",
+    id: "core",
+    label: "Core",
+    range: "I–II",
     blurb:
-      "What a Selagraph document is, the syntax it is written in, and the model, value, expression and evaluation layers that read it.",
+      "The language in full: the model-text-graph, the syntax, declarations and values, typed and inline constructs, references, inclusion and the expression language (I); the model layer, evaluation, templates and views, validation and diagnostics (II).",
   },
   {
-    id: "documents",
-    label: "Documents, data and output",
-    range: "9–17",
+    id: "extensions",
+    label: "Extensions",
+    range: "1–9",
     blurb:
-      "How text and data become model instances, how a document is projected to every output, and how it is checked.",
-  },
-  {
-    id: "domains",
-    label: "Domain semantics",
-    range: "18–24",
-    blurb:
-      "The document, knowledge, quantitative, visual, governance and annotation models, and the tooling that reads them.",
+      "The points at which the language is extended by models: vocabulary, surfaces, projections, templates and views, rules and validation, types and values, security, annotation profiles, and domain models.",
   },
 ];
 
 export const specifications = [
   {
-    id: "001",
-    number: "1",
-    title: "Concepts and design",
-    group: "foundations",
+    id: "core-1",
+    number: "Core I",
+    title: "The language",
+    group: "core",
     summary:
-      "The model-text-graph, the model-first design, surfaces and projections, the design axioms and the conformance classes.",
+      "The model-text-graph; the lexical model; the preamble, headings, blocks and declarations; values; typed and inline constructs; references, include and the expression language.",
   },
   {
-    id: "002",
-    number: "2",
-    title: "Selagraph syntax",
-    group: "foundations",
+    id: "core-2",
+    number: "Core II",
+    title: "Models and evaluation",
+    group: "core",
     summary:
-      "The native syntax: the lexical model, headings, brace blocks, declarations, values, typed constructs, inline constructs and references.",
+      "The model layer and the document profile; evaluation, contexts, bindings, iteration, rules, assertions and introspection; templates and views; validation, diagnostics and limits.",
   },
   {
-    id: "003",
-    number: "3",
-    title: "Grammar reference",
-    group: "foundations",
+    id: "ext-model",
+    number: "Extension 1",
+    title: "Model import and vocabulary",
+    group: "extensions",
     summary:
-      "The PARG grammar source, its two entry points, the rule layer, the sealed artifact, and how a grammar change is made.",
+      "How a model declares classes, slots, constraints, regions, functions and shorthands, and how a document imports and resolves it.",
   },
   {
-    id: "004",
-    number: "4",
-    title: "The model layer",
-    group: "foundations",
+    id: "ext-surfaces",
+    number: "Extension 2",
+    title: "Surfaces and data",
+    group: "extensions",
     summary:
-      "LML as the model language, the document profile — role, content model, region, fn, surface, projection, config, meta, shorthand — and model resolution.",
+      "The surface contract; document surfaces; ASCII surfaces; data blocks and formats; wire mappings; inclusion and embedding.",
   },
   {
-    id: "005",
-    number: "5",
-    title: "Values and types",
-    group: "foundations",
-    summary:
-      "The value algebra and its literals: numbers, quantities and units, dates and intervals, ranges, records, references, and the strictness of type checking.",
-  },
-  {
-    id: "006",
-    number: "6",
-    title: "Expressions, paths, and filters",
-    group: "foundations",
-    summary:
-      "The expression language: operators and precedence, the axes of the graph, predicates, filters and pipelines, calls and lambdas.",
-  },
-  {
-    id: "007",
-    number: "7",
-    title: "Evaluation and control",
-    group: "foundations",
-    summary:
-      "Modes, the evaluator as a pure function, the context stack, let and fn, loops, rules and derivation, assertions, introspection and budgets.",
-  },
-  {
-    id: "008",
-    number: "8",
-    title: "Templates and views",
-    group: "foundations",
-    summary:
-      "A template as a typed model constructor, template calls and their typed results, and the view that binds a type to its default projection.",
-  },
-  {
-    id: "009",
-    number: "9",
-    title: "Surfaces, data, and inclusion",
-    group: "documents",
-    summary:
-      "Surfaces and their parse/render pairs, the ASCII surfaces, data blocks and formats, wire mappings, and inclusion and embedding.",
-  },
-  {
-    id: "010",
-    number: "10",
-    title: "Code, pseudocode, and verbatim",
-    group: "documents",
-    summary:
-      "Blocks whose content is not markup: source code, pseudocode, verbatim and raw passthrough, and inline constructs inside verbatim content.",
-  },
-  {
-    id: "011",
-    number: "11",
+    id: "ext-projections",
+    number: "Extension 3",
     title: "Projections and output",
-    group: "documents",
+    group: "extensions",
     summary:
-      "Projections as pure functions, materialization, the projection matrix, escaping, output directives, fonts, page flow and styling hooks.",
+      "Projections as pure functions; materialization; the projection matrix; escaping; output directives, fonts, page flow and styling hooks; views.",
   },
   {
-    id: "012",
-    number: "12",
-    title: "Resources and attachments",
-    group: "documents",
+    id: "ext-templates",
+    number: "Extension 4",
+    title: "Templates and views",
+    group: "extensions",
     summary:
-      "Attachments, images and media, their anchors and relationships, and how a projection carries them into an output.",
+      "Typed model constructors: parameters, block parameters, named slots, calls, type checking, recursion and the view as default projection.",
   },
   {
-    id: "013",
-    number: "13",
-    title: "Namespaces, IRIs, and the semantic graph",
-    group: "documents",
+    id: "ext-rules",
+    number: "Extension 5",
+    title: "Rules, derivation and validation",
+    group: "extensions",
     summary:
-      "Namespaces and prefixes, IRI assignment, alignment, the projection to JSON-LD and RDF, and canonicalization.",
+      "Rules and derivation, assertions, validation constraints, diagnostics, normalizations and round-trip.",
   },
   {
-    id: "014",
-    number: "14",
-    title: "Collections and multi-document composition",
-    group: "documents",
+    id: "ext-types",
+    number: "Extension 6",
+    title: "Types and values",
+    group: "extensions",
     summary:
-      "The collection manifest, collection outputs, cross-document references, and embedded documents with metadata inheritance.",
+      "The value algebra; quantities, units and uncertainty; dates, intervals and eras; formulas; versions; type checking and strictness.",
   },
   {
-    id: "015",
-    number: "15",
-    title: "Language, script, and transliteration",
-    group: "documents",
+    id: "ext-security",
+    number: "Extension 7",
+    title: "Security, provenance and trust",
+    group: "extensions",
     summary:
-      "ISO 639, ISO 15924 and ISO 24229 codes, localized values and variants, title delegation, transliteration, ruby and locale formatting.",
+      "Classification scoping, protected content, chain anchors, capabilities, policy, algorithms and materialization views.",
   },
   {
-    id: "016",
-    number: "16",
-    title: "Security, provenance, and trust",
-    group: "documents",
+    id: "ext-annotation",
+    number: "Extension 8",
+    title: "Annotation profiles",
+    group: "extensions",
     summary:
-      "Classification scoping, protected and immutable content, signed chain anchors, capabilities, policy, algorithms and materialization views.",
+      "The base annotation model, its CHAM profile for Classical Han texts, and how a domain declares its own annotation profile.",
   },
   {
-    id: "017",
-    number: "17",
-    title: "Validation, diagnostics, and limits",
-    group: "documents",
+    id: "ext-domains",
+    number: "Extension 9",
+    title: "Domain models",
+    group: "extensions",
     summary:
-      "The constraints a model checks, the fields and stable codes of a diagnostic, normalizations, implementation limits and round-trip.",
-  },
-  {
-    id: "018",
-    number: "18",
-    title: "Document semantics",
-    group: "domains",
-    summary:
-      "The document model: structure, requirements and conformance tests, change and review, index, tables of contents, footnotes, tables, figures, citations.",
-  },
-  {
-    id: "019",
-    number: "19",
-    title: "Knowledge semantics",
-    group: "domains",
-    summary:
-      "Terminology, bibliography, identifiers and code lists: the concept model, Relaton, pubid and genericode.",
-  },
-  {
-    id: "020",
-    number: "20",
-    title: "Quantitative, temporal, and version semantics",
-    group: "domains",
-    summary:
-      "Mathematics and its surfaces, units and quantities, chemistry, dates and calendars, version schemes, and date and number profiles.",
-  },
-  {
-    id: "021",
-    number: "21",
-    title: "Visual semantics",
-    group: "domains",
-    summary:
-      "Diagrams, vector and raster graphics, matrix symbols, the visual hub, fonts as output directives, and geospatial features.",
-  },
-  {
-    id: "022",
-    number: "22",
-    title: "Governance semantics",
-    group: "domains",
-    summary:
-      "Meetings, agendas, minutes, motions and voting, and the decision — the resolution — with its kinds, dates and relations.",
-  },
-  {
-    id: "023",
-    number: "23",
-    title: "Annotation semantics",
-    group: "domains",
-    summary:
-      "The base annotation model and CHAM, the Classical Han profile: markers, entries, kinds, layers, registries and cross-references.",
-  },
-  {
-    id: "024",
-    number: "24",
-    title: "Tooling",
-    group: "domains",
-    summary:
-      "The engine and its runtimes, the command line, the language server, the canonical formatter, conversion and migration.",
+      "The document, knowledge, quantitative, visual and governance semantics, and how a domain model is declared and tested.",
   },
 ];
 
@@ -302,6 +191,7 @@ export const guides = [
 /** The sample corpus, one sample per feature. */
 export const samples = [
   { file: "rice.sel", feature: "the reference document, in the syntax of edition 4" },
+  { file: "nesting.sel", feature: "nesting styles: delimiters and indentation, configured per context" },
   { file: "fill-in.sel", feature: "filling an imported model schema" },
   { file: "repeats.sel", feature: "procedural repeats and loop objects" },
   { file: "introspection.sel", feature: "introspection over the document and its vocabulary" },
@@ -327,11 +217,10 @@ export const samples = [
 /** The reading order of the series, for a reader who is starting. */
 export const readingOrder = [
   { id: "g2", kind: "guide" },
-  { id: "002", kind: "specification" },
-  { id: "004", kind: "specification" },
-  { id: "005", kind: "specification" },
-  { id: "006", kind: "specification" },
-  { id: "007", kind: "specification" },
-  { id: "017", kind: "specification" },
+  { id: "core-1", kind: "specification" },
+  { id: "core-2", kind: "specification" },
+  { id: "ext-model", kind: "specification" },
+  { id: "ext-types", kind: "specification" },
+  { id: "ext-projections", kind: "specification" },
   { id: "g4", kind: "guide" },
 ];
