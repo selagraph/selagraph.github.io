@@ -25,9 +25,9 @@ export const groups = [
   {
     id: "extensions",
     label: "Extensions",
-    range: "1–9",
+    range: "1–10",
     blurb:
-      "The points at which the language is extended by models: vocabulary, surfaces, projections, templates and views, rules and validation, types and values, security, annotation profiles, and domain models.",
+      "The points at which the language is extended by models: vocabulary, surfaces, projections, templates and views, rules and validation, types and values, security, annotation profiles, domain models, and change, diff and review.",
   },
 ];
 
@@ -128,6 +128,14 @@ export const specifications = [
     summary:
       "The document, knowledge, quantitative, visual and governance semantics, and how a domain model is declared and tested.",
   },
+  {
+    id: "ext-change",
+    number: "Extension 10",
+    title: "Change, diff and review",
+    group: "extensions",
+    summary:
+      "The semantic diff of two model graphs and its canonical form, the three-way merge and its conflicts, the change set, and the review annotation with its resolution.",
+  },
 ];
 
 export const references = [
@@ -167,6 +175,18 @@ export const references = [
     title: "Glossary",
     summary: "The terms of the series, with the document that defines each.",
   },
+  {
+    id: "r7",
+    label: "R7",
+    title: "Grammar reference",
+    summary: "The formal grammar of the native syntax, and the error recovery a conforming reader follows.",
+  },
+  {
+    id: "r8",
+    label: "R8",
+    title: "Conformance suite",
+    summary: "The executable specification: test cases, their identifiers and clauses, the suite layout, the runner and the conformance classes.",
+  },
 ];
 
 export const guides = [
@@ -193,6 +213,12 @@ export const guides = [
     label: "G4",
     title: "Sample corpus",
     summary: "One sample per feature, and rice.sel as the reference document.",
+  },
+  {
+    id: "g5",
+    label: "G5",
+    title: "The toolchain",
+    summary: "The parser artifact, the formatter, the validator, the language server, the playground and the file conventions.",
   },
 ];
 
