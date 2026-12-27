@@ -1,0 +1,222 @@
+---
+import Page from "../layouts/Page.astro";
+import Code from "../components/Code.astro";
+import { excerpts } from "../data/excerpts.mjs";
+import {
+  DOCS,
+  SAMPLES,
+  SOURCES,
+  document,
+  groups,
+  guides,
+  readingOrder,
+  references,
+  samples,
+  source,
+  specifications,
+} from "../data/specifications.mjs";
+
+const toc = [
+  { id: "series", label: "The specification series" },
+  { id: "references", label: "References and guides" },
+  { id: "samples", label: "The sample corpus" },
+  { id: "reading", label: "Reading order" },
+  { id: "sources", label: "Where the sources live" },
+];
+
+const byGroup = (id) => specifications.filter((entry) => entry.group === id);
+const reading = readingOrder.map((item) => {
+  const entry =
+    item.kind === "guide"
+      ? guides.find((guide) => guide.id === item.id)
+      : specifications.find((specification) => specification.id === item.id);
+  return { ...entry, kind: item.kind };
+});
+---
+
+<Page
+  title="Specifications"
+  kicker="The normative series"
+  lede="Selagraph is specified in a series of 24 documents, one concern each, with six references and four guides beside them. Every document is published at selagraph.org/docs and its sources are in selagraph/docs."
+  toc={toc}
+>
+  <h2 id="series">The specification series</h2>
+
+  <p>
+    The series is the edition-5 specification of Selagraph. It is written as a
+    Metanorma collection: a document is a typed model-text-graph, the
+    vocabulary that types it is data written in LML, and every output is a
+    projection of the same graph. Where two documents differ, Selagraph 1
+    governs.
+  </p>
+
+  <p>
+    Each document is published in HTML, PDF, XML and RXL. The table below
+    links the HTML form; the source of each document is beside it.
+  </p>
+
+  {
+    groups.map((group) => (
+      <>
+        <h3>{group.label} <span class="text-dim">({group.range})</span></h3>
+        <p class="text-dim">{group.blurb}</p>
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Document</th>
+              <th>What it specifies</th>
+            </tr>
+          </thead>
+          <tbody>
+            {byGroup(group.id).map((entry) => (
+              <tr>
+                <td class="font-mono text-[12.5px]">{entry.number}</td>
+                <td>
+                  <a href={document(entry.id)} class="text-struct hover:underline">
+                    Selagraph {entry.number}: <i>{entry.title}</i>
+                  </a>
+                  <span class="text-faint"> · <a href={source(entry.id)} class="hover:underline">source</a></span>
+                </td>
+                <td>{entry.summary}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    ))
+  }
+
+  <p>
+    The model layer is specified in Selagraph 4; importing a model schema
+    written in LML is
+    <a href="https://github.com/ceradoc/ceradoc-rs/issues/33">in progress on the engine</a>,
+    and the <a href="/status/">Status</a> page keeps the inventory.
+  </p>
+
+  <h2 id="references">References and guides</h2>
+
+  <p>
+    The references are the apparatus of the series, and the guides are where a
+    reader starts. Neither is normative; both are published with the series.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Ref.</th>
+        <th>Document</th>
+        <th>What it holds</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        references.map((entry) => (
+          <tr>
+            <td class="font-mono text-[12.5px]">{entry.label}</td>
+            <td>
+              <a href={document(entry.id)} class="text-struct hover:underline">
+                {entry.title}
+              </a>
+            </td>
+            <td>{entry.summary}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Guide</th>
+        <th>Document</th>
+        <th>What it holds</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        guides.map((entry) => (
+          <tr>
+            <td class="font-mono text-[12.5px]">{entry.label}</td>
+            <td>
+              <a href={document(entry.id)} class="text-struct hover:underline">
+                {entry.title}
+              </a>
+            </td>
+            <td>{entry.summary}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="samples">The sample corpus</h2>
+
+  <p>
+    A specification is tested by its samples. The corpus holds one sample per
+    feature, written in the syntax of this edition, and the reference document
+    <code>rice.sel</code>, preserved as it was received. The samples are in
+    <a href={SAMPLES} class="text-struct hover:underline">selagraph/docs</a>,
+    and Selagraph G4, <i>Sample corpus</i>, describes each one.
+  </p>
+
+  <Code excerpt={excerpts.document_open} caption="rice.sel, the reference document, opening" />
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sample</th>
+        <th>Feature</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        samples.map((entry) => (
+          <tr>
+            <td>
+              <a href={`${SOURCES}/blob/main/samples/${entry.file}`} class="font-mono text-[12.5px] text-struct hover:underline">
+                {entry.file}
+              </a>
+            </td>
+            <td>{entry.feature}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="reading">Reading order</h2>
+
+  <p>
+    A reader who is new to the language starts with the ten-minute guide and
+    reads the syntax and the layers it rests on; a reader who is implementing
+    reads on through evaluation and validation. The domain documents stand on
+    their own.
+  </p>
+
+  <ol>
+    {
+      reading.map((entry) => (
+        <li>
+          <a href={document(entry.id)} class="text-struct hover:underline">
+            {entry.kind === "guide" ? `${entry.label}: ` : `Selagraph ${entry.number}: `}
+            <i>{entry.title}</i>
+          </a>
+          <span class="text-dim"> — {entry.summary}</span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2 id="sources">Where the sources live</h2>
+
+  <p>
+    The published site is <a href={DOCS} class="text-struct hover:underline">selagraph.org/docs</a>.
+    Its sources — one directory per document, the collection manifest, and the
+    edition-4 sources preserved under <code>archive/</code> — are in
+    <a href={SOURCES} class="text-struct hover:underline">selagraph/docs</a>.
+    A document that is drafted is published as a working draft; the status of
+    every document is recorded in the programme in that repository.
+  </p>
+</Page>

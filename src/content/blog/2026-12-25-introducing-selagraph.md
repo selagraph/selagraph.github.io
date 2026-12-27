@@ -33,7 +33,7 @@ That default is also a guarantee. Because markup is the default, every document 
 
 ## A document that declares its semantics
 
-The reference corpus is `rice.sel`, a complete international standard for rice written in the syntax — 771 lines that exercise every construct this introduction describes. It is the document the grammar was derived from.
+The reference corpus is `rice.sel`, a complete international standard for rice written in the syntax — 827 lines that exercise every construct this introduction describes. It is the document the grammar was derived from.
 
 A Selagraph document opens with its dependencies. `use` lines name the semantic vocabularies the rest of the document may draw on:
 
@@ -117,8 +117,8 @@ The boundary is deliberate: a syntax that tries to be all four becomes a process
 
 Selagraph is specified, its markup layer is released, and its interpretive layer is specified and in progress. The site's Status page keeps the inventory; the short form:
 
-- **The corpus.** `rice.sel` — 771 lines, a full standard for rice, exercising modules, typed sections, metadata, interpolation, terms, references and a review annotation. It is the reference the grammar was derived from.
-- **The specification.** Selagraph syntax is Ceradoc specification CD 7, published at ceradoc.org/docs, alongside the superset principle it rests on.
+- **The corpus.** `rice.sel` — 827 lines, a full standard for rice, exercising modules, typed sections, metadata, interpolation, terms, references and a review annotation. It is the reference the grammar was derived from.
+- **The specification.** The Selagraph series, edition 5 — 24 documents, one concern each, with the references R1–R6 and the guides G1–G4 — is published at selagraph.org/docs. Its first home was Ceradoc specification CD 7, which remains the specification of the hub-and-spoke principle it builds on.
 - **The reference implementation.** A structural grammar of about 300 lines and 49 typed document classes, with transforms into and out of the core model, landed in ceradoc-ruby#614 and ships in the `ceradoc` gem from 3.0.25 (current release 3.0.26).
 - **The released mode.** Markup: modules imported and configured, typed sections, metadata blocks, interpolation carried as text, method calls carried as nodes, review annotations, terms, cross-references and tables — and nothing evaluates.
 - **The interpretive layer.** Specified and in progress in ceradoc-ruby#630: the mode directive, module declaration (`type`, `meta`, `fn`), evaluation, contexts, introspection, rules and derivation, and `assert`.
