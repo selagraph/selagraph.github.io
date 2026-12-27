@@ -37,11 +37,11 @@ export const gem = {
 export const capabilities = [
   {
     id: "markup",
-    name: "the markup layer",
+    name: "the declarative layer",
     state: RELEASED,
     ref: gem.ref,
     href: gem.referenceHref,
-    mention: "markup (?:mode|layer)",
+    mention: "declarative (?:layer|constructs)",
     /** Where it stands, as one clause a page can repeat. */
     where: "released inside the ceradoc gem",
     what: [
@@ -54,20 +54,19 @@ export const capabilities = [
   },
   {
     id: "interpretive",
-    name: "the interpretive layer",
+    name: "the evaluation layer",
     state: IN_PROGRESS,
     ref: "ceradoc-ruby#630",
     href: "https://github.com/ceradoc/ceradoc-ruby/issues/630",
-    mention: "interpretive (?:mode|layer)",
+    mention: "evaluation layer",
     where: "implemented, and about to ship",
     /** The clause that keeps `where` honest: built, but not in a gem yet. */
     notYet: "not in a release yet",
     /** How the "what does not exist yet" list opens while it is landing. */
-    notYetClause: "no interpretive mode in a release yet",
+    notYetClause: "no evaluation layer in a release yet",
     what: [
-      "the <code>mode</code> preamble directive",
-      "module declaration — <code>type</code>, <code>meta</code>, <code>fn</code>",
-      "evaluation — path steps, axes, predicates and the result algebra",
+      "module declaration — LML vocabularies and the document profile",
+      "evaluation — path steps, axes, predicates, pipelines and the result algebra",
       "contexts",
       "introspection",
       "rules and derivation",
@@ -81,7 +80,7 @@ export const capabilities = [
     ref: "ceradoc-rs#33",
     href: "https://github.com/ceradoc/ceradoc-rs/issues/33",
     mention: "\\bLML\\b",
-    where: "specified in Selagraph 4, The model layer, and in progress on the engine",
+    where: "specified in Core 0, Extension 1 and Core II, and in progress on the engine",
     notYetClause: "no LML schema import yet",
     what: [
       "importing a model schema written in LML — the LutaML Model Language",
@@ -98,7 +97,7 @@ export const capabilities = [
     ref: "selagraph/selagraph#14",
     href: "https://github.com/selagraph/selagraph/pull/14",
     mention: null,
-    where: "modernized in Selagraph 1, edition 4, with edition-4 parser coverage still in progress",
+    where: "modernized in the syntax of edition 4; the edition-5 rewrite as a model fill-in is in progress",
     notYet: "the parser does not carry every edition-4 markup construct yet",
     notYetClause: "no complete edition-4 markup parser yet",
     what: [

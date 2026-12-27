@@ -44,13 +44,13 @@ const pieces = [
   {
     name: "Reference implementation",
     where: markup.ref,
-    state: `Released: the markup layer is ${markup.where} from ${gem.fromVersion}. A structural grammar of about 300 lines and 49 typed classes, with transforms into and out of the core model — the first implementation anywhere.`,
+    state: `Released: the declarative layer is ${markup.where} from ${gem.fromVersion}. A structural grammar of about 300 lines and 49 typed classes, with transforms into and out of the core model — the first implementation anywhere.`,
     href: markup.href,
   },
   {
-    name: "Interpretive layer",
+    name: "Evaluation layer",
     where: interpretive.ref,
-    state: `${capitalise(interpretive.where)}, ${interpretive.notYet}. The mode directive, module declaration, evaluation, contexts, introspection, rules and assert.`,
+    state: `${capitalise(interpretive.where)}, ${interpretive.notYet}. Module declaration, evaluation, contexts, introspection, rules and assert.`,
     href: interpretive.href,
   },
   {
@@ -83,7 +83,7 @@ const limits = [
 <Page
   title="Status"
   kicker="Implementation"
-  lede="The syntax is specified, its markup layer is released inside the ceradoc gem, and its interpretive layer is implemented and about to ship. This page says what exists, what it normalises, and where to watch — nothing more."
+  lede="The syntax is specified, its declarative layer is released inside the ceradoc gem, and its evaluation layer is implemented and about to ship. This page says what exists, what it normalises, and where to watch — nothing more."
   toc={toc}
 >
   <h2 id="stands">Where the syntax stands</h2>
@@ -100,11 +100,11 @@ const limits = [
 
   <p>
     The normative specification is published as a documentation site — the
-    edition-5 series of 24 documents,
+    Core and Extension series of 27 documents,
     <a href="/specifications/">indexed here</a> and readable at
     <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a>:
-    <i>Selagraph 2: Selagraph syntax</i> specifies the constructs and
-    <i>Selagraph 3: Grammar reference</i> the grammar. The
+    <i>Core I: The language</i> specifies the constructs and
+    <i>R7: Grammar reference</i> the grammar. The
     reference implementation is released: a structural grammar of about 300
     lines and 49 typed document classes, with transforms into and out of the
     canonical core model. It landed in <a href={markup.href}>{markup.ref}</a> and
@@ -112,10 +112,10 @@ const limits = [
   </p>
 
   <p>
-    That implementation reads Selagraph in markup mode: a document imports and
-    configures its vocabulary, types its blocks, and nothing evaluates. The
-    model-authoring and interpretive layer is implemented, and about to ship —
-    see below.
+    That implementation reads the declarative constructs of Selagraph: a
+    document imports and configures its vocabulary and types its blocks;
+    nothing evaluates yet. The evaluation layer is implemented, and about to
+    ship — see below.
   </p>
 
   <p>
@@ -129,9 +129,9 @@ const limits = [
 
   <p>
     Selagraph — <a href="/about/#name">sela, light; graph, write</a> — is a
-    model-authoring language with two modes. The released implementation reads
-    documents in markup mode; the interpretive layer is implemented, and about
-    to ship. Kept to what exists, the inventory is:
+    model graph authoring language. The released implementation reads the
+    declarative constructs; the evaluation layer is implemented, and about to
+    ship. Kept to what exists, the inventory is:
   </p>
 
   <h3>Implemented today — the ceradoc gem from 3.0.25</h3>
@@ -189,8 +189,8 @@ const limits = [
   </ul>
 
   <p>
-    The design is on <a href="/interpretive/">The interpretive layer</a> and <a href="/model-authoring/">Authoring a model</a>;
-    the mode swap is on <a href="/modes/">The two modes</a>; the name is on <a href="/about/#name">About</a>.
+    Evaluation is on <a href="/interpretive/">Evaluation</a> and models on <a href="/model-authoring/">Authoring a model</a>;
+    the graph is on <a href="/model-graph/">The model graph</a>; the name is on <a href="/about/#name">About</a>.
   </p>
 
   <h2 id="pieces">The pieces</h2>
@@ -277,9 +277,9 @@ const limits = [
     </li>
     <li>
       <a href={interpretive.href}>{interpretive.ref}</a>
-      — the interpretive layer as it stands: {interpretive.where},
-      {interpretive.notYet}; the mode directive, module declaration,
-      evaluation, contexts, introspection, rules and assert.
+      — the evaluation layer as it stands: {interpretive.where},
+      {interpretive.notYet}; module declaration, evaluation, contexts,
+      introspection, rules and assert.
     </li>
     <li>
       <a href={lmlImport.href}>{lmlImport.ref}</a>

@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title,
-  description = "Selagraph — sela, light; graph, write: writing with light. A model-authoring language with two modes: markup, an inert document readable in any editor, and interpretive, where the document is also a program over its own model. Ceradoc is the document model those documents map onto.",
+  description = "Selagraph — sela, light; graph, write: writing with light. A model graph authoring language: a document is a programmable model graph of the text model, LML models and imported models, projected into every output form. Ceradoc is the document model those documents map onto.",
   kicker,
 } = Astro.props;
 
@@ -20,7 +20,7 @@ const links = [
   { href: "/syntax/", label: "Syntax" },
   { href: "/grammar/", label: "Grammar" },
   { href: "/specifications/", label: "Specifications" },
-  { href: "/modes/", label: "Modes" },
+  { href: "/model-graph/", label: "Modes" },
   { href: "/model-authoring/", label: "Model authoring" },
   { href: "/interpretive/", label: "Interpretive" },
   { href: "/model/", label: "Semantic model" },
@@ -225,7 +225,7 @@ function isActive(href: string) {
           <span class="mx-2">·</span>
           <a href="/specifications/" class="text-struct hover:underline">Specifications</a>
           <span class="mx-2">·</span>
-          <a href="/modes/" class="text-struct hover:underline">Two modes</a>
+          <a href="/model-graph/" class="text-struct hover:underline">Model graph</a>
           <span class="mx-2">·</span>
           <a href="/model-authoring/" class="text-struct hover:underline">Model authoring</a>
           <span class="mx-2">·</span>

@@ -36,7 +36,7 @@ const stages = [
 <Page
   title="Semantic model"
   kicker="The model layer"
-  lede="Selagraph is the language; Ceradoc is the model. There is a Selagraph document model and a Ceradoc core document model, and the syntax maps onto both — which is where a declared semantic type gets a home. This page covers that mapping; a model is authored on Authoring a model and evaluated on The interpretive layer."
+  lede="Selagraph is the language; Ceradoc is the model. There is a Selagraph document model and a Ceradoc core document model, and the syntax maps onto both — which is where a declared semantic type gets a home. This page covers that mapping; a model is authored on Authoring a model and evaluated on Evaluation."
   toc={toc}
 >
   <h2 id="two-models">Two models, one document</h2>
@@ -83,8 +83,8 @@ const stages = [
 
   <p>
     Neither model interprets a semantic type. Both carry it; interpretation is
-    evaluation's job, in interpretive mode — see
-    <a href="/interpretive/">The interpretive layer</a>.
+    evaluation's job — see
+    <a href="/interpretive/">Evaluation</a>.
   </p>
 
   <h2 id="mapping">Construct to node</h2>
@@ -286,8 +286,8 @@ const stages = [
 
   <ul>
     <li>
-      <a href="/modes/">The two modes</a> — markup and interpretive, and what
-      the swap between them buys.
+      <a href="/model-graph/">The model graph</a> — one graph of text, LutaML models
+      and imported models, and what it projects to.
     </li>
     <li>
       <a href="/model-authoring/">Authoring a model</a> — a vocabulary is itself
@@ -295,16 +295,16 @@ const stages = [
       <code>meta</code>, <code>fn</code>.
     </li>
     <li>
-      <a href="/interpretive/">The interpretive layer</a> — contexts,
+      <a href="/interpretive/">Evaluation</a> — contexts,
       introspection, rules and <code>assert</code>, evaluated over this model.
     </li>
   </ul>
 
   <p>
     The type is data here, and it stays data: the model carries it, and the
-    evaluator is what reads it in interpretive mode. A vocabulary is authored in
+    evaluator is what reads it. A vocabulary is authored in
     the same syntax it types — there is no schema file outside the language.
-    The interpretive design is specified and in progress in
+    The evaluation layer is specified and in progress in
     <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>.
   </p>
 </Page>
