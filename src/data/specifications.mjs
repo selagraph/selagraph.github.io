@@ -25,9 +25,9 @@ export const groups = [
   {
     id: "extensions",
     label: "Extensions",
-    range: "1–10",
+    range: "1–11",
     blurb:
-      "The points at which the language is extended by models: vocabulary, surfaces, projections, templates and views, rules and validation, types and values, security, annotation profiles, domain models, and change, diff and review.",
+      "The points at which the language is extended by models: vocabulary, surfaces, projections, templates and views, rules and validation, types and values, security, annotation profiles, domain models, change and review, and collections.",
   },
 ];
 
@@ -135,6 +135,14 @@ export const specifications = [
     group: "extensions",
     summary:
       "The semantic diff of two model graphs and its canonical form, the three-way merge and its conflicts, the change set, and the review annotation with its resolution.",
+  },
+  {
+    id: "ext-collection",
+    number: "Extension 11",
+    title: "Collections and multi-document composition",
+    group: "extensions",
+    summary:
+      "The collection manifest with its member documents, roles and order, the cross-document reference, and the publication projection.",
   },
 ];
 
