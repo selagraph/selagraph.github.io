@@ -18,9 +18,9 @@ export const groups = [
   {
     id: "core",
     label: "Core",
-    range: "I–II",
+    range: "0–II",
     blurb:
-      "The language in full: the model-text-graph, the syntax, declarations and values, typed and inline constructs, references, inclusion and the expression language (I); the model layer, evaluation, templates and views, validation and diagnostics (II).",
+      "The model graph and the language in full: the graph and its projection and flattening (0); the syntax, declarations and values, typed and inline constructs, references, inclusion and the expression language (I); the model layer, evaluation, templates and views, validation and diagnostics (II).",
   },
   {
     id: "extensions",
@@ -33,12 +33,20 @@ export const groups = [
 
 export const specifications = [
   {
+    id: "core-0",
+    number: "Core 0",
+    title: "The model graph",
+    group: "core",
+    summary:
+      "Selagraph as a model graph authoring language: the text model, LML models and imported models in one programmable graph, with projection and flattening into configurable formats — model-to-text programming.",
+  },
+  {
     id: "core-1",
     number: "Core I",
     title: "The language",
     group: "core",
     summary:
-      "The model-text-graph; the lexical model; the preamble, headings, blocks and declarations; values; typed and inline constructs; references, include and the expression language.",
+      "The syntax of the model graph: the lexical model; the preamble, headings and title delegation, nesting styles, blocks and declarations; values; typed constructs and slot-first components; inline constructs; anchors, include and the expression language.",
   },
   {
     id: "core-2",
@@ -217,6 +225,7 @@ export const samples = [
 /** The reading order of the series, for a reader who is starting. */
 export const readingOrder = [
   { id: "g2", kind: "guide" },
+  { id: "core-0", kind: "specification" },
   { id: "core-1", kind: "specification" },
   { id: "core-2", kind: "specification" },
   { id: "ext-model", kind: "specification" },
