@@ -1,10 +1,17 @@
-// Verbatim excerpts from `rice.sel`, the sample Selagraph document in the
-// selagraph/selagraph repository. Every `code` value below is an exact
-// slice of that file at the recorded line range — nothing is paraphrased,
-// reindented or modernised. `lines` is the provenance, shown on the site.
+// Verbatim excerpts from `rice.sel`, the reference corpus of Selagraph. The
+// syntax reference on this site quotes the edition-4 corpus (the document as
+// it stood before the edition-5 rewrite), whose text is reproduced here at the
+// recorded line ranges; `rice_edition5_open` is the opening of the edition-5
+// model fill-in that `rice.sel` is today. Every `code` value below is an exact
+// slice — nothing is paraphrased, reindented or modernised. `lines` is the
+// provenance, shown on the site.
 
 export const excerpts = {
 
+  rice_edition5_open: {
+    lines: "1–30",
+    code: "use iso-standard\nuse glossarist\nuse relaton\nuse pubid\nuse math\nuse units\n\ntype: iso-standard.document\n\niso-standard {\n  section.refsig: Clause\n  table.caption: Table\n  example.caption: Figure\n  appendix {\n    caption: Annex\n    refsig: Annex\n  }\n}\n\nmeta {\n  locale: \"en\"\n  script: latn\n  revdate: 2016-05-01\n}\n\ndocument {\n  toc:\n  sectnumlevels: 7\n  xrefstyle: short\n}",
+  },
   document_open: {
     lines: "1–7",
     code: "#!/usr/bin/env selagraph\n\n`preamble\nmode: interpretive\n\nuse iso-standard\nuse stem",

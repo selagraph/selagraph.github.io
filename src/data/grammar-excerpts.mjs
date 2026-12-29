@@ -1,74 +1,69 @@
-// Verbatim excerpts from the Selagraph grammar source,
-// `ceradoc/grammar/ceradoc-selagraph.parg` in the ceradoc repository. Every
-// `code` value below is an exact slice of that file at the recorded line
-// range — nothing is paraphrased, reindented or modernised. `lines` is the
-// provenance, shown on the site alongside the source name.
+// Verbatim excerpts from the Selagraph edition-5 grammar source,
+// `selagraph/grammar/selagraph.parg` in selagraph/selagraph-rs — the PARG
+// source parsanol compiles into `selagraph.artifact.json`, the sealed artifact
+// the engine loads. Every `code` value below is an exact slice of that file at
+// the recorded line range — nothing is paraphrased, reindented or modernised.
+// `lines` is the provenance, shown on the site alongside the source name.
 
 export const grammarExcerpts = {
 
   grammar_declaration: {
-    source: "ceradoc-selagraph.parg",
-    lines: "29",
-    code: "grammar CeradocSelagraph version \"0.1.0\" {",
+    source: "selagraph.parg",
+    lines: "18",
+    code: "grammar Selagraph version \"5.0.0\" {",
   },
 
   grammar_header: {
-    source: "ceradoc-selagraph.parg",
-    lines: "18–27",
-    code: "# Compile with `Ceradoc::Native.compile_artifact`; `syntax_spec` fails on a\n# stale artifact. Two entry points:\n#\n#   document — the block layer. Line oriented; every construct is its own\n#              rule with typed captures. Sections are captured with their\n#              `level` and nested into a tree by Ceradoc::Selagraph::Parser\n#              (a flat capture keeps the block layer linear in the input —\n#              depth-unrolled section rules re-parse the tail of the\n#              document once per level, ceradoc#308).\n#   inline   — the inline layer, run over the text the block layer captured.",
+    source: "selagraph.parg",
+    lines: "1\u201316",
+    code: "# Selagraph edition-5 grammar \u2014 PARG single source of truth.\n#\n# The grammar of Selagraph Core I (syntax v2). Selagraph R7, *Grammar\n# reference*, states the same productions in EBNF; this file is the source\n# parsanol compiles into `selagraph.artifact.json`, the sealed artifact the\n# engine loads (selagraph/selagraph#16).\n#\n# The block layer (`document` entry) is line oriented: every construct is one\n# rule with typed captures, and the engine nests sections by their depth,\n# resolves declarations by their context and reads values by their form. The\n# inline layer (`inline` entry) reads inline content: inline constructs\n# beginning with `type:`, interpolations, and plain text between them.\n#\n# Syntax v1 forms are not productions of this grammar: there is no preamble\n# marker, no mode directive, no bracket declaration list, no single-bar\n# pipeline and no `when`.",
   },
 
   entry_document: {
-    source: "ceradoc-selagraph.parg",
-    lines: "249",
+    source: "selagraph.parg",
+    lines: "114",
     code: "  entry document: document",
   },
 
   entry_inline: {
-    source: "ceradoc-selagraph.parg",
-    lines: "297",
+    source: "selagraph.parg",
+    lines: "125",
     code: "  entry inline: inline_document",
   },
 
   terminals: {
-    source: "ceradoc-selagraph.parg",
-    lines: "31–50",
-    code: "  # ---- terminals ----\n  any_char = %x00-10FFFF\n  line_ending_raw = (\"\\n\" / \"\\r\\n\")\n  line_ending = (line_ending_raw / !any_char)\n  line_char = (!(\"\\n\" / \"\\r\") any_char)\n  line_text = (1*line_char)\n  rest_of_line = (*line_char)\n  space = (\" \" / \"\\t\")\n  spaces = (*space)\n  indent = (1*space)\n  blank_line = ((spaces line_ending_raw) / (1*space !any_char))\n\n  # Identifier: a name segment, or a dot-separated path (`iso-standard`,\n  # `section.refsig`, `this.iso-standard.meta.author.tc`).\n  name_char = (%x41-5A / %x61-7A / %x30-39 / \"_\" / \"-\")\n  name_segment = (1*name_char)\n  dotted_name = ((name_segment *(1*(\".\" name_segment))) as name)\n  # A path that contains at least one dot — the `iso-standard.foreword`\n  # shape an insertion references.\n  qualified_name = ((name_segment 1*(\".\" name_segment)) as name)",
+    source: "selagraph.parg",
+    lines: "20\u201335",
+    code: "  # ---- terminals ----\n  any_char = %x00-10FFFF\n  newline = (\"\\n\" / \"\\r\\n\")\n  line_char = (!(\"\\n\" / \"\\r\") any_char)\n  line_text = (1*line_char)\n  rest_of_line = (*line_char)\n  space = (\" \" / \"\\t\")\n  spaces = (*space)\n  blank_line = ((spaces newline) / (1*space !any_char))\n\n  name_char = (%x41-5A / %x61-7A / %x30-39 / \"_\" / \"-\")\n  name_segment = (1*name_char)\n  dotted_name = (name_segment *(1*(\".\" name_segment)))\n\n  tilde_run = ((2*6\"~\") !\"~\")\n  over_deep = ((7*\"~\") !\"~\")",
   },
 
   heading_rule: {
-    source: "ceradoc-selagraph.parg",
-    lines: "137–150",
-    code: "  # ---- headings ----\n  # 2..6 tildes = heading, level = the number of tildes. A heading carries\n  # either a title or, when it is bare, an attribute block on the very\n  # next line — that lookahead is what tells the bare `~~` at rice.sel:175\n  # (a title-less typed section) apart from the bare `~~~~` at rice.sel:677\n  # (a delimited block), which is always followed by a blank line.\n  tilde_run = ((2*6\"~\") !\"~\")\n  heading = ((tilde_run as level) spaces (line_text as title) line_ending) as heading\n  bare_heading = ((tilde_run as level) line_ending &(attribute_line)) as heading\n  # `= Title` — the document title. Selagraph's heading marker is `~`, but\n  # the corpus (sample.sel) writes the document title the AsciiDoc way,\n  # exactly as it inherits `[cols=…]` tables and `image::` from AsciiDoc.\n  # Level 0 keeps it out of the section numbering.\n  document_title = ((\"=\" !(\"=\") spaces (line_text as title) line_ending)) as document_title",
+    source: "selagraph.parg",
+    lines: "49\u201355",
+    code: "  # ---- headings ----\n  # `~~ Title` opens a section; its depth is the tilde count (two to six).\n  # A bare tilde run opens an untitled heading. Seven or more tildes is a\n  # diagnostic (SG-Lex-008), captured so the reader can report it.\n  heading = (((spaces as indent) (tilde_run as depth) 1*\" \" (rest_of_line as title) newline) as heading)\n  bare_heading = (((spaces as indent) (tilde_run as depth) spaces newline) as bare_heading)\n  bad_heading = (((spaces as indent) (over_deep as depth) spaces (rest_of_line as title) newline) as bad_heading)",
+  },
+
+  brace_forms: {
+    source: "selagraph.parg",
+    lines: "70\u201390",
+    code: "  # ---- declarations and the brace forms ----\n  # `key: value` \u2014 the value is one of the forms of Core I: phrase, list,\n  # map, expression (`= expr`), text block (`|`), or empty (`key:` opens an\n  # indented body in the indentation style).\n  declaration = (((spaces as indent) (dotted_name as key) spaces \":\" (rest_of_line as value) newline) as declaration)\n\n  # `key: {` \u2026 `}` \u2014 a map literal in the delimiter style.\n  map_block = (((spaces as indent) (dotted_name as key) spaces \":\" spaces \"{\" spaces newline) (block_body as body) (close_brace)) as map_block\n\n  # `head {` \u2026 `}` \u2014 a group or component, or a statement block (a loop,\n  # a template or a view): the head decides which (the engine reads it).\n  group_head = (1*(!(\"{\" / \"\\n\" / \"\\r\") any_char))\n  group_block = (((spaces as indent) (group_head as head) spaces \"{\" spaces newline) (block_body as body) (close_brace)) as group_block\n\n  # One-line forms: `{ type: note | \u2026 }`, `key: { x: 1, y: 2 }`,\n  # `verification { method: inspection }`. A one-line group is keyed by a\n  # name; prose that ends in a brace span is a paragraph with an inline\n  # construct.\n  one_line_block = (((spaces as indent) \"{\" spaces (one_line_content as body) spaces \"}\" spaces newline) as one_line_block)\n  one_line_map = (((spaces as indent) (dotted_name as key) spaces \":\" spaces \"{\" spaces (one_line_content as body) spaces \"}\" spaces newline) as one_line_map)\n  one_line_group = (((spaces as indent) (dotted_name as head) spaces \"{\" spaces (one_line_content as body) spaces \"}\" spaces newline) as one_line_group)",
+  },
+
+  statement_lines: {
+    source: "selagraph.parg",
+    lines: "92\u201397",
+    code: "  # ---- statement lines ----\n  # `use iso-standard`, `use rice from \"models/rice.selm\"`, `include \"path\"`\n  # `as name`, `data limits from \"limits.yaml\" as limit-set`, `let answer =\n  # expr`, `assert expr`. The rest of the line is captured for the engine.\n  statement_keyword = (\"use\" / \"include\" / \"data\" / \"let\" / \"assert\")\n  statement_line = (((spaces as indent) (statement_keyword as keyword) 1*\" \" (rest_of_line as text) newline) as statement_line)",
   },
 
   document_rule: {
-    source: "ceradoc-selagraph.parg",
-    lines: "248–249",
-    code: "  document = ([(shebang)] *(block) as blocks) as document\n  entry document: document",
+    source: "selagraph.parg",
+    lines: "113\u2013114",
+    code: "  document = ((*(block_item)) as body)\n  entry document: document",
   },
 
-  state_fences: {
-    source: "ceradoc-selagraph.parg",
-    lines: "176–185",
-    code: "  state fence: string\n  delimited_block = ((set fence = ((2*\"-\" / 2*\"+\" / 2*\"_\" / 2*\"=\"))) as delimiter line_ending (*(fence_line) as lines) (state fence) spaces line_ending) as delimited_block\n  fence_line = (!(((state fence) spaces line_ending)) ((line_text as text) line_ending / (spaces line_ending_raw)))\n\n  # A bare tilde run on its own line — `~~~~` — delimits a block whose\n  # body is markup, so the body is parsed as blocks (rice.sel:677-687 and\n  # 727-733 wrap titled images and a `[source,ruby]` listing).\n  state tilde_fence: string\n  tilde_block = ((set tilde_fence = (tilde_run)) as delimiter line_ending (*(tilde_block_line) as content) (state tilde_fence) spaces line_ending) as tilde_block\n  tilde_block_line = (!(((state tilde_fence) spaces line_ending)) ((block) as block))",
-  },
-
-  inline_intro: {
-    source: "ceradoc-selagraph.parg",
-    lines: "251–254",
-    code: "  # ---- inline layer ----\n  # Run over the text the block layer captured. Order is load-bearing:\n  # the macro forms (stem/footnote) precede the emphasis forms so\n  # `stem:[t_90]` never reads as italic `_90`.",
-  },
-
-  inline_rule: {
-    source: "ceradoc-selagraph.parg",
-    lines: "288–297",
-    code: "  inline = (cross_reference_double / cross_reference_single / insertion / interpolation / stem / footnote / footnoteref / role_span / link / entity / escape_char / bold_unconstrained / bold_constrained / italic_unconstrained / italic_constrained / monospace_unconstrained / monospace_constrained / superscript / subscript)\n  inline_chars = (\"<\" / \"{\" / \"*\" / \"_\" / \"`\" / \"[\" / \"&\" / \"\\\\\" / \"^\" / \"~\" / (\"h\" \"ttp\" / \"f\" \"tp\") / macro_kw)\n  text_formatted = (&(inline_chars) inline)\n  # A character in inline_chars only starts markup when the whole inline\n  # rule matches there — the guard re-runs `inline`, so prose containing\n  # the word \"stem\" or a stray \"[\" stays text.\n  text_unformatted = (1*(1*%x80-10FFFF / (!(&(inline_chars) inline) !(\"\\n\") %x01-7F) / (\"\\n\" !(\"\\n\"))))\n\n  inline_document = (*(text_formatted / (text_unformatted) as text)) as content\n  entry inline: inline_document",
-  },
-
-  embedded_tests: {
-    source: "ceradoc-selagraph.parg",
-    lines: "299–308",
-    code: "  test document {\n    accept \"#!/usr/bin/env selagraph\\n\\n`preamble\\n\\nuse iso-standard\\n\"\n    accept \"~~ Scope\\n  type: iso-standard.section.scope\\n\\nText.\\n\"\n    accept \"meta {\\n  language: en\\n}\\n\"\n    accept \"iso-standard {\\n  table.caption: Table\\n}\\n\"\n    accept \"{ iso-standard.meta.identifier.docnumber }\\n\"\n    accept \"review(name: ISO) {\\nA note.\\n}\\n\"\n    accept \"~~\\ntype: iso-standard.section.normref\\ntitle: Normative References\\n\"\n  }\n}",
+  inline_layer: {
+    source: "selagraph.parg",
+    lines: "116\u2013125",
+    code: "  # ---- the inline layer ----\n  # An inline construct begins with a `type:` declaration: `{ type: \u2026 |\n  # content }`. Any other brace span is an interpolation `{ expr }`.\n  inline_brace_content = (*(braced_text / !(\"}\" / \"\\n\" / \"\\r\") any_char))\n  inline_construct = (\"{\" spaces \"type\" spaces \":\" ((1*(!(\"|\" / \"}\" / \"\\n\" / \"\\r\") any_char)) as head) [( \"|\" (inline_brace_content as content))] \"}\" ) as inline_construct\n  interpolation = (\"{\" spaces ((1*(!(\"}\" / \"\\n\" / \"\\r\") any_char)) as expr) \"}\" ) as interpolation\n  text_run = ((1*(!((\"{\" / \"\\n\" / \"\\r\")) any_char)) as text)\n\n  inline_document = ((*(inline_construct / interpolation / text_run)) as pieces)\n  entry inline: inline_document",
   },
 };

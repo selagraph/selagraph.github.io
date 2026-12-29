@@ -20,7 +20,7 @@ import { excerpts } from "../src/data/excerpts.mjs";
 import { grammarExcerpts } from "../src/data/grammar-excerpts.mjs";
 import { design } from "../src/data/design.mjs";
 import { brand } from "../src/data/brand.mjs";
-import { capabilities, gem, IN_PROGRESS, RELEASED, STATES } from "../src/data/status.mjs";
+import { capabilities, crates, engine, IN_PROGRESS, packages, RELEASED, STATES } from "../src/data/status.mjs";
 
 // Every route the site promises, with the headings that must appear on it.
 // `headings` are matched as substrings of the page's text content.
@@ -96,7 +96,7 @@ const REQUIRED_ROUTES = [
       "A programmable graph",
       "Projection and flattening",
       "Where the design stands",
-      "ceradoc-ruby#630",
+      "selagraph/selagraph#15",
     ],
   },
   {
@@ -109,7 +109,7 @@ const REQUIRED_ROUTES = [
       "Declaring a metadata vocabulary",
       "Declaring a function signature",
       "Why authoring it in the language matters",
-      "ceradoc-ruby#630",
+      "selagraph/selagraph#17",
     ],
   },
   {
@@ -123,7 +123,7 @@ const REQUIRED_ROUTES = [
       "Rules and derivation",
       "Executable conformance",
       "Purity",
-      "What is landing in ceradoc-ruby#630",
+      "Released in selagraph 0.0.7",
     ],
   },
   {
@@ -170,7 +170,7 @@ const REQUIRED_ROUTES = [
       "The cost of implied semantics",
       "One document, six mechanisms",
       "What the sample does not settle",
-      "ceradoc-ruby#630",
+      "selagraph/selagraph#18",
     ],
   },
   {
@@ -203,11 +203,10 @@ const REQUIRED_ROUTES = [
     route: "/status/",
     file: "status/index.html",
     headings: [
-      "Where the syntax stands",
-      "Implemented, and landing",
+      "Where the implementation stands",
+      "The packages",
       "Implemented today",
-      "Landing in",
-      "Also landing",
+      "In progress",
       "What the implementation normalises",
       "What does not exist yet",
       "How to follow it",
@@ -226,23 +225,28 @@ const REQUIRED_FILES = [
   { file: "CNAME", min: 4, label: "custom domain (CNAME)", contains: ["www.selagraph.org"] },
 ];
 
-// Claims the site must never make, in either direction. There is no package
-// named selagraph — the implementation ships inside ceradoc — so no install
-// command may name it. And a capability's state is not the copy's to decide:
-// the patterns that keep a landing capability from reading as shipped, and a
-// released one from reading as pending, are generated from
-// src/data/status.mjs, so they turn over with the data and need no edit here.
+// Claims the site must never make, in either direction. The implementation is
+// the selagraph engine on crates.io — not a gem inside ceradoc — so the
+// install commands name the selagraph packages. And a capability's state is
+// not the copy's to decide: the patterns that keep a landing capability from
+// reading as shipped, and a released one from reading as pending, are
+// generated from src/data/status.mjs, so they turn over with the data and
+// need no edit here.
 const SHIPPED = "is released|is shipped|has shipped|is available|ships today";
 const PENDING =
   "is in progress|is unreleased|is not released|is not yet released|is still pending|does not exist yet";
 
 const FORBIDDEN_PATTERNS = [
-  { re: /gem install\s+selagraph/i, label: "an install command (gem)" },
-  { re: /npm (?:install|i)\s+selagraph/i, label: "an install command (npm)" },
-  { re: /pip install\s+selagraph/i, label: "an install command (pip)" },
+  { re: /gem install\s+ceradoc/i, label: "a stale ceradoc install command" },
+  { re: /ships inside[^.]{0,80}ceradoc/i, label: "a claim that the implementation ships inside ceradoc" },
+  { re: /released inside[^.]{0,80}ceradoc/i, label: "a claim that the implementation is released inside ceradoc" },
+  { re: /ceradoc-ruby#(?:614|630)/i, label: "a stale ceradoc issue reference" },
+  { re: /\b3\.0\.2[0-9]\b/, label: "a stale ceradoc version" },
+  { re: /about to ship/i, label: "a stale about-to-ship claim" },
   { re: /implementation is in progress/i, label: "a stale in-progress claim" },
   { re: /no released parser/i, label: "a stale nothing-released claim" },
   { re: /nothing to install yet/i, label: "a stale nothing-to-install claim" },
+  { re: /no .{0,12}selagraph.{0,12} package/i, label: "a stale no-package claim" },
   ...capabilities.map((capability) => ({
     re: new RegExp(
       `${capability.mention ?? capability.name}[^.]{0,32}(?:${
@@ -258,7 +262,7 @@ const FORBIDDEN_PATTERNS = [
   { re: /Generated with/i, label: "tooling attribution" },
 ];
 
-// The design-contract snippets tracked at ceradoc-ruby#630 — not slices of
+// The design-contract snippets of the edition-5 series — not slices of
 // rice.sel. They are rendered with `design-line` (never `code-line`), and this
 // check holds them to the contract byte for byte.
 const KNOWN_DESIGN = new Set(Object.values(design).map((snippet) => snippet.code));
@@ -326,6 +330,19 @@ if (!existsSync(siteDir) || !statSync(siteDir).isDirectory()) {
     }
     if (capability.state === RELEASED && capability.notYet) {
       problems.push(`${capability.id}: is ${RELEASED}, but still carries "${capability.notYet}"`);
+    }
+  }
+  if (!engine || !engine.name || !/^\d+\.\d+\.\d+$/.test(engine.version ?? "")) {
+    problems.push("engine: no name or version");
+  }
+  for (const crate of crates) {
+    if (!crate.name || !/^\d+\.\d+\.\d+$/.test(crate.version ?? "")) {
+      problems.push(`crate ${crate.id}: no name or version`);
+    }
+  }
+  for (const pkg of packages) {
+    if (!pkg.name || !pkg.registry || !/^\d+\.\d+\.\d+$/.test(pkg.currentVersion ?? "")) {
+      problems.push(`package ${pkg.id}: no name, registry or version`);
     }
   }
   if (problems.length) usage(`src/data/status.mjs: ${problems.join("; ")}`);
@@ -435,8 +452,8 @@ for (const required of REQUIRED_FILES) {
 // every construct uses the tilde ladder — a metadata block or a module
 // configuration has no `~~` — so the check is for highlighted tokens of any
 // class, not for sigils specifically. Syntax pages quote rice.sel; the grammar
-// page quotes ceradoc-selagraph.parg.
-const GRAMMAR_PROVENANCE = /ceradoc-selagraph\.parg/;
+// page quotes selagraph.parg.
+const GRAMMAR_PROVENANCE = /selagraph\.parg/;
 
 for (const file of LISTING_PAGES) {
   const full = join(siteDir, file);
@@ -523,10 +540,10 @@ function collectDesignListings(html) {
   }
 }
 
-// 3c. Design contracts are verbatim too. These snippets are the language's
-// specified design — the contract at ceradoc-ruby#630 — and not slices of
-// rice.sel: they are rendered as `design-line`, so the corpus check above
-// never sees them. This check holds each one to the contract byte for byte.
+// The design-contract snippets of the edition-5 series — the contract at
+// selagraph/docs — and not slices of rice.sel: they are rendered as
+// `design-line`, so the corpus check above never sees them. This check holds
+// each one to the contract byte for byte.
 {
   let checked = 0;
   const altered = [];
@@ -638,7 +655,16 @@ for (const file of STATUS_PAGES) {
       problems.push(`no link to ${capability.also.ref}`);
     }
   }
-  if (!text.includes(gem.name)) problems.push(`does not name the ${gem.name} gem`);
+  for (const crate of crates) {
+    if (!text.includes(crate.name)) problems.push(`does not name the ${crate.name} crate`);
+    if (!text.includes(crate.version)) problems.push(`does not give ${crate.name} version ${crate.version}`);
+  }
+  for (const pkg of packages) {
+    if (!text.includes(pkg.registry)) problems.push(`does not name ${pkg.registry}`);
+    if (!text.includes(pkg.currentVersion)) {
+      problems.push(`does not give the ${pkg.registry} version ${pkg.currentVersion}`);
+    }
+  }
   if (problems.length) {
     fail(GROUP_STATUS, `${file} states the inventory as the data has it`, problems.slice(0, 8).join(" | "));
   } else {
@@ -647,7 +673,7 @@ for (const file of STATUS_PAGES) {
 }
 
 // 3g. The versions the reference pages name are the versions in the data:
-// "from X.Y.Z" is the first release that read Selagraph, and "the current
+// "from X.Y.Z" is the engine release a capability ships from, and "the current
 // release is X.Y.Z" is today's. A dated news post may say what was true on its
 // date; a reference page may not go stale.
 {
@@ -657,23 +683,23 @@ for (const file of STATUS_PAGES) {
     if (!existsSync(full)) continue;
     const html = readFileSync(full, "utf8");
     for (const [, version] of html.matchAll(/\bfrom (\d+\.\d+\.\d+)/g)) {
-      if (version !== gem.fromVersion) {
-        problems.push(`${file}: says from ${version}, not ${gem.fromVersion}`);
+      if (version !== engine.version) {
+        problems.push(`${file}: says from ${version}, not ${engine.version}`);
       }
     }
     for (const [, version] of html.matchAll(/current release is (\d+\.\d+\.\d+)/g)) {
-      if (version !== gem.currentVersion) {
-        problems.push(`${file}: says the current release is ${version}, not ${gem.currentVersion}`);
+      if (version !== engine.version) {
+        problems.push(`${file}: says the current release is ${version}, not ${engine.version}`);
       }
     }
   }
   if (problems.length) {
-    fail(GROUP_STATUS, "the gem and versions the pages name are the data's", problems.slice(0, 8).join(" | "));
+    fail(GROUP_STATUS, "the engine and versions the pages name are the data's", problems.slice(0, 8).join(" | "));
   } else {
     pass(
       GROUP_STATUS,
-      "the gem and versions the pages name are the data's",
-      `${gem.name} from ${gem.fromVersion}, current ${gem.currentVersion}`
+      "the engine and versions the pages name are the data's",
+      `${engine.name} ${engine.version}, ${crates.length} crates, ${packages.length} runtime packages`
     );
   }
 }
@@ -865,13 +891,18 @@ if (broken.length) {
   pass(GROUP_LINKS, "internal links resolve", `${internal.size} distinct targets`);
 }
 
-// 5. The copy must not promise things that do not exist yet.
+// 5. The copy must not promise things that do not exist yet. A dated news post
+// states what was true on its date and is history, so it is not re-checked
+// against today's data.
+const DATED_POST = /^blog\/\d{4}-\d{2}-\d{2}-[^/]+\/index\.html$/;
 const offenders = [];
 for (const file of htmlFiles) {
+  const rel = relative(siteDir, file);
+  if (DATED_POST.test(rel)) continue;
   const html = readFileSync(file, "utf8");
   for (const pattern of FORBIDDEN_PATTERNS) {
     if (pattern.re.test(html)) {
-      offenders.push(`${relative(siteDir, file)}: ${pattern.label}`);
+      offenders.push(`${rel}: ${pattern.label}`);
     }
   }
 }

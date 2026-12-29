@@ -23,21 +23,20 @@ const toc = [
   <h2 id="shape">The shape of a document</h2>
 
   <p>
-    The reference corpus, <code>rice.sel</code>, is written in the syntax of
-    edition 4 and opens with a shebang, a preamble mark and a mode directive.
-    In edition 5 none of the three exists: the preamble is the run of
-    declarations before the title — the imports, the configuration, the
-    metadata — and nothing else is required.
+    The listings in this reference are quoted from the edition-4 reference
+    corpus, <code>rice.sel</code> as it stood before the edition-5 rewrite: it
+    opens with a shebang, a preamble mark and a mode directive. In edition 5
+    none of the three exists: the preamble is the run of declarations before the
+    title — the imports, the configuration, the metadata — and nothing else is
+    required. <code>rice.sel</code> is now an edition-5 model fill-in.
   </p>
 
-  <Code excerpt={excerpts.document_open} caption="Document open — rice.sel, edition 4" />
+  <Code excerpt={excerpts.document_open} caption="Document open — the edition-4 rice.sel" />
 
   <p>
-    Evaluation is part of the edition-5 language (Core II), specified and in
-    progress in
-    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>.
-    The released parser reads the declarative constructs and carries the
-    edition-4 directive without evaluating it.
+    Evaluation is part of the edition-5 language (Core II). The evaluator is
+    released in the engine from 0.0.7
+    (<a href="https://github.com/selagraph/selagraph/issues/18">selagraph/selagraph#18</a>).
   </p>
 
   <p>
@@ -210,7 +209,7 @@ const toc = [
     around it — <a href="/model-graph/">the model graph</a>,
     <a href="/model-authoring/">model authoring</a> and
     <a href="/interpretive/">evaluation</a> — is described there; evaluation is
-    specified and in progress in
-    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>.
+    released in the engine from 0.0.7
+    (<a href="https://github.com/selagraph/selagraph/issues/18">selagraph/selagraph#18</a>).
   </p>
 </Page>

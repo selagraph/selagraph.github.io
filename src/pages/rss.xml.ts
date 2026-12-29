@@ -10,7 +10,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: "Selagraph",
     description:
-      "Announcements and notes from the Selagraph project — a model-authoring language with two modes.",
+      "Announcements and notes from the Selagraph project — a model graph authoring language.",
     site: context.site!,
     items: posts.map((post) => ({
       title: post.data.title,

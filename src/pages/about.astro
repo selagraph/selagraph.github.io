@@ -5,11 +5,11 @@ import Design from "../components/Design.astro";
 import { excerpts } from "../data/excerpts.mjs";
 import { design } from "../data/design.mjs";
 import { brand } from "../data/brand.mjs";
-import { capabilities, gem, landing, shipped } from "../data/status.mjs";
+import { capabilities, crates, engine, landing, packages, shipped } from "../data/status.mjs";
 
 const capability = (id) => capabilities.find((entry) => entry.id === id);
 const capitalise = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
-const markup = capability("markup");
+const referenceEngine = capability("engine");
 const interpretive = capability("interpretive");
 const lmlImport = capability("lml-import");
 
@@ -247,8 +247,11 @@ const toc = [
   </p>
   <Design snippet={design.module_decl} caption="A module, in the language it declares" />
   <p>
-    <strong>LML schema import</strong> — {lmlImport.where} (<a href={lmlImport.href}>{lmlImport.ref}</a>;
-    the Ruby lane is in <a href={lmlImport.also.href}>{lmlImport.also.ref}</a>).
+    <strong>LML schema import</strong> — {lmlImport.where} (<a href={lmlImport.href}>{lmlImport.ref}</a>):
+    a model schema written in LML — the LutaML Model Language — is imported
+    with <code>use &lt;module&gt; from "&lt;path&gt;.lml"</code> and through
+    lutaml-rs, classes become types, attributes become slots, superclass
+    chains resolve, and the document fills the schema.
   </p>
 
   <h3>The document can compute over its own model</h3>
@@ -290,16 +293,19 @@ const toc = [
     adjective.
   </p>
   <p>
-    The three are the specified design, not a shipped feature set: {
+    The three are released in the engine from {engine.version}: a document
+    imports a vocabulary from an LML or <code>.selm</code> model file, the
+    evaluator computes over the model graph, and <code>assert</code> checks the
+    document against its own statements. The capabilities that are still
+    specified and not built — {
       landing.map((entry, index) => (
         <>
           {index > 0 && (index === landing.length - 1 ? " and " : ", ")}
-          <strong>{entry.name}</strong> is {entry.where}
-          {entry.notYet ? ` — ${entry.notYet}` : ""} (<a href={entry.href}>{entry.ref}</a>)
+          <strong>{entry.name}</strong> (<a href={entry.href}>{entry.ref}</a>)
         </>
       ))
-    }. What the released implementation reads today is the declarative constructs; the <a href="/status/">Status</a> page
-    keeps the inventory.
+    } — are in progress. The <a href="/status/">Status</a> page keeps the
+    inventory.
   </p>
 
   <h2 id="origin">Origin and position</h2>
@@ -307,56 +313,75 @@ const toc = [
     The corpus came first. <code>rice.sel</code> is a complete international
     standard for rice written in the syntax in 2018 and modernized to the
     syntax of edition 4 — 827 lines exercising every construct the language
-    has — and the grammar was derived from it. The specification followed:
-    the edition-5 series of 24 documents, published at
+    has — and the grammar was derived from it. The corpus is now rewritten as
+    an edition-5 model fill-in: 1,444 lines filling the terminology, document
+    and bibliographic models (selagraph/selagraph#22). The specification
+    followed: the edition-5 series of 27 documents — Core 0, Core I and Core
+    II, Extensions 1–11, references R1–R8 and guides G1–G5 — published at
     <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a> and
-    <a href="/specifications/">indexed here</a>, beginning with Selagraph 1,
-    <i>Concepts and design</i>, and carrying the syntax in Selagraph 2 and the
-    grammar reference in Selagraph 3. The
-    reference implementation landed at <a href={markup.href}>{markup.ref}</a>:
-    a structural grammar of about 300
-    lines and 49 typed document classes, with transforms into and out of the
-    canonical document model.
+    <a href="/specifications/">indexed here</a>, with the syntax in Core I and
+    the grammar reference in R7. The reference implementation is
+    <a href={engine.repositoryHref}>selagraph/selagraph-rs</a> — the sealed
+    parser artifact, LML import through lutaml-rs, the evaluator, projections
+    and the command line — released on crates.io as
+    <a href={engine.crateHref}>{engine.name} {engine.version}</a> and
+    <a href={engine.cliCrateHref}>{engine.cliName} {engine.cliVersion}</a>.
   </p>
   <p>
     Selagraph is the syntax half of a pair, and a spoke of the Ceradoc hub:
     AsciiDoc, Markdown, CHAM, LaTeX, reStructuredText and Selagraph all map
     onto the core document model at the same shape, so a Selagraph document
     reaches every output Ceradoc presses. It is the newest spoke — and the one
-    that is a language in its own right: a model-authoring language with two
-    modes, a document that states what it means.
+    that is a language in its own right: a model graph authoring language, a
+    document that states what it means.
   </p>
 
   <h2 id="model">The model behind it: Ceradoc</h2>
   <p>
     Selagraph is the syntax; <a href="https://www.ceradoc.org">Ceradoc</a> is
     the document model the syntax maps onto. They are separate projects —
-    selagraph carries the language, its corpus and this site; ceradoc carries
-    the document model, the reference implementation and the specifications —
-    and the split is the design: the syntax states what a document means, and
-    the model is where that statement becomes something a machine can
-    transform, validate and render. A Selagraph document therefore has two
-    models behind it: a Selagraph document model, one node per construct, and
-    the Ceradoc core document model it maps onto; Ceradoc holds a declared
-    semantic type as data, not as a parser branch. Selagraph syntax was first
-    published as Ceradoc specification CD 7; the series now lives at
+    <a href="https://github.com/selagraph">selagraph</a> carries the language,
+    its specifications, the reference implementation (<a href={engine.repositoryHref}>selagraph-rs</a>),
+    its corpus and this site; <a href="https://github.com/ceradoc">ceradoc</a>
+    carries the document hub and its model — and the split is the design: the
+    syntax states what a document means, and the model is where that statement
+    becomes something a machine can transform, validate and render. A Selagraph
+    document therefore has two models behind it: a Selagraph document model, one
+    node per construct, and the Ceradoc core document model it maps onto;
+    Ceradoc holds a declared semantic type as data, not as a parser branch.
+    Selagraph syntax was first published as Ceradoc specification CD 7; the
+    series now lives at
     <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a>.
   </p>
 
   <h2 id="status">Status</h2>
   <p>
-    Selagraph's syntax is specified — the Core and Extension series of 27
-    documents, <a href="/specifications/">indexed here</a> — and its declarative
-    layer is released inside the <code>{gem.name}</code> gem from {gem.fromVersion},
-    following <a href={markup.href}>{markup.ref}</a>; the current release is {gem.currentVersion}.
+    Selagraph's edition-5 specification is published — the Core of three
+    documents, eleven extensions, eight references and five guides, 27 documents
+    in all, <a href="/specifications/">indexed here</a>. The reference
+    implementation is <a href={engine.repositoryHref}>selagraph/selagraph-rs</a>,
+    released on crates.io as <a href={engine.crateHref}>{engine.name} {engine.version}</a>
+    and <a href={engine.cliCrateHref}>{engine.cliName} {engine.cliVersion}</a>,
+    with the runtime packages on PyPI, RubyGems and npm.
+  </p>
+  <p>
+    <a class="text-struct hover:underline" href={engine.crateHref}>{engine.name}</a> {engine.version} on crates.io ({crates[1].name} {crates[1].version}) ·
+    {packages.map((entry, index) => (
+      <>
+        {index > 0 ? " · " : ""}
+        <a class="text-struct hover:underline" href={entry.href}>{entry.registry}</a>{" "}
+        {entry.currentVersion}
+        {entry.pendingVersion !== entry.currentVersion ? ` (${entry.pendingVersion} in progress)` : ""}
+      </>
+    ))}
   </p>
 
-  <h3>Implemented today — the ceradoc gem from 3.0.25</h3>
+  <h3>Implemented today — {engine.name} {engine.version}</h3>
   <ul>
     {
       shipped.map((entry) => (
         <li>
-          <strong>{capitalise(entry.name)}</strong> is {entry.where} from {gem.fromVersion} (<a href={entry.href}>{entry.ref}</a>).
+          <strong>{capitalise(entry.name)}</strong> is {entry.where} (<a href={entry.href}>{entry.ref}</a>).
           <ul>
             {entry.what.map((line) => (
               <li set:html={line} />
@@ -373,14 +398,7 @@ const toc = [
       landing.map((entry) => (
         <li>
           <strong>{capitalise(entry.name)}</strong> is {entry.where}
-          {entry.notYet ? ` — ${entry.notYet}` : ""} (<a href={entry.href}>{entry.ref}</a>)
-          {entry.also ? (
-            <>
-              ; further tracked in{" "}
-              <a href={entry.also.href}>{entry.also.ref}</a>
-            </>
-          ) : null}
-          .
+          {entry.notYet ? ` — ${entry.notYet}` : ""} (<a href={entry.href}>{entry.ref}</a>).
           <ul>
             {entry.what.map((line) => (
               <li set:html={line} />
@@ -392,25 +410,29 @@ const toc = [
   </ul>
 
   <p>
-    The <a href="/status/">Status</a> page keeps the full inventory: what the
-    implementation normalises, what does not exist yet, and where to follow
-    the rest.
+    The <a href="/status/">Status</a> page keeps the full inventory: the
+    packages and their versions, what the implementation normalises, what does
+    not exist yet, and where to follow the rest.
   </p>
 
   <h2 id="who">Who builds it</h2>
   <p>
     Selagraph is an open-source project of <a href="https://www.ribose.com">Ribose Inc.</a> The work is
     carried in two GitHub organisations: <a href="https://github.com/selagraph">selagraph</a> carries
-    the syntax, the
-    reference corpus (<code>rice.sel</code>) and this
-    site; <a href="https://github.com/ceradoc">ceradoc</a> carries the document
-    model, the reference implementation and the specifications.
+    the language, the reference implementation (<a href={engine.repositoryHref}>selagraph-rs</a>),
+    the conformance suite (<a href="https://github.com/selagraph/testsuite">testsuite</a>),
+    the specifications (<a href="https://github.com/selagraph/docs">docs</a>),
+    the reference corpus (<code>rice.sel</code>) and this site;
+    <a href="https://github.com/ceradoc">ceradoc</a> carries the document model
+    and its hub-and-spoke library.
   </p>
 
   <h2 id="licence">Licence</h2>
   <p>
-    The reference implementation ships in the <code>ceradoc</code> gem and is
-    MIT-licensed. The documentation and prose on this site — the syntax
+    The reference implementation (<a href={engine.repositoryHref}>selagraph/selagraph-rs</a>,
+    released as <a href={engine.crateHref}>{engine.name}</a> and
+    <a href={engine.cliCrateHref}>{engine.cliName}</a>) is MIT-licensed, as are
+    the runtime packages. The documentation and prose on this site — the syntax
     reference, the guides and the news articles — are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> unless
     otherwise noted. The Selagraph and Ceradoc names and marks remain
     the property of Ribose Inc.
@@ -419,13 +441,17 @@ const toc = [
   <h2 id="links">Where to find it</h2>
   <ul>
     <li><a href="https://github.com/selagraph/selagraph">selagraph/selagraph</a> — the design statement and the reference corpus</li>
-    <li><a href="/specifications/">Selagraph specifications</a> — the edition-5 series of 24 documents, with the references R1–R6 and the guides G1–G4</li>
+    <li><a href="/specifications/">Selagraph specifications</a> — the edition-5 series of 27 documents: Core 0, Core I and Core II, Extensions 1–11, references R1–R8 and guides G1–G5</li>
     <li><a href="https://github.com/selagraph/docs">selagraph/docs</a> — the sources of the series, published at <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a></li>
     <li><a href="https://www.ceradoc.org/docs/">Ceradoc specifications</a> — the specifications Selagraph builds on</li>
-    <li><a href={markup.href}>{markup.ref}</a> — the released reference implementation</li>
-    <li><a href={interpretive.href}>{interpretive.ref}</a> — the interpretive layer</li>
-    <li><a href={lmlImport.href}>{lmlImport.ref}</a> — LML schema import, on the engine</li>
-    <li><a href={capability("corpus").href}>{capability("corpus").ref}</a> — the reference corpus, rewritten in the syntax of edition 4</li>
+    <li><a href={engine.repositoryHref}>selagraph/selagraph-rs</a> — the reference implementation</li>
+    <li><a href={engine.crateHref}>{engine.name}</a> and <a href={engine.cliCrateHref}>{engine.cliName}</a> — the engine and command line on crates.io</li>
+    <li><a href={packages[0].href}>PyPI</a>, <a href={packages[1].href}>RubyGems</a> and <a href={packages[2].href}>npm</a> — the runtime packages</li>
+    <li><a href="https://github.com/selagraph/testsuite">selagraph/testsuite</a> — the conformance suite</li>
+    <li><a href={referenceEngine.href}>{referenceEngine.ref}</a> — the reference implementation tracking issue</li>
+    <li><a href={interpretive.href}>{interpretive.ref}</a> — the evaluation layer</li>
+    <li><a href={lmlImport.href}>{lmlImport.ref}</a> — LML model import</li>
+    <li><a href={capability("corpus").href}>{capability("corpus").ref}</a> — the reference corpus, rewritten as an edition-5 model fill-in</li>
     <li><a href="https://www.ceradoc.org">ceradoc.org</a> — the document model and its documentation</li>
     <li><a href="/blog/">News</a> — announcements and notes from the project</li>
   </ul>
