@@ -127,6 +127,12 @@ const REQUIRED_ROUTES = [
     ],
   },
   {
+    id: "playground",
+    route: "/playground/",
+    file: "playground/index.html",
+    headings: ["The playground", "What runs here"],
+  },
+  {
     id: "grammar",
     route: "/grammar/",
     file: "grammar/index.html",

@@ -1,0 +1,61 @@
+---
+import Page from "../layouts/Page.astro";
+import Code from "../components/Code.astro";
+import Playground from "../components/Playground.vue";
+import { excerpts } from "../data/excerpts.mjs";
+import { capabilities, engine } from "../data/status.mjs";
+
+const capability = (id) => capabilities.find((entry) => entry.id === id);
+const playground = capability("playground");
+
+const toc = [
+  { id: "playground", label: "The playground" },
+  { id: "runs", label: "What runs here" },
+];
+---
+
+<Page
+  title="Playground"
+  kicker="Try it"
+  lede={`Edit a Selagraph document and see what the engine says: diagnostics, the model graph and a projection. The page runs the same engine as the command line — the ${engine.name} ${engine.version} WebAssembly build of selagraph-ffi — in your browser; nothing leaves the page.`}
+  toc={toc}
+>
+  <h2 id="playground">The playground</h2>
+
+  <p>
+    The editor starts with a small notebook-style document: a typed section,
+    prose, a <code>let</code> declaration, an interpolation, a typed note and an
+    <code>assert</code>. Change it and press <strong>Run</strong> (or
+    Ctrl/⌘ + Enter): the diagnostics, the evaluated model graph and the chosen
+    projection are recomputed by the engine.
+  </p>
+
+  <Playground client:only="vue" />
+
+  <h2 id="runs">What runs here</h2>
+
+  <p>
+    The playground runs the <a href={capability("engine").href}>reference
+    implementation</a> — the <code>selagraph.wasm</code> build attached to
+    <a href={engine.releaseHref}>{engine.name} {engine.version}</a>, the C ABI
+    (<code>selagraph-ffi</code>, <a href={capability("ffi").href}>{capability("ffi").ref}</a>)
+    compiled for <code>wasm32-unknown-unknown</code>, the same build the
+    TypeScript runtime uses. It is served from this site at
+    <code>{engine.wasmPath}</code> and pinned to {engine.version} with sha256
+    <code>{engine.wasmSha256}</code>. No rule of the language is re-implemented
+    in JavaScript: the page allocates strings in the engine's memory, calls
+    the C ABI verbs and shows the JSON they return.
+  </p>
+
+  <p>
+    The verbs are <code>selagraph_version</code>, <code>selagraph_check</code>,
+    <code>selagraph_evaluate</code> and <code>selagraph_project</code>; the
+    command line (<a href={capability("cli").href}>{capability("cli").ref}</a>)
+    calls the same engine. The <a href={capability("conformance").href}>conformance
+    suite</a> is the executable specification the engine answers to, the
+    playground is tracked at <a href={playground.href}>{playground.ref}</a>,
+    and the <a href="/status/">Status</a> page records what exists.
+  </p>
+
+  <Code excerpt={excerpts.rice_edition5_open} caption="rice.sel, the edition-5 reference document, opening" />
+</Page>
