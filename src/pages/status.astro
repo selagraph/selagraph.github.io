@@ -61,9 +61,10 @@ npm install selagraph`}</code></pre>
 
   <p>
     The Python runtime binds the C ABI through ctypes and ships the engine
-    library in its platform wheel; the Ruby runtime binds it through fiddle and
-    bundles the engine in its platform gem; the TypeScript runtime uses the
-    wasm build of the engine (<code>selagraph.wasm</code>). The CLI binary
+    library in its platform wheel; the Ruby runtime binds the engine crate
+    through magnus, a native Ruby extension, and ships the engine in its
+    platform gem; the TypeScript runtime uses the wasm build of the engine
+    (<code>selagraph.wasm</code>). The CLI binary
     archives and the wasm build are attached to each
     <a href={engine.releaseHref}>{engine.name} {engine.version} release</a>.
   </p>
@@ -126,10 +127,15 @@ npm install selagraph`}</code></pre>
         above shows the version it serves now. The engine and the command line
         on crates.io are at {engine.version}.
       </p>
-    ) : (
+    ) : packages.every((entry) => entry.currentVersion === engine.version) ? (
       <p>
         All three runtime packages now serve {engine.version}, alongside the
         engine and the command line on crates.io.
+      </p>
+    ) : (
+      <p>
+        The runtime packages serve the versions listed above; the engine and
+        the command line on crates.io are at {engine.version}.
       </p>
     )
   }

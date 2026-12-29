@@ -82,13 +82,18 @@ const toc = [
   <p>
     The released engine projects and flattens to <code>json</code>,
     <code>yaml</code>, <code>xml</code>, <code>csv</code>, <code>text</code>,
-    <code>jsonld</code> and <code>html</code>: views are the default
-    projection, an output directive overrides it, and a lossy target reports
-    its loss. The R4 projection matrix is generated from the loaded models'
+    <code>jsonld</code>, <code>html</code>, <code>pdf</code> and
+    <code>svg</code>: views are the default projection, an output directive
+    overrides it, and a lossy target reports its loss. The R4 projection matrix
+    is generated from the loaded models'
     <code>profile</code>/<code>projection</code> declarations
     (<code>selagraph matrix</code>), and <code>selagraph round-trip</code>
-    reports the Core II round-trip loss report. PDF and SVG output is
-    <a href={capability("pdf-svg").href}>in progress</a>.
+    reports the Core II round-trip loss report. Model descriptions project to
+    <code>json-schema</code>
+    (<a href={capability("json-schema").href}>{capability("json-schema").ref}</a>),
+    and the graph serializes canonically (Core II).
+    PDF and SVG output is released
+    (<a href={capability("pdf-svg").href}>{capability("pdf-svg").ref}</a>).
   </p>
 
   <p>
