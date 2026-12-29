@@ -160,6 +160,11 @@ const sections = [
     body: "Evaluation, contexts, introspection, rules and executable conformance.",
   },
   {
+    href: "/playground/",
+    name: "Playground",
+    body: "Run the engine in the browser: diagnostics, the model graph and a projection.",
+  },
+  {
     href: "/syntax/",
     name: "Syntax",
     body: "The shape of a document, the sigil ladder, and every construct the corpus exercises.",
@@ -531,7 +536,10 @@ const sections = [
         passes 23 of 23 cases with all 21 syntax-v2 samples, and the edition-5
         specifications are published at
         <a href="https://www.selagraph.org/docs/" class="text-struct hover:underline">selagraph.org/docs</a>.
-        The remaining capabilities are specified and in progress; the
+        The <a href="/playground/" class="text-struct hover:underline">browser playground</a>
+        (<a href={capability("playground").href} class="text-struct hover:underline">{capability("playground").ref}</a>)
+        runs the same engine in the browser. The remaining capabilities are
+        specified and in progress; the
         <a href="/status/" class="text-struct hover:underline">Status</a> page
         has the full inventory.
       </p>

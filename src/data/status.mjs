@@ -37,6 +37,9 @@ export const engine = {
   cliReleaseHref: "https://github.com/selagraph/selagraph-rs/releases/tag/selagraph-cli-v0.0.7",
   wasmHref:
     "https://github.com/selagraph/selagraph-rs/releases/download/selagraph-v0.0.7/selagraph.wasm",
+  /** The pinned wasm build served by this site, and its sha256. */
+  wasmPath: "/wasm/selagraph.wasm",
+  wasmSha256: "c2bbaf6b3f755d49d74b728040150a40de69c057e2fc41c0f9adca664523ee42",
 };
 
 /** The engine crates, released on crates.io. */
@@ -231,6 +234,21 @@ export const capabilities = [
     ],
   },
   {
+    id: "playground",
+    name: "the browser playground",
+    state: RELEASED,
+    ref: "selagraph/docs#23",
+    href: "https://github.com/selagraph/docs/issues/23",
+    mention: "(?:browser playground|playground)",
+    where: `released on this site at /playground/, running the selagraph ${engine.version} WebAssembly build of the engine`,
+    what: [
+      "a document editor and a Run action showing the engine's diagnostics, the evaluated model graph and a projection panel",
+      "targets <code>json</code>, <code>yaml</code>, <code>xml</code>, <code>csv</code>, <code>text</code>, <code>jsonld</code> and <code>html</code>, with a sandboxed HTML preview",
+      "the release's <code>selagraph.wasm</code> (sha256 <code>c2bbaf6b…</code>), pinned to 0.0.7 and served from this site",
+      "the engine runs by its C ABI in the browser — no rule of the language is re-implemented",
+    ],
+  },
+  {
     id: "pdf-svg",
     name: "PDF and SVG output",
     state: IN_PROGRESS,
@@ -318,18 +336,6 @@ export const capabilities = [
     notYet: "not built yet",
     notYetClause: "no plural or select message formatting yet",
     what: ["message formatting — <code>plural</code> and <code>select</code> — and accessible projections"],
-  },
-  {
-    id: "playground",
-    name: "the browser playground",
-    state: IN_PROGRESS,
-    ref: "selagraph/docs#23",
-    href: "https://github.com/selagraph/docs/issues/23",
-    mention: "browser playground",
-    where: "specified in G5 and tracked in selagraph/docs#23",
-    notYet: "not built yet",
-    notYetClause: "no browser playground yet",
-    what: ["the browser playground of the toolchain (G5)"],
   },
   {
     id: "tree-sitter",
