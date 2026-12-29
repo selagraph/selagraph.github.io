@@ -3,9 +3,11 @@ import test from "node:test";
 
 import {
   capabilities,
-  gem,
+  crates,
+  engine,
   IN_PROGRESS,
   landing,
+  packages,
   RELEASED,
   shipped,
   STATES,
@@ -16,6 +18,7 @@ import {
 // its checks from it. These tests hold the data to the shape both rely on.
 
 const byId = Object.fromEntries(capabilities.map((capability) => [capability.id, capability]));
+const SEMVER = /^\d+\.\d+\.\d+$/;
 
 test("every capability states a state this site knows how to check", () => {
   assert.ok(capabilities.length >= 3, `only ${capabilities.length} capabilities`);
@@ -43,27 +46,63 @@ test("every capability names where it stands and links the issue that tracks it"
   }
 });
 
-test("a capability that is landing has something that keeps it honest", () => {
-  const implemented = byId.interpretive;
-  assert.equal(implemented.state, IN_PROGRESS);
-  assert.ok(implemented.notYet, "the interpretive layer claims no release boundary");
+test("a capability that is landing says what is not built yet", () => {
+  assert.ok(landing.length > 0, "no capability is landing");
+  for (const capability of landing) {
+    assert.ok(capability.notYet, `${capability.id} claims no release boundary`);
+    assert.ok(capability.notYetClause, `${capability.id} has no not-yet clause`);
+  }
+  for (const capability of shipped) {
+    assert.equal(capability.notYet, undefined, `${capability.id} is released but carries a not-yet claim`);
+  }
 });
 
 test("a secondary reference resolves like the primary one", () => {
   for (const capability of capabilities.filter((entry) => entry.also)) {
-    assert.match(capability.also.ref, /^[a-z-]+#\d+$/);
+    assert.match(capability.also.ref, /^[a-z0-9-]+(?:\/[a-z0-9-]+)?#\d+$/);
     assert.match(capability.also.href, /^https:\/\/github\.com\//);
     assert.ok(capability.also.href.endsWith(capability.also.ref.split("#")[1]));
   }
 });
 
-test("the released layer is the markup layer, and it ships inside the gem", () => {
-  assert.equal(byId.markup.state, RELEASED);
-  assert.ok(byId.markup.where.includes(gem.name), "the markup layer does not name the gem");
-  assert.match(gem.fromVersion, /^\d+\.\d+\.\d+$/);
-  assert.match(gem.currentVersion, /^\d+\.\d+\.\d+$/);
-  assert.notEqual(gem.fromVersion, gem.currentVersion, "the current release was never bumped past the first");
-  assert.equal(gem.name, "ceradoc", "there is no selagraph package");
+test("the reference engine is released as selagraph on crates.io", () => {
+  assert.equal(engine.name, "selagraph");
+  assert.match(engine.version, SEMVER);
+  assert.match(engine.cliVersion, SEMVER);
+  assert.ok(engine.crateHref.includes("crates.io"));
+  assert.equal(crates.length, 2);
+  for (const crate of crates) {
+    assert.ok(crate.name, "a crate has a name");
+    assert.equal(crate.version, crate.id === "cli" ? engine.cliVersion : engine.version);
+    assert.ok(crate.install.startsWith("cargo "), `${crate.id} has no cargo install command`);
+    assert.match(crate.href, /^https:\/\//);
+  }
+  assert.equal(byId.engine.state, RELEASED);
+  assert.ok(byId.engine.where.includes(engine.name), "the engine capability does not name the crate");
+});
+
+test("the runtime packages name their registry and install command", () => {
+  assert.deepEqual(
+    packages.map((entry) => entry.registry),
+    ["PyPI", "RubyGems", "npm"]
+  );
+  for (const entry of packages) {
+    assert.equal(entry.name, "selagraph");
+    assert.match(entry.currentVersion, SEMVER);
+    assert.match(entry.pendingVersion, SEMVER);
+    assert.ok(entry.install.includes(entry.name), `${entry.id} install command does not name the package`);
+    assert.match(entry.href, /^https:\/\//);
+    assert.ok(entry.binds, `${entry.id} does not say what it binds`);
+  }
+});
+
+test("no capability claims the implementation ships inside the ceradoc gem", () => {
+  for (const capability of capabilities) {
+    assert.ok(
+      !/ceradoc/i.test(`${capability.where} ${capability.what.join(" ")}`),
+      `${capability.id} still claims a ceradoc implementation`
+    );
+  }
 });
 
 test("the mention triggers are regexes, and only where a page can be caught", () => {

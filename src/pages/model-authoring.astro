@@ -135,12 +135,16 @@ const toc = [
   </p>
 
   <p>
-    Module declaration is specified and in progress in
-    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>;
-    the released implementation consumes vocabularies but does not yet declare
-    them. See <a href="/interpretive/">Evaluation</a> for what the
-    declared model lets a document do, <a href="/model/">Semantic model</a>
-    for where a declared type lands, and <a href="/about/">About</a> for the
-    language the name describes.
+    Model schemas are written in LML — the LutaML Model Language — and imported
+    by the document with <code>use &lt;module&gt; from "&lt;path&gt;.lml"</code>
+    (or a Selagraph model file, <code>.selm</code>). LML model import is
+    released in the engine from 0.0.7
+    (<a href="https://github.com/selagraph/selagraph/issues/17">selagraph/selagraph#17</a>):
+    classes become types, attributes become slots, superclass chains resolve,
+    and materialization fills the schema's own mappings. The declaration forms
+    on this page are the design contract of the edition-5 series. See
+    <a href="/interpretive/">Evaluation</a> for what the declared model lets a
+    document do, <a href="/model/">Semantic model</a> for where a declared type
+    lands, and <a href="/about/">About</a> for the language the name describes.
   </p>
 </Page>

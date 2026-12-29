@@ -4,6 +4,9 @@ import Code from "../components/Code.astro";
 import Design from "../components/Design.astro";
 import { excerpts } from "../data/excerpts.mjs";
 import { design } from "../data/design.mjs";
+import { capabilities, engine } from "../data/status.mjs";
+
+const capability = (id) => capabilities.find((entry) => entry.id === id);
 
 const toc = [
   { id: "graph", label: "One graph, many models" },
@@ -77,6 +80,18 @@ const toc = [
   </p>
 
   <p>
+    The released engine projects and flattens to <code>json</code>,
+    <code>yaml</code>, <code>xml</code>, <code>csv</code>, <code>text</code>,
+    <code>jsonld</code> and <code>html</code>: views are the default
+    projection, an output directive overrides it, and a lossy target reports
+    its loss. The R4 projection matrix is generated from the loaded models'
+    <code>profile</code>/<code>projection</code> declarations
+    (<code>selagraph matrix</code>), and <code>selagraph round-trip</code>
+    reports the Core II round-trip loss report. PDF and SVG output is
+    <a href={capability("pdf-svg").href}>in progress</a>.
+  </p>
+
+  <p>
     This is model-to-text programming: the model is the source, the text is a
     projection, and the program that produces the text is written in the same
     language that fills the model. The projection contract is specified in
@@ -88,14 +103,25 @@ const toc = [
   <h2 id="stand">Where the design stands</h2>
 
   <p>
-    Today's implementation reads the declarative constructs of Selagraph: a
-    document imports and configures its vocabulary, types its blocks and
-    carries its metadata. Evaluation, contexts, introspection, rules and
-    <code>assert</code> are specified and in progress in
-    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>;
-    the edition-5 series is published on
-    <a href="/specifications/">the specifications page</a>. The implementation
-    state is on <a href="/status/">Status</a>; the name — why writing with
-    light — is on <a href="/about/#name">About</a>.
+    The reference implementation is
+    <a href={engine.repositoryHref}>selagraph/selagraph-rs</a>, released on
+    crates.io as <a href={engine.crateHref}>{engine.name} {engine.version}</a>
+    and <a href={engine.cliCrateHref}>{engine.cliName} {engine.cliVersion}</a>
+    (<a href={engine.referenceHref}>{capability("engine").ref}</a>) with its
+    <a href={capability("cli").href}>{capability("cli").ref}</a>. The
+    sealed parser artifact reads the edition-5 syntax; LML model import
+    (<a href={capability("lml-import").href}>{capability("lml-import").ref}</a>),
+    materialization, projections and flattening
+    (<a href={capability("projections").href}>{capability("projections").ref}</a>),
+    and the evaluator — expressions, contexts, introspection, rules and
+    <code>assert</code>
+    (<a href={capability("interpretive").href}>{capability("interpretive").ref}</a>)
+    — are released. The edition-5 series is published on
+    <a href="/specifications/">the specifications page</a>, and the
+    conformance suite passes
+    (<a href={capability("conformance").href}>{capability("conformance").ref}</a>).
+    What remains is in progress; the implementation state is on
+    <a href="/status/">Status</a>, and the name — why writing with light — is
+    on <a href="/about/#name">About</a>.
   </p>
 </Page>

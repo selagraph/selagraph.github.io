@@ -2,6 +2,7 @@
 import Page from "../layouts/Page.astro";
 import Code from "../components/Code.astro";
 import { excerpts } from "../data/excerpts.mjs";
+import { landing } from "../data/status.mjs";
 import {
   DOCS,
   SAMPLES,
@@ -85,10 +86,23 @@ const reading = readingOrder.map((item) => {
   }
 
   <p>
-    The model layer is specified in Selagraph Core II and Extension 1; importing a model schema
-    written in LML is
-    <a href="https://github.com/ceradoc/ceradoc-rs/issues/33">in progress on the engine</a>,
-    and the <a href="/status/">Status</a> page keeps the inventory.
+    The model layer is specified in Selagraph Core II and Extension 1. Importing a model schema
+    written in LML is released in the engine from 0.0.7
+    (<a href="https://github.com/selagraph/selagraph/issues/17">selagraph/selagraph#17</a>),
+    and the conformance suite of R8 passes 23 of 23 cases
+    (<a href="https://github.com/selagraph/selagraph/issues/21">selagraph/selagraph#21</a>).
+    The <a href="/status/">Status</a> page keeps the inventory.
+  </p>
+
+  <p>
+    The capabilities that are specified and in progress — {
+      landing.map((entry, index) => (
+        <>
+          {index > 0 && (index === landing.length - 1 ? " and " : ", ")}
+          {entry.name} (<a href={entry.href}>{entry.ref}</a>)
+        </>
+      ))
+    } — are listed on the <a href="/status/">Status</a> page.
   </p>
 
   <h2 id="references">References and guides</h2>
@@ -153,12 +167,13 @@ const reading = readingOrder.map((item) => {
   <p>
     A specification is tested by its samples. The corpus holds one sample per
     feature, written in the syntax of this edition, and the reference document
-    <code>rice.sel</code>, preserved as it was received. The samples are in
+    <code>rice.sel</code>, rewritten as an edition-5 model fill-in. The samples
+    are in
     <a href={SAMPLES} class="text-struct hover:underline">selagraph/docs</a>,
     and Selagraph G4, <i>Sample corpus</i>, describes each one.
   </p>
 
-  <Code excerpt={excerpts.document_open} caption="rice.sel, the reference document, opening" />
+  <Code excerpt={excerpts.rice_edition5_open} caption="rice.sel, the edition-5 reference document, opening" />
 
   <table>
     <thead>

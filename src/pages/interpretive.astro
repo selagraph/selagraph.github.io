@@ -4,6 +4,10 @@ import Code from "../components/Code.astro";
 import Design from "../components/Design.astro";
 import { excerpts } from "../data/excerpts.mjs";
 import { design } from "../data/design.mjs";
+import { capabilities, engine } from "../data/status.mjs";
+
+const capability = (id) => capabilities.find((entry) => entry.id === id);
+const interpretive = capability("interpretive");
 
 const toc = [
   { id: "evaluation", label: "Evaluation" },
@@ -12,14 +16,14 @@ const toc = [
   { id: "rules", label: "Rules and derivation" },
   { id: "assert", label: "Executable conformance" },
   { id: "purity", label: "Purity" },
-  { id: "landing", label: "What is landing in ceradoc-ruby#630" },
+  { id: "landing", label: "Released in selagraph 0.0.7" },
 ];
 ---
 
 <Page
   title="Evaluation"
   kicker="The language"
-  lede="A Selagraph document is also a program over its own model graph: expressions read the graph, contexts name where the program is standing, introspection asks what the document contains, rules derive content, and assert checks the document against its own statements. The design is specified and in progress in ceradoc-ruby#630."
+  lede={`A Selagraph document is also a program over its own model graph: expressions read the graph, contexts name where the program is standing, introspection asks what the document contains, rules derive content, and assert checks the document against its own statements. The design is specified in Core II and implemented in the engine from ${engine.version} (${interpretive.ref}).`}
   toc={toc}
 >
   <h2 id="evaluation">Evaluation</h2>
@@ -100,43 +104,46 @@ const toc = [
     Ractor-safe.
   </p>
 
-  <h2 id="landing">What is landing in ceradoc-ruby#630</h2>
+  <h2 id="landing">Released in {engine.name} {engine.version}</h2>
 
   <p>
-    This page is the design contract, not a description of a released feature.
-    The implementation in the <code>ceradoc</code> gem from 3.0.25 reads the
-    declarative constructs: modules imported and configured, typed sections,
-    metadata blocks, interpolation carried as text, method calls carried as
-    nodes, review annotations, terms, cross-references and tables — and
-    nothing evaluates.
+    <strong>{interpretive.name[0].toUpperCase() + interpretive.name.slice(1)}</strong> is {interpretive.where}
+    (<a href={interpretive.href}>{interpretive.ref}</a>): expressions,
+    <code>let</code> and <code>assert</code>, templates and views with block
+    parameters, rules and derivation, lambdas, and introspection all evaluate
+    in the engine. The <a href={capability("conformance").href}>{capability("conformance").ref}</a>
+    conformance suite covers the evaluation cases and runs green.
   </p>
 
   <p>
-    Landing in
-    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>:
-    the <code>mode</code> directive, module declaration, evaluation, contexts,
-    introspection, rules and <code>assert</code>. It is specified and in
-    progress there; <a href="/status/">Status</a> keeps the inventory,
-    <a href="/model-authoring/">Authoring a model</a> covers the declaration
-    side, and <a href="/about/#name">About</a> says what the name means —
-    writing with light, which is this page's subject.
+    From a shell, the document verbs are the same engine:
+    <code>selagraph evaluate document.sel</code> prints the evaluated graph,
+    <code>selagraph check document.sel</code> validates a document against its
+    loaded models and assertions, and
+    <code>selagraph test --conformance testsuite/</code> runs the conformance
+    suite. Install the <a href={capability("cli").href}>command line</a>
+    ({capability("cli").ref}) with <code>cargo install selagraph-cli</code>.
+    <a href="/status/">Status</a>
+    keeps the inventory, <a href="/model-authoring/">Authoring a model</a>
+    covers the declaration side, and <a href="/about/#name">About</a> says what
+    the name means — writing with light, which is this page's subject.
   </p>
 
   <Code
     excerpt={excerpts.interpolation_tc}
-    caption="A typed path in the corpus, carried as text by the released parser"
+    caption="A typed path in the edition-4 corpus"
     mark={[2]}
   />
 
   <Code
     excerpt={excerpts.interpolation_list}
-    caption="The rule that derives the normative reference list, carried as a node"
+    caption="The rule that derives the normative reference list, in the edition-4 corpus"
   />
 
   <p>
-    The modernized corpus replaces the former list interpolation with
-    <code>rule normative-refs</code>. The released parser carries the rule as a
-    call node; evaluation is part of what is landing in
-    <a href="https://github.com/ceradoc/ceradoc-ruby/issues/630">ceradoc-ruby#630</a>.
+    The edition-4 corpus replaced the former list interpolation with
+    <code>rule normative-refs</code>; the engine evaluates expressions, rules
+    and <code>assert</code> from
+    <a href={interpretive.href}>{interpretive.ref}</a>.
   </p>
 </Page>

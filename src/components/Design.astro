@@ -52,7 +52,8 @@ const interpretive = capabilities.find((entry) => entry.id === "interpretive");
         </>
       ) : (
         <>
-          Released:{" "}
+          Released in the engine —{" "}
+          {interpretive.where}:{" "}
           <a href={interpretive.href} class="text-struct hover:underline">
             {interpretive.ref}
           </a>

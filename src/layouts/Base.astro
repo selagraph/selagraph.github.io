@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { engine } from "../data/status.mjs";
 
 interface Props {
   title: string;
@@ -257,26 +258,27 @@ function isActive(href: string) {
         </p>
         <p class="mt-2 font-mono text-[13px] text-dim">
           Every Selagraph syntax excerpt on this site is quoted verbatim from
+          the edition-4
           <a
-            href="https://github.com/selagraph/selagraph/blob/master/rice.sel"
+            href="https://github.com/selagraph/selagraph/blob/main/rice.sel"
             class="text-struct hover:underline"
           >
             rice.sel
           </a>;
           the grammar excerpts are quoted from
           <a
-            href="https://github.com/ceradoc/ceradoc-ruby/blob/main/ceradoc/grammar/ceradoc-selagraph.parg"
+            href="https://github.com/selagraph/selagraph-rs/blob/main/selagraph/grammar/selagraph.parg"
             class="text-struct hover:underline"
           >
-            ceradoc-selagraph.parg
+            selagraph.parg
           </a>
           <span class="mx-2">·</span>
           Reference implementation:
           <a
-            href="https://github.com/ceradoc/ceradoc-ruby/pull/614"
+            href={engine.releaseHref}
             class="text-struct hover:underline"
           >
-            ceradoc-ruby#614
+            {engine.name} {engine.version}
           </a>
           <span class="mx-2">·</span>
           Specification:

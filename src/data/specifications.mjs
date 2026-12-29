@@ -232,7 +232,7 @@ export const guides = [
 
 /** The sample corpus, one sample per feature. */
 export const samples = [
-  { file: "rice.sel", feature: "the reference document, in the syntax of edition 4" },
+  { file: "rice.sel", feature: "the reference document, rewritten as an edition-5 model fill-in" },
   { file: "nesting.sel", feature: "nesting styles: delimiters and indentation, configured per context" },
   { file: "fill-in.sel", feature: "filling an imported model schema" },
   { file: "repeats.sel", feature: "procedural repeats and loop objects" },

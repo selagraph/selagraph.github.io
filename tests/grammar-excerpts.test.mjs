@@ -9,7 +9,7 @@ const ENTRIES = Object.entries(grammarExcerpts);
 test("every grammar excerpt records where it came from", () => {
   assert.ok(ENTRIES.length >= 10, `only ${ENTRIES.length} excerpts`);
   for (const [key, excerpt] of ENTRIES) {
-    assert.equal(excerpt.source, "ceradoc-selagraph.parg", `${key} names its source`);
+    assert.equal(excerpt.source, "selagraph.parg", `${key} names its source`);
     assert.match(excerpt.lines, /^\d+(–\d+)?$/, `${key} has a provenance range`);
     const [from, to] = excerpt.lines.split("–").map(Number);
     assert.ok(from >= 1, `${key} starts at line ${from}`);

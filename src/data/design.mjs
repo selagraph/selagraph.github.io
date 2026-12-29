@@ -4,8 +4,8 @@
 // Extension documents of edition 5 — and not slices of rice.sel. They are
 // quoted from that design, and the `Design` component renders them with their
 // own label so a reader can always tell a design contract from a corpus
-// excerpt. The released implementation reads the declarative constructs; the
-// evaluation layer is landing in ceradoc-ruby#630.
+// excerpt. The evaluation layer the figures describe is released in the engine
+// from 0.0.7.
 
 export const design = {
   module_decl: {
