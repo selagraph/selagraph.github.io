@@ -95,7 +95,7 @@ export const packages = [
     language: "TypeScript",
     name: "selagraph",
     registry: "npm",
-    currentVersion: "0.0.2",
+    currentVersion: "0.0.7",
     pendingVersion: engine.version,
     install: "npm install selagraph",
     href: "https://www.npmjs.com/package/selagraph",
