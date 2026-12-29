@@ -3,7 +3,7 @@
 // The engine is written once in Rust (selagraph/selagraph-rs). Its C ABI,
 // `selagraph-ffi`, is compiled for wasm32-unknown-unknown and attached to
 // every engine release as `selagraph.wasm`; this site serves that exact file
-// from `/wasm/selagraph.wasm` (pinned to 0.0.7 and checksummed in
+// from `/wasm/selagraph.wasm` (pinned to 0.0.10 and checksummed in
 // src/data/status.mjs). Nothing in this module implements a rule of the
 // language: it instantiates the wasm, writes NUL-terminated strings into its
 // linear memory, calls the C ABI verbs and parses the JSON they return.
@@ -14,7 +14,7 @@
 
 import { engine } from "../data/status.mjs";
 
-/** The projection targets the engine serves (selagraph 0.0.7). */
+/** The projection targets the playground offers (selagraph 0.0.10; the engine also serves pdf and svg). */
 export const TARGETS = ["json", "yaml", "xml", "csv", "text", "jsonld", "html"];
 
 const encoder = new TextEncoder();

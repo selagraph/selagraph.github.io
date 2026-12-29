@@ -2,7 +2,7 @@
 import Page from "../layouts/Page.astro";
 import Code from "../components/Code.astro";
 import { excerpts } from "../data/excerpts.mjs";
-import { landing } from "../data/status.mjs";
+import { landing, shipped } from "../data/status.mjs";
 import {
   DOCS,
   SAMPLES,
@@ -87,7 +87,7 @@ const reading = readingOrder.map((item) => {
 
   <p>
     The model layer is specified in Selagraph Core II and Extension 1. Importing a model schema
-    written in LML is released in the engine from 0.0.7
+    written in LML is released in the engine from 0.0.10
     (<a href="https://github.com/selagraph/selagraph/issues/17">selagraph/selagraph#17</a>),
     and the conformance suite of R8 passes 23 of 23 cases
     (<a href="https://github.com/selagraph/selagraph/issues/21">selagraph/selagraph#21</a>).
@@ -95,14 +95,22 @@ const reading = readingOrder.map((item) => {
   </p>
 
   <p>
-    The capabilities that are specified and in progress — {
+    The capabilities released in the engine — {
+      shipped.map((entry, index) => (
+        <>
+          {index > 0 && (index === shipped.length - 1 ? " and " : ", ")}
+          <a href={entry.href}>{entry.name}</a>
+        </>
+      ))
+    } — are listed on the <a href="/status/">Status</a> page, and the
+    capabilities that are specified and in progress — {
       landing.map((entry, index) => (
         <>
           {index > 0 && (index === landing.length - 1 ? " and " : ", ")}
           {entry.name} (<a href={entry.href}>{entry.ref}</a>)
         </>
       ))
-    } — are listed on the <a href="/status/">Status</a> page.
+    } — are listed there too.
   </p>
 
   <h2 id="references">References and guides</h2>

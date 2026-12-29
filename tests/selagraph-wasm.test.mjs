@@ -88,8 +88,11 @@ test("the engine projects to every target the playground offers", async () => {
   assert.match(wasm.project(DOCUMENT, "yaml").output, /^type: document/);
 
   const pdf = wasm.project(DOCUMENT, "pdf");
-  assert.equal(pdf.ok, false);
-  assert.match(pdf.diagnostics[0].message, /pdf/);
+  assert.equal(pdf.ok, true);
+  assert.match(pdf.output, /^%PDF-1\.4/);
+  const svg = wasm.project(DOCUMENT, "svg");
+  assert.equal(svg.ok, true);
+  assert.match(svg.output, /<svg/);
 });
 
 test("the engine formats the canonical text", async () => {
