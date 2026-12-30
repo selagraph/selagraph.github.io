@@ -255,7 +255,7 @@ export const capabilities = [
     mention: "(?:browser playground|playground)",
     where: `released on this site at /playground/, running the selagraph ${engine.version} WebAssembly build of the engine`,
     what: [
-      "a document editor and a Run action showing the engine's diagnostics, the evaluated model graph and a projection panel",
+      "a document editor and a Run action showing the engine's diagnostics, the evaluated model graph, a projection panel and the model description of a type (model.describe)",
       "targets <code>json</code>, <code>yaml</code>, <code>xml</code>, <code>csv</code>, <code>text</code>, <code>jsonld</code> and <code>html</code>, with a sandboxed HTML preview",
       "the release's <code>selagraph.wasm</code> (sha256 <code>e3273067…</code>), pinned to 0.0.13 and served from this site",
       "the engine runs by its C ABI in the browser — no rule of the language is re-implemented",

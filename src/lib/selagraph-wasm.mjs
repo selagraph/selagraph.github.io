@@ -148,6 +148,17 @@ export function createEngine(exports) {
         typeof files === "string" ? files : JSON.stringify(files),
       ]);
     },
+
+    types(source) {
+      return invoke(exports.selagraph_types, [source == null ? null : source]);
+    },
+
+    describe(typeValue, source) {
+      return invoke(exports.selagraph_describe, [
+        typeValue,
+        source == null ? null : source,
+      ]);
+    },
   };
 }
 
