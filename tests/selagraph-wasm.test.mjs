@@ -101,3 +101,21 @@ test("the engine formats the canonical text", async () => {
   assert.equal(formatted.ok, true);
   assert.match(formatted.text, /^~~ A notebook-style document/);
 });
+
+test("the engine describes a type and lists the available types", async () => {
+  const wasm = await loadEngine(readFileSync(WASM_PATH));
+  assert.equal(typeof wasm.describe, "function");
+  assert.equal(typeof wasm.types, "function");
+
+  const listed = wasm.types(DOCUMENT);
+  assert.equal(listed.ok, true);
+  assert.ok(listed.types.includes("note"), `types: ${listed.types}`);
+  assert.ok(listed.types.includes("iso-standard.section.clause"), `types: ${listed.types}`);
+
+  const described = wasm.describe("note", DOCUMENT);
+  assert.equal(described.ok, true);
+  assert.equal(typeof described.description, "object");
+  const builtin = wasm.describe("iso-standard.section.clause");
+  assert.equal(builtin.ok, true);
+  assert.equal(typeof builtin.description, "object");
+});

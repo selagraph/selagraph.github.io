@@ -34,6 +34,10 @@ const diagnostics = ref(null);
 const graph = ref(null);
 const projection = ref("");
 const projectionDiagnostics = ref([]);
+const typesList = ref([]);
+const describedType = ref("");
+const describeResult = ref(null);
+const describeDiagnostics = ref([]);
 let timer = null;
 
 function message(error) {
@@ -57,6 +61,42 @@ function runProjection() {
   }
 }
 
+function runDescribe() {
+  if (!wasm.value || !describedType.value) {
+    describeResult.value = null;
+    describeDiagnostics.value = [];
+    return;
+  }
+  try {
+    const result = wasm.value.describe(describedType.value, source.value);
+    if (result.ok) {
+      describeResult.value = result.description;
+      describeDiagnostics.value = [];
+    } else {
+      describeResult.value = null;
+      describeDiagnostics.value = result.diagnostics ?? [];
+    }
+  } catch (error) {
+    describeResult.value = null;
+    describeDiagnostics.value = [{ code: "SG-Client-001", message: message(error) }];
+  }
+}
+
+function refreshTypes() {
+  if (!wasm.value) return;
+  try {
+    const listed = wasm.value.types(source.value);
+    if (listed.ok) {
+      typesList.value = listed.types ?? [];
+      if (!typesList.value.includes(describedType.value)) {
+        describedType.value = typesList.value[0] ?? "";
+      }
+    }
+  } catch {
+    typesList.value = [];
+  }
+}
+
 function run() {
   if (!wasm.value) return;
   running.value = true;
@@ -73,7 +113,9 @@ function run() {
         diagnostics.value = evaluated.diagnostics;
       }
     }
+    refreshTypes();
     runProjection();
+    runDescribe();
   } catch (error) {
     runError.value = message(error);
   } finally {
@@ -113,6 +155,7 @@ watch(target, () => {
   htmlView.value = "source";
   runProjection();
 });
+watch(describedType, runDescribe);
 
 onBeforeUnmount(() => clearTimeout(timer));
 
@@ -254,21 +297,50 @@ const htmlPreview = computed(() => target.value === "html" && htmlView.value ===
       </div>
     </div>
 
-    <section class="overflow-hidden rounded-lg border border-line bg-panel">
-      <header class="flex items-baseline justify-between border-b border-line px-3 py-2">
-        <span class="font-mono text-[11px] uppercase tracking-widest text-dim">Graph</span>
-        <span class="font-mono text-[11px] text-faint">evaluate → model graph</span>
-      </header>
-      <div class="px-3 py-3">
-        <p v-if="runError" class="text-[13px] text-ref">{{ runError }}</p>
-        <pre
-          v-else-if="graph"
-          class="max-h-96 overflow-auto whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed text-ink"
-        >{{ JSON.stringify(graph, null, 2) }}</pre>
-        <p v-else class="text-[13px] text-faint">
-          The evaluated graph appears here when the document runs.
-        </p>
-      </div>
-    </section>
+    <div class="grid gap-4 lg:grid-cols-2">
+      <section class="overflow-hidden rounded-lg border border-line bg-panel">
+        <header class="flex items-baseline justify-between border-b border-line px-3 py-2">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-dim">Graph</span>
+          <span class="font-mono text-[11px] text-faint">evaluate → model graph</span>
+        </header>
+        <div class="px-3 py-3">
+          <p v-if="runError" class="text-[13px] text-ref">{{ runError }}</p>
+          <pre
+            v-else-if="graph"
+            class="max-h-96 overflow-auto whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed text-ink"
+          >{{ JSON.stringify(graph, null, 2) }}</pre>
+          <p v-else class="text-[13px] text-faint">
+            The evaluated graph appears here when the document runs.
+          </p>
+        </div>
+      </section>
+
+      <section class="overflow-hidden rounded-lg border border-line bg-panel">
+        <header class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-dim">Model description</span>
+          <select
+            v-model="describedType"
+            class="max-w-[16rem] rounded border border-line bg-ground px-2 py-1 font-mono text-[12px] text-ink"
+            aria-label="Type to describe"
+          >
+            <option v-if="typesList.length === 0" value="">no types</option>
+            <option v-for="type in typesList" :key="type" :value="type">{{ type }}</option>
+          </select>
+        </header>
+        <div class="px-3 py-3">
+          <p v-if="describeDiagnostics.length" class="text-[13px] text-dim">
+            <span class="font-mono text-ref">{{ describeDiagnostics[0].code }}</span>
+            {{ describeDiagnostics[0].message }}
+          </p>
+          <pre
+            v-else-if="describeResult"
+            class="max-h-96 overflow-auto whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed text-ink"
+          >{{ JSON.stringify(describeResult, null, 2) }}</pre>
+          <p v-else class="text-[13px] text-faint">
+            The resolved description (model.describe) appears here.
+          </p>
+        </div>
+      </section>
+    </div>
   </div>
 </template>
