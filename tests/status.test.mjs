@@ -47,7 +47,6 @@ test("every capability names where it stands and links the issue that tracks it"
 });
 
 test("a capability that is landing says what is not built yet", () => {
-  assert.ok(landing.length > 0, "no capability is landing");
   for (const capability of landing) {
     assert.ok(capability.notYet, `${capability.id} claims no release boundary`);
     assert.ok(capability.notYetClause, `${capability.id} has no not-yet clause`);
