@@ -2,7 +2,7 @@
 import Page from "../layouts/Page.astro";
 import Code from "../components/Code.astro";
 import { excerpts } from "../data/excerpts.mjs";
-import { landing, shipped } from "../data/status.mjs";
+import { capabilities, engine, landing, shipped } from "../data/status.mjs";
 import {
   DOCS,
   SAMPLES,
@@ -26,6 +26,7 @@ const toc = [
 ];
 
 const byGroup = (id) => specifications.filter((entry) => entry.group === id);
+const security = capabilities.find((entry) => entry.id === "security");
 const reading = readingOrder.map((item) => {
   const entry =
     item.kind === "guide"
@@ -87,10 +88,14 @@ const reading = readingOrder.map((item) => {
 
   <p>
     The model layer is specified in Selagraph Core II and Extension 1. Importing a model schema
-    written in LML is released in the engine from 0.0.14
+    written in LML is released in the engine from 0.0.15
     (<a href="https://github.com/selagraph/selagraph/issues/17">selagraph/selagraph#17</a>),
     and the conformance suite of R8 passes 61 of 61 cases
     (<a href="https://github.com/selagraph/selagraph/issues/21">selagraph/selagraph#21</a>).
+    The Extension 7 protection pipeline
+    (<a href={security.href}>{security.ref}</a>) — classification scoping,
+    protected content, chain anchors, capabilities and materialization views —
+    is released in the engine from {engine.version}.
     The <a href="/status/">Status</a> page keeps the inventory.
   </p>
 
