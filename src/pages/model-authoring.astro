@@ -138,11 +138,18 @@ const toc = [
     Model schemas are written in LML — the LutaML Model Language — and imported
     by the document with <code>use &lt;module&gt; from "&lt;path&gt;.lml"</code>
     (or a Selagraph model file, <code>.selm</code>). LML model import is
-    released in the engine from 0.0.10
+    released in the engine from 0.0.13
     (<a href="https://github.com/selagraph/selagraph/issues/17">selagraph/selagraph#17</a>):
     classes become types, attributes become slots, superclass chains resolve,
     and materialization fills the schema's own mappings. The declaration forms
-    on this page are the design contract of the edition-5 series. See
+    on this page are the design contract of the edition-5 series. Documentation
+    comments (<code>///</code>) on model classes and attributes flow into
+    <code>model.describe</code>, the
+    <a href="https://github.com/selagraph/docs/issues/20">JSON Schema</a>
+    projection and the language server's hover; the standard model library
+    (<a href="https://github.com/selagraph/selagraph/issues/28">selagraph/selagraph#28</a>)
+    provides iso-standard, relaton, glossarist, pubid, unitsml, edoxen and CHAM
+    through the registry. See
     <a href="/interpretive/">Evaluation</a> for what the declared model lets a
     document do, <a href="/model/">Semantic model</a> for where a declared type
     lands, and <a href="/about/">About</a> for the language the name describes.

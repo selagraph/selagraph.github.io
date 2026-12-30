@@ -93,7 +93,14 @@ const toc = [
     (<a href={capability("json-schema").href}>{capability("json-schema").ref}</a>),
     and the graph serializes canonically (Core II).
     PDF and SVG output is released
-    (<a href={capability("pdf-svg").href}>{capability("pdf-svg").ref}</a>).
+    (<a href={capability("pdf-svg").href}>{capability("pdf-svg").ref}</a>),
+    with page flow, running heads, page numbers, a section outline and fonts;
+    numbering, cross-reference labels and a table of contents, HTML themes and
+    syntax highlighting, and source maps from rendered output back to the
+    source spans are released too
+    (<a href={capability("source-maps").href}>{capability("source-maps").ref}</a>).
+    <code>selagraph convert</code> reads AsciiDoc, Markdown and Pandoc JSON
+    (<a href={capability("converter").href}>{capability("converter").ref}</a>).
   </p>
 
   <p>
