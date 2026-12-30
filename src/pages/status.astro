@@ -168,22 +168,29 @@ npm install selagraph`}</code></pre>
   <h2 id="landing">In progress</h2>
 
   <p>
-    These capabilities are specified in the edition-5 series and not built yet.
-    Each links the issue that tracks it.
+    {
+      landing.length === 0
+        ? "Every capability specified in the edition-5 series is built and released; there is nothing in progress."
+        : "These capabilities are specified in the edition-5 series and not built yet. Each links the issue that tracks it."
+    }
   </p>
 
   <ul>
     {
-      landing.map((entry) => (
-        <li>
-          <strong>{capitalise(entry.name)}</strong> is {entry.where} — {entry.notYet} (<a href={entry.href}>{entry.ref}</a>).
-          <ul>
-            {entry.what.map((line) => (
-              <li set:html={line} />
-            ))}
-          </ul>
-        </li>
-      ))
+      landing.length === 0 ? (
+        <li>Nothing — every capability in the inventory is released.</li>
+      ) : (
+        landing.map((entry) => (
+          <li>
+            <strong>{capitalise(entry.name)}</strong> is {entry.where} — {entry.notYet} (<a href={entry.href}>{entry.ref}</a>).
+            <ul>
+              {entry.what.map((line) => (
+                <li set:html={line} />
+              ))}
+            </ul>
+          </li>
+        ))
+      )
     }
   </ul>
 
@@ -209,11 +216,15 @@ npm install selagraph`}</code></pre>
 
   <ul>
     {
-      landing.map((entry) => (
-        <li>
-          {entry.notYetClause} — {entry.name} is {entry.where} ({entry.notYet}; <a href={entry.href}>{entry.ref}</a>).
-        </li>
-      ))
+      landing.length === 0 ? (
+        <li>Nothing in this inventory — every capability listed above is released.</li>
+      ) : (
+        landing.map((entry) => (
+          <li>
+            {entry.notYetClause} — {entry.name} is {entry.where} ({entry.notYet}; <a href={entry.href}>{entry.ref}</a>).
+          </li>
+        ))
+      )
     }
   </ul>
 
@@ -250,7 +261,7 @@ npm install selagraph`}</code></pre>
     </li>
     <li>
       <a href="https://github.com/selagraph/testsuite">selagraph/testsuite</a> —
-      the conformance suite (R8): 59 cases and the 21 syntax-v2 samples.
+      the conformance suite (R8): 61 cases and the 21 syntax-v2 samples.
     </li>
     <li>
       <a href="/specifications/">The Selagraph specifications</a> — the
