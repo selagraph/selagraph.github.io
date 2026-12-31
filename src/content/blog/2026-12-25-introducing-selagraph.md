@@ -11,7 +11,7 @@ tags:
 > **Superseded, 2026-12-31.** This post records the edition-4 launch state:
 > the syntax arrived inside the `ceradoc` gem and there was no separate
 > Selagraph package. Selagraph is now its own project — the edition-5 engine
-> is released on crates.io as `selagraph` 0.0.18 and `selagraph-cli` 0.0.18,
+> is released on crates.io as `selagraph` 0.0.19 and `selagraph-cli` 0.0.19,
 > with runtime packages on PyPI, RubyGems and npm, and there is no `ceradoc`
 > install path for the language. The published series is a Core of three
 > documents, eleven extensions, eight references (R1–R8) and five guides

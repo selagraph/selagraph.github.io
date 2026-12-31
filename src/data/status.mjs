@@ -25,21 +25,21 @@ export const STATES = [RELEASED, IN_PROGRESS];
 /** The reference engine: the `selagraph` crate and its command line. */
 export const engine = {
   name: "selagraph",
-  version: "0.0.18",
+  version: "0.0.19",
   cliName: "selagraph-cli",
-  cliVersion: "0.0.18",
+  cliVersion: "0.0.19",
   ref: "selagraph/selagraph#15",
   referenceHref: "https://github.com/selagraph/selagraph/issues/15",
   repositoryHref: "https://github.com/selagraph/selagraph-rs",
   crateHref: "https://crates.io/crates/selagraph",
   cliCrateHref: "https://crates.io/crates/selagraph-cli",
-  releaseHref: "https://github.com/selagraph/selagraph-rs/releases/tag/selagraph-v0.0.18",
-  cliReleaseHref: "https://github.com/selagraph/selagraph-rs/releases/tag/selagraph-cli-v0.0.18",
+  releaseHref: "https://github.com/selagraph/selagraph-rs/releases/tag/selagraph-v0.0.19",
+  cliReleaseHref: "https://github.com/selagraph/selagraph-rs/releases/tag/selagraph-cli-v0.0.19",
   wasmHref:
-    "https://github.com/selagraph/selagraph-rs/releases/download/selagraph-v0.0.18/selagraph.wasm",
+    "https://github.com/selagraph/selagraph-rs/releases/download/selagraph-v0.0.19/selagraph.wasm",
   /** The pinned wasm build served by this site, and its sha256. */
   wasmPath: "/wasm/selagraph.wasm",
-  wasmSha256: "fe1740d4d9e2ba19d711df5a093b317bbc571e9ebadd100b76c01f676464fd0e",
+  wasmSha256: "c480a2338acf0256794f032b040b6b0ced8c528ba1651f16da8d1be69a45b0d6",
 };
 
 /** The engine crates, released on crates.io. */
@@ -128,13 +128,14 @@ export const capabilities = [
       "the evaluator — expressions, <code>let</code>/<code>assert</code>, templates and views with block parameters, rules, lambdas, introspection and <code>plural</code>/<code>select</code> message formatting; incremental and streaming evaluation over the model graph",
       "the document profile applied in the engine — roles and content models (<code>SG-Type-006</code>, <code>007</code>, <code>008</code>), profile functions with typed parameters, defaults, pure evaluation and quantity conversion, model templates and views, profile assertions, surfaces (<code>SG-Unresolved-008</code>), module configuration (<code>SG-Unresolved-012</code>), typed metadata and inline shorthand expansion",
       "the value and data model — range values, deprecation diagnostics (<code>SG-Type-013</code>), significant figures and dimension-aware quantity arithmetic, collection duplicate-id and anchor checks (<code>SG-Collection-002</code>, <code>004</code>), and table data blocks with wire-mapping diagnostics (<code>SG-Surface-002</code>, <code>003</code>, <code>SG-Eval-006</code>)",
-      "Extension 2 surfaces — <code>include</code> resolution with cycle and type-fit diagnostics, <code>data ... from</code> files in JSON, YAML, XML, TOML, LML and table formats, resource and attachment path validation, and identity checks",
-      "Extension 6 value algebra — temporal values and intervals, versions and schemes, formulas with ASCIIMath, LaTeX and MathML rendering, transliteration schemes, dimension-aware units and significant figures",
-      "Extension 1 model mechanisms — derived slots, named instances, transforms, and schema import from XSD and JSON Schema",
-      "Extension 8 annotations and CHAM — annotation profiles, CHAM hierarchy, frontmatter, markers, kinds, natures, layers and registries, with annotation diagnostics",
-      "extended projections and materialization — <code>toml</code>, <code>lml</code>, <code>urn</code>, <code>rdf</code>, <code>mathml</code> and <code>latex</code> targets, <code>key_value</code> mapping, projection chaining, and the PDF font model with script and locale selectors",
+      "Extension 2 surfaces — <code>include</code> resolution with cycle and type-fit diagnostics, <code>data ... from</code> files in JSON, YAML, XML, TOML, LML and table formats, resource and attachment path validation, identity checks, reStructuredText and CHAM document surfaces, and base-relative paths for included documents",
+      "Extension 6 value algebra — temporal values, intervals and date literals, versions and model-declared schemes, formulas across UnicodeMath, ASCIIMath, LaTeX, MathML, OMML and OpenMath, ISO 24229 transliteration systems, dimension-aware units and significant figures",
+      "Extension 1 model mechanisms — derived slots, named instances, transforms and migrations, and schema import from XSD (including include/import, groups, substitution groups, unions and lists) and JSON Schema (composition, conditionals, tuples, constants and bounds)",
+      "Extension 8 annotations and CHAM — annotation profiles including profile-only class synthesis, CHAM hierarchy, frontmatter, markers, kinds, natures, layers, registries, collation witnesses and annotation diagnostics",
+      "extended projections and materialization — <code>toml</code>, <code>lml</code>, <code>urn</code>, <code>rdf</code>, <code>rxl</code>, <code>cml</code>, <code>skos</code>, <code>mathml</code>, <code>omml</code>, <code>openmath</code> and <code>latex</code> targets, <code>key_value</code> mapping, projection chaining, and the PDF font model with validated script and locale selectors",
+      "Extension 7 protection on WebAssembly — pure-Rust authenticated encryption, capability and view materialization, signed chain anchors and protected merge in the wasm build, with no cryptographic SG-Security-010 stubs",
       "the expanded C ABI and browser bundle — <code>diff</code>, <code>merge</code>, <code>review</code>, <code>convert</code>, <code>render</code>, <code>protect</code>, <code>verify-chain</code> and <code>lock</code>, and evaluation limits and inputs options",
-      "R3 diagnostics coverage across the catalogue (82 of 83 codes emitted), localized from the <code>en</code>, <code>ja</code> and <code>fr</code> catalogs",
+      "R3 diagnostics coverage — 82 of 83 catalogue codes emitted (SG-Ref-002 documented as unemitted because no model construct declares a forbidden cycle), with <code>constraint</code> and <code>suggestion</code> fields in the engine, CLI JSON and FFI JSON, localized from the <code>en</code>, <code>ja</code> and <code>fr</code> catalogs",
       "static checking of expressions and template calls against the resolved vocabulary (<code>selagraph check</code>)",
       "diagnostics with exact source spans, localized from the <code>en</code>, <code>ja</code> and <code>fr</code> catalogs; HTML projections carry <code>lang</code>, <code>dir</code> and accessible structure",
       "numbering, cross-reference labels and a table of contents; HTML themes and syntax highlighting; rich PDF layout with page flow, running heads, page numbers, outline and fonts; source maps from output positions to source spans",
@@ -149,7 +150,7 @@ export const capabilities = [
     ref: "selagraph/selagraph#17",
     href: "https://github.com/selagraph/selagraph/issues/17",
     mention: "\\bLML\\b",
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "importing a model schema written in LML — the LutaML Model Language — with <code>use &lt;module&gt; from \"&lt;path&gt;.lml\"</code>",
       "Selagraph model files (<code>.selm</code>) loading the same way through lutaml-rs, with the model extension — <code>profile</code> blocks (<code>projection</code>, <code>role</code>, content models, <code>fn</code>, <code>template</code>, <code>view</code>, <code>assert</code>, <code>surface</code>, <code>config</code>, <code>meta</code>, <code>shorthand</code>), <code>region</code> blocks, <code>///</code> documentation comments and <code>@since</code>/<code>@deprecated</code> annotations — parsed with source spans and applied in the engine",
@@ -165,7 +166,7 @@ export const capabilities = [
     ref: "selagraph/selagraph#18",
     href: "https://github.com/selagraph/selagraph/issues/18",
     mention: "(?:evaluation layer|evaluator)",
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "expressions — paths, predicates, indexes, <code>match</code>, pipelines, <code>if</code> and <code>??</code>",
       "<code>let</code> and <code>assert</code> — executable conformance",
@@ -183,7 +184,7 @@ export const capabilities = [
     ref: "selagraph/selagraph#20",
     href: "https://github.com/selagraph/selagraph/issues/20",
     mention: "(?:projection layer|projections and flattening)",
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "projections and flattening to <code>json</code>, <code>yaml</code>, <code>xml</code>, <code>csv</code>, <code>text</code>, <code>jsonld</code>, <code>html</code>, <code>pdf</code> and <code>svg</code>",
       "views as the default projection, with an output directive to override it",
@@ -222,7 +223,7 @@ export const capabilities = [
     ref: "selagraph/selagraph-rs#5",
     href: "https://github.com/selagraph/selagraph-rs/issues/5",
     mention: "(?:C ABI|selagraph-ffi)",
-    where: "released in selagraph-ffi 0.0.18",
+    where: "released in selagraph-ffi 0.0.19",
     what: [
       "the engine verbs as JSON — <code>selagraph_version</code>, <code>selagraph_parse</code>, <code>selagraph_parse_json</code>, <code>selagraph_check</code>, <code>selagraph_diagnostics</code>, <code>selagraph_evaluate</code>, <code>selagraph_project</code>, <code>selagraph_materialize</code>, <code>selagraph_matrix</code>, <code>selagraph_round_trip</code>, <code>selagraph_describe</code>, <code>selagraph_types</code>, <code>selagraph_fmt</code>, <code>selagraph_test</code>, <code>selagraph_test_files</code> and <code>selagraph_install_files</code>",
       "bound by the Python runtime (ctypes), the Ruby runtime (magnus native extension) and the TypeScript runtime (wasm)",
@@ -237,10 +238,10 @@ export const capabilities = [
     href: "https://github.com/selagraph/selagraph/issues/21",
     mention: "(?:conformance suite|conformance)",
     where:
-      "passing — 175 of 175 cases across all 15 edition-5 documents, with the 21 syntax-v2 samples and the profile and standard model libraries",
+      "passing — 485 of 485 cases across all 15 edition-5 documents, with the 21 syntax-v2 samples and the profile and standard model libraries",
     what: [
       "the one suite every runtime runs (R8), in <a href=\"https://github.com/selagraph/testsuite\">selagraph/testsuite</a>",
-      "175 cases covering Core 0, Core I and Core II, R7 and Extensions 2–11 (the document profile, data blocks, projections, templates, rules, types, security, annotations, domains, change and collections) and the domain model library (iso-standard, relaton, glossarist, pubid, unitsml, edoxen, CHAM)",
+      "485 cases covering Core 0, Core I and Core II, R7 and Extensions 1–11 (the document profile, schema import, includes and data files, projections, templates, rules, value algebra, security, annotations, domains, change and collections) and the domain model library (iso-standard, relaton, glossarist, pubid, unitsml, edoxen, CHAM)",
       "the 21 syntax-v2 samples, the rice model the fill-in and nesting samples import, and the mirrored library models",
       "the five conformance classes — <code>reader</code>, <code>evaluator</code>, <code>validator</code>, <code>projector</code> and <code>engine</code> — cumulative, selectable with <code>selagraph test --conformance --class</code>",
       "the validator gate <code>tools/validate.py</code> and the runner <code>selagraph test --conformance</code>",
@@ -271,7 +272,7 @@ export const capabilities = [
     what: [
       "a document editor with Run and Format actions: Run shows the engine's diagnostics, the evaluated model graph, a projection panel and the model description of a type (model.describe); Format rewrites the document in place in canonical form (<code>selagraph_fmt</code>)",
       "targets <code>json</code>, <code>yaml</code>, <code>xml</code>, <code>csv</code>, <code>text</code>, <code>jsonld</code> and <code>html</code>, with a sandboxed HTML preview",
-      "the release's <code>selagraph.wasm</code> (sha256 <code>fe1740d4…</code>), pinned to 0.0.18 and served from this site",
+      "the release's <code>selagraph.wasm</code> (sha256 <code>c480a233…</code>), pinned to 0.0.19 and served from this site",
       "the engine runs by its C ABI in the browser — no rule of the language is re-implemented",
       "the browser build reads no model files or registry; documents are checked against the engine's built-in vocabulary",
     ],
@@ -283,7 +284,7 @@ export const capabilities = [
     ref: "selagraph/selagraph#26",
     href: "https://github.com/selagraph/selagraph/issues/26",
     mention: null,
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "the <code>pdf</code> and <code>svg</code> render targets of Extension 3, on the C ABI, <code>selagraph render</code> and the <code>project</code> builtin",
       "deterministic output — fixed creation dates and no random IDs",
@@ -297,7 +298,7 @@ export const capabilities = [
     ref: "selagraph/docs#17",
     href: "https://github.com/selagraph/docs/issues/17",
     mention: "(?:model registry|lockfile)",
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "resolving <code>use &lt;module&gt;@&lt;version&gt;</code> imports without a path through a versioned model registry (<code>SELAGRAPH_REGISTRY</code>)",
       "the <code>selagraph.lock</code> lockfile recording version, location and <code>sha3-256</code> checksum; <code>selagraph lock</code> writes it and every load verifies it",
@@ -310,7 +311,7 @@ export const capabilities = [
     ref: "selagraph/docs#18",
     href: "https://github.com/selagraph/docs/issues/18",
     mention: "static type",
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "static checking of expressions and template calls against the resolved vocabulary — unknown slots, operand and argument types, non-boolean conditions, non-exhaustive <code>match</code>",
       "reported by <code>selagraph check</code> and the language server without evaluating the document",
@@ -323,7 +324,7 @@ export const capabilities = [
     ref: "selagraph/docs#15",
     href: "https://github.com/selagraph/docs/issues/15",
     mention: "(?:semantic diff|semantic merge)",
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "semantic diff by node identity and slot name, canonical diff, three-way merge with conflict reports, atomic change sets and review annotations (Extension 10; <code>selagraph::change</code>)",
       "the <code>selagraph diff</code>, <code>merge</code> and <code>review</code> verbs — text and JSON reports, <code>--canonical</code>, and merge policies <code>ours</code>, <code>theirs</code> and <code>both</code>",
@@ -336,7 +337,7 @@ export const capabilities = [
     ref: "selagraph/docs#22",
     href: "https://github.com/selagraph/docs/issues/22",
     mention: "(?:security pipeline|protection pipeline|Extension 7|protected content)",
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "Extension 7 in <code>selagraph::security</code> — classification scoping and lowered-level diagnostics (<code>SG-Type-009</code>), protected content, deterministic encryption, muted content held by address, capabilities and stored addresses, signed and verified chain anchors, and protected merge with both conflict sides (<code>SG-Security-001</code>–<code>007</code>, <code>009</code>–<code>011</code>)",
       "materialization views — <code>full</code>, <code>protected</code> and <code>sanitized</code> — with holder, capability and key options",
@@ -351,7 +352,7 @@ export const capabilities = [
     ref: "selagraph/docs#20",
     href: "https://github.com/selagraph/docs/issues/20",
     mention: "(?:JSON Schema|json-schema)",
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "the <code>json-schema</code> projection target (draft 2020-12) and machine-readable model descriptions (<code>model.describe</code>)",
     ],
@@ -363,7 +364,7 @@ export const capabilities = [
     ref: "selagraph/docs#21",
     href: "https://github.com/selagraph/docs/issues/21",
     mention: null,
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "message formatting — <code>plural</code> (CLDR plural categories) and <code>select</code> selected by locale, with nesting",
       "required alternative text as a content-model constraint: a media node without <code>alt</code> is <code>SG-IO-005</code>",
@@ -376,7 +377,7 @@ export const capabilities = [
     ref: "selagraph/docs#16",
     href: "https://github.com/selagraph/docs/issues/16",
     mention: "(?:streaming evaluation|incremental evaluation)",
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "incremental evaluation over the model graph — unaffected nodes are reused across edits, with reuse statistics",
       "streaming projections in graph order, and a live preview with <code>selagraph render --stream</code>",
@@ -389,7 +390,7 @@ export const capabilities = [
     ref: "selagraph/selagraph#29",
     href: "https://github.com/selagraph/selagraph/issues/29",
     mention: null,
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "<code>selagraph convert</code> imports AsciiDoc, Markdown and Pandoc JSON as surfaces and projects Selagraph to AsciiDoc and Markdown",
       "round-trip classes and loss reports for every difference (Extension 2)",
@@ -402,7 +403,7 @@ export const capabilities = [
     ref: "selagraph/selagraph-rs#68",
     href: "https://github.com/selagraph/selagraph-rs/issues/68",
     mention: null,
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "<code>selagraph repl</code> evaluates expressions interactively; <code>selagraph explain</code> prints the steps of an evaluation",
       "<code>selagraph mcp</code> — the Model Context Protocol server exposing parse, check, evaluate, project, describe, matrix, round-trip and the suite over stdio",
@@ -415,7 +416,7 @@ export const capabilities = [
     ref: "selagraph/selagraph-rs#67",
     href: "https://github.com/selagraph/selagraph-rs/issues/67",
     mention: null,
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "<code>selagraph render --source-map</code> writes <code>&lt;stem&gt;.&lt;ext&gt;.map.json</code> mapping output positions back to the source spans of the nodes",
       "<code>projections::project_with_map</code> for html, text, pdf, svg and json, deterministic",
@@ -428,7 +429,7 @@ export const capabilities = [
     ref: "selagraph/selagraph#30",
     href: "https://github.com/selagraph/selagraph/issues/30",
     mention: null,
-    where: "released in the engine from 0.0.18",
+    where: "released in the engine from 0.0.19",
     what: [
       "diagnostic message catalogs in <code>en</code>, <code>ja</code> and <code>fr</code>, selected by the document locale, <code>check --locale</code> or the LSP locale; code, path, slot and value stay locale-neutral",
       "HTML projections with <code>lang</code> on text-bearing elements, <code>dir=\"rtl\"</code> for RTL locales, localized titles and alt text, table header scope and accessible landmarks",
@@ -444,7 +445,7 @@ export const capabilities = [
     where: "released in selagraph/selagraph-models",
     what: [
       "seven model families — iso-standard, relaton, glossarist, pubid, unitsml, edoxen, CHAM — with namespaces, classes, attributes, mappings, regions and profiles",
-      "the registry layout <code>registry/&lt;module&gt;/&lt;version&gt;/model.selm</code>, an index with checksums, and the 175-case conformance suite",
+      "the registry layout <code>registry/&lt;module&gt;/&lt;version&gt;/model.selm</code>, an index with checksums, and the 485-case conformance suite",
     ],
   },
   {
