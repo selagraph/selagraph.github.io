@@ -229,10 +229,10 @@ export const capabilities = [
     href: "https://github.com/selagraph/selagraph/issues/21",
     mention: "(?:conformance suite|conformance)",
     where:
-      "passing — 61 of 61 cases across the edition-5 documents, with 21 syntax-v2 samples, the rice model and the standard model library",
+      "passing — 175 of 175 cases across all 15 edition-5 documents, with the 21 syntax-v2 samples and the profile and standard model libraries",
     what: [
       "the one suite every runtime runs (R8), in <a href=\"https://github.com/selagraph/testsuite\">selagraph/testsuite</a>",
-      "61 cases covering Core I, Core II, R7, Extensions 2 and 11 (including JSON, YAML and XML data blocks with their schemas) and the domain model library (iso-standard, relaton, glossarist, pubid, unitsml, edoxen, CHAM)",
+      "175 cases covering Core 0, Core I and Core II, R7 and Extensions 2–11 (the document profile, data blocks, projections, templates, rules, types, security, annotations, domains, change and collections) and the domain model library (iso-standard, relaton, glossarist, pubid, unitsml, edoxen, CHAM)",
       "the 21 syntax-v2 samples, the rice model the fill-in and nesting samples import, and the mirrored library models",
       "the five conformance classes — <code>reader</code>, <code>evaluator</code>, <code>validator</code>, <code>projector</code> and <code>engine</code> — cumulative, selectable with <code>selagraph test --conformance --class</code>",
       "the validator gate <code>tools/validate.py</code> and the runner <code>selagraph test --conformance</code>",
@@ -436,7 +436,7 @@ export const capabilities = [
     where: "released in selagraph/selagraph-models",
     what: [
       "seven model families — iso-standard, relaton, glossarist, pubid, unitsml, edoxen, CHAM — with namespaces, classes, attributes, mappings, regions and profiles",
-      "the registry layout <code>registry/&lt;module&gt;/&lt;version&gt;/model.selm</code>, an index with checksums, and the 61-case conformance suite",
+      "the registry layout <code>registry/&lt;module&gt;/&lt;version&gt;/model.selm</code>, an index with checksums, and the 175-case conformance suite",
     ],
   },
   {
