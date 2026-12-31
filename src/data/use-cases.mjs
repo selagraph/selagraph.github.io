@@ -1,0 +1,539 @@
+// The audience and use-case pages: who Selagraph is for, the problem each
+// audience has, an example in the language, what the engine provides today
+// (held to src/data/status.mjs), the proof the project can show, and the next
+// step.
+//
+// Every page under /use-cases/ is rendered from this module by
+// src/pages/use-cases/[slug].astro, and scripts/site-conformance-check.mjs
+// holds the built pages to it: the headings, the metrics and the way each
+// capability is described.
+
+import { capabilities, engine } from "./status.mjs";
+import { document, DOCS } from "./specifications.mjs";
+
+const capability = (id) => capabilities.find((entry) => entry.id === id);
+
+export const USE_CASES = [
+  {
+    id: "standards",
+    slug: "standards-as-code",
+    route: "/use-cases/standards-as-code/",
+    cardTitle: "Standards as code",
+    title: "Standards as code",
+    kicker: "Use case · standards",
+    audience: "Standards editors, technical committees and national bodies",
+    lede: "Write a standard as a typed model graph — clauses, terms, identifiers and boilerplate carry their meaning in the source — and project the same document to HTML, PDF, XML and machine-readable JSON.",
+    summary:
+      "One source for a standard's text, metadata and vocabulary; check clauses by assertion and project the same graph to every publication form.",
+    problem:
+      "A standard is a structured object: numbered clauses with roles and content models, typed metadata, cross-references, terms with definitions and sources, and boilerplate that changes by language. In a text-only format those structures are conventions reconstructed by a processor, and the machine-readable form is produced by a separate pipeline that drifts from the published text.",
+    problemPoints: [
+      "Clause roles, obligations and metadata live in markup conventions and processor code, not in the document.",
+      "The published text and the machine-readable standard are authored and maintained twice.",
+      "Cross-references, boilerplate and numbering are recomputed at render time, so the source is not what the reader sees.",
+      "A term's definition, designations and source are paragraphs rather than typed data other deliverables can query.",
+    ],
+    example: {
+      title: "A typed clause, in the language",
+      caption: "A typed section — quoted from the reference corpus",
+      code: `~~ Scope
+type: iso-standard.section.scope
+
+This document specifies minimum requirements and test methods for rice
+(_Oryza sativa L._).`,
+      note: "The type value names a class of the imported iso-standard model; the heading fills the section's title slot. The same graph carries the document identifier, the terms and the bibliography as data.",
+    },
+    today: {
+      lead: "The engine provides the model-driven primitives a standards pipeline needs, released in selagraph 0.0.19:",
+      points: [
+        "typed sections and blocks from imported models — the iso-standard, relaton, pubid, glossarist, unitsml, edoxen and CHAM model families ship in selagraph/selagraph-models",
+        "LML model import through lutaml-rs: classes become types, attributes become slots, superclass chains resolve, and a model registry with a sha3-256 lockfile pins versions",
+        "the document profile applied in the engine — roles and content models, profile functions, templates and views, assertions, surfaces, configuration and typed metadata",
+        "materialization through the schema's own mappings, and projections to json, yaml, xml, csv, text, jsonld, html, pdf and svg, with HTML themes, rich PDF layout and source maps",
+        "validation with stable diagnostic codes and source spans, localized in en, ja and fr; static checking before evaluation; semantic diff, three-way merge and change sets",
+        "a converter for AsciiDoc, Markdown and Pandoc JSON surfaces, with round-trip classes and loss reports",
+      ],
+      boundary:
+        "NISO STS, JATS, DITA and S1000D adapters are not built yet; the alignment roadmap and the rice.sel standards-as-code case study are tracked in the open issues below.",
+    },
+    metrics: [
+      {
+        value: "485 / 485",
+        label: "conformance cases pass across all 15 edition-5 documents",
+        href: capability("conformance").href,
+      },
+      {
+        value: "1,444",
+        label: "lines of rice.sel — a complete ISO standard as an edition-5 model fill-in",
+        href: "https://github.com/selagraph/selagraph/blob/main/rice.sel",
+      },
+      {
+        value: "7",
+        label: "standard model families in selagraph/selagraph-models",
+        href: "/status/",
+      },
+      {
+        value: engine.version,
+        label: "engine and CLI released on crates.io",
+        href: engine.releaseHref,
+      },
+    ],
+    next: [
+      {
+        label: "Start with the CLI",
+        href: "/start/cli/",
+        text: "Install selagraph-cli and run check, evaluate and render on your first document.",
+      },
+      {
+        label: "Try the playground",
+        href: "/playground/",
+        text: "Run the selagraph 0.0.19 engine in the browser — no install.",
+      },
+      {
+        label: "Read the specification series",
+        href: "/specifications/",
+        text: "Core 0, Core I and Core II, Extensions 1–11 and the references and guides — published as working drafts.",
+      },
+    ],
+    issues: [
+      {
+        ref: "selagraph/selagraph#34",
+        href: "https://github.com/selagraph/selagraph/issues/34",
+        text: "Standards-as-code showcase: the ISO SMART / NISO STS alignment and the rice.sel case study.",
+      },
+      {
+        ref: "selagraph/selagraph-rs#149",
+        href: "https://github.com/selagraph/selagraph-rs/issues/149",
+        text: "Interoperability adapters for NISO STS, JATS, DITA, S1000D, iiRDS/H, AAS and LinkML/SHACL/OWL — open.",
+      },
+    ],
+  },
+  {
+    id: "regulated",
+    slug: "regulated-publishing",
+    route: "/use-cases/regulated-publishing/",
+    cardTitle: "Regulated documentation",
+    title: "Regulated publishing and compliance",
+    kicker: "Use case · regulated publishing",
+    audience: "Regulated manufacturers, compliance teams and technical publishers",
+    lede: "Model obligations and evidence as typed nodes, assert the checks a regulator expects, and publish the same graph as human-readable instructions and machine-readable compliance data.",
+    summary:
+      "Typed requirements, assertions over the document's own graph, and deterministic projections — the primitives for regulated instructions, passports and technical documentation.",
+    problem:
+      "Regulated publishing asks for one body of content to satisfy several audiences and formats at once: human-readable instructions, machine-readable declarations and an auditable trail of what changed. Standards and regulations arrive as prose, are interpreted into requirements in spreadsheets and Word files, and are then re-authored for each output. Traceability is reconstructed after the fact, and nothing in the source states which clause satisfies which obligation.",
+    problemPoints: [
+      "Obligations, evidence and verification live in prose and spreadsheets, not in the document's structure.",
+      "The same content is re-authored for HTML, PDF and machine-readable handover formats.",
+      "A change to one clause has no semantic diff or change set to show what else it touched.",
+      "Sensitive sections need classification and redaction that survives every projection.",
+    ],
+    example: {
+      title: "A requirement with its obligation, identifier and verification",
+      caption: "A typed requirement and its conformance test — from Extension 5 and Extension 9",
+      code: `{
+type: requirement
+obligation: normative
+id: req-moisture
+
+The mass fraction of moisture shall not exceed 15 %.
+
+{
+type: requirement.verification
+
+Determine the mass fraction of moisture in accordance with ISO 712.
+}
+}
+
+{
+type: conformance-test
+verifies: #req-moisture
+
+Determine the mass fraction of moisture in accordance with ISO 712.
+}`,
+      note: "Obligation, identifier, verification and the typed reference to it are nodes of one graph. An assertion can count or check them, and a projection renders them without a second source.",
+    },
+    today: {
+      lead: "The engine provides the model, validation and projection layer — released in selagraph 0.0.19; the regulation-specific models and kits are work of their own, tracked openly:",
+      points: [
+        "requirements, verification and conformance tests as typed nodes with typed references (the iso-standard model family)",
+        "rules, derivation and assertions over the document's own graph; a false assertion is a diagnostic naming the assertion",
+        "validation with exact source spans, 82 of 83 R3 diagnostic codes emitted, and JSON, SARIF and text diagnostic formats",
+        "semantic diff, three-way merge with conflict reports, atomic change sets and review annotations",
+        "Extension 7 protection — classification scoping, protected content, capabilities, signed chain anchors and the full, protected and sanitized materialization views",
+        "deterministic projections to html, pdf, svg, json, yaml, xml and jsonld, plus the json-schema target and canonical graph serialization",
+      ],
+      boundary:
+        "There is no off-the-shelf EU regulation model or compliance kit yet: the EU Machinery, Digital Product Passport / Battery, CRA and AI Act kits and the iiRDS/AAS handover adapters are tracked in the open issues below. The engine gives you the model layer to author them.",
+    },
+    metrics: [
+      {
+        value: "82 / 83",
+        label: "R3 diagnostic catalogue codes emitted by the engine",
+        href: engine.releaseHref,
+      },
+      {
+        value: "3",
+        label: "materialization views — full, protected and sanitized",
+        href: capability("security").href,
+      },
+      {
+        value: "485 / 485",
+        label: "conformance cases pass across all 15 edition-5 documents",
+        href: capability("conformance").href,
+      },
+      {
+        value: engine.version,
+        label: "engine and CLI released on crates.io",
+        href: engine.releaseHref,
+      },
+    ],
+    next: [
+      {
+        label: "Start with the CLI",
+        href: "/start/cli/",
+        text: "Install selagraph-cli and validate, diff and project a document.",
+      },
+      {
+        label: "Read Extension 5: Rules, derivation and validation",
+        href: document("ext-rules"),
+        text: "How assertions, rules and validation diagnostics are specified.",
+      },
+      {
+        label: "Read Extension 7: Security, provenance and trust",
+        href: document("ext-security"),
+        text: "Classification, protected content, chain anchors and materialization views.",
+      },
+    ],
+    issues: [
+      {
+        ref: "selagraph/selagraph#33",
+        href: "https://github.com/selagraph/selagraph/issues/33",
+        text: "Build 2027 compliance kits: EU Machinery, Digital Product Passport / Battery and the Cyber Resilience Act — open.",
+      },
+      {
+        ref: "selagraph/selagraph-rs#149",
+        href: "https://github.com/selagraph/selagraph-rs/issues/149",
+        text: "Interoperability adapters including iiRDS/H, AAS, NISO STS and DITA — open.",
+      },
+    ],
+  },
+  {
+    id: "domain-models",
+    slug: "domain-models",
+    route: "/use-cases/domain-models/",
+    cardTitle: "Domain models & knowledge graphs",
+    title: "Domain models and knowledge graphs",
+    kicker: "Use case · domain models",
+    audience: "Knowledge engineers, data modellers and schema owners",
+    lede: "Import vocabularies written in LML — Relaton, Glossarist, Pubid, UnitsML and your own models — and let the same graph hold documents, concepts, citations, identifiers and quantities as typed nodes.",
+    summary:
+      "One graph for the text and the vocabulary: classes become types, attributes become slots, and the same model drives validation, materialization and JSON-LD.",
+    problem:
+      "A knowledge graph needs a schema, an instance, a query surface and a published document — usually four artefacts in four languages. The document is generated from the model but cannot contribute to it; the vocabulary drifts from the prose; a term's definition lives in a glossary that no citation can join to the clause that uses it. Schema languages (JSON Schema, XSD, LinkML, SHACL) describe classes well but do not hold the prose that uses them.",
+    problemPoints: [
+      "The vocabulary and the document are maintained separately and drift.",
+      "Concepts, citations, identifiers and units are islands in different files and formats.",
+      "A schema change does not propagate to the text that fills it.",
+      "Publishing a graph and publishing a readable document are separate pipelines.",
+    ],
+    example: {
+      title: "A document that mixes the text model, Relaton and Glossarist in one graph",
+      caption: "One graph, three models — from Core 0, The model graph",
+      code: `use iso-standard
+use relaton
+use glossarist
+
+~~ Scope
+type: iso-standard.section.scope
+
+{
+type: relaton.bibliographic-item
+id: iso712
+title: Cereals and cereal products — Determination of moisture content
+}
+
+{
+type: glossarist.concept
+id: paddy
+designation { text: paddy, locale: "en", status: preferred }
+}`,
+      note: "Each model keeps its classes and constraints; the graph holds instances of each, and an edge may join a node of one model to a node of another.",
+    },
+    today: {
+      lead: "The model layer is released in the engine from 0.0.19:",
+      points: [
+        "LML model import through lutaml-rs — `use <module> from \"<path>.lml\"` — and Selagraph model files (.selm) with profile blocks, regions, documentation comments and @since / @deprecated annotations",
+        "seven model families in the standard library: iso-standard, relaton, glossarist, pubid, unitsml, edoxen and CHAM",
+        "the model registry and selagraph.lock lockfile: use <module>@<version> resolves through SELAGRAPH_REGISTRY, and every load verifies the sha3-256 checksum",
+        "schema import from XSD (including include/import, groups, substitution groups, unions and lists) and JSON Schema (composition, conditionals, tuples, constants and bounds)",
+        "materialization through the schema's own mappings to json, yaml, xml and toml; projections to json-schema (draft 2020-12), jsonld, rdf, skos, lml, urn and the value-algebra targets; model.describe and types.available introspection",
+        "Extension 6 value algebra — quantities with dimension-aware units and significant figures, temporal values, intervals, versions and formulas",
+      ],
+      boundary:
+        "LinkML, SHACL and OWL adapters are not built yet; interoperability with those schema ecosystems is tracked in the open issue below. JSON Schema and XSD import do ship today.",
+    },
+    metrics: [
+      {
+        value: "7",
+        label: "model families in the standard model library",
+        href: "https://github.com/selagraph/selagraph-models",
+      },
+      {
+        value: "sha3-256",
+        label: "checksum recorded and verified in selagraph.lock for every resolved model",
+        href: capability("registry").href,
+      },
+      {
+        value: "2020-12",
+        label: "draft of the json-schema projection target",
+        href: capability("json-schema").href,
+      },
+      {
+        value: "485 / 485",
+        label: "conformance cases pass across all 15 edition-5 documents",
+        href: capability("conformance").href,
+      },
+    ],
+    next: [
+      {
+        label: "Author a model",
+        href: "/model-authoring/",
+        text: "Declare a semantic type, a metadata vocabulary and a function signature in the language itself.",
+      },
+      {
+        label: "Read the model graph",
+        href: "/model-graph/",
+        text: "How the text model, LML models and imported models are one graph.",
+      },
+      {
+        label: "Read Core 0: The model graph",
+        href: document("core-0"),
+        text: "The normative account of the one graph and its projections.",
+      },
+      {
+        label: "Get started",
+        href: "/start/",
+        text: "Install the CLI or a runtime and write your first document.",
+      },
+    ],
+    issues: [
+      {
+        ref: "selagraph/selagraph-rs#149",
+        href: "https://github.com/selagraph/selagraph-rs/issues/149",
+        text: "Interoperability adapters for LinkML/SHACL/OWL and other exchange ecosystems — open.",
+      },
+      {
+        ref: "selagraph/selagraph#28",
+        href: "https://github.com/selagraph/selagraph/issues/28",
+        text: "The standard model library and registry fixtures — released.",
+      },
+    ],
+  },
+  {
+    id: "security",
+    slug: "security",
+    route: "/use-cases/security/",
+    cardTitle: "Security & provenance",
+    title: "Security and provenance",
+    kicker: "Use case · security",
+    audience: "Security, compliance and records teams",
+    lede: "Classify content in the source, protect and mute what must not be shared, sign chain anchors and project a protected, sanitized or full view of the same document — without a second redacted copy.",
+    summary:
+      "Extension 7 in the engine: classification scoping, protected and muted content, capabilities, signed chain anchors and three materialization views.",
+    problem:
+      "A shared document carries content at different classification levels, some of it for named recipients only. The usual answer is a second, redacted copy: it forks the source, drifts from it, and leaks through the differences. Provenance is bolted on afterwards as an unsigned note, and nothing in the document says who was allowed to read what.",
+    problemPoints: [
+      "Redacted copies fork the source and drift from the authoritative document.",
+      "Classification is metadata outside the document and cannot be checked by a processor.",
+      "There is no verifiable record of who signed what, or of the chain the signature belongs to.",
+      "Sanitized and full views are produced by separate tools that can disagree.",
+    ],
+    example: {
+      title: "A classification scope and a confidential clause",
+      caption: "A scope and a classified node — from Extension 7, Security, provenance and trust",
+      code: `security {
+  classification: internal
+  levels: [public, internal, confidential, secret]
+}
+
+{
+type: clause
+classification: confidential
+
+The clause is confidential.
+}`,
+      note: "The effective classification is the highest of the node's own level, its ancestors and the scope default. A child that tries to lower its parent's classification is reported as a diagnostic.",
+    },
+    today: {
+      lead: "Extension 7 is released in the engine from 0.0.19, including the WebAssembly build:",
+      points: [
+        "classification scoping, effective classification and lowered-level diagnostics (SG-Type-009)",
+        "protected content, deterministic encryption and muted content held by address; capabilities and stored addresses",
+        "signed and verified chain anchors, and protected merge with both conflict sides (SG-Security-001–007, 009–011)",
+        "materialization views — full, protected and sanitized — with holder, capability and key options on selagraph project, materialize and render",
+        "the CLI verbs selagraph protect and selagraph verify-chain, with --view, --holder, --capability, --key and --now",
+        "Extension 7 protection on WebAssembly — pure-Rust authenticated encryption, capability and view materialization, signed chain anchors and protected merge, with no cryptographic SG-Security-010 stubs",
+        "the native build delegates cryptography and the content-addressed store to the native enprot crate (Botan 3 and librnp)",
+      ],
+      boundary:
+        "Alignment with NISO TRACE Minimum Provenance Payload and C2PA-style text credentials is a tracked enhancement, not a shipped claim. Keys are options, never read from a file, device or network during evaluation.",
+    },
+    metrics: [
+      {
+        value: "3",
+        label: "materialization views — full, protected and sanitized",
+        href: capability("security").href,
+      },
+      {
+        value: "0",
+        label: "SG-Security-010 stubs in the WebAssembly build — pure-Rust Extension 7 crypto",
+        href: capability("security").href,
+      },
+      {
+        value: "485 / 485",
+        label: "conformance cases pass across all 15 edition-5 documents",
+        href: capability("conformance").href,
+      },
+      {
+        value: engine.version,
+        label: "engine and CLI released on crates.io",
+        href: engine.releaseHref,
+      },
+    ],
+    next: [
+      {
+        label: "Read Extension 7: Security, provenance and trust",
+        href: document("ext-security"),
+        text: "Classification, protected content, chain anchors, capabilities, policy and the materialization views.",
+      },
+      {
+        label: "See the security verbs in Tools",
+        href: "/tools/#cli",
+        text: "selagraph protect and selagraph verify-chain in the CLI inventory.",
+      },
+      {
+        label: "Start with the CLI",
+        href: "/start/cli/",
+        text: "Install selagraph-cli and protect a document.",
+      },
+    ],
+    issues: [
+      {
+        ref: "selagraph/docs#22",
+        href: capability("security").href,
+        text: "The security pipeline — released in the engine from 0.0.19.",
+      },
+      {
+        ref: "selagraph/selagraph-rs#151",
+        href: "https://github.com/selagraph/selagraph-rs/issues/151",
+        text: "Content provenance: signed manifests aligned with NISO TRACE and C2PA-style credentials — open.",
+      },
+    ],
+  },
+  {
+    id: "agents",
+    slug: "agents",
+    route: "/use-cases/agents/",
+    cardTitle: "Agent-ready docs",
+    title: "AI agents and governed context",
+    kicker: "Use case · AI agents",
+    audience: "AI/agent builders, platform teams and documentation owners",
+    lede: "Give an agent a typed graph instead of a pile of prose: the MCP server exposes parse, check, evaluate, project and describe over the same engine, so the context it reads is validated and answerable.",
+    summary:
+      "MCP tools, typed graph exports and assertions over the source — governed context an agent can query and check without guessing.",
+    problem:
+      "An agent given a Markdown file gets text with no types, no validation and no way to ask what a clause means or whether it is consistent. It invents fields, misses constraints and cannot tell a stale statement from a tested one. The more documents an agent reads, the more the context needs a model, a checker and a stable description of the vocabulary.",
+    problemPoints: [
+      "Prose context has no schema, so an agent cannot tell a real field from a plausible guess.",
+      "The agent cannot validate its own edit or run the document's assertions.",
+      "There is no machine-readable description of the vocabulary an agent can fetch.",
+      "Untrusted content and credentials are mixed with the context the agent reads.",
+    ],
+    example: {
+      title: "A document an agent can check and query",
+      caption: "A typed clause with an assertion — the same engine the MCP server runs",
+      code: `~~ Moisture limit
+type: iso-standard.section.clause
+
+The mass fraction of moisture shall not exceed 15 %.
+
+assert count(sections[? type ~= "*.clause"]) >= 1`,
+      note: "The MCP tool selagraph_check runs parse, static check and evaluation over this text; selagraph_describe returns the class description and JSON Schema an agent needs to edit it.",
+    },
+    today: {
+      lead: "The interactive and agent tools are released in the engine from 0.0.19:",
+      points: [
+        "selagraph mcp — the Model Context Protocol server over stdio, exposing 8 tools: selagraph_parse, selagraph_check, selagraph_evaluate, selagraph_project, selagraph_describe, selagraph_matrix, selagraph_round_trip and selagraph_test",
+        "every document tool takes file or text and an optional base directory; results are structured JSON in a text content block, and diagnostics carry the same {file, code, path, slot, value, message, span} shape as the CLI",
+        "selagraph repl and selagraph explain for interactive inspection of an expression or slot",
+        "typed graph exports: json, jsonld, yaml, xml, json-schema (draft 2020-12) and canonical graph serialization; model.describe and types.available introspection",
+        "pure evaluation — the same graph and options give the same output; assertions and static checking run without evaluating the document",
+        "the C ABI (selagraph-ffi 0.0.19), the browser wasm build and the runtime packages on PyPI, RubyGems and npm",
+      ],
+      boundary:
+        "The MCP server is a local stdio process with no network listener and no authentication; it runs with the invoking user's permissions. A modern MCP upgrade and a threat model are tracked in the open issues below. There is no hosted MCP service.",
+    },
+    metrics: [
+      {
+        value: "8",
+        label: "MCP tools over stdio, on the same engine as the CLI",
+        href: "/tools/#mcp",
+      },
+      {
+        value: "485 / 485",
+        label: "conformance cases the engine passes, shared by every runtime",
+        href: capability("conformance").href,
+      },
+      {
+        value: "2020-12",
+        label: "JSON Schema draft produced by the json-schema projection",
+        href: capability("json-schema").href,
+      },
+      {
+        value: engine.version,
+        label: "engine and CLI released on crates.io",
+        href: engine.releaseHref,
+      },
+    ],
+    next: [
+      {
+        label: "MCP setup",
+        href: "/tools/#mcp",
+        text: "Server command, the tools list, a client configuration example and security notes.",
+      },
+      {
+        label: "Try the playground",
+        href: "/playground/",
+        text: "Run the engine on a document in the browser and see the graph it produces.",
+      },
+      {
+        label: "Start with the CLI",
+        href: "/start/cli/",
+        text: "Install selagraph-cli; selagraph mcp starts the same server.",
+      },
+    ],
+    issues: [
+      {
+        ref: "selagraph/selagraph-rs#148",
+        href: "https://github.com/selagraph/selagraph-rs/issues/148",
+        text: "Upgrade the MCP server to current enterprise MCP standards with full engine coverage — open.",
+      },
+      {
+        ref: "selagraph/selagraph-rs#152",
+        href: "https://github.com/selagraph/selagraph-rs/issues/152",
+        text: "Threat model and hardening for untrusted documents, imports, MCP and LSP — open.",
+      },
+    ],
+  },
+];
+
+export const USE_CASE_MAP = Object.fromEntries(USE_CASES.map((entry) => [entry.id, entry]));
+
+export const useCaseBySlug = (slug) => USE_CASES.find((entry) => entry.slug === slug);
+
+/** The documents and guides every use-case page may link. */
+export const USE_CASE_RESOURCES = [
+  { label: "The specification series", href: "/specifications/", text: "27 working-draft documents: Core 0–II, Extensions 1–11, references R1–R8 and guides G1–G5." },
+  { label: "The published documents", href: DOCS, text: "The edition-5 series as published at selagraph.org/docs." },
+  { label: "The reference corpus", href: "https://github.com/selagraph/selagraph/blob/main/rice.sel", text: "rice.sel, the 1,444-line edition-5 model fill-in of an ISO standard." },
+];

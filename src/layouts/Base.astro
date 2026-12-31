@@ -1,36 +1,24 @@
 ---
 import "../styles/global.css";
 import { engine } from "../data/status.mjs";
+import { FOOTER_GROUPS, GET_STARTED, PRIMARY_NAV } from "../data/navigation.mjs";
 
 interface Props {
   title: string;
   description?: string;
   kicker?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title,
   description = "Selagraph — sela, light; graph, write: writing with light. A model graph authoring language: a document is a programmable model graph of the text model, LML models and imported models, projected into every output form. Ceradoc is the document model those documents map onto.",
   kicker,
+  jsonLd,
 } = Astro.props;
 
 const SITE = "https://www.selagraph.org";
 const year = new Date().getFullYear();
-
-const links = [
-  { href: "/syntax/", label: "Syntax" },
-  { href: "/grammar/", label: "Grammar" },
-  { href: "/specifications/", label: "Specifications" },
-  { href: "/model-graph/", label: "Modes" },
-  { href: "/model-authoring/", label: "Model authoring" },
-  { href: "/interpretive/", label: "Interpretive" },
-  { href: "/model/", label: "Semantic model" },
-  { href: "/playground/", label: "Playground" },
-  { href: "/status/", label: "Status" },
-  { href: "https://www.selagraph.org/docs/", label: "Docs" },
-  { href: "/blog/", label: "News" },
-  { href: "/about/", label: "About" },
-];
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isNotFound = currentPath.endsWith("404") || currentPath.endsWith("404.html");
@@ -42,8 +30,14 @@ const structuredData = JSON.stringify({
   url: SITE,
   description,
 });
+const extraStructuredData = jsonLd
+  ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((entry) =>
+      JSON.stringify({ "@context": "https://schema.org", ...entry })
+    )
+  : [];
 
 function isActive(href: string) {
+  if (!href.startsWith("/")) return false;
   const target = href.replace(/\/$/, "") || "/";
   return currentPath === target || currentPath.startsWith(`${target}/`);
 }
@@ -66,7 +60,9 @@ function isActive(href: string) {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="Selagraph" href={`${SITE}/rss.xml`} />
     <link rel="alternate" type="application/newsml+xml" title="Selagraph NewsML-G2 feed" href="/news-data/newsml.xml" />
+    <link rel="alternate" type="application/json" title="Selagraph descriptor" href="/.well-known/selagraph.json" />
     {!isNotFound && <script type="application/ld+json" set:html={structuredData} />}
+    {!isNotFound && extraStructuredData.map((data) => <script type="application/ld+json" set:html={data} />)}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#0e1116" />
     <script is:inline>
@@ -94,38 +90,40 @@ function isActive(href: string) {
 
     <header class="sticky top-0 z-40 border-b border-line bg-ground/90 backdrop-blur">
       <nav
-        class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6"
+        class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-6"
         aria-label="Primary navigation"
       >
-        <a href="/" class="flex items-baseline gap-2" aria-label="Selagraph home">
+        <a href="/" class="flex shrink-0 items-baseline gap-2" aria-label="Selagraph home">
           <span class="font-mono text-lg font-bold tracking-tight">
             <span class="text-sigil">~~</span> selagraph
           </span>
         </a>
 
-        <div class="flex items-center gap-3">
-          <div class="hidden items-center gap-6 lg:flex">
+        <div class="flex items-center gap-2 lg:gap-3">
+          <div class="hidden items-center gap-4 lg:flex">
             {
-              links.map((link) => (
+              PRIMARY_NAV.map((link) => (
                 <a
                   href={link.href}
                   class:list={[
-                    "font-mono text-[13px] transition-colors",
+                    "font-mono text-[12.5px] transition-colors",
                     isActive(link.href)
                       ? "font-semibold text-ink"
                       : "text-dim hover:text-ink",
                   ]}
                   aria-current={isActive(link.href) ? "page" : undefined}
+                  title={link.hint}
                 >
                   {link.label}
                 </a>
               ))
             }
             <a
-              href="https://github.com/selagraph/selagraph"
-              class="font-mono text-[13px] text-dim transition-colors hover:text-ink"
+              href={GET_STARTED.href}
+              class="rounded bg-sigil px-3 py-1.5 font-mono text-[12.5px] font-bold text-ground transition-colors hover:opacity-90"
+              aria-current={isActive(GET_STARTED.href) ? "page" : undefined}
             >
-              Source
+              {GET_STARTED.label}
             </a>
           </div>
 
@@ -191,14 +189,17 @@ function isActive(href: string) {
         </div>
       </nav>
 
-      <div id="mobile-nav-menu" class="hidden border-t border-line bg-ground px-6 py-4 lg:hidden">
-        <div class="flex flex-col gap-3 font-mono text-[13px]">
+      <div
+        id="mobile-nav-menu"
+        class="hidden border-t border-line bg-ground px-6 py-4 lg:hidden"
+      >
+        <div class="flex flex-col gap-1 font-mono text-[13px]">
           {
-            links.map((link) => (
+            PRIMARY_NAV.map((link) => (
               <a
                 href={link.href}
                 class:list={[
-                  "py-1",
+                  "py-2",
                   isActive(link.href) ? "font-semibold text-ink" : "text-dim hover:text-ink",
                 ]}
                 aria-current={isActive(link.href) ? "page" : undefined}
@@ -208,10 +209,11 @@ function isActive(href: string) {
             ))
           }
           <a
-            href="https://github.com/selagraph/selagraph"
-            class="py-1 text-dim hover:text-ink"
+            href={GET_STARTED.href}
+            class="mt-2 rounded bg-sigil px-3 py-2 text-center font-bold text-ground"
+            aria-current={isActive(GET_STARTED.href) ? "page" : undefined}
           >
-            Source
+            {GET_STARTED.label}
           </a>
         </div>
       </div>
@@ -224,42 +226,49 @@ function isActive(href: string) {
 
     <footer class="mt-24 border-t border-line py-10">
       <div class="mx-auto max-w-6xl px-6">
-        <p class="font-mono text-base font-bold">
-          <span class="text-sigil">~~</span> selagraph
-          <span class="ml-2 font-body text-sm font-normal text-dim">
-            — writing with light: a model-authoring language. Ceradoc is the model.
-          </span>
-        </p>
-        <p class="mt-4 font-mono text-[13px] text-dim">
-          <a href="/syntax/" class="text-struct hover:underline">Syntax reference</a>
-          <span class="mx-2">·</span>
-          <a href="/grammar/" class="text-struct hover:underline">Grammar</a>
-          <span class="mx-2">·</span>
-          <a href="/specifications/" class="text-struct hover:underline">Specifications</a>
-          <span class="mx-2">·</span>
-          <a href="/model-graph/" class="text-struct hover:underline">Model graph</a>
-          <span class="mx-2">·</span>
-          <a href="/model-authoring/" class="text-struct hover:underline">Model authoring</a>
-          <span class="mx-2">·</span>
-          <a href="/interpretive/" class="text-struct hover:underline">Interpretive layer</a>
-          <span class="mx-2">·</span>
-          <a href="/model/" class="text-struct hover:underline">Semantic model</a>
-          <span class="mx-2">·</span>
-          <a href="/playground/" class="text-struct hover:underline">Playground</a>
-          <span class="mx-2">·</span>
-          <a href="/why/" class="text-struct hover:underline">Declared semantics</a>
-          <span class="mx-2">·</span>
-          <a href="https://www.ceradoc.org" class="text-struct hover:underline">Ceradoc</a>
-          <span class="mx-2">·</span>
-          <a href="/status/" class="text-struct hover:underline">Implementation status</a>
-          <span class="mx-2">·</span>
-          <a href="https://www.selagraph.org/docs/" class="text-struct hover:underline">Docs</a>
-          <span class="mx-2">·</span>
-          <a href="/blog/" class="text-struct hover:underline">News</a>
-          <span class="mx-2">·</span>
-          <a href="/about/" class="text-struct hover:underline">About</a>
-        </p>
-        <p class="mt-2 font-mono text-[13px] text-dim">
+        <div class="flex flex-wrap items-baseline justify-between gap-4">
+          <p class="font-mono text-base font-bold">
+            <span class="text-sigil">~~</span> selagraph
+            <span class="ml-2 font-body text-sm font-normal text-dim">
+              — writing with light: a model-authoring language. Ceradoc is the model.
+            </span>
+          </p>
+          <p class="font-mono text-[12px] text-dim">
+            <a href={engine.releaseHref} class="text-struct hover:underline">
+              {engine.name} {engine.version}
+            </a>
+            <span class="mx-2">·</span>
+            {engine.license}
+            <span class="mx-2">·</span>
+            485 of 485 conformance cases
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+          {
+            FOOTER_GROUPS.map((group) => (
+              <div>
+                <h2 class="font-mono text-[11px] uppercase tracking-widest text-sigil">
+                  {group.label}
+                </h2>
+                <ul class="mt-3 space-y-2">
+                  {group.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        class="font-mono text-[12.5px] leading-snug text-dim transition-colors hover:text-ink"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+
+        <p class="mt-8 border-t border-line pt-6 font-mono text-[13px] text-dim">
           Every Selagraph syntax excerpt on this site is quoted verbatim from
           the edition-4
           <a
@@ -277,10 +286,7 @@ function isActive(href: string) {
           </a>
           <span class="mx-2">·</span>
           Reference implementation:
-          <a
-            href={engine.releaseHref}
-            class="text-struct hover:underline"
-          >
+          <a href={engine.releaseHref} class="text-struct hover:underline">
             {engine.name} {engine.version}
           </a>
           <span class="mx-2">·</span>
@@ -297,17 +303,27 @@ function isActive(href: string) {
           © {year} Ribose · selagraph.org · An open source project of
           <a href="https://www.ribose.com" class="text-struct hover:underline">Ribose</a>.
           Content licensed under
-          <a href="https://creativecommons.org/licenses/by/4.0/" class="text-struct hover:underline">CC BY 4.0</a>.
+          <a href="https://creativecommons.org/licenses/by/4.0/" class="text-struct hover:underline">CC BY 4.0</a>;
+          the engine, CLI and runtime packages under
+          <a href={engine.licenseHref} class="text-struct hover:underline">{engine.license}</a>.
         </p>
         <p class="mt-2 font-mono text-[13px] text-dim">
           <a href="/privacy/" class="text-struct hover:underline">Privacy</a>
           <span class="mx-2">·</span>
           <a href="/terms/" class="text-struct hover:underline">Terms</a>
           <span class="mx-2">·</span>
+          <a href="/about/" class="text-struct hover:underline">About</a>
+          <span class="mx-2">·</span>
+          <a href="/start/" class="text-struct hover:underline">Get started</a>
+          <span class="mx-2">·</span>
           <a href="https://github.com/selagraph" class="text-struct hover:underline">GitHub</a>
+          <span class="mx-2">·</span>
+          <a href="/.well-known/selagraph.json" class="text-struct hover:underline">Descriptor</a>
         </p>
       </div>
     </footer>
+
+    <div id="copy-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <script is:inline>
       (function () {
@@ -371,6 +387,58 @@ function isActive(href: string) {
             });
           });
         }
+
+        var announcer = document.getElementById("copy-announcer");
+        function announce(message) {
+          if (announcer) announcer.textContent = message;
+        }
+        function fallbackCopy(text) {
+          var area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          var ok = false;
+          try {
+            ok = document.execCommand("copy");
+          } catch (_) {
+            ok = false;
+          }
+          document.body.removeChild(area);
+          return ok;
+        }
+        document.addEventListener("click", function (event) {
+          var button = event.target && event.target.closest ? event.target.closest("[data-copy-button]") : null;
+          if (!button) return;
+          var figure = button.closest(".copyable-code");
+          var source = figure ? figure.querySelector("[data-copy-source]") : null;
+          if (!source) return;
+          var text = source.textContent || "";
+          var original = button.getAttribute("data-label") || button.textContent;
+          function done(ok) {
+            button.setAttribute("data-label", original);
+            button.textContent = ok ? "Copied" : "Copy failed";
+            announce(ok ? "Copied to clipboard" : "Could not copy to clipboard");
+            window.setTimeout(function () {
+              button.textContent = original;
+              announce("");
+            }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              function () {
+                done(true);
+              },
+              function () {
+                done(fallbackCopy(text));
+              }
+            );
+          } else {
+            done(fallbackCopy(text));
+          }
+        });
       })();
     </script>
   </body>

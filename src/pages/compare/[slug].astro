@@ -1,0 +1,136 @@
+---
+import Page from "../../layouts/Page.astro";
+import StatusStrip from "../../components/StatusStrip.astro";
+import {
+  COMPARISONS,
+  DIMENSIONS,
+  SELAGRAPH_POSITION,
+} from "../../data/comparisons.mjs";
+import { engine } from "../../data/status.mjs";
+
+export function getStaticPaths() {
+  return COMPARISONS.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { comparison: entry },
+  }));
+}
+
+const { comparison } = Astro.props;
+const others = COMPARISONS.filter((entry) => entry.slug !== comparison.slug);
+const incumbent = comparison.incumbent;
+
+const toc = [
+  { id: "glance", label: "At a glance" },
+  { id: "choose", label: "When to choose each" },
+  { id: "move", label: "Moving across" },
+  { id: "links", label: "References" },
+];
+---
+
+<Page
+  title={`Compare: ${comparison.name}`}
+  kicker={comparison.brief ? "Compare · brief context" : "Compare"}
+  lede={comparison.summary}
+  description={`Selagraph compared with ${comparison.name}: semantics, vocabulary authoring, validation, projections, diff and merge, model as data, licenses and maturity, and when to choose each.`}
+  toc={toc}
+>
+  <h2 id="glance">At a glance</h2>
+  <div class="my-6 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Selagraph ({engine.version})</th>
+          <th>{comparison.name}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          DIMENSIONS.map((dimension) => (
+            <tr>
+              <td class="font-mono text-[12.5px] font-semibold">{dimension.label}</td>
+              <td>{SELAGRAPH_POSITION[dimension.id]}</td>
+              <td>{incumbent[dimension.id]}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  {
+    comparison.brief && (
+      <p class="text-[13px] leading-snug text-faint">
+        This is a brief context comparison. The full comparisons are
+        <a href="/compare/asciidoc/">AsciiDoc and Antora</a>,
+        <a href="/compare/markdown/">Markdown docs-as-code</a> and
+        <a href="/compare/docbook-dita/">DocBook and DITA</a>.
+      </p>
+    )
+  }
+
+  <h2 id="choose">When to choose each</h2>
+  <div class="mt-4 grid gap-4 sm:grid-cols-2">
+    <div class="rounded-lg border border-line bg-panel p-5">
+      <p class="font-mono text-[13px] font-bold text-sigil">Choose Selagraph when</p>
+      <ul class="mt-3">
+        {comparison.whenToChoose.selagraph.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div class="rounded-lg border border-line bg-panel p-5">
+      <p class="font-mono text-[13px] font-bold text-struct">
+        Choose {comparison.name} when
+      </p>
+      <ul class="mt-3">
+        {comparison.whenToChoose.incumbent.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="move">Moving across</h2>
+  <p>{comparison.migration}</p>
+  <div class="my-6 rounded-lg border border-line bg-panel p-5">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">
+      Missing importers
+    </p>
+    <p class="mt-2 text-[14px] leading-relaxed text-dim">{comparison.missing.text}</p>
+    <p class="mt-2 font-mono text-[12px]">
+      <a href={comparison.missing.href} class="text-struct hover:underline">
+        {comparison.missing.ref}
+      </a>
+    </p>
+  </div>
+  <p>
+    The full conversion walkthrough, loss-report format and checklist are on
+    <a href="/migrate/">Migrate</a>.
+  </p>
+
+  <h2 id="links">References</h2>
+  <ul>
+    {
+      comparison.links.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))
+    }
+    <li>
+      <a href="/compare/">All comparisons</a> — the at-a-glance table across every format.
+    </li>
+  </ul>
+
+  <p class="mt-6 font-mono text-[12px] text-faint">
+    Also compare:{" "}
+    {
+      others.map((entry, index) => (
+        <>
+          {index > 0 ? " · " : ""}
+          <a href={entry.route} class="text-struct hover:underline">
+            {entry.name}
+          </a>
+        </>
+      ))
+    }
+  </p>
+
+  <StatusStrip />
+</Page>

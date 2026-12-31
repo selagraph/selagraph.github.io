@@ -1,0 +1,362 @@
+---
+import Page from "../layouts/Page.astro";
+import CopyableCode from "../components/CopyableCode.astro";
+import StatusStrip from "../components/StatusStrip.astro";
+import { capabilities, crates, engine, packages } from "../data/status.mjs";
+import {
+  CLI_GROUPS,
+  CLI_VERBS,
+  DISCOVERY,
+  EDITOR_SUPPORT,
+  FFI_EXPANDED,
+  FFI_EXPORTS,
+  MCP_CONFIG,
+  MCP_NOTES,
+  MCP_PROTOCOL,
+  MCP_TOOLS,
+  RUNTIME_SDKS,
+  TOOL_LINKS,
+  WASM_BUILDS,
+} from "../data/tools.mjs";
+
+const capability = (id) => capabilities.find((entry) => entry.id === id);
+
+const toc = [
+  { id: "cli", label: "Command line" },
+  { id: "runtimes", label: "Runtime SDKs" },
+  { id: "abi", label: "C ABI and WebAssembly" },
+  { id: "editors", label: "Editors and LSP" },
+  { id: "mcp", label: "MCP server" },
+  { id: "discovery", label: "Machine-readable discovery" },
+];
+
+const mcpExample = [
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05"}}',
+  '{"jsonrpc":"2.0","method":"notifications/initialized"}',
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}',
+  '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"selagraph_describe","arguments":{"type":"rice.sample"}}}',
+  '{"jsonrpc":"2.0","id":4,"method":"shutdown"}',
+  '{"jsonrpc":"2.0","method":"exit"}',
+].join("\n");
+
+const cliCapability = TOOL_LINKS.cliCapability;
+const ffiCapability = TOOL_LINKS.ffiCapability;
+const editorCapability = TOOL_LINKS.editorSupport;
+---
+
+<Page
+  title="Tools"
+  kicker="Toolchain"
+  lede={`The engine's tool surface at version ${engine.version}: 23 CLI verbs, the Python, Ruby and TypeScript runtimes, the C ABI and WebAssembly builds, the language server and editor support, and the Model Context Protocol server.`}
+  description="Selagraph tools: CLI verbs, Python/Ruby/TypeScript runtime SDKs, C ABI and wasm, editors and LSP, MCP server setup and machine-readable discovery."
+  toc={toc}
+>
+  <p>
+    The engine is written once in Rust. Every tool below is a surface of the
+    same engine — the command line, the runtime packages, the C ABI, the wasm
+    build, the language server and the MCP server. No runtime re-implements a
+    rule of the language.
+  </p>
+  <ul>
+    <li><a href="/start/">Get started</a> — install and run your first document.</li>
+    <li><a href="/start/c-abi-wasm/">Quickstart: C ABI and wasm</a> — build the cdylib or fetch the pinned wasm.</li>
+    <li><a href="/use-cases/agents/">AI agents and governed context</a> — what the MCP server is for.</li>
+    <li><a href="/status/">Status</a> — the full released inventory.</li>
+  </ul>
+
+  <h2 id="cli">Command line</h2>
+  <p>
+    <code>{engine.cliName}</code> {engine.cliVersion} is released on crates.io
+    with binary archives on its GitHub release; the engine library is
+    <code>{engine.name}</code> {engine.version}. The CLI has{" "}
+    <strong>{CLI_VERBS.length} verbs</strong> in {CLI_GROUPS.length} groups.
+  </p>
+  <div class="my-4 grid gap-3 sm:grid-cols-2">
+    {
+      crates.map((crate) => (
+        <CopyableCode
+          code={crate.install}
+          label={`${crate.name} ${crate.version} · ${crate.kind}`}
+          language="sh"
+        />
+      ))
+    }
+  </div>
+  <p class="text-[13px] leading-snug text-faint">
+    The CLI is tracked in <a href={cliCapability.href}>{cliCapability.ref}</a>,
+    {" "}{cliCapability.where}. Binary archives for Linux, macOS and Windows
+    are attached to the <a href={engine.cliReleaseHref}>selagraph-cli {engine.cliVersion} release</a>;
+    the WASI build <code>selagraph-cli.wasm</code> is attached to the
+    <a href={engine.releaseHref}>engine release</a>.
+  </p>
+  {
+    CLI_GROUPS.map((group) => (
+      <>
+        <h3>{group} verbs</h3>
+        <div class="my-4 overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Verb</th>
+                <th>Usage</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CLI_VERBS.filter((entry) => entry.group === group).map((entry) => (
+                <tr>
+                  <td class="font-mono text-[12.5px] font-semibold">{entry.verb}</td>
+                  <td><code>{entry.usage}</code></td>
+                  <td>{entry.what}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))
+  }
+
+  <h2 id="runtimes">Runtime SDKs</h2>
+  <p>
+    Three runtime packages bind the same engine, each at the version its
+    registry serves today. They are published on PyPI, RubyGems and npm.
+  </p>
+  <div class="my-6 grid gap-4 md:grid-cols-3">
+    {
+      RUNTIME_SDKS.map((sdk) => (
+        <div class="rounded-lg border border-line bg-panel p-5">
+          <p class="flex items-baseline justify-between gap-3">
+            <span class="font-mono text-[14px] font-bold text-ink">{sdk.language}</span>
+            <a href={sdk.href} class="font-mono text-[11px] text-struct hover:underline">
+              {sdk.registry} {sdk.version}
+            </a>
+          </p>
+          <p class="mt-3 overflow-x-auto rounded border border-line bg-ground px-2.5 py-1.5 font-mono text-[12px] text-struct">
+            {sdk.install}
+          </p>
+          <p class="mt-3 text-[13px] leading-snug text-dim">{sdk.binds}.</p>
+          <p class="mt-2 text-[12.5px] leading-snug text-faint">{sdk.note}</p>
+          <p class="mt-3 font-mono text-[12px]">
+            <a href={sdk.quickstart} class="text-struct hover:underline">
+              {sdk.language} quickstart →
+            </a>
+          </p>
+        </div>
+      ))
+    }
+  </div>
+  <p class="text-[13px] leading-snug text-faint">
+    The engine and CLI are at {engine.version} on crates.io; the runtime
+    packages serve {packages.map((entry) => `${entry.registry} ${entry.currentVersion}`).join(", ")}.
+  </p>
+
+  <h2 id="abi">C ABI and WebAssembly</h2>
+  <p>
+    <code>selagraph-ffi</code> {engine.version} is the C ABI cdylib and header
+    (<code>selagraph-ffi/include/selagraph.h</code>) every runtime binds
+    through; <code>selagraph.wasm</code> is the same C ABI compiled for
+    <code>wasm32-unknown-unknown</code>. The C ABI is tracked in
+    <a href={ffiCapability.href}>{ffiCapability.ref}</a> ({ffiCapability.where}).
+  </p>
+  <h3>C ABI exports</h3>
+  <div class="my-4 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Export</th>
+          <th>What it does</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          FFI_EXPORTS.map((entry) => (
+            <tr>
+              <td class="font-mono text-[12.5px]">{entry.name}</td>
+              <td>{entry.what}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="text-[13.5px] leading-relaxed text-dim">
+    The expanded C ABI adds{" "}
+    {FFI_EXPANDED.map((verb, index) => (
+      <>
+        {index > 0 ? ", " : ""}
+        <code>{verb}</code>
+      </>
+    ))}{" "}
+    and evaluation limits and inputs options. The header is at{" "}
+    <a href={TOOL_LINKS.header}>selagraph-ffi/include/selagraph.h</a>.
+  </p>
+  <h3>WebAssembly builds</h3>
+  <div class="my-4 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Build</th>
+          <th>What it is</th>
+          <th>Where</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          WASM_BUILDS.map((build) => (
+            <tr>
+              <td class="font-mono text-[12.5px]">{build.name}</td>
+              <td>{build.what}</td>
+              <td>
+                {build.path ? (
+                  <a href={build.href}>{build.path}</a>
+                ) : (
+                  <a href={build.href}>the {engine.name} {engine.version} release</a>
+                )}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="text-[13.5px] leading-relaxed text-dim">
+    The pinned wasm build served by this site is {engine.wasmPath}, sha256{" "}
+    <code>{engine.wasmSha256}</code>. The playground runs it in the browser,
+    and the engine is also published as the <code>selagraph-wasm</code> ESM
+    browser bundle.
+  </p>
+
+  <h2 id="editors">Editors and LSP</h2>
+  <p>
+    <code>selagraph lsp</code> is the language server over stdin and stdout,
+    in the CLI. Editor support as a whole is in progress: the tree-sitter
+    grammar and the VS Code extension are source-available, but neither is
+    published as a package yet.
+  </p>
+  <div class="my-4 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Surface</th>
+          <th>Status</th>
+          <th>What it does</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          EDITOR_SUPPORT.map((entry) => (
+            <tr>
+              <td class="font-mono text-[12.5px] font-semibold">
+                <a href={entry.href}>{entry.name}</a>
+              </td>
+              <td class="font-mono text-[12px]">{entry.status}</td>
+              <td>{entry.detail}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="text-[13px] leading-snug text-faint">
+    Editor support is tracked in
+    <a href={editorCapability.href}>{editorCapability.ref}</a> —{" "}
+    {editorCapability.notYetClause}. The language server is part of the
+    command line capability: <a href={cliCapability.href}>{cliCapability.ref}</a>.
+  </p>
+
+  <h2 id="mcp">MCP server</h2>
+  <p>
+    <code>selagraph mcp</code> runs the Model Context Protocol server over
+    stdio on the same engine as the command line. It speaks{" "}
+    {MCP_PROTOCOL.messages} (the MCP stdio transport), protocol version{" "}
+    <code>{MCP_PROTOCOL.protocolVersion}</code>, and implements{" "}
+    {MCP_PROTOCOL.methods.map((method, index) => (
+      <>
+        {index > 0 ? ", " : ""}
+        <code>{method}</code>
+      </>
+    ))}.
+  </p>
+  <h3>Server command</h3>
+  <div class="my-4">
+    <CopyableCode code="selagraph mcp" label="Start the MCP server" language="sh" />
+  </div>
+  <h3>Tools</h3>
+  <p>
+    {MCP_TOOLS.length} tools expose the engine verbs to an agent. Every
+    document tool takes <code>file</code> or <code>text</code> and an optional
+    <code>base</code> directory for model imports; a result is a structured
+    JSON object in a text content block.
+  </p>
+  <div class="my-4 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          MCP_TOOLS.map((tool) => (
+            <tr>
+              <td class="font-mono text-[12.5px]">{tool.name}</td>
+              <td>{tool.what}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <h3>Client configuration</h3>
+  <p>An MCP client that launches stdio servers can be configured with:</p>
+  <div class="my-4">
+    <CopyableCode
+      code={JSON.stringify(MCP_CONFIG, null, 2)}
+      label="mcpServers configuration"
+      language="json"
+    />
+  </div>
+  <h3>Example session</h3>
+  <div class="my-4">
+    <CopyableCode code={mcpExample} label="MCP stdio session" language="json" />
+  </div>
+  <h3>Security notes</h3>
+  <ul>
+    {MCP_NOTES.map((note) => <li>{note}</li>)}
+    <li>
+      The upgraded MCP surface is tracked in
+      <a href="https://github.com/selagraph/selagraph-rs/issues/148">selagraph/selagraph-rs#148</a>;
+      the threat model and hardening in
+      <a href="https://github.com/selagraph/selagraph-rs/issues/152">selagraph/selagraph-rs#152</a>.
+    </li>
+  </ul>
+  <p class="text-[13px] leading-snug text-faint">
+    The interactive and agent tools are tracked in
+    <a href={TOOL_LINKS.interactiveCapability.href}>{TOOL_LINKS.interactiveCapability.ref}</a> ({TOOL_LINKS.interactiveCapability.where}).
+    Read the use case: <a href="/use-cases/agents/">AI agents and governed context</a>.
+  </p>
+
+  <h2 id="discovery">Machine-readable discovery</h2>
+  <p>
+    Two descriptors are served from this site so clients and registries can
+    discover the engine and the MCP server without scraping HTML:
+  </p>
+  <ul>
+    {
+      DISCOVERY.map((entry) => (
+        <li>
+          <a href={entry.href}><code>{entry.label}</code></a> — {entry.what}
+        </li>
+      ))
+    }
+  </ul>
+  <p class="text-[13px] leading-snug text-faint">
+    The descriptor records engine {engine.version}, 485 of 485 conformance
+    cases, the released runtime packages and the {capability("conformance").ref}
+    reference.
+  </p>
+
+  <StatusStrip />
+</Page>

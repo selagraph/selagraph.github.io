@@ -3,11 +3,130 @@ import Base from "../layouts/Base.astro";
 import Code from "../components/Code.astro";
 import Design from "../components/Design.astro";
 import AnnotatedExcerpt from "../components/AnnotatedExcerpt.vue";
+import CopyableCode from "../components/CopyableCode.astro";
 import { excerpts } from "../data/excerpts.mjs";
 import { design } from "../data/design.mjs";
-import { capabilities, engine, landing, packages } from "../data/status.mjs";
+import { capabilities, crates, engine, landing, packages } from "../data/status.mjs";
+import { USE_CASES } from "../data/use-cases.mjs";
 
 const capability = (id) => capabilities.find((entry) => entry.id === id);
+const packageById = (id) => packages.find((entry) => entry.id === id);
+const crateById = (id) => crates.find((entry) => entry.id === id);
+
+const stack = [
+  {
+    id: "cli",
+    name: "Command line",
+    install: crateById("cli").install,
+    version: crateById("cli").version,
+    detail: "23 verbs — parse, check, evaluate, project, render, convert, diff, merge, protect and more.",
+    href: "/start/cli/",
+  },
+  {
+    id: "python",
+    name: "Python",
+    install: packageById("python").install,
+    version: packageById("python").currentVersion,
+    detail: "Binds the C ABI through ctypes; the platform wheel bundles the engine library.",
+    href: "/start/python/",
+  },
+  {
+    id: "ruby",
+    name: "Ruby",
+    install: packageById("ruby").install,
+    version: packageById("ruby").currentVersion,
+    detail: "Binds the engine crate through a magnus native extension; a platform gem ships the engine.",
+    href: "/start/ruby/",
+  },
+  {
+    id: "typescript",
+    name: "TypeScript",
+    install: packageById("typescript").install,
+    version: packageById("typescript").currentVersion,
+    detail: "Binds the engine's WebAssembly build (selagraph.wasm), with TypeScript declarations.",
+    href: "/start/typescript/",
+  },
+  {
+    id: "abi",
+    name: "C ABI and WebAssembly",
+    install: "selagraph-ffi 0.0.19 · selagraph.wasm",
+    version: engine.version,
+    detail: "The C ABI cdylib and header, the pinned wasm build, the browser bundle and the WASI command line.",
+    href: "/start/c-abi-wasm/",
+  },
+  {
+    id: "agents",
+    name: "MCP, LSP and editors",
+    install: "selagraph mcp · selagraph lsp",
+    version: engine.version,
+    detail: "Eight MCP tools over stdio, the language server, and source-available tree-sitter and VS Code extensions.",
+    href: "/tools/",
+  },
+];
+
+const steps = [
+  {
+    n: "01",
+    title: "Write the document",
+    body: "Prose, lists and tables keep a light, familiar shorthand. Blocks state what they are with a type value from an imported model — a section, a note, a requirement — never a parser keyword.",
+  },
+  {
+    n: "02",
+    title: "Import the model",
+    body: "`use iso-standard` or `use relaton` loads a vocabulary as data: classes become types and attributes become slots. The model registry and lockfile pin each version with a sha3-256 checksum.",
+    link: { href: capability("registry").href, label: "the model registry and lockfile" },
+  },
+  {
+    n: "03",
+    title: "Check and evaluate",
+    body: "Expressions, rules, templates and `assert` compute over the document's own graph. `selagraph check` reports stable diagnostics with exact source spans before anything is rendered.",
+    link: { href: capability("interpretive").href, label: "the evaluation layer" },
+  },
+  {
+    n: "04",
+    title: "Project every output",
+    body: "One graph projects deterministically to HTML, PDF, SVG, JSON, JSON-LD, YAML, XML, CSV and text. Views are the default projection; a lossy target reports its loss instead of dropping silently.",
+    link: { href: capability("projections").href, label: "projections and flattening" },
+  },
+];
+
+const trust = [
+  {
+    value: `v${engine.version}`,
+    label: "engine and CLI released on crates.io",
+    href: engine.releaseHref,
+  },
+  {
+    value: "485 / 485",
+    label: "conformance cases pass across 15 edition-5 documents",
+    href: capability("conformance").href,
+  },
+  {
+    value: "21",
+    label: "syntax-v2 samples parse with the sealed grammar artifact",
+    href: capability("conformance").href,
+  },
+  {
+    value: "27",
+    label: "edition-5 specifications published as working drafts",
+    href: "/specifications/",
+  },
+  {
+    value: "82 / 83",
+    label: "R3 diagnostic catalogue codes emitted",
+    href: engine.releaseHref,
+  },
+  {
+    value: engine.license,
+    label: "licence of the engine, CLI and runtime packages",
+    href: engine.licenseHref,
+  },
+  {
+    value: "0",
+    label: "SG-Security-010 stubs in the WebAssembly Extension 7 crypto",
+    href: capability("security").href,
+  },
+];
 
 const slices = [
   {
@@ -146,12 +265,12 @@ const notFormat = [
 const sections = [
   {
     href: "/model-graph/",
-    name: "Model graph",
+    name: "The model graph",
     body: "One graph of text, LutaML models and imported models, projected into every output form.",
   },
   {
     href: "/model-authoring/",
-    name: "Model authoring",
+    name: "Authoring a model",
     body: "A vocabulary is a Selagraph document: module, type, meta, fn.",
   },
   {
@@ -208,69 +327,236 @@ const sections = [
 ---
 
 <Base
-  title="Selagraph — a model graph authoring language"
-  description="Selagraph — sela, light; graph, write: writing with light. A model graph authoring language: a document is a programmable model graph of the text model, LutaML models and imported models, projected into every output form."
+  title="Selagraph — the model-graph authoring language"
+  description="Selagraph is the model-graph authoring language for standards, regulated content and AI-ready knowledge. Write prose and typed model nodes in one readable text surface, check them with assertions, and project the same graph to HTML, PDF, JSON, JSON-LD and every output form."
 >
   <section class="mx-auto max-w-6xl px-6 pb-4 pt-16 md:pt-20">
     <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">
-      A model-authoring language · sela — light · graph — write
+      2027 · A model-authoring language for standards, regulated content and AI-ready knowledge
     </p>
     <h1
       class="mt-3 max-w-4xl font-mono text-4xl font-bold leading-[1.12] tracking-tight md:text-6xl"
     >
-      <span class="text-sigil">Writing with light</span>:
+      Write standards, policies and models
       <br class="hidden md:block" />
-      the model and the document,
-      <br class="hidden md:block" />
-      <span class="text-sigil">one language</span>, one graph.
+      once, as <span class="text-sigil">one typed graph</span> — project every output.
     </h1>
-    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-dim">
-      Selagraph is a model graph authoring language. The name is the
-      proposition: <em>sela</em> — light, <em>graph</em> — write.
+    <p class="mt-6 max-w-3xl text-lg leading-relaxed text-dim">
+      Selagraph is a model graph authoring language. For standards editors,
+      regulated manufacturers, knowledge engineers, security teams and AI agent
+      builders: write prose and typed model nodes on one readable text surface,
+      import the vocabulary as a model, check the document with assertions, and
+      project the same graph to HTML, PDF, SVG, JSON, JSON-LD, YAML, XML and
+      CSV — without re-authoring.
+    </p>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-dim">
+      The name is the proposition: <em>sela</em> — light, <em>graph</em> — write.
       <a href="/about/#name" class="text-struct hover:underline">Writing with
       light</a> is programmatic writing that is native and fast, because the
       program is the document's own model rather than a layer added to it. A
-      vocabulary is itself a Selagraph document — its types, its metadata
-      fields and its function signatures are written in the same syntax as the
-      document that uses them.
-    </p>
-    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-dim">
-      A document is a model graph: the text model, the LutaML models that type it
-      and the models it imports — Relaton, glossarist, pubid — as nodes of one
-      graph. Expressions, rules, templates and assertions compute over that
-      graph, and every output is a projection of it. There is no mode switching:
-      one language, read as one graph.
+      vocabulary is itself a Selagraph document, written in the same syntax as
+      the document that uses it.
     </p>
 
     <div class="mt-8 flex flex-wrap gap-3">
       <a
-        href="/model-graph/"
+        href="/start/"
         class="rounded bg-sigil px-5 py-2.5 font-mono text-[13px] font-bold text-ground transition-colors hover:opacity-90"
       >
-        The model graph
+        Get started
       </a>
       <a
-        href="/model-authoring/"
+        href="/playground/"
         class="rounded border border-line px-5 py-2.5 font-mono text-[13px] font-medium text-ink transition-colors hover:border-line-strong"
       >
-        Author a model
+        Try the playground
       </a>
       <a
-        href="/syntax/"
+        href="/use-cases/"
         class="rounded border border-line px-5 py-2.5 font-mono text-[13px] font-medium text-dim transition-colors hover:border-line-strong hover:text-ink"
       >
-        Read the syntax reference
+        See use cases
       </a>
-      <a
-        href="/status/"
-        class="rounded border border-line px-5 py-2.5 font-mono text-[13px] font-medium text-dim transition-colors hover:border-line-strong hover:text-ink"
-      >
-        Status
-      </a>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] md:items-end">
+      <CopyableCode
+        code={crateById("cli").install}
+        label="Install the CLI"
+        language="sh"
+        class="max-w-md"
+      />
+      <ul class="flex flex-wrap gap-2 font-mono text-[12px]">
+        <li>
+          <a
+            href={engine.releaseHref}
+            class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-dim transition-colors hover:border-line-strong hover:text-ink"
+          >
+            <span class="font-bold text-sigil">v{engine.version}</span>
+            engine and CLI
+          </a>
+        </li>
+        <li>
+          <a
+            href={capability("conformance").href}
+            class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-dim transition-colors hover:border-line-strong hover:text-ink"
+          >
+            <span class="font-bold text-struct">485 / 485</span>
+            conformance cases
+          </a>
+        </li>
+        <li>
+          <a
+            href={engine.licenseHref}
+            class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-dim transition-colors hover:border-line-strong hover:text-ink"
+          >
+            <span class="font-bold text-struct">{engine.license}</span>
+            licence
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-6 pb-16 pt-10">
+  <section class="mx-auto max-w-6xl px-6 py-14" aria-labelledby="use-cases-heading">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">Use cases</p>
+    <h2 id="use-cases-heading" class="mt-2 font-mono text-2xl font-bold tracking-tight md:text-3xl">
+      Built for standards, compliance, knowledge and agents
+    </h2>
+    <p class="mt-3 max-w-3xl text-dim">
+      Selagraph sits where document formats, schema languages and agent context
+      meet: one readable text surface with types imported as data, prose and
+      graph nodes together, evaluation and assertions, deterministic
+      projections and a conformance suite.
+    </p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        USE_CASES.map((useCase) => (
+          <a
+            href={useCase.route}
+            class="group flex flex-col rounded-lg border border-line bg-panel p-5 transition-colors hover:border-line-strong"
+          >
+            <p class="flex items-baseline justify-between gap-3">
+              <span class="font-mono text-[14px] font-bold text-ink group-hover:text-sigil">
+                {useCase.cardTitle}
+              </span>
+              <span class="font-mono text-[13px] text-faint" aria-hidden="true">
+                -&gt;
+              </span>
+            </p>
+            <p class="mt-2 flex-1 text-[13.5px] leading-snug text-dim">{useCase.summary}</p>
+            <p class="mt-3 font-mono text-[11px] uppercase tracking-wider text-faint">
+              {useCase.audience}
+            </p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14" aria-labelledby="how-heading">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">How it works</p>
+    <h2 id="how-heading" class="mt-2 font-mono text-2xl font-bold tracking-tight md:text-3xl">
+      How it works
+    </h2>
+    <p class="mt-3 max-w-3xl text-dim">
+      One document, four moves: write, import, check, project. Each move reads
+      the same typed graph — there is no second representation and no mode to
+      switch.
+    </p>
+    <ol class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {
+        steps.map((step) => (
+          <li class="rounded-lg border border-line bg-panel p-5">
+            <p class="font-mono text-[12px] font-bold text-sigil">{step.n}</p>
+            <p class="mt-2 font-mono text-[14px] font-bold text-ink">{step.title}</p>
+            <p class="mt-2 text-[13.5px] leading-snug text-dim">{step.body}</p>
+            {step.link && (
+              <p class="mt-2 font-mono text-[11px]">
+                <a href={step.link.href} class="text-struct hover:underline">
+                  {step.link.label}
+                </a>
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14" aria-labelledby="stack-heading">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">Works in your stack</p>
+    <h2 id="stack-heading" class="mt-2 font-mono text-2xl font-bold tracking-tight md:text-3xl">
+      Works in your stack
+    </h2>
+    <p class="mt-3 max-w-3xl text-dim">
+      The engine is written once in Rust. The command line, the runtime SDKs,
+      the C ABI, the WebAssembly build, the language server and the MCP server
+      are all surfaces of the same engine — no runtime re-implements a rule of
+      the language.
+    </p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        stack.map((item) => (
+          <div class="flex flex-col rounded-lg border border-line bg-panel p-5">
+            <p class="flex items-baseline justify-between gap-3">
+              <span class="font-mono text-[14px] font-bold text-ink">{item.name}</span>
+              <span class="font-mono text-[11px] text-faint">{item.version}</span>
+            </p>
+            <p class="mt-3 overflow-x-auto rounded border border-line bg-ground px-2.5 py-1.5 font-mono text-[12px] text-struct">
+              {item.install}
+            </p>
+            <p class="mt-3 flex-1 text-[13.5px] leading-snug text-dim">{item.detail}</p>
+            <p class="mt-3 font-mono text-[12px]">
+              <a href={item.href} class="text-struct hover:underline">
+                Open the quickstart →
+              </a>
+            </p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-6 max-w-3xl text-[14px] leading-relaxed text-dim">
+      Building a tool? The full verb inventory, C ABI exports and MCP setup are
+      on <a href="/tools/" class="text-struct hover:underline">Tools</a>.
+      Choosing between Selagraph and an incumbent stack is
+      <a href="/compare/" class="text-struct hover:underline">Compare</a>.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14" aria-labelledby="trust-heading">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">Status and proof</p>
+    <h2 id="trust-heading" class="mt-2 font-mono text-2xl font-bold tracking-tight md:text-3xl">
+      Measured, not asserted
+    </h2>
+    <p class="mt-3 max-w-3xl text-dim">
+      Every figure here is recorded once in the site's status data and rendered
+      from it; the conformance suite is the one suite every runtime runs. The
+      specifications are working drafts, and the status page says exactly what
+      is released and what is in progress.
+    </p>
+    <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        trust.map((item) => (
+          <div class="rounded-lg border border-line bg-panel p-5">
+            <dt class="font-mono text-xl font-bold text-sigil">{item.value}</dt>
+            <dd class="mt-2 text-[13px] leading-snug text-dim">
+              <a href={item.href} class="hover:text-ink hover:underline">
+                {item.label}
+              </a>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="mt-6 max-w-3xl text-[14px] leading-relaxed text-dim">
+      Read the full inventory on <a href="/status/" class="text-struct hover:underline">Status</a>,
+      the <a href="/specifications/" class="text-struct hover:underline">specification series</a>,
+      or the <a href={capability("conformance").href} class="text-struct hover:underline">conformance suite</a>.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 pb-16 pt-4">
     <Code
       excerpt={excerpts.typed_section}
       caption="A typed section, from the reference corpus"
@@ -513,7 +799,8 @@ const sections = [
         — the sealed parser artifact, <a href={capability("lml-import").href} class="text-struct hover:underline">LML model import</a>
         and materialization, <a href={capability("projections").href} class="text-struct hover:underline">projections and flattening</a>,
         the <a href={capability("interpretive").href} class="text-struct hover:underline">evaluator</a>,
-        the <a href={capability("ffi").href} class="text-struct hover:underline">C ABI</a> and the
+        the <a href={capability("ffi").href} class="text-struct hover:underline">C ABI</a>,
+        the <a href={capability("security").href} class="text-struct hover:underline">security pipeline</a> and the
         <a href={capability("cli").href} class="text-struct hover:underline">command line</a>.
         Install the CLI with <code>cargo install selagraph-cli</code>;
         the runtime packages are published on PyPI, RubyGems and npm (
@@ -534,7 +821,7 @@ const sections = [
       <p class="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-dim">
         The <a href={capability("conformance").href} class="text-struct hover:underline">conformance suite</a>
         passes 485 of 485 cases with all 21 syntax-v2 samples, and the edition-5
-        specifications are published at
+        specifications are published as working drafts at
         <a href="https://www.selagraph.org/docs/" class="text-struct hover:underline">selagraph.org/docs</a>.
         The <a href="/playground/" class="text-struct hover:underline">browser playground</a>
         (<a href={capability("playground").href} class="text-struct hover:underline">{capability("playground").ref}</a>)

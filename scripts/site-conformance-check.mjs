@@ -21,6 +21,26 @@ import { grammarExcerpts } from "../src/data/grammar-excerpts.mjs";
 import { design } from "../src/data/design.mjs";
 import { brand } from "../src/data/brand.mjs";
 import { capabilities, crates, engine, IN_PROGRESS, packages, RELEASED, STATES } from "../src/data/status.mjs";
+import { FOOTER_GROUPS, GET_STARTED, PRIMARY_NAV } from "../src/data/navigation.mjs";
+import { USE_CASES } from "../src/data/use-cases.mjs";
+import {
+  COMPARISONS,
+  CONVERT_SURFACES,
+  DIMENSIONS,
+  MIGRATION,
+  ROUND_TRIP_CLASSES,
+  SELAGRAPH_POSITION,
+} from "../src/data/comparisons.mjs";
+import {
+  CLI_VERBS,
+  DISCOVERY,
+  FFI_EXPORTS,
+  MCP_CONFIG,
+  MCP_NOTES,
+  MCP_TOOLS,
+  RUNTIME_SDKS,
+} from "../src/data/tools.mjs";
+import { HELLO_WORLD, INSTALL_TABS, QUICKSTARTS, START_PATHS } from "../src/data/start.mjs";
 
 // Every route the site promises, with the headings that must appear on it.
 // `headings` are matched as substrings of the page's text content.
@@ -32,6 +52,10 @@ const REQUIRED_ROUTES = [
     headings: [
       "model-authoring language",
       "model graph",
+      "Built for standards, compliance, knowledge and agents",
+      "How it works",
+      "Works in your stack",
+      "Measured, not asserted",
       "One graph, many projections",
       "The model is authored in the same language",
       "The syntax, and the model",
@@ -219,6 +243,117 @@ const REQUIRED_ROUTES = [
       ...capabilities.map((capability) => capability.ref),
     ],
   },
+  {
+    id: "start",
+    route: "/start/",
+    file: "start/index.html",
+    listing: false,
+    headings: [
+      "Choose your path",
+      "Install",
+      "Your first document",
+      "What you should see",
+      "Next steps",
+      "cargo install selagraph-cli",
+      "pip install selagraph",
+      "gem install selagraph",
+      "npm install selagraph",
+      "hello.sel",
+    ],
+  },
+  ...QUICKSTARTS.map((runtime) => ({
+    id: `start-${runtime.slug}`,
+    route: runtime.route,
+    file: `start/${runtime.slug}/index.html`,
+    listing: false,
+    headings: [runtime.title, "Install", "Hello world", "How it works", "Next steps", runtime.install[0]],
+  })),
+  {
+    id: "use-cases",
+    route: "/use-cases/",
+    file: "use-cases/index.html",
+    listing: false,
+    headings: [
+      "Five audiences, one engine",
+      "How to read a use-case page",
+      ...USE_CASES.map((useCase) => useCase.cardTitle),
+    ],
+  },
+  ...USE_CASES.map((useCase) => ({
+    id: `use-case-${useCase.id}`,
+    route: useCase.route,
+    file: `use-cases/${useCase.slug}/index.html`,
+    listing: false,
+    headings: [
+      useCase.title,
+      "The problem",
+      "An example",
+      "What the engine provides today",
+      "What is not built yet",
+      "Proof and metrics",
+      "Next step",
+      "Open issues and references",
+    ],
+  })),
+  {
+    id: "compare",
+    route: "/compare/",
+    file: "compare/index.html",
+    listing: false,
+    headings: ["At a glance", "Comparisons", "Migrating", ...COMPARISONS.map((entry) => entry.name)],
+  },
+  ...COMPARISONS.map((comparison) => ({
+    id: `compare-${comparison.id}`,
+    route: comparison.route,
+    file: `compare/${comparison.slug}/index.html`,
+    listing: false,
+    headings: [
+      comparison.name,
+      "At a glance",
+      "When to choose each",
+      "Moving across",
+      "Missing importers",
+      "References",
+    ],
+  })),
+  {
+    id: "migrate",
+    route: "/migrate/",
+    file: "migrate/index.html",
+    listing: false,
+    headings: [
+      "Migration walkthrough",
+      "Convert with selagraph convert",
+      "Pandoc JSON",
+      "The loss report",
+      "Migration checklist",
+      "Missing importers and adapters",
+      "References",
+      "selagraph convert",
+      "--from asciidoc",
+      "--from markdown",
+      "--from pandoc-json",
+      "loss:",
+    ],
+  },
+  {
+    id: "tools",
+    route: "/tools/",
+    file: "tools/index.html",
+    listing: false,
+    headings: [
+      "Command line",
+      "Runtime SDKs",
+      "C ABI and WebAssembly",
+      "Editors and LSP",
+      "MCP server",
+      "Machine-readable discovery",
+      "selagraph mcp",
+      "selagraph lsp",
+      "23 verbs",
+      ...MCP_TOOLS.map((tool) => tool.name),
+    ],
+  },
 ];
 
 // Files that must exist, be non-empty, and — where it matters — say something.
@@ -229,6 +364,8 @@ const REQUIRED_FILES = [
   { file: "robots.txt", min: 60, label: "robots.txt", contains: ["Sitemap: https://www.selagraph.org"] },
   { file: "favicon.svg", min: 120, label: "favicon" },
   { file: "CNAME", min: 4, label: "custom domain (CNAME)", contains: ["www.selagraph.org"] },
+  { file: ".well-known/selagraph.json", min: 500, label: "site descriptor", contains: ["selagraph", "cargo install selagraph-cli"] },
+  { file: "server.json", min: 250, label: "MCP server descriptor", contains: ["selagraph", "selagraph_check"] },
 ];
 
 // Claims the site must never make, in either direction. The implementation is
@@ -277,7 +414,13 @@ const DESIGN_LINE =
 
 // Every page but the 404 must put real Selagraph on the page: highlighted
 // tokens, and the line-numbered gutter that ties a listing back to rice.sel.
-const LISTING_PAGES = REQUIRED_ROUTES.map((route) => route.file);
+// Routes with `listing: false` (the quickstart, use-case, comparison and
+// tools pages) show code through CopyableCode and are not held to this check.
+const LISTING_PAGES = REQUIRED_ROUTES.filter((route) => route.listing !== false).map(
+  (route) => route.file
+);
+// Every required route, for the checks that apply to every page's copy.
+const REQUIRED_PAGES = REQUIRED_ROUTES.map((route) => route.file);
 
 const GROUP_ROUTES = "Required routes and headings";
 const GROUP_FILES = "Required files";
@@ -290,6 +433,12 @@ const GROUP_BRAND = "The brand is the site's own";
 const GROUP_NAME = "The name is explained";
 const GROUP_LINKS = "Internal link integrity";
 const GROUP_COPY = "Copy stays within what exists";
+const GROUP_NAV = "Navigation and footer come from navigation.mjs";
+const GROUP_HERO = "Home hero, proof and use-case cards";
+const GROUP_USE_CASES = "Use cases are complete and accurate";
+const GROUP_COMPARE = "Comparisons and migration are complete";
+const GROUP_START = "Quickstarts match the package channels";
+const GROUP_TOOLS = "Tools surface matches status.mjs";
 
 const results = [];
 
@@ -607,7 +756,7 @@ const saysState = (text, capability) => says(text, capability.state);
 // capability gets its checks the moment its data is written.
 {
   const problems = [];
-  for (const file of LISTING_PAGES) {
+  for (const file of REQUIRED_PAGES) {
     const full = join(siteDir, file);
     if (!existsSync(full)) continue;
     const html = readFileSync(full, "utf8");
@@ -684,7 +833,7 @@ for (const file of STATUS_PAGES) {
 // date; a reference page may not go stale.
 {
   const problems = [];
-  for (const file of LISTING_PAGES) {
+  for (const file of REQUIRED_PAGES) {
     const full = join(siteDir, file);
     if (!existsSync(full)) continue;
     const html = readFileSync(full, "utf8");
@@ -918,6 +1067,478 @@ if (offenders.length) {
   pass(GROUP_COPY, "no unshipped claims in the copy", `${FORBIDDEN_PATTERNS.length} patterns checked`);
 }
 
+// 6. The primary navigation, the Get started CTA and the grouped footer come
+// from src/data/navigation.mjs on every page, the nav labels match the target
+// page titles, and the mobile menu stays an accessible disclosure.
+{
+  const problems = [];
+  const pageFiles = htmlFiles.filter((file) => {
+    const html = readFileSync(file, "utf8");
+    return !/http-equiv="refresh"/i.test(html);
+  });
+  const primaryInternal = PRIMARY_NAV.filter((entry) => !entry.external);
+  // The nav label of an internal route is the page's own <h1>.
+  for (const entry of [...primaryInternal, GET_STARTED]) {
+    const target = join(siteDir, entry.href, "index.html");
+    if (!existsSync(target)) {
+      problems.push(`${entry.href}: no page for nav label "${entry.label}"`);
+      continue;
+    }
+    const html = readFileSync(target, "utf8");
+    const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
+    const title = h1 ? pageText(h1[1]).trim() : "";
+    if (title !== entry.label) {
+      problems.push(
+        `${entry.href}: nav label "${entry.label}" does not match page title "${title}"`
+      );
+    }
+  }
+  for (const file of pageFiles) {
+    const html = readFileSync(file, "utf8");
+    const rel = relative(siteDir, file);
+    const header = /<header[\s\S]*?<\/header>/i.exec(html)?.[0] ?? "";
+    const footer = /<footer[\s\S]*?<\/footer>/i.exec(html)?.[0] ?? "";
+    for (const entry of PRIMARY_NAV) {
+      if (!header.includes(`href="${entry.href}"`)) {
+        problems.push(`${rel}: header lacks nav link ${entry.href}`);
+      }
+      if (!pageText(header).includes(entry.label)) {
+        problems.push(`${rel}: header lacks nav label ${entry.label}`);
+      }
+    }
+    if (!header.includes(`href="${GET_STARTED.href}"`)) {
+      problems.push(`${rel}: header lacks the ${GET_STARTED.label} CTA`);
+    }
+    if (!pageText(header).includes(GET_STARTED.label)) {
+      problems.push(`${rel}: header lacks the ${GET_STARTED.label} label`);
+    }
+    // Mobile navigation is a disclosure with aria-controls and aria-expanded.
+    if (
+      !header.includes('id="mobile-nav-menu"') ||
+      !header.includes('id="mobile-nav-toggle"') ||
+      !header.includes('aria-controls="mobile-nav-menu"') ||
+      !header.includes('aria-expanded="false"')
+    ) {
+      problems.push(`${rel}: mobile navigation lacks its accessible disclosure attributes`);
+    }
+    if (!header.includes('aria-label="Primary navigation"')) {
+      problems.push(`${rel}: header lacks the primary navigation landmark label`);
+    }
+    // The /modes label/title mismatch is fixed: no link named Modes, and the
+    // model graph page is reachable by its own title.
+    if (/href="\/modes\/?"[^>]*>\s*Modes\s*</i.test(html) || /<a[^>]*href="\/modes\/?"[^>]*>\s*Modes\s*<\/a>/i.test(html)) {
+      problems.push(`${rel}: still links /modes with the stale "Modes" label`);
+    }
+    if (!footer.includes('href="/model-graph/"') || !pageText(footer).includes("The model graph")) {
+      problems.push(`${rel}: footer does not link /model-graph/ as "The model graph"`);
+    }
+    for (const group of FOOTER_GROUPS) {
+      if (!pageText(footer).includes(group.label)) {
+        problems.push(`${rel}: footer lacks the "${group.label}" column`);
+      }
+      for (const link of group.links) {
+        if (!footer.includes(`href="${link.href}"`)) {
+          problems.push(`${rel}: footer lacks ${link.href}`);
+        }
+        if (!pageText(footer).includes(link.label)) {
+          problems.push(`${rel}: footer lacks the label "${link.label}"`);
+        }
+      }
+    }
+    if (!/writing with light/i.test(pageText(footer))) {
+      problems.push(`${rel}: footer lacks the name's gloss`);
+    }
+  }
+  if (problems.length) {
+    fail(GROUP_NAV, "every page carries the navigation, CTA and grouped footer", problems.slice(0, 10).join(" | "));
+  } else {
+    pass(
+      GROUP_NAV,
+      "every page carries the navigation, CTA and grouped footer",
+      `${pageFiles.length} pages, ${PRIMARY_NAV.length} nav links, ${FOOTER_GROUPS.length} footer columns`
+    );
+  }
+}
+
+// 7. The home page hero, proof strip and use-case cards say what the site
+// promises, from the data: the plain-language outcome, the two primary CTAs,
+// the copyable install command, the version/conformance/licence badge, the
+// use-case cards and their routes.
+{
+  const homeFile = join(siteDir, "index.html");
+  const html = existsSync(homeFile) ? readFileSync(homeFile, "utf8") : "";
+  const text = mainText(html);
+  const main = mainHtml(html);
+  const problems = [];
+  for (const needle of [
+    "Get started",
+    "Try the playground",
+    "cargo install selagraph-cli",
+    `v${engine.version}`,
+    "485 / 485",
+    "SG-Security-010 stubs",
+    "2027",
+    "working drafts",
+  ]) {
+    if (!text.includes(needle)) problems.push(`missing "${needle}"`);
+  }
+  if (!text.includes(engine.license)) problems.push(`missing licence ${engine.license}`);
+  if (!says(text, "model-authoring language")) problems.push("missing the model-authoring language positioning");
+  if (!main.includes('href="/start/"')) problems.push("missing the Get started CTA link");
+  if (!main.includes('href="/playground/"')) problems.push("missing the playground CTA link");
+  if (!main.includes('href="/tools/"')) problems.push("missing the Tools link");
+  if (!main.includes('href="/compare/"')) problems.push("missing the Compare link");
+  if (!main.includes(`href="${engine.licenseHref}"`)) problems.push("missing the licence link");
+  for (const useCase of USE_CASES) {
+    if (!text.includes(useCase.cardTitle)) problems.push(`missing use-case card "${useCase.cardTitle}"`);
+    if (!main.includes(`href="${useCase.route}"`)) problems.push(`missing use-case card link ${useCase.route}`);
+  }
+  if (problems.length) {
+    fail(GROUP_HERO, "the home hero, proof strip and use-case cards render from the data", problems.slice(0, 8).join(" | "));
+  } else {
+    pass(
+      GROUP_HERO,
+      "the home hero, proof strip and use-case cards render from the data",
+      `${USE_CASES.length} use-case cards, version ${engine.version}`
+    );
+  }
+}
+
+// 8. Every use-case page follows problem → example → what the engine provides
+// today → proof → next step, with the metrics, issue links and boundary the
+// data states.
+{
+  const problems = [];
+  let checked = 0;
+  for (const useCase of USE_CASES) {
+    const file = join(siteDir, `use-cases/${useCase.slug}/index.html`);
+    if (!existsSync(file)) {
+      problems.push(`${useCase.route}: missing page`);
+      continue;
+    }
+    checked += 1;
+    const html = readFileSync(file, "utf8");
+    const text = mainText(html);
+    const main = mainHtml(html);
+    for (const needle of [
+      useCase.audience,
+      useCase.problem,
+      useCase.problemPoints[0],
+      useCase.example.title,
+      useCase.example.note,
+      useCase.today.lead,
+      useCase.today.points[0],
+      useCase.today.boundary,
+    ]) {
+      if (!text.includes(needle)) problems.push(`${useCase.route}: missing copy "${needle.slice(0, 40)}"`);
+    }
+    for (const point of useCase.problemPoints) {
+      if (!text.includes(point)) problems.push(`${useCase.route}: missing problem point`);
+    }
+    for (const metric of useCase.metrics) {
+      if (!text.includes(metric.value)) problems.push(`${useCase.route}: missing metric ${metric.value}`);
+      if (!html.includes(metric.href)) problems.push(`${useCase.route}: no link to ${metric.href}`);
+    }
+    for (const item of useCase.next) {
+      if (!html.includes(`href="${item.href}"`)) problems.push(`${useCase.route}: missing next link ${item.href}`);
+    }
+    for (const issue of useCase.issues) {
+      if (!text.includes(issue.ref)) problems.push(`${useCase.route}: missing issue ${issue.ref}`);
+      if (!html.includes(issue.href)) problems.push(`${useCase.route}: no link to ${issue.ref}`);
+    }
+    if (!main.includes('href="/start/')) problems.push(`${useCase.route}: no link to a quickstart`);
+    if (!main.includes("https://www.selagraph.org/docs/")) problems.push(`${useCase.route}: no link to the docs`);
+  }
+  const hub = join(siteDir, "use-cases/index.html");
+  if (existsSync(hub)) {
+    const html = readFileSync(hub, "utf8");
+    for (const useCase of USE_CASES) {
+      if (!html.includes(`href="${useCase.route}"`)) problems.push(`/use-cases/: missing link ${useCase.route}`);
+    }
+  }
+  if (problems.length) {
+    fail(GROUP_USE_CASES, "every use-case page carries its problem, example, status, metrics and next step", problems.slice(0, 10).join(" | "));
+  } else {
+    pass(
+      GROUP_USE_CASES,
+      "every use-case page carries its problem, example, status, metrics and next step",
+      `${checked} pages`
+    );
+  }
+}
+
+// 9. The comparison pages have their at-a-glance tables and when-to-choose
+// sections, and the migration page has the convert walkthrough, loss report,
+// round-trip classes and checklist.
+{
+  const problems = [];
+  for (const comparison of COMPARISONS) {
+    const file = join(siteDir, `compare/${comparison.slug}/index.html`);
+    if (!existsSync(file)) {
+      problems.push(`${comparison.route}: missing page`);
+      continue;
+    }
+    const html = readFileSync(file, "utf8");
+    const text = mainText(html);
+    for (const dimension of DIMENSIONS) {
+      if (!text.includes(dimension.label)) problems.push(`${comparison.route}: missing dimension ${dimension.label}`);
+      if (!text.includes(SELAGRAPH_POSITION[dimension.id])) {
+        problems.push(`${comparison.route}: missing Selagraph position for ${dimension.id}`);
+      }
+      if (!text.includes(comparison.incumbent[dimension.id])) {
+        problems.push(`${comparison.route}: missing incumbent position for ${dimension.id}`);
+      }
+    }
+    for (const item of [...comparison.whenToChoose.selagraph, ...comparison.whenToChoose.incumbent]) {
+      if (!text.includes(item)) problems.push(`${comparison.route}: missing when-to-choose item`);
+    }
+    if (!text.includes(comparison.missing.ref)) problems.push(`${comparison.route}: missing missing-importer issue`);
+    if (!html.includes(comparison.missing.href)) problems.push(`${comparison.route}: no link to the missing-importer issue`);
+    if (!html.includes('href="/migrate/"')) problems.push(`${comparison.route}: no link to /migrate/`);
+  }
+  const hub = join(siteDir, "compare/index.html");
+  if (existsSync(hub)) {
+    const html = readFileSync(hub, "utf8");
+    const text = mainText(html);
+    for (const dimension of DIMENSIONS) {
+      if (!text.includes(dimension.label)) problems.push(`/compare/: missing dimension ${dimension.label}`);
+    }
+    for (const comparison of COMPARISONS) {
+      if (!html.includes(`href="${comparison.route}"`)) problems.push(`/compare/: missing link ${comparison.route}`);
+      if (!text.includes(comparison.name)) problems.push(`/compare/: missing ${comparison.name}`);
+    }
+  } else {
+    problems.push("/compare/: missing page");
+  }
+
+  const migrate = join(siteDir, "migrate/index.html");
+  if (existsSync(migrate)) {
+    const html = readFileSync(migrate, "utf8");
+    const text = mainText(html);
+    for (const step of MIGRATION.steps) {
+      if (!text.includes(step.title)) problems.push(`/migrate/: missing step "${step.title}"`);
+    }
+    for (const command of MIGRATION.commands) {
+      if (!text.includes(command)) problems.push(`/migrate/: missing command "${command}"`);
+    }
+    for (const item of MIGRATION.checklist) {
+      if (!text.includes(item)) problems.push(`/migrate/: missing checklist item`);
+    }
+    for (const surface of CONVERT_SURFACES) {
+      for (const alias of surface.aliases) {
+        if (!text.includes(alias)) problems.push(`/migrate/: missing surface alias ${alias}`);
+      }
+    }
+    for (const row of ROUND_TRIP_CLASSES) {
+      for (const needle of [row.surface, row.construct, row.className, row.loss]) {
+        if (needle !== "—" && !text.includes(needle)) problems.push(`/migrate/: missing round-trip class text "${needle}"`);
+      }
+    }
+    for (const needle of ["loss: <path>: <reason>", "difference: <path>", "class: lossless", "--from asciidoc", "--from markdown", "--from pandoc-json"]) {
+      if (!text.includes(needle)) problems.push(`/migrate/: missing "${needle}"`);
+    }
+    for (const issue of MIGRATION.missing.issues) {
+      if (!text.includes(issue.ref)) problems.push(`/migrate/: missing issue ${issue.ref}`);
+      if (!html.includes(issue.href)) problems.push(`/migrate/: no link to ${issue.ref}`);
+    }
+    for (const link of MIGRATION.links) {
+      if (!html.includes(`href="${link.href}"`)) problems.push(`/migrate/: missing link ${link.label}`);
+    }
+  } else {
+    problems.push("/migrate/: missing page");
+  }
+  if (problems.length) {
+    fail(GROUP_COMPARE, "comparisons and the migration guide render from the data", problems.slice(0, 10).join(" | "));
+  } else {
+    pass(
+      GROUP_COMPARE,
+      "comparisons and the migration guide render from the data",
+      `${COMPARISONS.length} comparisons, ${DIMENSIONS.length} dimensions`
+    );
+  }
+}
+
+// 10. The start hub and every runtime quickstart show the real package
+// channels from status.mjs, the copy buttons, the hello world and the links.
+{
+  const problems = [];
+  const start = join(siteDir, "start/index.html");
+  if (!existsSync(start)) {
+    problems.push("/start/: missing page");
+  } else {
+    const html = readFileSync(start, "utf8");
+    const text = mainText(html);
+    for (const tab of INSTALL_TABS) {
+      if (!text.includes(tab.registry)) problems.push(`/start/: missing registry ${tab.registry}`);
+      if (!text.includes(tab.version)) problems.push(`/start/: missing version ${tab.version}`);
+      for (const entry of tab.commands) {
+        if (!text.includes(entry.command)) problems.push(`/start/: missing command "${entry.command}"`);
+      }
+      if (!html.includes(`href="${tab.quickstart}"`)) problems.push(`/start/: no link to ${tab.quickstart}`);
+    }
+    for (const path of START_PATHS) {
+      if (!text.includes(path.title)) problems.push(`/start/: missing path "${path.title}"`);
+      if (!html.includes(`href="${path.href}"`)) problems.push(`/start/: missing path link ${path.href}`);
+    }
+    for (const command of HELLO_WORLD.commands) {
+      if (!text.includes(command.command)) problems.push(`/start/: missing hello command "${command.command}"`);
+    }
+    if (!text.includes("hello.sel")) problems.push("/start/: missing hello.sel");
+    if (!text.includes("no output — exit 0")) problems.push("/start/: missing the check result");
+    if (!html.includes('data-copy-button')) problems.push("/start/: no copy button");
+    if (!html.includes('role="tablist"') || !html.includes('role="tabpanel"')) {
+      problems.push("/start/: install tabs lack ARIA tab roles");
+    }
+    if (!html.includes('href="https://www.selagraph.org/docs/"')) problems.push("/start/: no link to the docs");
+    if (!html.includes('href="/playground/"')) problems.push("/start/: no link to the playground");
+    if (!html.includes('href="/tools/"')) problems.push("/start/: no link to the tools page");
+  }
+  for (const runtime of QUICKSTARTS) {
+    const file = join(siteDir, `start/${runtime.slug}/index.html`);
+    if (!existsSync(file)) {
+      problems.push(`${runtime.route}: missing page`);
+      continue;
+    }
+    const html = readFileSync(file, "utf8");
+    const text = mainText(html);
+    for (const command of runtime.install) {
+      if (!text.includes(command)) problems.push(`${runtime.route}: missing install "${command}"`);
+    }
+    if (!text.includes(runtime.version)) problems.push(`${runtime.route}: missing version ${runtime.version}`);
+    if (!html.includes('data-copy-button')) problems.push(`${runtime.route}: no copy button`);
+    if (!html.includes('href="/tools/')) problems.push(`${runtime.route}: no link to /tools/`);
+    if (!html.includes('href="/start/"')) problems.push(`${runtime.route}: no link to /start/`);
+    if (!html.includes('href="/playground/"')) problems.push(`${runtime.route}: no link to /playground/`);
+  }
+  // Every install command on any page names a real package of this project.
+  const allowed = new Set(["selagraph", "selagraph-cli"]);
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, "utf8");
+    for (const match of html.matchAll(/\b(?:cargo install|pip install|gem install|npm install)\s+([a-z0-9-]+)/g)) {
+      if (!allowed.has(match[1])) {
+        problems.push(`${relative(siteDir, file)}: install command names unknown package "${match[1]}"`);
+      }
+    }
+  }
+  if (problems.length) {
+    fail(GROUP_START, "the quickstarts match the package channels in status.mjs", problems.slice(0, 10).join(" | "));
+  } else {
+    pass(
+      GROUP_START,
+      "the quickstarts match the package channels in status.mjs",
+      `${QUICKSTARTS.length} quickstarts, ${INSTALL_TABS.length} install channels`
+    );
+  }
+}
+
+// 11. The tools page covers the CLI verbs, the runtime SDKs, the C ABI and
+// wasm, editors and LSP, the MCP server and the machine-readable descriptors.
+{
+  const problems = [];
+  const file = join(siteDir, "tools/index.html");
+  if (!existsSync(file)) {
+    problems.push("/tools/: missing page");
+  } else {
+    const html = readFileSync(file, "utf8");
+    const text = mainText(html);
+    for (const entry of CLI_VERBS) {
+      if (!text.includes(entry.verb)) problems.push(`/tools/: missing CLI verb ${entry.verb}`);
+    }
+    if (!text.includes(`${CLI_VERBS.length} verbs`)) problems.push("/tools/: does not state the CLI verb count");
+    for (const entry of FFI_EXPORTS) {
+      if (!text.includes(entry.name)) problems.push(`/tools/: missing FFI export ${entry.name}`);
+    }
+    for (const sdk of RUNTIME_SDKS) {
+      if (!text.includes(sdk.install)) problems.push(`/tools/: missing install ${sdk.install}`);
+      if (!text.includes(sdk.version)) problems.push(`/tools/: missing version ${sdk.version}`);
+      if (!html.includes(`href="${sdk.href}"`)) problems.push(`/tools/: missing link ${sdk.href}`);
+      if (!html.includes(`href="${sdk.quickstart}"`)) problems.push(`/tools/: missing quickstart link ${sdk.quickstart}`);
+    }
+    for (const tool of MCP_TOOLS) {
+      if (!text.includes(tool.name)) problems.push(`/tools/: missing MCP tool ${tool.name}`);
+    }
+    if (!text.includes("selagraph mcp")) problems.push("/tools/: missing the MCP server command");
+    if (!text.includes("selagraph lsp")) problems.push("/tools/: missing the LSP server command");
+    if (!text.includes("stdio")) problems.push("/tools/: missing the stdio transport");
+    if (!text.includes("mcpServers")) problems.push("/tools/: missing the MCP client configuration example");
+    for (const note of MCP_NOTES) {
+      if (!text.includes(note)) problems.push(`/tools/: missing MCP security note "${note.slice(0, 40)}"`);
+    }
+    for (const entry of DISCOVERY) {
+      if (!html.includes(`href="${entry.href}"`)) problems.push(`/tools/: missing discovery link ${entry.href}`);
+    }
+    if (!text.includes(engine.wasmPath)) problems.push("/tools/: missing the wasm path");
+    if (!text.includes(engine.wasmSha256)) problems.push("/tools/: missing the wasm sha256");
+  }
+  // Links from home, start and the agents use case to the tools page.
+  for (const source of ["index.html", "start/index.html", "use-cases/agents/index.html"]) {
+    const full = join(siteDir, source);
+    if (existsSync(full) && !readFileSync(full, "utf8").includes('href="/tools/')) {
+      problems.push(`${source}: no link to /tools/`);
+    }
+  }
+  // The descriptors are machine-readable and agree with status.mjs.
+  const descriptorFile = join(siteDir, ".well-known/selagraph.json");
+  if (!existsSync(descriptorFile)) {
+    problems.push("missing .well-known/selagraph.json");
+  } else {
+    try {
+      const descriptor = JSON.parse(readFileSync(descriptorFile, "utf8"));
+      if (descriptor.version !== engine.version) {
+        problems.push(`descriptor version ${descriptor.version} != ${engine.version}`);
+      }
+      if (descriptor.license !== engine.license) problems.push("descriptor licence mismatch");
+      if (descriptor.conformance?.cases !== 485 || descriptor.conformance?.passed !== 485) {
+        problems.push("descriptor conformance count mismatch");
+      }
+      const verbs = descriptor.cli?.verbList ?? [];
+      if (verbs.length !== CLI_VERBS.length || verbs.join(",") !== CLI_VERBS.map((entry) => entry.verb).join(",")) {
+        problems.push("descriptor CLI verb list does not match tools.mjs");
+      }
+      const tools = descriptor.mcp?.tools ?? [];
+      if (tools.join(",") !== MCP_TOOLS.map((entry) => entry.name).join(",")) {
+        problems.push("descriptor MCP tool list does not match tools.mjs");
+      }
+      for (const pkg of packages) {
+        const match = (descriptor.packages ?? []).find((entry) => entry.registry === pkg.registry);
+        if (!match || match.version !== pkg.currentVersion) {
+          problems.push(`descriptor package ${pkg.registry} version mismatch`);
+        }
+      }
+      if (descriptor.wasm?.sha256 !== engine.wasmSha256) problems.push("descriptor wasm sha256 mismatch");
+    } catch (error) {
+      problems.push(`descriptor is not valid JSON: ${error.message}`);
+    }
+  }
+  const serverFile = join(siteDir, "server.json");
+  if (!existsSync(serverFile)) {
+    problems.push("missing server.json");
+  } else {
+    try {
+      const server = JSON.parse(readFileSync(serverFile, "utf8"));
+      if (server.version !== engine.version) problems.push(`server.json version ${server.version} != ${engine.version}`);
+      if (server.command !== "selagraph" || !Array.isArray(server.args) || server.args.join(" ") !== "mcp") {
+        problems.push("server.json command is not `selagraph mcp`");
+      }
+      const tools = server.tools ?? [];
+      if (tools.join(",") !== MCP_TOOLS.map((entry) => entry.name).join(",")) {
+        problems.push("server.json tools do not match tools.mjs");
+      }
+    } catch (error) {
+      problems.push(`server.json is not valid JSON: ${error.message}`);
+    }
+  }
+  if (problems.length) {
+    fail(GROUP_TOOLS, "the tools page and descriptors match the engine's tool surface", problems.slice(0, 10).join(" | "));
+  } else {
+    pass(
+      GROUP_TOOLS,
+      "the tools page and descriptors match the engine's tool surface",
+      `${CLI_VERBS.length} CLI verbs, ${MCP_TOOLS.length} MCP tools, ${FFI_EXPORTS.length} C ABI exports`
+    );
+  }
+}
+
 // Report.
 const order = [
   GROUP_ROUTES,
@@ -931,6 +1552,12 @@ const order = [
   GROUP_NAME,
   GROUP_LINKS,
   GROUP_COPY,
+  GROUP_NAV,
+  GROUP_HERO,
+  GROUP_USE_CASES,
+  GROUP_COMPARE,
+  GROUP_START,
+  GROUP_TOOLS,
 ];
 const tally = { pass: 0, fail: 0 };
 for (const group of order) {

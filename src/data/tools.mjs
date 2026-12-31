@@ -1,0 +1,224 @@
+// The engine's tool surface, in one place: the CLI verbs, the runtime SDKs,
+// the C ABI and the wasm builds, the editor and language-server surface, and
+// the Model Context Protocol server.
+//
+// /tools/ renders from this module and scripts/site-conformance-check.mjs
+// holds the built page to it. The versions and install commands come from
+// src/data/status.mjs, never restated here.
+
+import { capabilities, crates, engine, packages } from "./status.mjs";
+
+const cratesById = Object.fromEntries(crates.map((entry) => [entry.id, entry]));
+const packagesById = Object.fromEntries(packages.map((entry) => [entry.id, entry]));
+
+/** The 23 CLI verbs of selagraph-cli 0.0.19, grouped as the help prints them. */
+export const CLI_VERBS = [
+  { group: "Document", verb: "parse", usage: "parse [--locale <tag>] <file>", what: "Print the parsed model graph as JSON." },
+  { group: "Document", verb: "check", usage: "check [--format text|json|sarif] [--locale <tag>] [--watch] <file...>", what: "Validate documents against their loaded models; static checking runs before evaluation." },
+  { group: "Document", verb: "fmt", usage: "fmt [--check] [--diff] <file...>", what: "Write a document in its canonical form." },
+  { group: "Document", verb: "evaluate", usage: "evaluate [--locale <tag>] <file>", what: "Evaluate a document and print its graph as JSON." },
+  { group: "Document", verb: "materialize", usage: "materialize [--locale <tag>] <file> --to <target>", what: "Project a document through a model's mappings; accepts the view options --view, --holder, --capability, --key and --now." },
+  { group: "Document", verb: "project", usage: "project [--locale <tag>] <file> --target <target>", what: "Evaluate and print a projection to standard output; accepts the view options." },
+  { group: "Document", verb: "render", usage: "render [--locale <tag>] <file> --target <target> [--out <dir>] [--watch] [--theme <t>] [--highlight] [--source-map] [--stream]", what: "Render a document to a target, with HTML themes, source maps and streaming." },
+  { group: "Document", verb: "convert", usage: "convert <file> --from <surface> [--to <surface>] [--out <file>] [--round-trip]", what: "Convert between surfaces (sel, asciidoc, markdown, pandoc-json) and report losses." },
+  { group: "Change", verb: "diff", usage: "diff <left> <right> [--format text|json] [--canonical]", what: "Semantic diff of two documents by node identity and slot (Extension 10)." },
+  { group: "Change", verb: "merge", usage: "merge <base> <ours> <theirs> [--out <file>] [--format text|json] [--policy ours|theirs|both]", what: "Three-way merge with conflict reports." },
+  { group: "Change", verb: "review", usage: "review <file> [--format text|json]", what: "List a document's review annotations and validate their resolution states." },
+  { group: "Security", verb: "protect", usage: "protect [--locale <tag>] <file> [--target <target>] [--out <file>] [--holder <name>] [--capability <role=holder>] [--key <name=material>] [--now <instant>]", what: "Run the Extension 7 protection pipeline: classify, encrypt protected content, mute muted content and sign chain anchors." },
+  { group: "Security", verb: "verify-chain", usage: "verify-chain [--locale <tag>] <file> [--key <name=material>]", what: "Verify the chain anchors of a document: parents, signer, payload hash, signature and timestamps." },
+  { group: "Model", verb: "matrix", usage: "matrix <file>", what: "Print the projection matrix declared by the loaded models." },
+  { group: "Model", verb: "round-trip", usage: "round-trip <file>", what: "Format, reparse and report every difference between the two graphs." },
+  { group: "Model", verb: "lock", usage: "lock <file>", what: "Resolve model imports and write selagraph.lock with version, location and checksum." },
+  { group: "Suite and interop", verb: "test", usage: "test --conformance <dir> [--class <reader|evaluator|validator|projector|engine>]", what: "Run the conformance suite (R8), optionally one conformance class." },
+  { group: "Suite and interop", verb: "lsp", usage: "lsp", what: "Run the language server over stdin and stdout." },
+  { group: "Agent and interactive", verb: "mcp", usage: "mcp", what: "Run the Model Context Protocol server over stdio." },
+  { group: "Agent and interactive", verb: "repl", usage: "repl [file]", what: "Evaluate expressions interactively." },
+  { group: "Agent and interactive", verb: "explain", usage: "explain <file> [--expr <expr> | --slot <path>]", what: "Print the evaluation steps of an expression, slot or the whole document." },
+  { group: "Agent and interactive", verb: "new", usage: "new <dir> [--model]", what: "Scaffold a project: document.sel, selagraph.lock, and with --model a sample LML model." },
+  { group: "Agent and interactive", verb: "completions", usage: "completions <bash|zsh|fish>", what: "Print a shell completion script." },
+];
+
+export const CLI_GROUPS = [...new Set(CLI_VERBS.map((entry) => entry.group))];
+
+/** The runtime SDKs, with install commands and versions from status.mjs. */
+export const RUNTIME_SDKS = [
+  {
+    id: "python",
+    language: "Python",
+    registry: packagesById.python.registry,
+    version: packagesById.python.currentVersion,
+    install: packagesById.python.install,
+    href: packagesById.python.href,
+    binds: packagesById.python.binds,
+    quickstart: "/start/python/",
+    note: "A platform wheel (py3-none-<platform>) bundles the engine library; the source distribution carries the loader only.",
+  },
+  {
+    id: "ruby",
+    language: "Ruby",
+    registry: packagesById.ruby.registry,
+    version: packagesById.ruby.currentVersion,
+    install: packagesById.ruby.install,
+    href: packagesById.ruby.href,
+    binds: packagesById.ruby.binds,
+    quickstart: "/start/ruby/",
+    note: "The source gem builds the native extension with cargo at install time; a precompiled platform gem (x86_64-linux) needs no Rust toolchain.",
+  },
+  {
+    id: "typescript",
+    language: "TypeScript",
+    registry: packagesById.typescript.registry,
+    version: packagesById.typescript.currentVersion,
+    install: packagesById.typescript.install,
+    href: packagesById.typescript.href,
+    binds: packagesById.typescript.binds,
+    quickstart: "/start/typescript/",
+    note: "Binds the WebAssembly build of the engine (selagraph.wasm) through the package's load() entry point.",
+  },
+];
+
+/** The C ABI exports of selagraph-ffi 0.0.19. */
+export const FFI_EXPORTS = [
+  { name: "selagraph_version", what: "the engine version" },
+  { name: "selagraph_parse", what: "parse a document; {\"ok\":true} or diagnostics" },
+  { name: "selagraph_parse_json", what: "parse to the model graph as JSON" },
+  { name: "selagraph_check", what: "parse, statically check and evaluate assertions" },
+  { name: "selagraph_diagnostics", what: "the diagnostics of a source" },
+  { name: "selagraph_evaluate", what: "evaluate a document to its graph" },
+  { name: "selagraph_project", what: "project to a target" },
+  { name: "selagraph_materialize", what: "materialize through a model's mappings" },
+  { name: "selagraph_matrix", what: "the projection matrix" },
+  { name: "selagraph_round_trip", what: "the canonical round-trip report" },
+  { name: "selagraph_describe", what: "model.describe(<type>) and the class JSON Schema" },
+  { name: "selagraph_types", what: "the available type values" },
+  { name: "selagraph_fmt", what: "the canonical form of a document" },
+  { name: "selagraph_test", what: "run a conformance suite from a directory" },
+  { name: "selagraph_test_files", what: "run a conformance suite from an in-memory file map" },
+  { name: "selagraph_install_files", what: "install a suite's files" },
+];
+
+export const FFI_EXPANDED = [
+  "diff",
+  "merge",
+  "review",
+  "convert",
+  "render",
+  "protect",
+  "verify-chain",
+  "lock",
+];
+
+/** The 8 tools of selagraph mcp 0.0.19, as tools/list returns them. */
+export const MCP_TOOLS = [
+  { name: "selagraph_parse", what: "the model graph JSON and the parse diagnostics" },
+  { name: "selagraph_check", what: "the diagnostics of parsing, static checking and evaluation" },
+  { name: "selagraph_evaluate", what: "the evaluated graph JSON" },
+  { name: "selagraph_project", what: "the projected output of a target (json by default)" },
+  { name: "selagraph_describe", what: "model.describe(<type>) and the class's JSON Schema" },
+  { name: "selagraph_matrix", what: "the projection matrix rows of the loaded models" },
+  { name: "selagraph_round_trip", what: "the loss report of the canonical round trip" },
+  { name: "selagraph_test", what: "the conformance suite report from a directory or an in-memory file map" },
+];
+
+/** A client configuration example for MCP. */
+export const MCP_CONFIG = {
+  mcpServers: {
+    selagraph: {
+      command: "selagraph",
+      args: ["mcp"],
+    },
+  },
+};
+
+export const MCP_PROTOCOL = {
+  transport: "stdio",
+  messages: "newline-delimited JSON-RPC 2.0",
+  protocolVersion: "2024-11-05",
+  methods: ["initialize", "notifications/initialized", "ping", "tools/list", "tools/call", "shutdown", "exit"],
+};
+
+export const MCP_NOTES = [
+  "The server is a local stdio process: it opens no network listener, has no authentication layer, and runs with the permissions of the user who starts it.",
+  "Each document tool takes `file` (a path) or `text` (the document text) and an optional `base` directory for model imports; selagraph_test takes a suite directory.",
+  "Diagnostics carry the same {file, code, path, slot, value, message, span} shape as `selagraph check --format json`.",
+  "Key material, capabilities and the evaluation instant are not read from the environment or a key store; security options are options of the CLI verbs.",
+  "Treat documents and model files from untrusted sources as untrusted input; the threat model and hardening work is tracked in selagraph/selagraph-rs#152.",
+];
+
+/** The editor and language-server surface. */
+export const EDITOR_SUPPORT = [
+  {
+    id: "lsp",
+    name: "selagraph lsp",
+    status: "released",
+    detail:
+      "The language server in the CLI: diagnostics on change with exact ranges, hover with model docs, definition, completion, document symbols, formatting, range formatting, rename and code actions.",
+    href: "https://github.com/selagraph/selagraph-rs/issues/41",
+  },
+  {
+    id: "tree-sitter",
+    name: "tree-sitter grammar",
+    status: "in progress",
+    detail:
+      "The tree-sitter grammar for syntax v2 with highlight queries and corpus tests — source-available at selagraph/tree-sitter-selagraph; not yet published as a package.",
+    href: "https://github.com/selagraph/tree-sitter-selagraph",
+  },
+  {
+    id: "vscode",
+    name: "VS Code extension",
+    status: "in progress",
+    detail:
+      "The source of the VS Code extension with the language client for selagraph lsp and a TextMate grammar — source-available at selagraph/vscode-selagraph; no tagged release or Marketplace listing yet.",
+    href: "https://github.com/selagraph/vscode-selagraph",
+  },
+];
+
+/** The browser and wasm builds. */
+export const WASM_BUILDS = [
+  {
+    name: "selagraph.wasm",
+    what: "the browser build of the engine's C ABI, pinned to this release and served from this site",
+    href: engine.wasmHref,
+    path: engine.wasmPath,
+  },
+  {
+    name: "selagraph-wasm",
+    what: "the ESM browser bundle (browser.mjs with TypeScript declarations) over the raw selagraph.wasm C ABI",
+    href: engine.releaseHref,
+  },
+  {
+    name: "selagraph-cli.wasm",
+    what: "the WASI command line, built for wasm32-wasip1, attached to each release",
+    href: engine.releaseHref,
+  },
+];
+
+/** Machine-readable discovery documents served from public/. */
+export const DISCOVERY = [
+  {
+    label: ".well-known/selagraph.json",
+    href: "/.well-known/selagraph.json",
+    what: "site and engine descriptor: version, conformance, packages, CLI, MCP tools and wasm checksum.",
+  },
+  {
+    label: "server.json",
+    href: "/server.json",
+    what: "MCP server descriptor: command, transport, tools and package.",
+  },
+];
+
+/** The engine and toolchain links shared across the tools page. */
+export const TOOL_LINKS = {
+  repository: engine.repositoryHref,
+  crates: [
+    { label: cratesById.engine.name, href: cratesById.engine.href, version: cratesById.engine.version },
+    { label: cratesById.cli.name, href: cratesById.cli.href, version: cratesById.cli.version },
+  ],
+  release: engine.releaseHref,
+  header:
+    "https://github.com/selagraph/selagraph-rs/blob/main/selagraph-ffi/include/selagraph.h",
+  editorSupport: capabilities.find((entry) => entry.id === "editor-support"),
+  cliCapability: capabilities.find((entry) => entry.id === "cli"),
+  ffiCapability: capabilities.find((entry) => entry.id === "ffi"),
+  interactiveCapability: capabilities.find((entry) => entry.id === "interactive-tools"),
+};

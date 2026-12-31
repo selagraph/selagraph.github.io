@@ -1,0 +1,186 @@
+---
+import Page from "../../layouts/Page.astro";
+import CopyableCode from "../../components/CopyableCode.astro";
+import InstallTabs from "../../components/InstallTabs.astro";
+import StatusStrip from "../../components/StatusStrip.astro";
+import { GET_STARTED } from "../../data/navigation.mjs";
+import {
+  HELLO_WORLD,
+  INSTALL_TABS,
+  START_PATHS,
+} from "../../data/start.mjs";
+import { engine, packages } from "../../data/status.mjs";
+
+const toc = [
+  { id: "paths", label: "Choose your path" },
+  { id: "install", label: "Install" },
+  { id: "hello", label: "Your first document" },
+  { id: "output", label: "What you should see" },
+  { id: "next", label: "Next steps" },
+];
+
+const jsonLd = {
+  "@type": "HowTo",
+  name: "Get started with Selagraph",
+  description:
+    "Install the Selagraph command line or a runtime package, write a typed document and check, evaluate and project it.",
+  step: START_PATHS.map((path, index) => ({
+    "@type": "HowToStep",
+    position: index + 1,
+    name: path.title,
+    text: path.body,
+    url: `https://www.selagraph.org${path.href}`,
+  })),
+};
+---
+
+<Page
+  title={GET_STARTED.title}
+  kicker="Quickstart"
+  lede="Install the command line or a runtime, write a five-minute document that uses the engine's built-in vocabulary, and check, evaluate and project it."
+  description="Get started with Selagraph: choose a path, install the CLI, Python, Ruby or TypeScript package, and run your first document."
+  toc={toc}
+>
+  <script type="application/ld+json" slot="header-extra" set:html={JSON.stringify(jsonLd)} />
+
+  <h2 id="paths">Choose your path</h2>
+  <p>
+    Four ways in. Every path starts from the same engine — pick the one that
+    matches what you are trying to do.
+  </p>
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {
+      START_PATHS.map((path) => (
+        <a
+          href={path.href}
+          class="group rounded-lg border border-line bg-panel p-5 transition-colors hover:border-line-strong"
+        >
+          <p class="flex items-baseline justify-between gap-3">
+            <span class="font-mono text-[14px] font-bold text-ink group-hover:text-sigil">
+              {path.title}
+            </span>
+            <span class="font-mono text-[13px] text-faint" aria-hidden="true">
+              -&gt;
+            </span>
+          </p>
+          <p class="mt-2 text-[13.5px] leading-snug text-dim">{path.body}</p>
+          <p class="mt-3 font-mono text-[11px] uppercase tracking-wider text-struct">
+            {path.cta}
+          </p>
+        </a>
+      ))
+    }
+  </div>
+
+  <h2 id="install">Install</h2>
+  <p>
+    The command line is published on crates.io as
+    <strong>selagraph-cli {engine.cliVersion}</strong>; the engine library as
+    <strong>selagraph {engine.version}</strong>. The runtime packages are
+    published on PyPI, RubyGems and npm, each binding the same engine.
+  </p>
+  <div class="mt-6">
+    <InstallTabs tabs={INSTALL_TABS} />
+  </div>
+  <p class="mt-4 text-[13px] leading-snug text-faint">
+    Package versions: Python {packages[0].currentVersion} on PyPI, Ruby
+    {packages[1].currentVersion} on RubyGems, TypeScript
+    {packages[2].currentVersion} on npm. The engine and CLI on crates.io are at
+    {engine.version}.
+  </p>
+
+  <h2 id="hello">Your first document</h2>
+  <p>
+    Save this as <code>{HELLO_WORLD.filename}</code>. It uses the engine's
+    built-in vocabulary, so it runs without a model file — in the
+    <a href="/playground/">playground</a> and through every runtime. It states
+    a typed clause, a declaration, two interpolations, a typed note and an
+    assertion.
+  </p>
+  <div class="mt-4">
+    <CopyableCode
+      code={HELLO_WORLD.document}
+      label={`${HELLO_WORLD.filename} · Selagraph`}
+      language="sel"
+    />
+  </div>
+
+  <p class="mt-4">
+    With the CLI installed, run these commands in the same directory:
+  </p>
+  <ul>
+    {
+      HELLO_WORLD.commands.map((entry) => (
+        <li>
+          <code>{entry.command}</code> — {entry.note}
+        </li>
+      ))
+    }
+  </ul>
+  <div class="mt-4">
+    <CopyableCode
+      code={HELLO_WORLD.commands.map((entry) => entry.command).join("\n")}
+      label="Run the hello world"
+      language="sh"
+    />
+  </div>
+  <p class="mt-3 text-[13px] leading-snug text-faint">
+    The closest quickstart for a runtime is
+    <a href="/start/cli/" class="text-struct hover:underline">CLI</a>,
+    <a href="/start/python/" class="text-struct hover:underline">Python</a>,
+    <a href="/start/ruby/" class="text-struct hover:underline">Ruby</a>,
+    <a href="/start/typescript/" class="text-struct hover:underline">TypeScript</a> or
+    <a href="/start/c-abi-wasm/" class="text-struct hover:underline">C ABI and wasm</a>.
+  </p>
+
+  <h2 id="output">What you should see</h2>
+  <p>
+    <code>selagraph check</code> prints nothing and exits 0 when there are no
+    diagnostics. The evaluated graph and the HTML projection are excerpts of
+    the real output below.
+  </p>
+  <h3>Check</h3>
+  <div class="mt-3">
+    <CopyableCode code={HELLO_WORLD.expectedCheck} label="check output" language="text" />
+  </div>
+  <h3>Evaluate — the model graph</h3>
+  <div class="mt-3">
+    <CopyableCode code={HELLO_WORLD.expectedEvaluate} label="evaluate output (excerpt)" language="json" />
+  </div>
+  <h3>Project — HTML</h3>
+  <div class="mt-3">
+    <CopyableCode code={HELLO_WORLD.expectedHtml} label="project output (excerpt)" language="html" />
+  </div>
+  <p class="mt-3 text-[13px] leading-snug text-faint">{HELLO_WORLD.expectedNote}</p>
+
+  <h2 id="next">Next steps</h2>
+  <ul>
+    <li>
+      <a href="/playground/">Playground</a> — run the same engine and the same
+      document in the browser: diagnostics, the model graph and a projection.
+    </li>
+    <li>
+      <a href="https://www.selagraph.org/docs/">Docs</a> — the edition-5
+      specification series, published as working drafts: start with
+      <a href="https://www.selagraph.org/docs/documents/g2/document.html">G2: A document in ten minutes</a>.
+    </li>
+    <li>
+      <a href="/model-authoring/">Authoring a model</a> — declare your own
+      vocabulary in the language.
+    </li>
+    <li>
+      <a href="/migrate/">Migrate</a> — bring an AsciiDoc, Markdown or Pandoc
+      JSON document across and read the loss report.
+    </li>
+    <li>
+      <a href="/tools/">Tools</a> — the 23 CLI verbs, runtime SDKs, C ABI and
+      wasm, editors and LSP, and the MCP server.
+    </li>
+    <li>
+      <a href="/use-cases/">Use cases</a> — what each audience builds with the
+      engine today.
+    </li>
+  </ul>
+
+  <StatusStrip />
+</Page>

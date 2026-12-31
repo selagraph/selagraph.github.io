@@ -1,0 +1,44 @@
+---
+import { engine, landing, shipped } from "../data/status.mjs";
+---
+
+<aside
+  aria-label="Implementation status"
+  class="mt-10 rounded-lg border border-line bg-panel p-5"
+>
+  <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">Status</p>
+  <p class="mt-2 text-[13px] leading-relaxed text-dim">
+    Released in {engine.name} {engine.version}:
+    {
+      shipped.map((entry, index) => (
+        <>
+          {index > 0 ? " · " : ""}
+          <a href={entry.href} class="text-struct hover:underline">
+            {entry.name}
+          </a>
+        </>
+      ))
+    }.
+  </p>
+  {
+    landing.length > 0 && (
+      <p class="mt-2 text-[13px] leading-relaxed text-dim">
+        In progress:{" "}
+        {landing.map((entry, index) => (
+          <>
+            {index > 0 ? " · " : ""}
+            <a href={entry.href} class="text-struct hover:underline">
+              {entry.name}
+            </a>
+            {` — ${entry.notYet ?? entry.where}`}
+          </>
+        ))}
+        .
+      </p>
+    )
+  }
+  <p class="mt-2 text-[12.5px] leading-snug text-faint">
+    The full inventory and the version of every package are on the
+    <a href="/status/" class="text-struct hover:underline">Status</a> page.
+  </p>
+</aside>

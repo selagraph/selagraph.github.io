@@ -40,6 +40,8 @@ export const engine = {
   /** The pinned wasm build served by this site, and its sha256. */
   wasmPath: "/wasm/selagraph.wasm",
   wasmSha256: "c480a2338acf0256794f032b040b6b0ced8c528ba1651f16da8d1be69a45b0d6",
+  license: "MIT",
+  licenseHref: "https://github.com/selagraph/selagraph-rs/blob/main/LICENSE",
 };
 
 /** The engine crates, released on crates.io. */
@@ -342,7 +344,7 @@ export const capabilities = [
       "Extension 7 in <code>selagraph::security</code> — classification scoping and lowered-level diagnostics (<code>SG-Type-009</code>), protected content, deterministic encryption, muted content held by address, capabilities and stored addresses, signed and verified chain anchors, and protected merge with both conflict sides (<code>SG-Security-001</code>–<code>007</code>, <code>009</code>–<code>011</code>)",
       "materialization views — <code>full</code>, <code>protected</code> and <code>sanitized</code> — with holder, capability and key options",
       "the CLI verbs <code>selagraph protect</code> and <code>selagraph verify-chain</code>",
-      "cryptography and the content-addressed store delegated to the native <code>enprot</code> crate (Botan 3 and librnp); the WebAssembly build classifies and validates only, reporting <code>SG-Security-010</code> for cryptographic operations",
+      "cryptography and the content-addressed store delegated to the native <code>enprot</code> crate (Botan 3 and librnp) in the native build; the WebAssembly build carries pure-Rust authenticated encryption, capability and view materialization, signed chain anchors and protected merge, with no cryptographic <code>SG-Security-010</code> stubs",
     ],
   },
   {

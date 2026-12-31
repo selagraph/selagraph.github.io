@@ -1,0 +1,127 @@
+{
+  "name": "Selagraph",
+  "description": "A model graph authoring language: a document is a typed, executable model graph that imports its vocabulary as a model, checks itself by assertion, and projects the same source to every output form.",
+  "url": "https://www.selagraph.org",
+  "version": "0.0.19",
+  "license": "MIT",
+  "repository": "https://github.com/selagraph/selagraph-rs",
+  "conformance": {
+    "cases": 485,
+    "passed": 485,
+    "documents": 15,
+    "samples": 21,
+    "suite": "https://github.com/selagraph/testsuite"
+  },
+  "specification": {
+    "series": "edition 5",
+    "documents": 27,
+    "status": "working-draft",
+    "url": "https://www.selagraph.org/docs/"
+  },
+  "crates": [
+    {
+      "name": "selagraph",
+      "version": "0.0.19",
+      "install": "cargo add selagraph",
+      "url": "https://crates.io/crates/selagraph"
+    },
+    {
+      "name": "selagraph-cli",
+      "version": "0.0.19",
+      "install": "cargo install selagraph-cli",
+      "url": "https://crates.io/crates/selagraph-cli"
+    }
+  ],
+  "packages": [
+    {
+      "language": "Python",
+      "registry": "PyPI",
+      "name": "selagraph",
+      "version": "0.0.7",
+      "install": "pip install selagraph",
+      "url": "https://pypi.org/project/selagraph/",
+      "binds": "the C ABI (libselagraph) through ctypes; the platform wheel bundles the engine library"
+    },
+    {
+      "language": "Ruby",
+      "registry": "RubyGems",
+      "name": "selagraph",
+      "version": "0.0.8",
+      "install": "gem install selagraph",
+      "url": "https://rubygems.org/gems/selagraph",
+      "binds": "the engine crate through magnus, a native Ruby extension; the platform gem bundles the engine"
+    },
+    {
+      "language": "TypeScript",
+      "registry": "npm",
+      "name": "selagraph",
+      "version": "0.0.7",
+      "install": "npm install selagraph",
+      "url": "https://www.npmjs.com/package/selagraph",
+      "binds": "the wasm build of the engine (selagraph.wasm)"
+    }
+  ],
+  "cli": {
+    "name": "selagraph-cli",
+    "version": "0.0.19",
+    "verbs": 23,
+    "verbList": [
+      "parse",
+      "check",
+      "fmt",
+      "evaluate",
+      "materialize",
+      "project",
+      "render",
+      "convert",
+      "diff",
+      "merge",
+      "review",
+      "protect",
+      "verify-chain",
+      "matrix",
+      "round-trip",
+      "lock",
+      "test",
+      "lsp",
+      "mcp",
+      "repl",
+      "explain",
+      "new",
+      "completions"
+    ]
+  },
+  "mcp": {
+    "command": "selagraph mcp",
+    "transport": "stdio",
+    "protocolVersion": "2024-11-05",
+    "descriptor": "https://www.selagraph.org/server.json",
+    "tools": [
+      "selagraph_parse",
+      "selagraph_check",
+      "selagraph_evaluate",
+      "selagraph_project",
+      "selagraph_describe",
+      "selagraph_matrix",
+      "selagraph_round_trip",
+      "selagraph_test"
+    ]
+  },
+  "wasm": {
+    "path": "/wasm/selagraph.wasm",
+    "url": "https://www.selagraph.org/wasm/selagraph.wasm",
+    "sha256": "c480a2338acf0256794f032b040b6b0ced8c528ba1651f16da8d1be69a45b0d6",
+    "release": "https://github.com/selagraph/selagraph-rs/releases/tag/selagraph-v0.0.19"
+  },
+  "links": {
+    "start": "https://www.selagraph.org/start/",
+    "tools": "https://www.selagraph.org/tools/",
+    "playground": "https://www.selagraph.org/playground/",
+    "useCases": "https://www.selagraph.org/use-cases/",
+    "compare": "https://www.selagraph.org/compare/",
+    "migrate": "https://www.selagraph.org/migrate/",
+    "status": "https://www.selagraph.org/status/",
+    "specifications": "https://www.selagraph.org/specifications/",
+    "docs": "https://www.selagraph.org/docs/"
+  }
+}
