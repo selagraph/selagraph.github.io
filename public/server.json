@@ -29,5 +29,5 @@
     "selagraph_round_trip",
     "selagraph_test"
   ],
-  "descriptor": "https://www.selagraph.org/.well-known/selagraph.json"
+  "descriptor": "https://www.selagraph.org/well-known/selagraph.json"
 }

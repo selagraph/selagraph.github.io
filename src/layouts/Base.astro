@@ -319,7 +319,7 @@ function isActive(href: string) {
     <link rel="alternate" type="application/rss+xml" title="Selagraph" href={`${SITE}/rss.xml`} />
     <link rel="alternate" type="application/feed+json" title="Selagraph JSON Feed" href={`${SITE}/feed.json`} />
     <link rel="alternate" type="application/newsml+xml" title="Selagraph NewsML-G2 feed" href="/news-data/newsml.xml" />
-    <link rel="alternate" type="application/json" title="Selagraph descriptor" href="/.well-known/selagraph.json" />
+    <link rel="alternate" type="application/json" title="Selagraph descriptor" href="/well-known/selagraph.json" />
     {
       structuredScripts.map((data) => (
         <script type="application/ld+json" set:html={data} />
@@ -624,7 +624,7 @@ function isActive(href: string) {
           <span class="mx-2">·</span>
           <a href="https://github.com/selagraph" class="text-struct hover:underline">GitHub</a>
           <span class="mx-2">·</span>
-          <a href="/.well-known/selagraph.json" class="text-struct hover:underline">Descriptor</a>
+          <a href="/well-known/selagraph.json" class="text-struct hover:underline">Descriptor</a>
         </p>
       </div>
     </footer>
