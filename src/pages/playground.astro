@@ -17,7 +17,7 @@ const toc = [
 <Page
   title="Playground"
   kicker="Try it"
-  lede={`Edit a Selagraph document and see what the engine says: diagnostics, the model graph and a projection. The page runs the same engine as the command line — the ${engine.name} ${engine.version} WebAssembly build of selagraph-ffi — in your browser; nothing leaves the page.`}
+  lede={`Edit a Selagraph document and see what the engine says: diagnostics, the model graph and a projection — or rewrite it in canonical form. The page runs the same engine as the command line — the ${engine.name} ${engine.version} WebAssembly build of selagraph-ffi — in your browser; nothing leaves the page.`}
   toc={toc}
 >
   <h2 id="playground">The playground</h2>
@@ -27,7 +27,10 @@ const toc = [
     prose, a <code>let</code> declaration, an interpolation, a typed note and an
     <code>assert</code>. Change it and press <strong>Run</strong> (or
     Ctrl/⌘ + Enter): the diagnostics, the evaluated model graph and the chosen
-    projection are recomputed by the engine.
+    projection are recomputed by the engine. <strong>Format</strong> calls the
+    engine's <code>selagraph_fmt</code> verb and rewrites the document in place
+    in its canonical form; when the document does not parse the engine's
+    diagnostics are shown and the text is left unchanged.
   </p>
 
   <Playground client:only="vue" />
@@ -49,12 +52,19 @@ const toc = [
 
   <p>
     The verbs are <code>selagraph_version</code>, <code>selagraph_check</code>,
-    <code>selagraph_evaluate</code> and <code>selagraph_project</code>; the
-    command line (<a href={capability("cli").href}>{capability("cli").ref}</a>)
-    calls the same engine. The <a href={capability("conformance").href}>conformance
-    suite</a> is the executable specification the engine answers to, the
-    playground is tracked at <a href={playground.href}>{playground.ref}</a>,
-    and the <a href="/status/">Status</a> page records what exists.
+    <code>selagraph_evaluate</code>, <code>selagraph_project</code>,
+    <code>selagraph_types</code>, <code>selagraph_describe</code> and
+    <code>selagraph_fmt</code>; the command line
+    (<a href={capability("cli").href}>{capability("cli").ref}</a>) calls the
+    same engine. The browser build reads no files and does not fetch models from
+    a registry: a <code>use … from</code> model path reports a diagnostic, and
+    the document is checked against the engine's built-in vocabulary. The
+    formatter is the engine's own <code>selagraph_fmt</code> verb, which
+    <code>selagraph fmt</code> also calls. The
+    <a href={capability("conformance").href}>conformance suite</a> is the
+    executable specification the engine answers to, the playground is tracked at
+    <a href={playground.href}>{playground.ref}</a>, and the
+    <a href="/status/">Status</a> page records what exists.
   </p>
 
   <Code excerpt={excerpts.rice_edition5_open} caption="rice.sel, the edition-5 reference document, opening" />

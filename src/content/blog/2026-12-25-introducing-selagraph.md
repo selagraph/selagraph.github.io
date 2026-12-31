@@ -8,6 +8,17 @@ tags:
   - selagraph
 ---
 
+> **Superseded, 2026-12-31.** This post records the edition-4 launch state:
+> the syntax arrived inside the `ceradoc` gem and there was no separate
+> Selagraph package. Selagraph is now its own project — the edition-5 engine
+> is released on crates.io as `selagraph` 0.0.16 and `selagraph-cli` 0.0.16,
+> with runtime packages on PyPI, RubyGems and npm, and there is no `ceradoc`
+> install path for the language. The published series is a Core of three
+> documents, eleven extensions, eight references (R1–R8) and five guides
+> (G1–G5), indexed at [Specifications](/specifications/); the current
+> inventory is on [Status](/status/). Read this post for its design argument,
+> not for the install commands or the corpus line count.
+
 ## The problem
 
 Every document format can be extended by convention. A scope clause is encoded as a block attribute standing for a semantic role, a title matched against a pattern, a position in a fixed sequence. All of these work, and all of them put the processor in charge of meaning rather than the document.

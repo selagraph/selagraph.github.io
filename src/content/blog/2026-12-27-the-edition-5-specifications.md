@@ -1,6 +1,6 @@
 ---
 title: "The Selagraph specifications, edition 5"
-description: "Selagraph is now specified in a series of 24 documents, one concern each, with six references and four guides. The series is published at selagraph.org/docs and indexed at selagraph.org/specifications/."
+description: "The first announcement of the Selagraph specifications, edition 5 — since reorganized into a Core of three documents, eleven extensions, eight references and five guides, published at selagraph.org/docs and indexed at selagraph.org/specifications/."
 pubDate: 2026-12-27
 author: Selagraph
 tags:
@@ -8,14 +8,16 @@ tags:
   - specifications
 ---
 
-> **Correction, 2026-12-28.** The series was reorganized later on the day
-> this post was published, so the counts below are the ones it had when it
-> was drafted. It is now a Core of three documents — Core 0, Core I and
-> Core II — and eleven extension documents, with eight references (R1 to R8)
-> and five guides (G1 to G5), not twenty-four numbered documents with six
-> references and four guides. The grouping under "How the series is
-> organized" is the earlier one; [the series as published](#the-series-as-published)
-> is recorded further down, and it is the one the site indexes.
+> **Superseded, 2026-12-31.** The series was reorganized later on the day
+> this post was published (correction, 2026-12-28), so the counts below are
+> the ones it had when it was drafted. It is now a Core of three documents —
+> Core 0, Core I and Core II — and eleven extension documents, with eight
+> references (R1 to R8) and five guides (G1 to G5), not twenty-four numbered
+> documents with six references and four guides. The grouping under "How the
+> series is organized" is the earlier one; [the series as published](#the-series-as-published)
+> is recorded further down, and it is the one the site indexes. The published
+> series is at [Specifications](/specifications/) and the implementation
+> state is on [Status](/status/).
 
 The Selagraph specifications are published as a series of 24 documents, one concern each. Every document is readable at [selagraph.org/docs](https://www.selagraph.org/docs/), and the series is indexed at [selagraph.org/specifications/](/specifications/). The sources are in [selagraph/docs](https://github.com/selagraph/docs).
 
