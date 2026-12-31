@@ -2,12 +2,40 @@
 import "../styles/global.css";
 import { engine } from "../data/status.mjs";
 import { FOOTER_GROUPS, GET_STARTED, PRIMARY_NAV } from "../data/navigation.mjs";
+import { RICE_EDITION4, GRAMMAR_SOURCE } from "../data/provenance.mjs";
+import { hreflangAlternates, localeForPath } from "../data/i18n.mjs";
+import {
+  BUILD_COMMIT_HREF,
+  BUILD_DATE,
+  BUILD_SHA,
+  BUILD_SHA_SHORT,
+  SITE,
+  lastUpdatedForPath,
+  markdownTwinPath,
+  normalizeRoutePath,
+} from "../lib/site-meta.mjs";
+
+interface Alternate {
+  hreflang: string;
+  href: string;
+}
 
 interface Props {
   title: string;
   description?: string;
   kicker?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  lang?: string;
+  dir?: "ltr" | "rtl";
+  schemaType?: string;
+  publishedDate?: string | Date;
+  modifiedDate?: string | Date;
+  section?: string;
+  tags?: string[];
+  alternates?: Alternate[];
+  canonical?: string;
+  image?: string;
+  breadcrumb?: { name: string; url: string }[];
 }
 
 const {
@@ -15,54 +43,288 @@ const {
   description = "Selagraph — sela, light; graph, write: writing with light. A model graph authoring language: a document is a programmable model graph of the text model, LML models and imported models, projected into every output form. Ceradoc is the document model those documents map onto.",
   kicker,
   jsonLd,
+  lang = "en",
+  dir = "ltr",
+  schemaType = "WebPage",
+  publishedDate,
+  modifiedDate,
+  section,
+  tags = [],
+  alternates,
+  canonical,
+  image,
+  breadcrumb,
 } = Astro.props;
 
-const SITE = "https://www.selagraph.org";
 const year = new Date().getFullYear();
+const routePath = normalizeRoutePath(Astro.url.pathname);
+const isNotFound = /(?:^|\/)404(?:\/|\.html)?$/.test(Astro.url.pathname);
+const canonicalUrl = canonical ?? new URL(routePath, SITE).href;
+const ogImage = `${SITE}${image ?? "/og-image.svg"}`;
+const lastUpdated = lastUpdatedForPath(routePath);
+const locale = localeForPath(routePath);
+const alternateLinks = alternates ?? hreflangAlternates(routePath);
+const markdownHref = markdownTwinPath(routePath);
+const pageTitle = title.replace(/\s+—\s+Selagraph$/, "");
 
-const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isNotFound = currentPath.endsWith("404") || currentPath.endsWith("404.html");
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? SITE).href;
-const structuredData = JSON.stringify({
-  "@context": "https://schema.org",
+function isoDate(value) {
+  if (!value) return null;
+  const date = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(date.valueOf()) ? null : date.toISOString();
+}
+
+const publishedIso = isoDate(publishedDate);
+const modifiedIso = isoDate(modifiedDate ?? publishedDate ?? lastUpdated);
+const isArticle = schemaType === "BlogPosting" || schemaType === "TechArticle";
+const ogType = schemaType === "BlogPosting" ? "article" : isArticle ? "article" : "website";
+
+const ROUTE_LABELS = {
+  "/": "Home",
+  "/start/": "Get started",
+  "/learn/": "Learn",
+  "/examples/": "Examples",
+  "/specifications/": "Specifications",
+  "/syntax/": "Syntax",
+  "/model-graph/": "The model graph",
+  "/model-authoring/": "Authoring a model",
+  "/interpretive/": "Evaluation",
+  "/playground/": "Playground",
+  "/grammar/": "Grammar",
+  "/model/": "Semantic model",
+  "/why/": "Declared semantics",
+  "/about/": "About Selagraph",
+  "/status/": "Status",
+  "/conformance/": "Conformance",
+  "/roadmap/": "Roadmap",
+  "/search/": "Search",
+  "/tools/": "Tools",
+  "/use-cases/": "Use cases",
+  "/compare/": "Compare",
+  "/migrate/": "Migrate",
+  "/blog/": "News",
+  "/privacy/": "Privacy policy",
+  "/terms/": "Terms of use",
+  "/ja/": "日本語",
+  "/fr/": "Français",
+};
+
+function titleCase(segment) {
+  return segment
+    .split("-")
+    .map((word) => (word ? `${word[0].toUpperCase()}${word.slice(1)}` : word))
+    .join(" ");
+}
+
+function buildBreadcrumbs() {
+  if (breadcrumb) return breadcrumb;
+  const home = { name: "Home", url: `${SITE}/` };
+  if (routePath === "/") return [home];
+  const segments = routePath.split("/").filter(Boolean);
+  const crumbs = [home];
+  let accumulated = "";
+  segments.forEach((segment, index) => {
+    accumulated += `/${segment}/`;
+    const isLast = index === segments.length - 1;
+    const name = isLast
+      ? pageTitle
+      : ROUTE_LABELS[accumulated] ?? titleCase(segment);
+    crumbs.push({ name, url: `${SITE}${accumulated}` });
+  });
+  return crumbs;
+}
+
+const crumbs = buildBreadcrumbs();
+
+const organization = {
+  "@type": "Organization",
+  "@id": `${SITE}/#organization`,
+  name: "Selagraph",
+  url: SITE,
+  description: "Selagraph is an open source project of Ribose Inc.",
+  logo: { "@type": "ImageObject", url: `${SITE}/favicon.svg` },
+  sameAs: ["https://github.com/selagraph", "https://www.ribose.com"],
+  parentOrganization: {
+    "@type": "Organization",
+    name: "Ribose Inc.",
+    url: "https://www.ribose.com",
+  },
+};
+
+const website = {
   "@type": "WebSite",
+  "@id": `${SITE}/#website`,
   name: "Selagraph",
   url: SITE,
   description,
-});
-const extraStructuredData = jsonLd
-  ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((entry) =>
-      JSON.stringify({ "@context": "https://schema.org", ...entry })
-    )
-  : [];
+  publisher: { "@id": `${SITE}/#organization` },
+  inLanguage: lang,
+  potentialAction: {
+    "@type": "SearchAction",
+    target: `${SITE}/search/?q={search_term_string}`,
+    "query-input": "required name=search_term_string",
+  },
+};
+
+const softwareSource = {
+  "@type": "SoftwareSourceCode",
+  "@id": `${SITE}/#software-source`,
+  name: engine.name,
+  version: engine.version,
+  description:
+    "The Selagraph reference implementation: a Rust engine, C ABI, command line and WebAssembly build.",
+  codeRepository: engine.repositoryHref,
+  programmingLanguage: "Rust",
+  license: engine.licenseHref,
+  url: `${SITE}/tools/`,
+  author: { "@id": `${SITE}/#organization` },
+  sameAs: [engine.crateHref, engine.repositoryHref, engine.releaseHref],
+};
+
+const softwareApplication = {
+  "@type": "SoftwareApplication",
+  "@id": `${SITE}/#software`,
+  name: `${engine.name} ${engine.version}`,
+  softwareVersion: engine.version,
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Linux, macOS, Windows, WebAssembly",
+  license: engine.licenseHref,
+  downloadUrl: engine.releaseHref,
+  url: `${SITE}/tools/`,
+  publisher: { "@id": `${SITE}/#organization` },
+  sameAs: [engine.cliCrateHref, engine.crateHref],
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
+const breadcrumbLd = {
+  "@type": "BreadcrumbList",
+  "@id": `${canonicalUrl}#breadcrumb`,
+  itemListElement: crumbs.map((crumb, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: crumb.name,
+    item: crumb.url,
+  })),
+};
+
+const pageLd =
+  schemaType === "BlogPosting"
+    ? {
+        "@type": "BlogPosting",
+        "@id": `${canonicalUrl}#article`,
+        headline: pageTitle,
+        description,
+        datePublished: publishedIso ?? modifiedIso,
+        dateModified: modifiedIso,
+        author: { "@id": `${SITE}/#organization`, "@type": "Organization", name: "Selagraph" },
+        publisher: { "@id": `${SITE}/#organization` },
+        mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+        image: ogImage,
+        articleSection: section ?? "News",
+        keywords: tags.length ? tags.join(", ") : undefined,
+        inLanguage: lang,
+        url: canonicalUrl,
+      }
+    : schemaType === "TechArticle"
+      ? {
+          "@type": "TechArticle",
+          "@id": `${canonicalUrl}#article`,
+          headline: pageTitle,
+          description,
+          datePublished: publishedIso ?? undefined,
+          dateModified: modifiedIso,
+          author: { "@id": `${SITE}/#organization`, "@type": "Organization", name: "Selagraph" },
+          publisher: { "@id": `${SITE}/#organization` },
+          mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+          image: ogImage,
+          articleSection: section ?? kicker ?? "Documentation",
+          keywords: tags.length ? tags.join(", ") : undefined,
+          inLanguage: lang,
+          url: canonicalUrl,
+        }
+      : null;
+
+const structuredEntries = isNotFound
+  ? []
+  : [
+      organization,
+      website,
+      softwareSource,
+      softwareApplication,
+      breadcrumbLd,
+      ...(pageLd ? [pageLd] : []),
+      ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
+    ];
+const structuredScripts = structuredEntries.map((entry) =>
+  JSON.stringify(entry["@context"] ? entry : { "@context": "https://schema.org", ...entry })
+);
 
 function isActive(href: string) {
   if (!href.startsWith("/")) return false;
   const target = href.replace(/\/$/, "") || "/";
-  return currentPath === target || currentPath.startsWith(`${target}/`);
+  const current = routePath.replace(/\/$/, "") || "/";
+  return current === target || current.startsWith(`${target}/`);
 }
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang={lang} dir={dir} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {!isNotFound && <link rel="canonical" href={canonicalUrl} />}
+    {
+      !isNotFound &&
+        alternateLinks.map((alternate) => (
+          <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+        ))
+    }
+    {
+      !isNotFound && (
+        <link
+          rel="alternate"
+          type="text/markdown"
+          title={`${pageTitle} (Markdown)`}
+          href={markdownHref}
+        />
+      )
+    }
     {!isNotFound && <meta property="og:title" content={title} />}
     {!isNotFound && <meta property="og:description" content={description} />}
-    {!isNotFound && <meta property="og:type" content="website" />}
+    {!isNotFound && <meta property="og:type" content={ogType} />}
     {!isNotFound && <meta property="og:url" content={canonicalUrl} />}
     {!isNotFound && <meta property="og:site_name" content="Selagraph" />}
-    {!isNotFound && <meta name="twitter:card" content="summary" />}
+    {!isNotFound && <meta property="og:image" content={ogImage} />}
+    {!isNotFound && <meta property="og:image:width" content="1200" />}
+    {!isNotFound && <meta property="og:image:height" content="630" />}
+    {!isNotFound && <meta property="og:image:alt" content="Selagraph — writing with light" />}
+    {!isNotFound && <meta property="og:locale" content={locale.ogLocale} />}
+    {!isNotFound && isArticle && publishedIso && (
+      <meta property="article:published_time" content={publishedIso} />
+    )}
+    {!isNotFound && isArticle && modifiedIso && (
+      <meta property="article:modified_time" content={modifiedIso} />
+    )}
+    {!isNotFound && isArticle && (
+      <meta property="article:section" content={section ?? kicker ?? "Documentation"} />
+    )}
+    {!isNotFound && tags.map((tag) => <meta property="article:tag" content={tag} />)}
+    {!isNotFound && <meta name="twitter:card" content="summary_large_image" />}
+    {!isNotFound && <meta name="twitter:title" content={title} />}
+    {!isNotFound && <meta name="twitter:description" content={description} />}
+    {!isNotFound && <meta name="twitter:image" content={ogImage} />}
+    {!isNotFound && <meta name="twitter:image:alt" content="Selagraph — writing with light" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="Selagraph" href={`${SITE}/rss.xml`} />
+    <link rel="alternate" type="application/feed+json" title="Selagraph JSON Feed" href={`${SITE}/feed.json`} />
     <link rel="alternate" type="application/newsml+xml" title="Selagraph NewsML-G2 feed" href="/news-data/newsml.xml" />
     <link rel="alternate" type="application/json" title="Selagraph descriptor" href="/.well-known/selagraph.json" />
-    {!isNotFound && <script type="application/ld+json" set:html={structuredData} />}
-    {!isNotFound && extraStructuredData.map((data) => <script type="application/ld+json" set:html={data} />)}
+    {
+      structuredScripts.map((data) => (
+        <script type="application/ld+json" set:html={data} />
+      ))
+    }
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#0e1116" />
     <script is:inline>
@@ -126,6 +388,27 @@ function isActive(href: string) {
               {GET_STARTED.label}
             </a>
           </div>
+
+          <a
+            href="/search/"
+            class="inline-flex h-8 w-8 items-center justify-center rounded border border-line text-dim transition-colors hover:border-line-strong hover:text-ink"
+            aria-label="Search the site"
+            title="Search"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </a>
 
           <button
             id="theme-toggle"
@@ -192,6 +475,7 @@ function isActive(href: string) {
       <div
         id="mobile-nav-menu"
         class="hidden border-t border-line bg-ground px-6 py-4 lg:hidden"
+        inert
       >
         <div class="flex flex-col gap-1 font-mono text-[13px]">
           {
@@ -240,7 +524,9 @@ function isActive(href: string) {
             <span class="mx-2">·</span>
             {engine.license}
             <span class="mx-2">·</span>
-            485 of 485 conformance cases
+            <a href="/conformance/" class="text-struct hover:underline">
+              485 of 485 conformance cases
+            </a>
           </p>
         </div>
 
@@ -271,17 +557,13 @@ function isActive(href: string) {
         <p class="mt-8 border-t border-line pt-6 font-mono text-[13px] text-dim">
           Every Selagraph syntax excerpt on this site is quoted verbatim from
           the edition-4
-          <a
-            href="https://github.com/selagraph/selagraph/blob/main/rice.sel"
-            class="text-struct hover:underline"
-          >
+          <a href={RICE_EDITION4.href} class="text-struct hover:underline">
             rice.sel
-          </a>;
-          the grammar excerpts are quoted from
-          <a
-            href="https://github.com/selagraph/selagraph-rs/blob/main/selagraph/grammar/selagraph.parg"
-            class="text-struct hover:underline"
-          >
+          </a>
+          at commit <code>{RICE_EDITION4.short}</code> (2026-12-26), the last
+          revision before the edition-5 model-fill-in rewrite; the grammar
+          excerpts are quoted from
+          <a href={GRAMMAR_SOURCE.href} class="text-struct hover:underline">
             selagraph.parg
           </a>
           <span class="mx-2">·</span>
@@ -292,12 +574,36 @@ function isActive(href: string) {
           <span class="mx-2">·</span>
           Specification:
           <a href="/specifications/" class="text-struct hover:underline">
-            the Selagraph series
+            the Selagraph series (working drafts)
           </a>
           <span class="mx-2">·</span>
           <a href="https://www.selagraph.org/docs/" class="text-struct hover:underline">
             read the documents
           </a>
+        </p>
+        <p class="mt-4 border-t border-line pt-6 font-mono text-[12px] text-dim" data-page-meta>
+          Page last updated
+          <time datetime={lastUpdated} data-last-updated>{lastUpdated}</time>
+          <span class="mx-2">·</span>
+          Site build
+          <time datetime={BUILD_DATE}>{BUILD_DATE}</time>
+          <span class="mx-2">·</span>
+          commit{" "}
+          {
+            BUILD_COMMIT_HREF ? (
+              <a href={BUILD_COMMIT_HREF} class="text-struct hover:underline">
+                {BUILD_SHA_SHORT}
+              </a>
+            ) : (
+              <span>{BUILD_SHA_SHORT}</span>
+            )
+          }
+          <span class="mx-2">·</span>
+          <a href="/llms.txt" class="text-struct hover:underline">llms.txt</a>
+          <span class="mx-2">·</span>
+          <a href="/sitemap.md" class="text-struct hover:underline">sitemap.md</a>
+          <span class="mx-2">·</span>
+          <a href="/status.json" class="text-struct hover:underline">status.json</a>
         </p>
         <p class="mt-6 border-t border-line pt-6 font-mono text-[13px] text-dim">
           © {year} Ribose · selagraph.org · An open source project of
@@ -368,22 +674,51 @@ function isActive(href: string) {
         var navBtn = document.getElementById("mobile-nav-toggle");
         var navMenu = document.getElementById("mobile-nav-menu");
         if (navBtn && navMenu) {
+          function navFocusables() {
+            return [navBtn].concat(Array.prototype.slice.call(navMenu.querySelectorAll("a")));
+          }
+          function setNavOpen(open, moveFocus) {
+            navBtn.setAttribute("aria-expanded", open ? "true" : "false");
+            navMenu.classList.toggle("hidden", !open);
+            if (open) {
+              navMenu.removeAttribute("inert");
+              if (moveFocus) {
+                var links = navMenu.querySelectorAll("a");
+                if (links[0]) links[0].focus();
+              }
+            } else {
+              navMenu.setAttribute("inert", "");
+            }
+          }
           navBtn.addEventListener("click", function () {
-            var expanded = navBtn.getAttribute("aria-expanded") === "true";
-            navBtn.setAttribute("aria-expanded", expanded ? "false" : "true");
-            navMenu.classList.toggle("hidden", expanded);
+            var open = navBtn.getAttribute("aria-expanded") !== "true";
+            setNavOpen(open, open);
+            if (!open) navBtn.focus();
           });
           document.addEventListener("keydown", function (e) {
-            if (e.key === "Escape" && navBtn.getAttribute("aria-expanded") === "true") {
-              navBtn.setAttribute("aria-expanded", "false");
-              navMenu.classList.add("hidden");
+            var open = navBtn.getAttribute("aria-expanded") === "true";
+            if (!open) return;
+            if (e.key === "Escape") {
+              setNavOpen(false, false);
               navBtn.focus();
+              return;
+            }
+            if (e.key === "Tab") {
+              var items = navFocusables();
+              var first = items[0];
+              var last = items[items.length - 1];
+              if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+              } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+              }
             }
           });
           navMenu.querySelectorAll("a").forEach(function (link) {
             link.addEventListener("click", function () {
-              navBtn.setAttribute("aria-expanded", "false");
-              navMenu.classList.add("hidden");
+              setNavOpen(false, false);
             });
           });
         }

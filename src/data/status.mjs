@@ -42,6 +42,9 @@ export const engine = {
   wasmSha256: "c480a2338acf0256794f032b040b6b0ced8c528ba1651f16da8d1be69a45b0d6",
   license: "MIT",
   licenseHref: "https://github.com/selagraph/selagraph-rs/blob/main/LICENSE",
+  released: "2026-12-31",
+  /** The date the status inventory was last checked against the releases. */
+  updated: "2026-12-31",
 };
 
 /** The engine crates, released on crates.io. */
@@ -112,6 +115,9 @@ export const packages = [
 export const capabilities = [
   {
     id: "engine",
+    category: "Engine",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm",
     name: "the reference engine",
     state: RELEASED,
     ref: engine.ref,
@@ -124,7 +130,7 @@ export const capabilities = [
       "materialization through the schema's own mappings — <code>json</code>, <code>yaml</code>, <code>xml</code>, <code>toml</code>",
       "projections and flattening to <code>json</code>, <code>yaml</code>, <code>xml</code>, <code>csv</code>, <code>text</code>, <code>jsonld</code>, <code>html</code>, <code>pdf</code> and <code>svg</code> — views as the default projection, an output directive overrides, loss reports for lossy targets",
       "the <code>json-schema</code> projection, canonical graph serialization, and semantic diff, three-way merge and change sets",
-      "the Extension 7 protection pipeline — classification scoping, protected content, muted content, capabilities, signed chain anchors, protected merge and materialization views — delegating cryptography to enprot",
+      "the Extension 7 protection pipeline — classification scoping, protected content, muted content, capabilities, signed chain anchors, protected merge and materialization views — delegating native cryptography to enprot and carrying pure-Rust authenticated encryption on WebAssembly",
       "the R4 projection matrix generated from the model's <code>profile</code>/<code>projection</code> declarations (<code>selagraph matrix</code>)",
       "the Core II round-trip loss report (<code>selagraph round-trip</code>, <code>core::graph_differences</code>)",
       "the evaluator — expressions, <code>let</code>/<code>assert</code>, templates and views with block parameters, rules, lambdas, introspection and <code>plural</code>/<code>select</code> message formatting; incremental and streaming evaluation over the model graph",
@@ -135,7 +141,7 @@ export const capabilities = [
       "Extension 1 model mechanisms — derived slots, named instances, transforms and migrations, and schema import from XSD (including include/import, groups, substitution groups, unions and lists) and JSON Schema (composition, conditionals, tuples, constants and bounds)",
       "Extension 8 annotations and CHAM — annotation profiles including profile-only class synthesis, CHAM hierarchy, frontmatter, markers, kinds, natures, layers, registries, collation witnesses and annotation diagnostics",
       "extended projections and materialization — <code>toml</code>, <code>lml</code>, <code>urn</code>, <code>rdf</code>, <code>rxl</code>, <code>cml</code>, <code>skos</code>, <code>mathml</code>, <code>omml</code>, <code>openmath</code> and <code>latex</code> targets, <code>key_value</code> mapping, projection chaining, and the PDF font model with validated script and locale selectors",
-      "Extension 7 protection on WebAssembly — pure-Rust authenticated encryption, capability and view materialization, signed chain anchors and protected merge in the wasm build, with no cryptographic SG-Security-010 stubs",
+      "Extension 7 protection on WebAssembly — pure-Rust authenticated encryption (AES-256-GCM, AES-256-SIV, AES-256-GCM-SIV), Argon2id/scrypt/PBKDF2 PHC key derivation, SHA3 content addressing, ML-DSA and composite Ed25519 + ML-DSA signatures, capability and view materialization, signed chain anchors and protected merge in the wasm build, with no cryptographic SG-Security-010 stubs, and single-line key envelopes (selagraph-secret-v1 / selagraph-public-v1)",
       "the expanded C ABI and browser bundle — <code>diff</code>, <code>merge</code>, <code>review</code>, <code>convert</code>, <code>render</code>, <code>protect</code>, <code>verify-chain</code> and <code>lock</code>, and evaluation limits and inputs options",
       "R3 diagnostics coverage — 82 of 83 catalogue codes emitted (SG-Ref-002 documented as unemitted because no model construct declares a forbidden cycle), with <code>constraint</code> and <code>suggestion</code> fields in the engine, CLI JSON and FFI JSON, localized from the <code>en</code>, <code>ja</code> and <code>fr</code> catalogs",
       "static checking of expressions and template calls against the resolved vocabulary (<code>selagraph check</code>)",
@@ -147,6 +153,9 @@ export const capabilities = [
   },
   {
     id: "lml-import",
+    category: "Language",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm",
     name: "LML model import",
     state: RELEASED,
     ref: "selagraph/selagraph#17",
@@ -163,6 +172,9 @@ export const capabilities = [
   },
   {
     id: "interpretive",
+    category: "Language",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm",
     name: "the evaluation layer",
     state: RELEASED,
     ref: "selagraph/selagraph#18",
@@ -181,6 +193,9 @@ export const capabilities = [
   },
   {
     id: "projections",
+    category: "Projections",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm",
     name: "the projection layer",
     state: RELEASED,
     ref: "selagraph/selagraph#20",
@@ -200,6 +215,9 @@ export const capabilities = [
   },
   {
     id: "cli",
+    category: "Tooling",
+    since: "0.0.19",
+    runtime: "CLI",
     name: "the command line",
     state: RELEASED,
     ref: "selagraph/selagraph-rs#41",
@@ -220,6 +238,9 @@ export const capabilities = [
   },
   {
     id: "ffi",
+    category: "Tooling",
+    since: "0.0.19",
+    runtime: "C ABI, wasm",
     name: "the C ABI",
     state: RELEASED,
     ref: "selagraph/selagraph-rs#5",
@@ -234,6 +255,9 @@ export const capabilities = [
   },
   {
     id: "conformance",
+    category: "Conformance",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm",
     name: "the conformance suite",
     state: RELEASED,
     ref: "selagraph/selagraph#21",
@@ -251,6 +275,9 @@ export const capabilities = [
   },
   {
     id: "corpus",
+    category: "Corpus",
+    since: "0.0.19",
+    runtime: "Repository corpus",
     name: "the reference corpus",
     state: RELEASED,
     ref: "selagraph/selagraph#22",
@@ -265,6 +292,9 @@ export const capabilities = [
   },
   {
     id: "playground",
+    category: "Tooling",
+    since: "0.0.19",
+    runtime: "Web (wasm)",
     name: "the browser playground",
     state: RELEASED,
     ref: "selagraph/docs#23",
@@ -281,6 +311,9 @@ export const capabilities = [
   },
   {
     id: "pdf-svg",
+    category: "Projections",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm",
     name: "PDF and SVG output",
     state: RELEASED,
     ref: "selagraph/selagraph#26",
@@ -295,6 +328,9 @@ export const capabilities = [
   },
   {
     id: "registry",
+    category: "Models",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI",
     name: "the model registry and lockfile",
     state: RELEASED,
     ref: "selagraph/docs#17",
@@ -308,6 +344,9 @@ export const capabilities = [
   },
   {
     id: "typecheck",
+    category: "Language",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm, LSP",
     name: "static type checking",
     state: RELEASED,
     ref: "selagraph/docs#18",
@@ -321,6 +360,9 @@ export const capabilities = [
   },
   {
     id: "diff-merge",
+    category: "Change",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm",
     name: "the diff and merge layer",
     state: RELEASED,
     ref: "selagraph/docs#15",
@@ -334,6 +376,9 @@ export const capabilities = [
   },
   {
     id: "security",
+    category: "Security",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm",
     name: "the security pipeline",
     state: RELEASED,
     ref: "selagraph/docs#22",
@@ -344,11 +389,14 @@ export const capabilities = [
       "Extension 7 in <code>selagraph::security</code> — classification scoping and lowered-level diagnostics (<code>SG-Type-009</code>), protected content, deterministic encryption, muted content held by address, capabilities and stored addresses, signed and verified chain anchors, and protected merge with both conflict sides (<code>SG-Security-001</code>–<code>007</code>, <code>009</code>–<code>011</code>)",
       "materialization views — <code>full</code>, <code>protected</code> and <code>sanitized</code> — with holder, capability and key options",
       "the CLI verbs <code>selagraph protect</code> and <code>selagraph verify-chain</code>",
-      "cryptography and the content-addressed store delegated to the native <code>enprot</code> crate (Botan 3 and librnp) in the native build; the WebAssembly build carries pure-Rust authenticated encryption, capability and view materialization, signed chain anchors and protected merge, with no cryptographic <code>SG-Security-010</code> stubs",
+      "cryptography and the content-addressed store delegated to the native <code>enprot</code> crate (Botan 3 and librnp) in the native build; the WebAssembly build carries pure-Rust authenticated encryption (AES-256-GCM, AES-256-SIV, AES-256-GCM-SIV, Argon2id, scrypt and PBKDF2 PHC key derivation, SHA3 content addressing, ML-DSA and composite Ed25519 + ML-DSA signatures), capability and view materialization, signed chain anchors and protected merge, with no cryptographic <code>SG-Security-010</code> stubs; the wasm build uses single-line key envelopes (<code>selagraph-secret-v1</code> / <code>selagraph-public-v1</code>) where the native build uses PEM",
     ],
   },
   {
     id: "json-schema",
+    category: "Projections",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm",
     name: "the JSON Schema projection",
     state: RELEASED,
     ref: "selagraph/docs#20",
@@ -361,6 +409,9 @@ export const capabilities = [
   },
   {
     id: "message-format",
+    category: "Language",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm",
     name: "message formatting",
     state: RELEASED,
     ref: "selagraph/docs#21",
@@ -374,6 +425,9 @@ export const capabilities = [
   },
   {
     id: "streaming",
+    category: "Evaluation",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI",
     name: "incremental and streaming evaluation",
     state: RELEASED,
     ref: "selagraph/docs#16",
@@ -387,6 +441,9 @@ export const capabilities = [
   },
   {
     id: "converter",
+    category: "Interoperability",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm",
     name: "the converter",
     state: RELEASED,
     ref: "selagraph/selagraph#29",
@@ -400,6 +457,9 @@ export const capabilities = [
   },
   {
     id: "interactive-tools",
+    category: "Tooling",
+    since: "0.0.19",
+    runtime: "CLI",
     name: "the interactive and agent tools",
     state: RELEASED,
     ref: "selagraph/selagraph-rs#68",
@@ -413,6 +473,9 @@ export const capabilities = [
   },
   {
     id: "source-maps",
+    category: "Projections",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm",
     name: "projection source maps",
     state: RELEASED,
     ref: "selagraph/selagraph-rs#67",
@@ -426,6 +489,9 @@ export const capabilities = [
   },
   {
     id: "localization-a11y",
+    category: "Language",
+    since: "0.0.19",
+    runtime: "Rust engine, CLI, C ABI, wasm",
     name: "localization and accessibility",
     state: RELEASED,
     ref: "selagraph/selagraph#30",
@@ -439,6 +505,9 @@ export const capabilities = [
   },
   {
     id: "model-library",
+    category: "Models",
+    since: "0.0.19",
+    runtime: "Model library (selagraph-models)",
     name: "the standard model library",
     state: RELEASED,
     ref: "selagraph/selagraph#28",
@@ -452,6 +521,9 @@ export const capabilities = [
   },
   {
     id: "editor-support",
+    category: "Tooling",
+    since: "—",
+    runtime: "Editors (source-available)",
     name: "editor support",
     state: IN_PROGRESS,
     ref: "selagraph/selagraph#31",

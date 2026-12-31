@@ -7,17 +7,18 @@ import {
   DOCS,
   SAMPLES,
   SOURCES,
+  START_HERE,
   document,
   groups,
   guides,
   readingOrder,
   references,
   samples,
-  source,
   specifications,
 } from "../data/specifications.mjs";
 
 const toc = [
+  { id: "start", label: "Start with G2" },
   { id: "series", label: "The specification series" },
   { id: "references", label: "References and guides" },
   { id: "samples", label: "The sample corpus" },
@@ -34,14 +35,59 @@ const reading = readingOrder.map((item) => {
       : specifications.find((specification) => specification.id === item.id);
   return { ...entry, kind: item.kind };
 });
+const sampleHref = (file) => {
+  const sample = samples.find((entry) => entry.file === file);
+  return sample ? `/examples/${sample.slug}/` : `${SAMPLES}/${file}`;
+};
 ---
 
 <Page
   title="Specifications"
-  kicker="The normative series"
-  lede="Selagraph is specified in a Core of three documents and eleven extension documents, one concern each, with eight references and five guides beside them. Every document is published at selagraph.org/docs and its sources are in selagraph/docs."
+  kicker="The edition-5 series · working drafts"
+  lede="Selagraph is specified in a Core of three documents and eleven extension documents, one concern each, with eight references and five guides beside them. The 27 documents are published as working drafts at selagraph.org/docs, served by the selagraph/docs collection; this page is the website's catalogue and guided entry point. Start with G2: A document in ten minutes."
   toc={toc}
 >
+  <h2 id="start">Start with G2</h2>
+  <div class="my-6 rounded-lg border border-line bg-panel p-5">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">Start here</p>
+    <p class="mt-2 text-[15px] leading-relaxed text-dim">
+      <a href={START_HERE.href} class="font-mono font-bold text-struct hover:underline">
+        {START_HERE.label}: {START_HERE.title}
+      </a>{" "}
+      — {START_HERE.summary} Prefer a guided sequence that mixes the guides,
+      the specification clauses, the playground and the sample corpus? Open
+      <a href="/learn/">Learn</a>.
+    </p>
+    <p class="mt-3 font-mono text-[12px]">
+      {
+        START_HERE.formats.map((format, index) => (
+          <>
+            {index > 0 ? " · " : ""}
+            <a href={format.href} class="text-struct hover:underline">
+              {format.label}
+            </a>
+          </>
+        ))
+      }
+      <span class="mx-2">·</span>
+      <a href={START_HERE.sourceHref} class="text-struct hover:underline">source</a>
+      <span class="mx-2">·</span>
+      <span class="text-faint">{START_HERE.statusLabel}</span>
+    </p>
+  </div>
+
+  <p class="text-[14px] leading-relaxed text-dim">
+    All 27 documents of the edition-5 series are <strong>working drafts</strong>:
+    they describe the edition-5 language and are not yet approved standards.
+    Every document is published in HTML, PDF, XML and RXL by
+    <a href={DOCS} class="text-struct hover:underline">selagraph.org/docs</a>,
+    the Metanorma collection deployed from
+    <a href={SOURCES} class="text-struct hover:underline">selagraph/docs</a>.
+    The website owns this catalogue (<code>/specifications/</code>) and the
+    guided path (<code>/learn/</code>); it deliberately does not define a
+    <code>/docs/</code> route, so the deployed collection keeps that URL.
+  </p>
+
   <h2 id="series">The specification series</h2>
 
   <p>
@@ -50,8 +96,9 @@ const reading = readingOrder.map((item) => {
   </p>
 
   <p>
-    Each document is published in HTML, PDF, XML and RXL. The table below
-    links the HTML form; the source of each document is beside it.
+    Each document carries a <strong>working draft</strong> status and is
+    published in HTML, PDF, XML and RXL. The tables below link all four forms
+    and the source of each document.
   </p>
 
   {
@@ -64,6 +111,8 @@ const reading = readingOrder.map((item) => {
             <tr>
               <th>No.</th>
               <th>Document</th>
+              <th>Status</th>
+              <th>Formats</th>
               <th>What it specifies</th>
             </tr>
           </thead>
@@ -72,10 +121,23 @@ const reading = readingOrder.map((item) => {
               <tr>
                 <td class="font-mono text-[12.5px]">{entry.number}</td>
                 <td>
-                  <a href={document(entry.id)} class="text-struct hover:underline">
+                  <a href={entry.href} class="text-struct hover:underline">
                     Selagraph {entry.number}: <i>{entry.title}</i>
                   </a>
-                  <span class="text-faint"> · <a href={source(entry.id)} class="hover:underline">source</a></span>
+                  <span class="text-faint"> · <a href={entry.sourceHref} class="hover:underline">source</a></span>
+                </td>
+                <td class="font-mono text-[11px] uppercase tracking-wider text-faint">
+                  {entry.statusLabel}
+                </td>
+                <td class="font-mono text-[12px]">
+                  {entry.formats.map((format, index) => (
+                    <>
+                      {index > 0 ? " · " : ""}
+                      <a href={format.href} class="text-struct hover:underline">
+                        {format.label}
+                      </a>
+                    </>
+                  ))}
                 </td>
                 <td>{entry.summary}</td>
               </tr>
@@ -127,7 +189,8 @@ const reading = readingOrder.map((item) => {
 
   <p>
     The references are the apparatus of the series, and the guides are where a
-    reader starts. Neither is normative; both are published with the series.
+    reader starts. Both are published as working drafts alongside the Core and
+    the Extensions.
   </p>
 
   <table>
@@ -135,6 +198,8 @@ const reading = readingOrder.map((item) => {
       <tr>
         <th>Ref.</th>
         <th>Document</th>
+        <th>Status</th>
+        <th>Formats</th>
         <th>What it holds</th>
       </tr>
     </thead>
@@ -144,9 +209,23 @@ const reading = readingOrder.map((item) => {
           <tr>
             <td class="font-mono text-[12.5px]">{entry.label}</td>
             <td>
-              <a href={document(entry.id)} class="text-struct hover:underline">
+              <a href={entry.href} class="text-struct hover:underline">
                 {entry.title}
               </a>
+              <span class="text-faint"> · <a href={entry.sourceHref} class="hover:underline">source</a></span>
+            </td>
+            <td class="font-mono text-[11px] uppercase tracking-wider text-faint">
+              {entry.statusLabel}
+            </td>
+            <td class="font-mono text-[12px]">
+              {entry.formats.map((format, index) => (
+                <>
+                  {index > 0 ? " · " : ""}
+                  <a href={format.href} class="text-struct hover:underline">
+                    {format.label}
+                  </a>
+                </>
+              ))}
             </td>
             <td>{entry.summary}</td>
           </tr>
@@ -160,6 +239,8 @@ const reading = readingOrder.map((item) => {
       <tr>
         <th>Guide</th>
         <th>Document</th>
+        <th>Status</th>
+        <th>Formats</th>
         <th>What it holds</th>
       </tr>
     </thead>
@@ -169,9 +250,23 @@ const reading = readingOrder.map((item) => {
           <tr>
             <td class="font-mono text-[12.5px]">{entry.label}</td>
             <td>
-              <a href={document(entry.id)} class="text-struct hover:underline">
+              <a href={entry.href} class="text-struct hover:underline">
                 {entry.title}
               </a>
+              <span class="text-faint"> · <a href={entry.sourceHref} class="hover:underline">source</a></span>
+            </td>
+            <td class="font-mono text-[11px] uppercase tracking-wider text-faint">
+              {entry.statusLabel}
+            </td>
+            <td class="font-mono text-[12px]">
+              {entry.formats.map((format, index) => (
+                <>
+                  {index > 0 ? " · " : ""}
+                  <a href={format.href} class="text-struct hover:underline">
+                    {format.label}
+                  </a>
+                </>
+              ))}
             </td>
             <td>{entry.summary}</td>
           </tr>
@@ -188,6 +283,8 @@ const reading = readingOrder.map((item) => {
     <code>rice.sel</code>, rewritten as an edition-5 model fill-in. The samples
     are in
     <a href={SAMPLES} class="text-struct hover:underline">selagraph/docs</a>,
+    mirrored in the <a href="/examples/" class="text-struct hover:underline">examples gallery</a>
+    and runnable in the <a href="/playground/" class="text-struct hover:underline">playground</a>,
     and Selagraph G4, <i>Sample corpus</i>, describes each one.
   </p>
 
@@ -197,6 +294,7 @@ const reading = readingOrder.map((item) => {
     <thead>
       <tr>
         <th>Sample</th>
+        <th>Category</th>
         <th>Feature</th>
       </tr>
     </thead>
@@ -205,10 +303,11 @@ const reading = readingOrder.map((item) => {
         samples.map((entry) => (
           <tr>
             <td>
-              <a href={`${SOURCES}/blob/main/samples/${entry.file}`} class="font-mono text-[12.5px] text-struct hover:underline">
+              <a href={sampleHref(entry.file)} class="font-mono text-[12.5px] text-struct hover:underline">
                 {entry.file}
               </a>
             </td>
+            <td class="font-mono text-[12px] text-faint">{entry.category}</td>
             <td>{entry.feature}</td>
           </tr>
         ))
@@ -222,18 +321,20 @@ const reading = readingOrder.map((item) => {
     A reader who is new to the language starts with the ten-minute guide and
     reads the syntax and the layers it rests on; a reader who is implementing
     reads on through evaluation and validation. The domain documents stand on
-    their own.
+    their own. <a href="/learn/" class="text-struct hover:underline">Learn</a>
+    turns this order into lessons with the playground and examples beside them.
   </p>
 
   <ol>
     {
       reading.map((entry) => (
         <li>
-          <a href={document(entry.id)} class="text-struct hover:underline">
+          <a href={entry.href} class="text-struct hover:underline">
             {entry.kind === "guide" ? `${entry.label}: ` : `Selagraph ${entry.number}: `}
             <i>{entry.title}</i>
           </a>
           <span class="text-dim"> — {entry.summary}</span>
+          <span class="ml-2 font-mono text-[11px] text-faint">working draft</span>
         </li>
       ))
     }
@@ -242,11 +343,14 @@ const reading = readingOrder.map((item) => {
   <h2 id="sources">Where the sources live</h2>
 
   <p>
-    The published site is <a href={DOCS} class="text-struct hover:underline">selagraph.org/docs</a>.
-    Its sources — one directory per document, the collection manifest, and the
-    edition-4 sources preserved under <code>archive/</code> — are in
+    The rendered documents are served at
+    <a href={DOCS} class="text-struct hover:underline">selagraph.org/docs</a>
+    by the selagraph/docs collection. Its sources — one directory per document,
+    the collection manifest, and the edition-4 sources preserved under
+    <code>archive/</code> — are in
     <a href={SOURCES} class="text-struct hover:underline">selagraph/docs</a>.
-    A document that is drafted is published as a working draft; the status of
-    every document is recorded in the programme in that repository.
+    Every document is a working draft; draft status and any approved revision
+    are recorded in the programme in that repository. The per-document source
+    links above point at <code>sources/&lt;id&gt;/document.adoc</code>.
   </p>
 </Page>

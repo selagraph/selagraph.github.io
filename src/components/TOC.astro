@@ -11,7 +11,7 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<nav aria-label="On this page" class="lg:sticky lg:top-20">
+<nav aria-label="On this page">
   <p class="font-mono text-[11px] uppercase tracking-widest text-faint">On this page</p>
   <ul class="mt-3 space-y-2">
     {
@@ -51,7 +51,7 @@ const { items } = Astro.props;
         if (id === activeId) {
           link.classList.add("text-ink", "font-semibold");
           link.classList.remove("text-dim");
-          link.setAttribute("aria-current", "true");
+          link.setAttribute("aria-current", "location");
         } else {
           link.classList.remove("text-ink", "font-semibold");
           link.classList.add("text-dim");

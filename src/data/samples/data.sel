@@ -1,0 +1,24 @@
+use iso-standard
+
+data limits from "limits.yaml" as limit-set
+
+~~ Definitions
+type: iso-standard.section.terms
+
+{
+type: iso-standard.definition
+format: table
+
+| term | definition | source |
+| paddy | rice in the husk | ISO 7301 |
+| husked rice | rice after removal of the husk | ISO 7301 |
+}
+
+{
+type: table
+header-rows: 1
+title: Maximum limits of defects
+
+| Defect | in husked rice | in milled rice |
+| Extraneous matter: organic | 1,0 | 0,5 |
+}

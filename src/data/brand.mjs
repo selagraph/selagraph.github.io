@@ -33,7 +33,7 @@ export const brand = {
     phrase: "writing with light",
     /** What the phrase claims, and why it is true of this language. */
     thesis:
-      "programmative writing that is native and fast, because the program is the document's own model rather than a layer added over it.",
+      "programmatic writing that is native and fast, because the program is the document's own model rather than a layer added over it.",
     /** The name is the two halves in one word. */
     halves: [
       { form: "graph", half: "the written graph", says: "the document you write" },

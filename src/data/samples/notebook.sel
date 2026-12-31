@@ -1,0 +1,38 @@
+use iso-standard
+
+~~ A notebook-style document
+type: iso-standard.section.clause
+
+Prose, declarations and derived output are switched within one document.
+
+let moisture = 15 %
+
+The limit is { moisture }.
+
+{
+type: code
+surface: ruby
+
+limit = 15.0
+puts "The limit is #{limit} %"
+}
+
+The derived output of the declaration is:
+
+{
+type: output
+
+The limit is { moisture }.
+}
+
+{
+type: table
+header-rows: 1
+title: Measured values
+
+| Sample | Moisture |
+| A | 14.2 % |
+| B | 15.0 % |
+}
+
+assert count(sections[? type ~= "*.clause"]) >= 1

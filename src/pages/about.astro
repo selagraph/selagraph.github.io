@@ -78,7 +78,7 @@ const toc = [
   <p>
     <strong>{brand.name.word}</strong> is <strong>sela</strong> +
     <strong>graph</strong> — light, and write. The name is the proposition the
-    language makes: <strong>{brand.name.phrase}</strong>, programmative writing
+    language makes: <strong>{brand.name.phrase}</strong>, programmatic writing
     that is native and fast. Both halves are load-bearing.
   </p>
   <dl class="my-6 grid gap-4 sm:grid-cols-2">
@@ -97,7 +97,7 @@ const toc = [
     }
   </dl>
   <p>
-    Together: <strong>writing with light</strong> — programmative writing that
+    Together: <strong>writing with light</strong> — programmatic writing that
     is native and fast, because the program is the document's own model rather
     than something layered over it. A document is simultaneously a
     marked-up document and a program in the sense XSLT is a program over its
@@ -322,10 +322,11 @@ const toc = [
     an edition-5 model fill-in: 1,444 lines filling the terminology, document
     and bibliographic models (selagraph/selagraph#22). The specification
     followed: the edition-5 series of 27 documents — Core 0, Core I and Core
-    II, Extensions 1–11, references R1–R8 and guides G1–G5 — published at
+    II, Extensions 1–11, references R1–R8 and guides G1–G5 — published as
+    working drafts at
     <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a> and
-    <a href="/specifications/">indexed here</a>, with the syntax in Core I and
-    the grammar reference in R7. The reference implementation is
+    catalogued at <a href="/specifications/">/specifications/</a>, with the
+    syntax in Core I and the grammar reference in R7. The reference implementation is
     <a href={engine.repositoryHref}>selagraph/selagraph-rs</a> — the sealed
     parser artifact, LML import through lutaml-rs, the evaluator, projections
     and the command line — released on crates.io as
@@ -361,9 +362,10 @@ const toc = [
 
   <h2 id="status">Status</h2>
   <p>
-    Selagraph's edition-5 specification is published — the Core of three
-    documents, eleven extensions, eight references and five guides, 27 documents
-    in all, <a href="/specifications/">indexed here</a>. The reference
+    The edition-5 specification series is published as 27 working drafts — the
+    Core of three documents, eleven extensions, eight references and five
+    guides, <a href="/specifications/">catalogued here</a>; none is an approved
+    standard yet. The reference
     implementation is <a href={engine.repositoryHref}>selagraph/selagraph-rs</a>,
     released on crates.io as <a href={engine.crateHref}>{engine.name} {engine.version}</a>
     and <a href={engine.cliCrateHref}>{engine.cliName} {engine.cliVersion}</a>,
@@ -450,8 +452,8 @@ const toc = [
   <h2 id="links">Where to find it</h2>
   <ul>
     <li><a href="https://github.com/selagraph/selagraph">selagraph/selagraph</a> — the design statement and the reference corpus</li>
-    <li><a href="/specifications/">Selagraph specifications</a> — the edition-5 series of 27 documents: Core 0, Core I and Core II, Extensions 1–11, references R1–R8 and guides G1–G5</li>
-    <li><a href="https://github.com/selagraph/docs">selagraph/docs</a> — the sources of the series, published at <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a></li>
+    <li><a href="/specifications/">Selagraph specifications</a> — the edition-5 series of 27 working-draft documents: Core 0, Core I and Core II, Extensions 1–11, references R1–R8 and guides G1–G5</li>
+    <li><a href="https://github.com/selagraph/docs">selagraph/docs</a> — the sources of the series, published as working drafts at <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a></li>
     <li><a href="https://www.ceradoc.org/docs/">Ceradoc specifications</a> — the specifications Selagraph builds on</li>
     <li><a href={engine.repositoryHref}>selagraph/selagraph-rs</a> — the reference implementation</li>
     <li><a href={engine.crateHref}>{engine.name}</a> and <a href={engine.cliCrateHref}>{engine.cliName}</a> — the engine and command line on crates.io</li>

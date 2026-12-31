@@ -122,6 +122,17 @@
     "migrate": "https://www.selagraph.org/migrate/",
     "status": "https://www.selagraph.org/status/",
     "specifications": "https://www.selagraph.org/specifications/",
-    "docs": "https://www.selagraph.org/docs/"
+    "docs": "https://www.selagraph.org/docs/",
+    "learn": "https://www.selagraph.org/learn/",
+    "examples": "https://www.selagraph.org/examples/",
+    "conformance": "https://www.selagraph.org/conformance/",
+    "roadmap": "https://www.selagraph.org/roadmap/",
+    "search": "https://www.selagraph.org/search/",
+    "statusJson": "https://www.selagraph.org/status.json",
+    "llms": "https://www.selagraph.org/llms.txt",
+    "llmsFull": "https://www.selagraph.org/llms-full.txt",
+    "sitemapMd": "https://www.selagraph.org/sitemap.md",
+    "searchIndex": "https://www.selagraph.org/search-index.json",
+    "feedJson": "https://www.selagraph.org/feed.json"
   }
 }

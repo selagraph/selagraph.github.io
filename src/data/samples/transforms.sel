@@ -1,0 +1,23 @@
+use rice
+use relaton
+
+~~ Transform
+type: demo.section
+
+{
+type: rice.sample
+id: sample-1
+mass: 2.5 µg
+moisture: 15 %
+}
+
+// A transform carries an instance of one model to an instance of another.
+transform: rice.to-relaton
+
+{
+type: relaton.bibliographic-item
+id: iso712
+title: Cereals and cereal products — Determination of moisture content
+}
+
+materialize: { to: "jsonld" }

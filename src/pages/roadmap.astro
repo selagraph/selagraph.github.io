@@ -1,0 +1,110 @@
+---
+import Page from "../layouts/Page.astro";
+import { engine, landing, shipped } from "../data/status.mjs";
+import { CONFORMANCE } from "../data/conformance.mjs";
+
+const toc = [
+  { id: "progress", label: "In progress" },
+  { id: "shipped", label: "Recently shipped" },
+  { id: "follow", label: "How to follow the roadmap" },
+];
+
+const capitalise = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
+---
+
+<Page
+  title="Roadmap"
+  kicker="Roadmap"
+  lede={`What is in progress and what has just shipped in the Selagraph reference implementation. The roadmap is rendered from the same status data as /status/ and /status.json: a capability is in progress until its release is recorded, with the issue that tracks it.`}
+  description="Selagraph roadmap: capabilities in progress with tracking issues, recently shipped 0.0.19 work and how to follow development."
+  toc={toc}
+  schemaType="TechArticle"
+  section="Roadmap"
+>
+  <h2 id="progress">In progress</h2>
+
+  <p>
+    {
+      landing.length === 0
+        ? "Every capability in the status inventory is released; there is nothing in progress."
+        : `${landing.length} capability${landing.length === 1 ? " is" : "ies are"} specified in the edition-5 series and in progress. Each links the issue that tracks it.`
+    }
+  </p>
+
+  <ul class="not-prose my-6 space-y-4">
+    {
+      landing.map((entry) => (
+        <li class="rounded-lg border border-line bg-panel p-5">
+          <p class="flex flex-wrap items-baseline justify-between gap-2">
+            <strong class="font-mono text-[15px] font-bold text-ink">{capitalise(entry.name)}</strong>
+            <a href={entry.href} class="font-mono text-[12px] text-struct hover:underline">{entry.ref}</a>
+          </p>
+          <p class="mt-2 text-[14px] leading-relaxed text-dim">
+            {entry.where} — {entry.notYet}
+          </p>
+          <ul class="mt-3 space-y-1 text-[13.5px] leading-snug text-dim">
+            {entry.what.map((line) => <li set:html={line} />)}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p>
+    The edition-5 specification series itself remains a set of working drafts:
+    there is no approved standard yet. Content and specification work is tracked
+    in <a href="https://github.com/selagraph/docs/issues" class="text-struct hover:underline">selagraph/docs issues</a>;
+    the site's own work is in
+    <a href="https://github.com/selagraph/selagraph.github.io/issues" class="text-struct hover:underline">selagraph/selagraph.github.io issues</a>.
+  </p>
+
+  <h2 id="shipped">Recently shipped</h2>
+
+  <p>
+    The current release is <a href={engine.releaseHref} class="text-struct hover:underline">{engine.name} {engine.version}</a>
+    (and <a href={engine.cliReleaseHref} class="text-struct hover:underline">{engine.cliName} {engine.cliVersion}</a>),
+    released {engine.released}. {engine.version} passes {CONFORMANCE.passed} of {CONFORMANCE.cases}
+    conformance cases; the full inventory of the {shipped.length} released
+    capabilities is on <a href="/status/" class="text-struct hover:underline">Status</a>,
+    and the conformance record is on <a href="/conformance/" class="text-struct hover:underline">Conformance</a>.
+    The release notes are in <a href="/blog/" class="text-struct hover:underline">News</a>.
+  </p>
+
+  <ul>
+    {
+      shipped.slice(0, 12).map((entry) => (
+        <li>
+          <strong>{capitalise(entry.name)}</strong> — {entry.where} (<a href={entry.href}>{entry.ref}</a>)
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 id="follow">How to follow the roadmap</h2>
+  <ul>
+    <li>
+      <a href="/status.json" class="text-struct hover:underline">status.json</a> —
+      machine-readable status with the capability inventory and links.
+    </li>
+    <li>
+      <a href="/status/" class="text-struct hover:underline">Status</a> — the
+      filterable capability table and package versions.
+    </li>
+    <li>
+      <a href="/conformance/" class="text-struct hover:underline">Conformance</a> —
+      the 485-case suite and the R8 classes.
+    </li>
+    <li>
+      <a href="https://github.com/selagraph/selagraph-rs/issues" class="text-struct hover:underline">selagraph/selagraph-rs issues</a>
+      and <a href="https://github.com/selagraph/selagraph-rs/releases" class="text-struct hover:underline">releases</a>.
+    </li>
+    <li>
+      <a href="/blog/" class="text-struct hover:underline">News</a> —
+      announcements and release digests.
+    </li>
+    <li>
+      <a href="/.well-known/selagraph.json" class="text-struct hover:underline">the site descriptor</a>
+      and <a href="/feed.json" class="text-struct hover:underline">the JSON Feed</a>.
+    </li>
+  </ul>
+</Page>

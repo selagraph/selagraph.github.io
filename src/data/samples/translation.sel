@@ -1,0 +1,20 @@
+meta {
+  locale: "ja-Jpan"
+}
+
+~~ 言語と文字
+type: demo.section
+
+title: {
+  en: "Rice"
+  fr: "Riz"
+  ja: "ごはん"
+}
+
+{ type: ruby, annotation: とうきょう, locale: "ja-Hira" | 東京 }
+
+The transliteration is { transliterate("東京", to: "Latn", scheme: "US:ja-Jpan:ja-Latn:2010") }.
+
+~~
+type: demo.section
+title-from: demo.foreword

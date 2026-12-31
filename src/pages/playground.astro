@@ -25,12 +25,21 @@ const toc = [
   <p>
     The editor starts with a small notebook-style document: a typed section,
     prose, a <code>let</code> declaration, an interpolation, a typed note and an
-    <code>assert</code>. Change it and press <strong>Run</strong> (or
-    Ctrl/⌘ + Enter): the diagnostics, the evaluated model graph and the chosen
-    projection are recomputed by the engine. <strong>Format</strong> calls the
-    engine's <code>selagraph_fmt</code> verb and rewrites the document in place
-    in its canonical form; when the document does not parse the engine's
-    diagnostics are shown and the text is left unchanged.
+    <code>assert</code>. Choose an <strong>Example preset</strong> to load any
+    of the 22 samples from the <a href="/examples/">examples gallery</a>, or
+    change the document and press <strong>Run</strong> (or Ctrl/⌘ + Enter): the
+    diagnostics, the evaluated model graph and the chosen projection are
+    recomputed by the engine. <strong>Format</strong> calls the engine's
+    <code>selagraph_fmt</code> verb and rewrites the document in place in its
+    canonical form; when the document does not parse the engine's diagnostics
+    are shown and the text is left unchanged.
+  </p>
+  <p>
+    <strong>Copy</strong>, <strong>Download .sel</strong> and
+    <strong>Copy permalink</strong> share the document: <code>?doc=&lt;slug&gt;</code>
+    loads a named sample, and <code>?doc=z:…</code> carries an encoded custom
+    document, so any playground state has a stable URL. The diagnostics are
+    announced through a live region as the document runs.
   </p>
 
   <Playground client:only="vue" />

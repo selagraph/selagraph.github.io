@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/emit-newsml.mjs",
+    "build": "astro build && node scripts/emit-newsml.mjs && node scripts/emit-agent-surface.mjs",
     "check:conformance": "node scripts/site-conformance-check.mjs",
+    "check:a11y": "node scripts/a11y-check.mjs",
     "preview": "astro preview",
     "test": "node --test tests/*.test.mjs",
     "check:baseline": "node scripts/network-baseline-check.mjs --url https://www.selagraph.org"

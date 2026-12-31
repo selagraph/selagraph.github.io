@@ -2,26 +2,37 @@
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
 import { TARGETS, loadEngine } from "../lib/selagraph-wasm.mjs";
 import { engine as engineData } from "../data/status.mjs";
+import { SAMPLES } from "../data/samples.mjs";
+import {
+  DEFAULT_DOCUMENT,
+  permalinkFor,
+  resolveDocParam,
+} from "../lib/playground-state.mjs";
 
-const DEFAULT_DOCUMENT = `~~ A notebook-style document
-type: iso-standard.section.clause
+const sampleModules = import.meta.glob("../data/samples/*.sel", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 
-Prose, declarations and derived output live in one document.
+const SAMPLE_CODE_BY_FILE = Object.fromEntries(
+  Object.entries(sampleModules).map(([path, code]) => [path.split("/").pop(), code])
+);
 
-let moisture = 15 %
+const PRESETS = Object.fromEntries(
+  SAMPLES.map((sample) => [sample.slug, SAMPLE_CODE_BY_FILE[sample.file]]).filter(
+    ([, code]) => typeof code === "string"
+  )
+);
 
-The limit is { moisture }.
-
-{
-type: note
-
-The moisture limit is { moisture }.
-}
-
-assert count(sections[? type ~= "*.clause"]) >= 1
-`;
+const PRESET_OPTIONS = SAMPLES.filter((sample) => PRESETS[sample.slug]).map((sample) => ({
+  slug: sample.slug,
+  title: sample.title,
+  category: sample.category,
+}));
 
 const source = ref(DEFAULT_DOCUMENT);
+const selectedPreset = ref("default");
 const target = ref("json");
 const htmlView = ref("source");
 const wasm = shallowRef(null);
@@ -31,6 +42,7 @@ const loadError = ref("");
 const running = ref(false);
 const formatting = ref(false);
 const formatMessage = ref("");
+const shareMessage = ref("");
 const runError = ref("");
 const diagnostics = ref(null);
 const graph = ref(null);
@@ -170,11 +182,115 @@ function onEditorKeydown(event) {
   }
 }
 
+function announceShare(text) {
+  shareMessage.value = text;
+  window.setTimeout(() => {
+    if (shareMessage.value === text) shareMessage.value = "";
+  }, 2400);
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to the textarea copy.
+    }
+  }
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  }
+  document.body.removeChild(area);
+  return ok;
+}
+
+function loadPreset() {
+  const slug = selectedPreset.value;
+  if (slug === "default") {
+    source.value = DEFAULT_DOCUMENT;
+  } else if (PRESETS[slug]) {
+    source.value = PRESETS[slug];
+  } else if (slug === "custom") {
+    return;
+  } else {
+    selectedPreset.value = "default";
+    source.value = DEFAULT_DOCUMENT;
+  }
+  updateLocationForPreset();
+  clearTimeout(timer);
+  run();
+}
+
+function updateLocationForPreset() {
+  if (typeof window === "undefined") return;
+  const url = new URL(window.location.href);
+  if (selectedPreset.value === "default" || selectedPreset.value === "custom") {
+    url.search = "";
+  } else {
+    url.search = `?doc=${encodeURIComponent(selectedPreset.value)}`;
+  }
+  window.history.replaceState(null, "", url);
+}
+
+function applyDocFromLocation() {
+  if (typeof window === "undefined") return;
+  const params = new URLSearchParams(window.location.search);
+  const value = params.get("doc");
+  if (!value) return;
+  const resolved = resolveDocParam(value, PRESETS, DEFAULT_DOCUMENT);
+  source.value = resolved.source;
+  selectedPreset.value = resolved.slug;
+  if (!resolved.found) {
+    announceShare("Unknown example preset — showing the default document.");
+  }
+}
+
+async function copySource() {
+  const ok = await copyText(source.value);
+  announceShare(ok ? "Copied the document source." : "Could not copy the document source.");
+}
+
+function downloadSource() {
+  const filename =
+    selectedPreset.value !== "default" && selectedPreset.value !== "custom"
+      ? `${selectedPreset.value}.sel`
+      : "document.sel";
+  const blob = new Blob([source.value], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+  URL.revokeObjectURL(url);
+  announceShare(`Downloaded ${filename}.`);
+}
+
+async function copyPermalink() {
+  const href = permalinkFor(window.location.href, source.value, PRESETS, selectedPreset.value);
+  window.history.replaceState(null, "", href);
+  const ok = await copyText(href);
+  announceShare(ok ? "Copied the permalink." : "Permalink is now in the address bar.");
+}
+
 onMounted(async () => {
   try {
     const loaded = await loadEngine(engineData.wasmPath);
     wasm.value = loaded;
     engineVersion.value = loaded.version();
+    applyDocFromLocation();
     run();
   } catch (error) {
     loadError.value = message(error);
@@ -194,6 +310,16 @@ onBeforeUnmount(() => clearTimeout(timer));
 
 const shortSha = computed(() => `${engineData.wasmSha256.slice(0, 12)}…`);
 const htmlPreview = computed(() => target.value === "html" && htmlView.value === "preview");
+const diagnosticsAnnouncement = computed(() => {
+  if (loadError.value) return `Could not load the engine: ${loadError.value}`;
+  if (runError.value) return `Evaluation error: ${runError.value}`;
+  if (!diagnostics.value) return "No diagnostics yet. Run the document to check it.";
+  if (diagnostics.value.length === 0) return "No diagnostics — the document is well formed.";
+  const count = diagnostics.value.length;
+  return `${count} diagnostic${count === 1 ? "" : "s"}: ${diagnostics.value
+    .map((item) => `${item.code} ${item.message}`)
+    .join("; ")}`;
+});
 </script>
 
 <template>
@@ -212,6 +338,63 @@ const htmlPreview = computed(() => target.value === "html" && htmlView.value ===
       </p>
     </div>
 
+    <div
+      class="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-panel px-4 py-3"
+    >
+      <label
+        for="playground-preset"
+        class="font-mono text-[11px] uppercase tracking-widest text-dim"
+      >
+        Example preset
+      </label>
+      <select
+        id="playground-preset"
+        v-model="selectedPreset"
+        class="rounded border border-line bg-ground px-2 py-1 font-mono text-[12px] text-ink"
+        @change="loadPreset"
+      >
+        <option value="default">Default notebook</option>
+        <option v-for="preset in PRESET_OPTIONS" :key="preset.slug" :value="preset.slug">
+          {{ preset.title }}
+        </option>
+        <option v-if="selectedPreset === 'custom'" value="custom">Custom document</option>
+      </select>
+      <button
+        type="button"
+        class="rounded border border-line px-3 py-1.5 font-mono text-[12px] text-ink transition-colors hover:border-line-strong"
+        @click="copySource"
+      >
+        Copy
+      </button>
+      <button
+        type="button"
+        class="rounded border border-line px-3 py-1.5 font-mono text-[12px] text-ink transition-colors hover:border-line-strong"
+        @click="downloadSource"
+      >
+        Download .sel
+      </button>
+      <button
+        type="button"
+        class="rounded border border-line px-3 py-1.5 font-mono text-[12px] text-ink transition-colors hover:border-line-strong"
+        title="Copy a permalink that encodes the current document in the URL"
+        @click="copyPermalink"
+      >
+        Copy permalink
+      </button>
+      <a
+        href="/examples/"
+        class="font-mono text-[12px] text-struct hover:underline"
+      >
+        Examples gallery
+      </a>
+      <span
+        class="basis-full font-mono text-[11px] text-faint sm:basis-auto"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >{{ shareMessage }}</span>
+    </div>
+
     <p
       v-if="loadError"
       role="alert"
@@ -221,11 +404,17 @@ const htmlPreview = computed(() => target.value === "html" && htmlView.value ===
     </p>
 
     <div class="grid gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-      <section class="overflow-hidden rounded-lg border border-line bg-panel">
+      <section class="overflow-hidden rounded-lg border border-line bg-panel" aria-labelledby="playground-editor-label">
         <header class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-3 py-2">
-          <span class="font-mono text-[11px] uppercase tracking-widest text-dim">Document</span>
+          <label
+            id="playground-editor-label"
+            for="playground-editor"
+            class="font-mono text-[11px] uppercase tracking-widest text-dim"
+          >
+            Document
+          </label>
           <div class="flex flex-wrap items-center justify-end gap-3">
-            <span class="hidden font-mono text-[11px] text-faint sm:inline">Ctrl/⌘ + Enter</span>
+            <span id="playground-editor-hint" class="font-mono text-[11px] text-faint">Ctrl/⌘ + Enter runs</span>
             <button
               type="button"
               class="rounded border border-line px-3 py-1.5 font-mono text-[12px] text-ink transition-colors hover:border-line-strong disabled:opacity-50"
@@ -253,30 +442,34 @@ const htmlPreview = computed(() => target.value === "html" && htmlView.value ===
           </div>
         </header>
         <textarea
+          id="playground-editor"
           v-model="source"
+          aria-labelledby="playground-editor-label"
+          aria-describedby="playground-editor-hint"
           class="block min-h-[26rem] w-full resize-y bg-ground px-3 py-3 font-mono text-[13px] leading-relaxed text-ink outline-none"
           spellcheck="false"
           autocapitalize="off"
           autocomplete="off"
-          aria-label="Selagraph document"
           @keydown="onEditorKeydown"
         ></textarea>
       </section>
 
       <div class="grid gap-4">
-        <section class="overflow-hidden rounded-lg border border-line bg-panel">
+        <section class="overflow-hidden rounded-lg border border-line bg-panel" aria-labelledby="playground-diagnostics-heading">
           <header class="flex items-baseline justify-between border-b border-line px-3 py-2">
-            <span class="font-mono text-[11px] uppercase tracking-widest text-dim">Diagnostics</span>
+            <h2 id="playground-diagnostics-heading" class="font-mono text-[11px] uppercase tracking-widest text-dim">
+              Diagnostics
+            </h2>
             <span class="font-mono text-[11px] text-faint">{{ diagnostics ? diagnostics.length : "—" }}</span>
           </header>
           <div class="px-3 py-3">
-            <p v-if="!diagnostics" class="text-[13px] text-faint">
-              Run the document to see its diagnostics.
-            </p>
-            <p v-else-if="diagnostics.length === 0" class="text-[13px] text-dim">
-              No diagnostics — the document is well formed.
-            </p>
-            <ul v-else class="space-y-2">
+            <p
+              class="text-[13px] text-dim"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >{{ diagnosticsAnnouncement }}</p>
+            <ul v-if="diagnostics && diagnostics.length" class="mt-2 space-y-2" aria-label="Diagnostics list">
               <li
                 v-for="(item, index) in diagnostics"
                 :key="index"
@@ -291,15 +484,18 @@ const htmlPreview = computed(() => target.value === "html" && htmlView.value ===
           </div>
         </section>
 
-        <section class="overflow-hidden rounded-lg border border-line bg-panel">
+        <section class="overflow-hidden rounded-lg border border-line bg-panel" aria-labelledby="playground-projection-heading">
           <header class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2">
-            <span class="font-mono text-[11px] uppercase tracking-widest text-dim">Projection</span>
+            <h2 id="playground-projection-heading" class="font-mono text-[11px] uppercase tracking-widest text-dim">
+              Projection
+            </h2>
             <div class="flex items-center gap-2">
               <template v-if="target === 'html'">
                 <button
                   type="button"
                   class="rounded border px-2 py-1 font-mono text-[11px]"
                   :class="htmlView === 'source' ? 'border-line-strong text-ink' : 'border-line text-faint'"
+                  :aria-pressed="htmlView === 'source'"
                   @click="htmlView = 'source'"
                 >
                   Source
@@ -308,6 +504,7 @@ const htmlPreview = computed(() => target.value === "html" && htmlView.value ===
                   type="button"
                   class="rounded border px-2 py-1 font-mono text-[11px]"
                   :class="htmlView === 'preview' ? 'border-line-strong text-ink' : 'border-line text-faint'"
+                  :aria-pressed="htmlView === 'preview'"
                   @click="htmlView = 'preview'"
                 >
                   Preview
@@ -347,9 +544,9 @@ const htmlPreview = computed(() => target.value === "html" && htmlView.value ===
     </div>
 
     <div class="grid gap-4 lg:grid-cols-2">
-      <section class="overflow-hidden rounded-lg border border-line bg-panel">
+      <section class="overflow-hidden rounded-lg border border-line bg-panel" aria-labelledby="playground-graph-heading">
         <header class="flex items-baseline justify-between border-b border-line px-3 py-2">
-          <span class="font-mono text-[11px] uppercase tracking-widest text-dim">Graph</span>
+          <h2 id="playground-graph-heading" class="font-mono text-[11px] uppercase tracking-widest text-dim">Graph</h2>
           <span class="font-mono text-[11px] text-faint">evaluate → model graph</span>
         </header>
         <div class="px-3 py-3">
@@ -364,9 +561,11 @@ const htmlPreview = computed(() => target.value === "html" && htmlView.value ===
         </div>
       </section>
 
-      <section class="overflow-hidden rounded-lg border border-line bg-panel">
+      <section class="overflow-hidden rounded-lg border border-line bg-panel" aria-labelledby="playground-describe-heading">
         <header class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2">
-          <span class="font-mono text-[11px] uppercase tracking-widest text-dim">Model description</span>
+          <h2 id="playground-describe-heading" class="font-mono text-[11px] uppercase tracking-widest text-dim">
+            Model description
+          </h2>
           <select
             v-model="describedType"
             class="max-w-[16rem] rounded border border-line bg-ground px-2 py-1 font-mono text-[12px] text-ink"

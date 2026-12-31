@@ -1,0 +1,15 @@
+use iso-standard
+use glossarist
+
+~~ Introspection
+type: iso-standard.section.clause
+
+This clause is at { this.path } and is of type { this.type }.
+
+The loaded modules are { modules.loaded |> join(", ") }.
+
+The available types are { types.available |> join(", ") }.
+
+The slots of this type are { model.describe(this.type).slots |> join(", ") }.
+
+Its subtypes are { model.describe(this.type).subtypes |> join(", ") }.

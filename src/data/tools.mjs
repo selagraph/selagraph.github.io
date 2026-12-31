@@ -205,6 +205,36 @@ export const DISCOVERY = [
     href: "/server.json",
     what: "MCP server descriptor: command, transport, tools and package.",
   },
+  {
+    label: "llms.txt",
+    href: "/llms.txt",
+    what: "The agent-facing index of the site: Markdown twins, docs, status and feeds.",
+  },
+  {
+    label: "llms-full.txt",
+    href: "/llms-full.txt",
+    what: "The full text of every site page for agents, generated from the same source as the HTML.",
+  },
+  {
+    label: "sitemap.md",
+    href: "/sitemap.md",
+    what: "The site's pages and documents as a Markdown sitemap with last-updated dates.",
+  },
+  {
+    label: "status.json",
+    href: "/status.json",
+    what: "Machine-readable status: version, release, conformance counts, capabilities and links.",
+  },
+  {
+    label: "search-index.json",
+    href: "/search-index.json",
+    what: "The static search index behind /search/: pages, docs links and news.",
+  },
+  {
+    label: "feed.json",
+    href: "/feed.json",
+    what: "JSON Feed 1.1 of the news posts, alongside RSS and NewsML-G2.",
+  },
 ];
 
 /** The engine and toolchain links shared across the tools page. */

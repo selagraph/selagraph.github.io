@@ -1,0 +1,132 @@
+---
+import Page from "../../layouts/Page.astro";
+import StatusStrip from "../../components/StatusStrip.astro";
+import CopyableCode from "../../components/CopyableCode.astro";
+import { engine } from "../../data/status.mjs";
+import { SAMPLES, playgroundUrlForSample } from "../../data/samples.mjs";
+import { sampleOutputs } from "../../lib/sample-output.mjs";
+import { document } from "../../data/specifications.mjs";
+
+export function getStaticPaths() {
+  return SAMPLES.map((sample) => ({
+    params: { slug: sample.slug },
+    props: { sample },
+  }));
+}
+
+const { sample } = Astro.props;
+const outputs = await sampleOutputs();
+const output = outputs[sample.slug];
+const sibling = SAMPLES.filter((entry) => entry.slug !== sample.slug);
+const playgroundHref = playgroundUrlForSample(sample.slug);
+
+const toc = [
+  { id: "source", label: "Source" },
+  { id: "output", label: "Rendered output" },
+  { id: "playground", label: "Open in the playground" },
+  { id: "provenance", label: "Provenance" },
+];
+---
+
+<Page
+  title={sample.title}
+  kicker={`Example · ${sample.category}`}
+  lede={sample.feature}
+  description={`Selagraph example ${sample.file}: ${sample.feature}. Read the source, see the rendered output and open it in the playground.`}
+  toc={toc}
+  schemaType="TechArticle"
+  section="Examples"
+  tags={sample.tags}
+>
+  <p class="font-mono text-[12px] uppercase tracking-widest text-faint">
+    <a href="/examples/" class="text-struct hover:underline">Examples</a>
+    <span class="mx-2">·</span>
+    <span class="font-mono normal-case tracking-normal">{sample.file}</span>
+    <span class="mx-2">·</span>
+    {output.lines} lines
+  </p>
+
+  <h2 id="source">Source</h2>
+  <CopyableCode
+    code={output.code}
+    label={`${sample.file} · Selagraph`}
+    language="sel"
+  />
+
+  <h2 id="output">Rendered output</h2>
+  {
+    output.html ? (
+      <>
+        <p>
+          The HTML projection below is computed at build time by the pinned
+          selagraph {engine.version} WebAssembly build of the engine, from the
+          source above. It is rendered in a sandboxed frame.
+        </p>
+        <iframe
+          title={`${sample.title} — rendered HTML output`}
+          sandbox=""
+          srcdoc={output.html}
+          class="not-prose my-6 h-96 w-full rounded-lg border border-line bg-white"
+        ></iframe>
+      </>
+    ) : (
+      <>
+        <p>
+          The browser build of the engine does not read model or data files, so
+          this sample reports diagnostics instead of rendering here. Run it
+          with the CLI from the sample corpus to see its full output.
+        </p>
+        <ul class="not-prose my-4 space-y-2">
+          {
+            output.diagnostics.map((item) => (
+              <li class="rounded border border-line bg-panel px-3 py-2">
+                <p class="font-mono text-[12px] font-bold text-ref">
+                  {item.code}
+                  {item.path && <span class="ml-2 font-normal text-faint">{item.path}</span>}
+                </p>
+                <p class="mt-1 text-[13px] leading-snug text-dim">{item.message}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </>
+    )
+  }
+
+  <h2 id="playground">Open in the playground</h2>
+  <p>
+    <a href={playgroundHref} class="font-mono text-struct hover:underline">
+      Open {sample.file} in the playground →
+    </a>
+    The playground loads the sample by its slug and runs the same pinned
+    {engine.name} {engine.version} engine in your browser; nothing leaves the
+    page.
+  </p>
+
+  <h2 id="provenance">Provenance</h2>
+  <p class="text-[13.5px] leading-relaxed text-faint">
+    <code>{sample.file}</code> is mirrored from the sample corpus of
+    <a href="https://github.com/selagraph/docs/tree/main/samples" class="text-struct hover:underline">selagraph/docs</a>
+    and described in <a href={document("g4")} class="text-struct hover:underline">G4: Sample corpus</a>
+    (working draft). The rendered output and diagnostics are produced by the
+    pinned selagraph {engine.version} wasm build (sha256
+    <code>{engine.wasmSha256.slice(0, 12)}…</code>).
+  </p>
+
+  <p class="mt-6 font-mono text-[12px] text-faint">
+    More samples:{" "}
+    {
+      sibling.slice(0, 8).map((entry, index) => (
+        <>
+          {index > 0 ? " · " : ""}
+          <a href={`/examples/${entry.slug}/`} class="text-struct hover:underline">
+            {entry.file}
+          </a>
+        </>
+      ))
+    }
+    {" "}· <a href="/examples/" class="text-struct hover:underline">all examples</a>
+  </p>
+
+  <StatusStrip />
+</Page>

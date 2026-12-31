@@ -17,6 +17,11 @@ const isoDate = post.data.pubDate.toISOString().slice(0, 10);
   kicker="News"
   lede={post.data.description}
   description={post.data.description}
+  schemaType="BlogPosting"
+  publishedDate={post.data.pubDate}
+  modifiedDate={post.data.pubDate}
+  section="News"
+  tags={post.data.tags}
 >
   <p slot="header-extra" class="mt-4 font-mono text-[12px] uppercase tracking-widest text-faint">
     <time datetime={isoDate}>{isoDate}</time>

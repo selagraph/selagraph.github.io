@@ -1,0 +1,112 @@
+---
+import Page from "../layouts/Page.astro";
+import { engine } from "../data/status.mjs";
+import StatusStrip from "../components/StatusStrip.astro";
+import { START_HERE, learnLessons } from "../data/specifications.mjs";
+
+const toc = [
+  { id: "start", label: "Start with G2" },
+  { id: "lessons", label: "The lessons" },
+  { id: "next", label: "Where to go next" },
+];
+
+const kindLabel = {
+  doc: "Document",
+  playground: "Playground",
+  examples: "Examples",
+};
+---
+
+<Page
+  title="Learn"
+  kicker="Guided path"
+  lede={`A ten-step path through Selagraph: read a document of the edition-5 series, run the same language in the browser, open the samples, and end with the conformance record. The documents are working drafts; the engine is ${engine.name} ${engine.version}.`}
+  description="Learn Selagraph in ten lessons: the model graph, G2 in ten minutes, the syntax, the examples, models, evaluation, projections, migration and conformance."
+  toc={toc}
+  schemaType="TechArticle"
+  section="Learn"
+>
+  <h2 id="start">Start with G2</h2>
+  <div class="my-6 rounded-lg border border-line bg-panel p-5">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">The first hour</p>
+    <p class="mt-2 text-[15px] leading-relaxed text-dim">
+      Read <a href={START_HERE.href} class="font-mono font-bold text-struct hover:underline">
+        {START_HERE.label}: {START_HERE.title}
+      </a>, then open the <a href="/playground/" class="text-struct hover:underline">playground</a>
+      and change the document until the diagnostics, graph and projection make sense.
+      The <a href="/start/" class="text-struct hover:underline">quickstart</a> has the
+      five-minute hello world for the CLI and every runtime.
+    </p>
+    <p class="mt-3 font-mono text-[12px]">
+      {
+        START_HERE.formats.map((format, index) => (
+          <>
+            {index > 0 ? " · " : ""}
+            <a href={format.href} class="text-struct hover:underline">{format.label}</a>
+          </>
+        ))
+      }
+      <span class="mx-2">·</span>
+      <span class="text-faint">Working draft</span>
+    </p>
+  </div>
+
+  <h2 id="lessons">The lessons</h2>
+  <p>
+    Each lesson names what to read in the documents, what to run in the
+    playground and what to open in the examples. Documents open at
+    <a href="https://www.selagraph.org/docs/" class="text-struct hover:underline">selagraph.org/docs</a>;
+    the catalogue with every format is on
+    <a href="/specifications/" class="text-struct hover:underline">Specifications</a>.
+  </p>
+
+  <ol class="not-prose mt-6 space-y-4">
+    {
+      learnLessons.map((lesson) => (
+        <li class="rounded-lg border border-line bg-panel p-5">
+          <p class="font-mono text-[12px] font-bold text-sigil">{lesson.number}</p>
+          <h3 class="mt-1 font-mono text-lg font-bold text-ink">{lesson.title}</h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-dim">{lesson.summary}</p>
+          <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[12.5px]">
+            {lesson.links.map((link) => (
+              <li>
+                <a href={link.href} class="text-struct hover:underline">{link.label}</a>
+                {link.kind && (
+                  <span class="ml-2 text-[10px] uppercase tracking-wider text-faint">
+                    {kindLabel[link.kind]}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2 id="next">Where to go next</h2>
+  <ul>
+    <li>
+      <a href="/examples/" class="text-struct hover:underline">Examples gallery</a> —
+      the 22 samples with source, rendered output and a playground link.
+    </li>
+    <li>
+      <a href="/specifications/" class="text-struct hover:underline">Specifications</a> —
+      the grouped catalogue of all 27 working drafts with HTML, PDF, XML and RXL links.
+    </li>
+    <li>
+      <a href="/conformance/" class="text-struct hover:underline">Conformance</a> —
+      485 of 485 cases, the R8 classes and how to run the suite.
+    </li>
+    <li>
+      <a href="/start/" class="text-struct hover:underline">Get started</a> —
+      install the CLI or a runtime and run the first document.
+    </li>
+    <li>
+      <a href="/search/" class="text-struct hover:underline">Search</a> —
+      find any page, document or news post.
+    </li>
+  </ul>
+
+  <StatusStrip />
+</Page>

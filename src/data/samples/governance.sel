@@ -1,0 +1,18 @@
+use edoxen
+
+~~ Resolution
+type: demo.section
+
+{
+type: edoxen.decision
+id: resolution-2026-1
+kind: resolution
+date: 2026-03-11
+title: Adoption of the framework for rice quality
+
+{
+type: edoxen.voting
+counts { in-favour: 18, against: 1, abstain: 2 }
+record { person: #person-a, vote: in-favour }
+}
+}

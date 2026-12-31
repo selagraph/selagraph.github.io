@@ -1,0 +1,36 @@
+~~ Code, pseudocode and verbatim
+type: demo.section
+
+{
+type: code
+surface: ruby
+line-numbers: true
+highlight: true
+
+puts "Hello, world."
+}
+
+{
+type: pseudocode
+numbered: true
+
+for each grain of rice:
+    remove the husk
+    if the grain is broken:
+        discard it
+    otherwise:
+        weigh the grain
+}
+
+{
+type: verbatim
+
+The text is preserved, brace and all: { not an interpolation }
+}
+
+{
+type: raw
+target: html
+
+<span>ready-made markup</span>
+}
