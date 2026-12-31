@@ -1,0 +1,42 @@
+use relaton
+use glossarist
+
+~~ Relations
+type: demo.section
+
+{
+type: glossarist.concept
+id: paddy
+designation { text: paddy, locale: "en", status: preferred }
+related { type: broader, concept: #rice }
+related { type: part-of, concept: #grain }
+}
+
+{
+type: glossarist.concept
+id: rice
+designation { text: rice, locale: "en", status: preferred }
+}
+
+{
+type: relaton.bibliographic-item
+id: iso7301
+title: Rice — Specification
+}
+
+{
+type: link
+target: "https://www.iso.org/standard/7301"
+title: ISO 7301
+| ISO 7301
+}
+
+See { xref(#paddy) } and { type: citation, target: #iso7301 | ISO 7301 }.
+
+~~ Anchors
+type: demo.section
+id: anchors
+aliases: [anchor-samples]
+source-id: rice-anchors
+
+A node may carry further identifiers by which a reference finds it.

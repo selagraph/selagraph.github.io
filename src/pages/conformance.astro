@@ -1,0 +1,189 @@
+---
+import Page from "../layouts/Page.astro";
+import CopyableCode from "../components/CopyableCode.astro";
+import StatusStrip from "../components/StatusStrip.astro";
+import { engine } from "../data/status.mjs";
+import { CONFORMANCE } from "../data/conformance.mjs";
+
+const toc = [
+  { id: "record", label: "The conformance record" },
+  { id: "classes", label: "R8 conformance classes" },
+  { id: "run", label: "How to run the suite" },
+  { id: "runtimes", label: "Per-runtime matrix" },
+  { id: "updated", label: "Update timestamp" },
+];
+---
+
+<Page
+  title="Conformance"
+  kicker="The executable specification"
+  lede={`Selagraph's conformance suite (R8) has ${CONFORMANCE.cases} cases across the ${CONFORMANCE.documents} edition-5 documents; the reference engine passes ${CONFORMANCE.passed} of ${CONFORMANCE.cases} at ${engine.name} ${engine.version}. Every runtime binds the same engine and runs the same suite.`}
+  description="Selagraph conformance: 485 of 485 cases across 15 edition-5 documents, the five cumulative R8 classes, how to run the suite and the per-runtime matrix."
+  toc={toc}
+  schemaType="TechArticle"
+  section="Conformance"
+>
+  <h2 id="record">The conformance record</h2>
+
+  <dl class="not-prose my-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-lg border border-line bg-panel p-5">
+      <dt class="font-mono text-xl font-bold text-sigil">{CONFORMANCE.passed} / {CONFORMANCE.cases}</dt>
+      <dd class="mt-2 text-[13px] leading-snug text-dim">cases pass at selagraph {engine.version}</dd>
+    </div>
+    <div class="rounded-lg border border-line bg-panel p-5">
+      <dt class="font-mono text-xl font-bold text-sigil">{CONFORMANCE.documents}</dt>
+      <dd class="mt-2 text-[13px] leading-snug text-dim">edition-5 documents with cases in the suite</dd>
+    </div>
+    <div class="rounded-lg border border-line bg-panel p-5">
+      <dt class="font-mono text-xl font-bold text-sigil">{CONFORMANCE.samples}</dt>
+      <dd class="mt-2 text-[13px] leading-snug text-dim">syntax-v2 samples parsed by every runtime</dd>
+    </div>
+    <div class="rounded-lg border border-line bg-panel p-5">
+      <dt class="font-mono text-xl font-bold text-sigil">{CONFORMANCE.updated}</dt>
+      <dd class="mt-2 text-[13px] leading-snug text-dim">last updated</dd>
+    </div>
+  </dl>
+
+  <p>
+    The suite is <a href={CONFORMANCE.suiteRepo} class="text-struct hover:underline">selagraph/testsuite</a>,
+    the one suite every runtime runs: one directory per document of the series,
+    one file per clause, every case stating its clause, kind and expected
+    result. It is data — it ships no code and depends on no engine. The
+    specification of the suite is
+    <a href={CONFORMANCE.r8Href} class="text-struct hover:underline">R8: Conformance suite</a>
+    (working draft). The engine and CLI are at
+    <a href={engine.releaseHref} class="text-struct hover:underline">{engine.name} {engine.version}</a>;
+    the <a href="/status/">Status</a> page records the rest of the inventory.
+  </p>
+
+  <p>
+    The 485 cases cover Core 0, Core I and Core II, R7 and Extensions 1–11 —
+    the document profile and model library, schema import, includes and data
+    files, projections, templates, rules, the value algebra, security,
+    annotations and CHAM, domain models, change and collections — including the
+    standard model library (iso-standard, relaton, glossarist, pubid, unitsml,
+    edoxen, CHAM).
+  </p>
+
+  <h2 id="classes">R8 conformance classes</h2>
+
+  <p>
+    The five conformance classes are cumulative: each class runs every case of
+    the class before it and adds the cases of its own scope. Without
+    <code>--class</code> the runner runs every case of the suite (the
+    <code>engine</code> class).
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Class</th>
+        <th>Cases</th>
+        <th>Adds</th>
+        <th>Scope</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        CONFORMANCE.classes.map((entry) => (
+          <tr>
+            <td class="font-mono text-[12.5px]"><code>{entry.name}</code></td>
+            <td class="font-mono text-[12.5px]">{entry.cases}</td>
+            <td class="font-mono text-[12.5px]">{entry.added === entry.cases ? entry.cases : `+${entry.added}`}</td>
+            <td>{entry.scope}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="run">How to run the suite</h2>
+
+  <p>
+    The gate validates the suite's cases before any runtime runs it; the CLI
+    runner runs the cases of one class and reports pass and fail counts.
+  </p>
+
+  <div class="not-prose my-6 grid gap-4">
+    {
+      CONFORMANCE.commands.map((entry) => (
+        <div>
+          <p class="mb-2 text-[13.5px] leading-snug text-dim">
+            <strong class="text-ink">{entry.label}</strong> — {entry.note}
+          </p>
+          <CopyableCode code={entry.command} label={entry.label} language="sh" />
+        </div>
+      ))
+    }
+  </div>
+
+  <p>
+    The validator needs the PyYAML and jsonschema Python packages. The runner
+    is <code>selagraph test --conformance testsuite/</code>, also
+    available over the C ABI (<code>selagraph_test</code>,
+    <code>selagraph_test_files</code>) and the MCP server
+    (<code>selagraph_test</code>). See
+    <a href="/tools/" class="text-struct hover:underline">Tools</a> for the CLI
+    verbs and the C ABI exports.
+  </p>
+
+  <h2 id="runtimes">Per-runtime matrix</h2>
+
+  <p>
+    One engine, one suite: the Rust engine and CLI, the Python, Ruby and
+    TypeScript runtimes, the C ABI and the WebAssembly/WASI builds all run the
+    same suite. The engine's CI workflow runs the suite gate, the wasm browser
+    tests and the WASI CLI against the suite —
+    <a href={CONFORMANCE.ciHref} class="text-struct hover:underline">the engine CI matrix</a>
+    (<a href={CONFORMANCE.ciWorkflowHref} class="text-struct hover:underline">workflow source</a>).
+  </p>
+
+  <div class="not-prose overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Runtime</th>
+          <th>Package</th>
+          <th>Binding</th>
+          <th>How it runs the suite</th>
+          <th>Links</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          CONFORMANCE.runtimes.map((entry) => (
+            <tr>
+              <td><strong>{entry.name}</strong></td>
+              <td class="font-mono text-[12.5px]">{entry.package}</td>
+              <td>{entry.binding}</td>
+              <td>{entry.runs}</td>
+              <td class="font-mono text-[12px]">
+                <a href={entry.href} class="text-struct hover:underline">registry</a>
+                <span class="mx-1">·</span>
+                <a href={entry.quickstart} class="text-struct hover:underline">quickstart</a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    The machine-readable status at
+    <a href="/status.json" class="text-struct hover:underline">status.json</a>
+    carries the same conformance counts; the historical inventory is on
+    <a href="/status/" class="text-struct hover:underline">Status</a> and the
+    in-progress work on <a href="/roadmap/" class="text-struct hover:underline">Roadmap</a>.
+  </p>
+
+  <h2 id="updated">Update timestamp</h2>
+  <p>
+    This record was last checked against the {engine.name} {engine.version}
+    release on <time datetime={CONFORMANCE.updated}>{CONFORMANCE.updated}</time>.
+    The suite repository is <a href={CONFORMANCE.suiteHref} class="text-struct hover:underline">selagraph/testsuite</a>;
+    the release is <a href={engine.releaseHref} class="text-struct hover:underline">{engine.releaseHref.replace("https://github.com/", "")}</a>.
+  </p>
+
+  <StatusStrip />
+</Page>

@@ -50,6 +50,9 @@ jobs:
       - name: Check site conformance
         run: npm run check:conformance
 
+      - name: Check accessibility
+        run: npm run check:a11y
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:

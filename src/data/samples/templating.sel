@@ -1,0 +1,37 @@
+use glossarist
+use iso-standard
+
+template term-entry(c: glossarist.concept) -> iso-standard.term {
+  term: c.designation
+  definition: c.definition
+}
+
+view iso-standard.term {
+  show: term-entry
+}
+
+~~ Terms
+type: iso-standard.section.terms
+
+{ term-entry(#paddy) }
+{ term-entry(#husked-rice) }
+
+{
+type: glossarist.concept
+id: paddy
+designation { text: paddy, locale: "en", status: preferred }
+definition {
+  text: rice in the husk
+  source: #iso7301
+}
+}
+
+{
+type: glossarist.concept
+id: husked-rice
+designation { text: husked rice, locale: "en", status: preferred }
+definition {
+  text: rice after removal of the husk
+  source: #iso7301
+}
+}

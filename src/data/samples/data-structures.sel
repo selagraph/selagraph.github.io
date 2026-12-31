@@ -1,0 +1,31 @@
+use rice
+
+data limits from "limits.yaml" as limit-set
+
+~~ Data blocks
+type: demo.section
+
+{
+type: rice.sample
+format: json
+
+{ "id": "sample-1", "mass": "2.5 µg", "moisture": "15 %" }
+}
+
+{
+type: rice.sample
+format: yaml
+
+id: sample-2
+mass: 3.1 µg
+moisture: 14 %
+}
+
+{
+type: rice.definition
+format: table
+
+| term | definition | source |
+| paddy | rice in the husk | ISO 7301 |
+| husked rice | rice after removal of the husk | ISO 7301 |
+}

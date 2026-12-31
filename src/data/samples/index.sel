@@ -1,0 +1,15 @@
+use iso-standard
+
+~~ Index sample
+type: demo.section
+
+Rice{ type: index-term, term: "rice" | } is the seed of Oryza sativa.
+
+Hushing{ type: index-term, term: "husking", secondary: "milling" | } removes the husk.
+
+{ type: index-range, term: "testing", start: true | }
+The test is performed on a sample of 100 grains.
+{ type: index-range, term: "testing", end: true | }
+
+~~ Index
+type: index.index

@@ -1,0 +1,29 @@
+use collection
+
+~~ Selagraph specifications
+type: collection.collection
+id: selagraph-specs
+
+collection {
+  id: selagraph-specs
+  title: { en: "Selagraph specifications" }
+  copyright-year: 2026
+  publisher: Selagraph
+  language: en
+}
+
+member {
+  id: 1
+  file: "sources/001/document.adoc"
+  title: Concepts and design
+  role: main
+  level: 0
+}
+
+member {
+  id: 2
+  file: "sources/002/document.adoc"
+  title: Selagraph syntax
+  role: main
+  level: 0
+}

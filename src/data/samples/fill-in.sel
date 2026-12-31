@@ -1,0 +1,36 @@
+use rice from "models/rice.selm"
+use relaton
+
+~~ Scope
+type: rice.limit
+
+{
+type: rice.sample
+id: sample-1
+mass: 2.5 µg
+moisture: 15 %
+
+{
+type: rice.grain
+variety: indica
+length: 6.1 mm
+width: 2.2 mm
+}
+}
+
+{
+type: attachment
+id: annex-a-data
+path: "data/annex-a.csv"
+description: "Measured moisture values"
+relation: data
+}
+
+{
+type: relaton.bibliographic-item
+id: iso712
+identifier { docnumber: 712, edition: 2009 }
+title: Cereals and cereal products — Determination of moisture content
+}
+
+The mass fraction of moisture is given in { xref(#annex-a-data) }.

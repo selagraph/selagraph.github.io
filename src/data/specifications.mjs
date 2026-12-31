@@ -1,18 +1,71 @@
 // The Selagraph specification series, in one place.
 //
 // The Core and its Extension documents, with the references and guides, are
-// published by selagraph/docs as a Metanorma site. Every link below resolves to
-// a document of that site; the sources are in the docs repository.
+// published by selagraph/docs as a Metanorma collection at /docs/. The website
+// owns this catalogue at /specifications/ and the guided path at /learn/; it
+// does not serve a /docs/ route, because that URL belongs to the deployed
+// Metanorma collection. Every link below resolves to a document of that site;
+// the sources are in the docs repository.
+//
+// All 27 documents are published as WORKING DRAFTS. They are the edition-5
+// specification series, not approved standards; the copy on the site says so.
+
+import { SAMPLES_META, playgroundUrlForSample } from "./samples.mjs";
 
 export const DOCS = "https://www.selagraph.org/docs/";
 export const SOURCES = "https://github.com/selagraph/docs";
 export const SAMPLES = `${SOURCES}/tree/main/samples`;
 
+/** The status every document of the edition-5 series carries today. */
+export const SERIES_STATUS = "working draft";
+export const SERIES_STATUS_LABEL = "Working draft";
+
+/** The four published formats of every document of the series. */
+export const DOCUMENT_FORMATS = [
+  { id: "html", label: "HTML", ext: "html" },
+  { id: "pdf", label: "PDF", ext: "pdf" },
+  { id: "xml", label: "XML", ext: "xml" },
+  { id: "rxl", label: "RXL", ext: "rxl" },
+];
+
 /** The published form of one document of the series. */
 export const document = (id) => `${DOCS}documents/${id}/document.html`;
 
+/** The published form of one document in one of the four formats. */
+export const documentFormat = (id, format) =>
+  `${DOCS}documents/${id}/document.${format}`;
+
+/** Every published format link of a document. */
+export const formats = (id) =>
+  DOCUMENT_FORMATS.map((format) => ({
+    ...format,
+    href: documentFormat(id, format.id),
+  }));
+
 /** The source of one document of the series. */
 export const source = (id) => `${SOURCES}/blob/main/sources/${id}/document.adoc`;
+
+/** Replace the documented record with the format links and status. */
+const withDocumentMeta = (entry) => ({
+  ...entry,
+  status: SERIES_STATUS,
+  statusLabel: SERIES_STATUS_LABEL,
+  sourceHref: source(entry.id),
+  href: document(entry.id),
+  formats: formats(entry.id),
+});
+
+/** The document a new reader starts with: G2, A document in ten minutes. */
+export const START_HERE = {
+  id: "g2",
+  label: "G2",
+  title: "A document in ten minutes",
+  summary:
+    "A walk through a small document, one construct at a time — the recommended first read of the series.",
+  href: document("g2"),
+  formats: formats("g2"),
+  sourceHref: source("g2"),
+};
 
 export const groups = [
   {
@@ -31,7 +84,7 @@ export const groups = [
   },
 ];
 
-export const specifications = [
+const specificationEntries = [
   {
     id: "core-0",
     number: "Core 0",
@@ -146,7 +199,7 @@ export const specifications = [
   },
 ];
 
-export const references = [
+const referenceEntries = [
   {
     id: "r1",
     label: "R1",
@@ -197,7 +250,7 @@ export const references = [
   },
 ];
 
-export const guides = [
+const guideEntries = [
   {
     id: "g1",
     label: "G1",
@@ -230,31 +283,20 @@ export const guides = [
   },
 ];
 
-/** The sample corpus, one sample per feature. */
-export const samples = [
-  { file: "rice.sel", feature: "the reference document, rewritten as an edition-5 model fill-in" },
-  { file: "nesting.sel", feature: "nesting styles: delimiters and indentation, configured per context" },
-  { file: "fill-in.sel", feature: "filling an imported model schema" },
-  { file: "repeats.sel", feature: "procedural repeats and loop objects" },
-  { file: "introspection.sel", feature: "introspection over the document and its vocabulary" },
-  { file: "templating.sel", feature: "a template, a view, and the concepts it is called with" },
-  { file: "data-structures.sel", feature: "data blocks in JSON, YAML and the table format" },
-  { file: "transforms.sel", feature: "a model transform and a materialization" },
-  { file: "relations.sel", feature: "relations, links, anchors, aliases and citations" },
-  { file: "quantities.sel", feature: "numbers, units, dates, intervals and ranges" },
-  { file: "notebook.sel", feature: "prose, declarations, code and derived output in one document" },
-  { file: "pseudocode.sel", feature: "code, pseudocode, verbatim and raw blocks" },
-  { file: "formula.sel", feature: "formulas and quantities, with an explicit conversion" },
-  { file: "diagram.sel", feature: "a diagram in the Mermaid surface" },
-  { file: "translation.sel", feature: "localized values, ruby and transliteration" },
-  { file: "template.sel", feature: "a template as a typed model constructor" },
-  { file: "data.sel", feature: "typed tables and data from a file" },
-  { file: "index.sel", feature: "index terms, ranges and the index section" },
-  { file: "security.sel", feature: "classification, protected content and chain anchors" },
-  { file: "governance.sel", feature: "a decision and its voting" },
-  { file: "annotation.sel", feature: "CHAM markers and annotation entries" },
-  { file: "collection.sel", feature: "a collection manifest with member documents" },
-];
+/** The specification documents, each with its status and format links. */
+export const specifications = specificationEntries.map(withDocumentMeta);
+
+/** The references R1–R8, each with its status and format links. */
+export const references = referenceEntries.map(withDocumentMeta);
+
+/** The guides G1–G5, each with its status and format links. */
+export const guides = guideEntries.map(withDocumentMeta);
+
+/** Every document of the series, in catalogue order. */
+export const allDocuments = [...specifications, ...references, ...guides];
+
+/** The sample corpus, one sample per feature (mirrored in src/data/samples/). */
+export const samples = SAMPLES_META;
 
 /** The reading order of the series, for a reader who is starting. */
 export const readingOrder = [
@@ -266,4 +308,135 @@ export const readingOrder = [
   { id: "ext-types", kind: "specification" },
   { id: "ext-projections", kind: "specification" },
   { id: "g4", kind: "guide" },
+];
+
+/**
+ * The guided path at /learn/: ordered lessons, each ending in something to
+ * read in the documents, run in the playground, or open in the examples.
+ */
+export const learnLessons = [
+  {
+    id: "what",
+    number: "01",
+    title: "What Selagraph is",
+    summary:
+      "The model graph authoring language in one page: a document is a typed graph, its vocabulary is imported as data, and every output is a projection of the same graph.",
+    links: [
+      { label: "The model graph", href: "/model-graph/" },
+      { label: "Why declared semantics", href: "/why/" },
+      { label: "Selagraph Core 0: The model graph", href: document("core-0"), kind: "doc" },
+    ],
+  },
+  {
+    id: "g2",
+    number: "02",
+    title: "A document in ten minutes (G2)",
+    summary:
+      "The recommended first read of the series: build a small document one construct at a time, then change it and see the engine answer.",
+    links: [
+      { label: "G2: A document in ten minutes", href: document("g2"), kind: "doc" },
+      { label: "Open the playground", href: "/playground/", kind: "playground" },
+      { label: "Try hello.sel in the quickstart", href: "/start/", kind: "playground" },
+    ],
+  },
+  {
+    id: "syntax",
+    number: "03",
+    title: "The syntax, construct by construct",
+    summary:
+      "The preamble and module import, the sigil ladder, typed sections, metadata, terms, references and review annotations — with excerpts from the reference corpus.",
+    links: [
+      { label: "Syntax", href: "/syntax/" },
+      { label: "Selagraph Core I: The language", href: document("core-1"), kind: "doc" },
+      { label: "R1: Syntax reference card", href: document("r1"), kind: "doc" },
+    ],
+  },
+  {
+    id: "examples",
+    number: "04",
+    title: "Learn by running the samples",
+    summary:
+      "The samples exercise one feature each, from nesting styles and data blocks to security and CHAM annotations. Run any of them in the playground or read its source and rendered output.",
+    links: [
+      { label: "Examples gallery", href: "/examples/", kind: "examples" },
+      { label: "rice.sel in the playground", href: playgroundUrlForSample("rice"), kind: "playground" },
+      { label: "G4: Sample corpus", href: document("g4"), kind: "doc" },
+    ],
+  },
+  {
+    id: "models",
+    number: "05",
+    title: "Author and import a model",
+    summary:
+      "A vocabulary is written in the language: classes become types, attributes become slots. Import an LML or .selm model and fill it in a document.",
+    links: [
+      { label: "Authoring a model", href: "/model-authoring/" },
+      { label: "G3: Authoring a model in LML", href: document("g3"), kind: "doc" },
+      { label: "Extension 1: Model import and vocabulary", href: document("ext-model"), kind: "doc" },
+      { label: "Sample: fill-in.sel", href: playgroundUrlForSample("fill-in"), kind: "playground" },
+    ],
+  },
+  {
+    id: "evaluation",
+    number: "06",
+    title: "Evaluate, check and assert",
+    summary:
+      "Expressions over the model graph, let and assert, rules and derivation, templates and views, static checking and the diagnostic catalogue.",
+    links: [
+      { label: "Evaluation", href: "/interpretive/" },
+      { label: "Selagraph Core II: Models and evaluation", href: document("core-2"), kind: "doc" },
+      { label: "R3: Diagnostics catalogue", href: document("r3"), kind: "doc" },
+      { label: "Sample: notebook.sel", href: playgroundUrlForSample("notebook"), kind: "playground" },
+    ],
+  },
+  {
+    id: "projections",
+    number: "07",
+    title: "Project the graph to every output",
+    summary:
+      "Projections and flattening: HTML, PDF, SVG, JSON, JSON-LD, YAML, XML, CSV and text from one graph; views as the default projection; loss reports for lossy targets.",
+    links: [
+      { label: "Extension 3: Projections and output", href: document("ext-projections"), kind: "doc" },
+      { label: "R4: Projection matrix", href: document("r4"), kind: "doc" },
+      { label: "Tools: CLI and runtimes", href: "/tools/" },
+    ],
+  },
+  {
+    id: "migrate",
+    number: "08",
+    title: "Bring an existing document across",
+    summary:
+      "Convert AsciiDoc, Markdown or Pandoc JSON to the model graph, read the loss report, and compare the approach with the incumbent formats.",
+    links: [
+      { label: "Migrate", href: "/migrate/" },
+      { label: "Compare", href: "/compare/" },
+      { label: "G1: Coming from AsciiDoc, Markdown, and RST", href: document("g1"), kind: "doc" },
+      { label: "R2: Rosetta", href: document("r2"), kind: "doc" },
+    ],
+  },
+  {
+    id: "conformance",
+    number: "09",
+    title: "Read the conformance record",
+    summary:
+      "The one conformance suite every runtime runs (R8): 485 cases across the 15 edition-5 documents, the five cumulative conformance classes, and how to run them.",
+    links: [
+      { label: "Conformance", href: "/conformance/" },
+      { label: "R8: Conformance suite", href: document("r8"), kind: "doc" },
+      { label: "Status", href: "/status/" },
+    ],
+  },
+  {
+    id: "reference",
+    number: "10",
+    title: "Keep the references at hand",
+    summary:
+      "The syntax card, Rosetta, diagnostics, projection matrix, model library, glossary, grammar reference and the toolchain guide.",
+    links: [
+      { label: "Specifications catalogue", href: "/specifications/" },
+      { label: "R7: Grammar reference", href: document("r7"), kind: "doc" },
+      { label: "G5: The toolchain", href: document("g5"), kind: "doc" },
+      { label: "Search the site", href: "/search/" },
+    ],
+  },
 ];

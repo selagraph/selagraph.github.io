@@ -20,7 +20,7 @@ import { excerpts } from "../src/data/excerpts.mjs";
 import { grammarExcerpts } from "../src/data/grammar-excerpts.mjs";
 import { design } from "../src/data/design.mjs";
 import { brand } from "../src/data/brand.mjs";
-import { capabilities, crates, engine, IN_PROGRESS, packages, RELEASED, STATES } from "../src/data/status.mjs";
+import { capabilities, crates, engine, IN_PROGRESS, landing, packages, RELEASED, STATES } from "../src/data/status.mjs";
 import { FOOTER_GROUPS, GET_STARTED, PRIMARY_NAV } from "../src/data/navigation.mjs";
 import { USE_CASES } from "../src/data/use-cases.mjs";
 import {
@@ -41,6 +41,26 @@ import {
   RUNTIME_SDKS,
 } from "../src/data/tools.mjs";
 import { HELLO_WORLD, INSTALL_TABS, QUICKSTARTS, START_PATHS } from "../src/data/start.mjs";
+import {
+  DOCS,
+  START_HERE,
+  allDocuments,
+  document,
+  learnLessons,
+  specifications,
+  references,
+  guides,
+} from "../src/data/specifications.mjs";
+import { SAMPLES, playgroundUrlForSample } from "../src/data/samples.mjs";
+import { CONFORMANCE } from "../src/data/conformance.mjs";
+import { LOCALES, TRANSLATIONS } from "../src/data/i18n.mjs";
+import { GRAMMAR_SOURCE, RICE_EDITION4 } from "../src/data/provenance.mjs";
+import {
+  BUILD_DATE,
+  BUILD_SHA_SHORT,
+  SITE as SITE_ORIGIN,
+  lastUpdatedForPath,
+} from "../src/lib/site-meta.mjs";
 
 // Every route the site promises, with the headings that must appear on it.
 // `headings` are matched as substrings of the page's text content.
@@ -174,6 +194,7 @@ const REQUIRED_ROUTES = [
     route: "/specifications/",
     file: "specifications/index.html",
     headings: [
+      "Start with G2",
       "The specification series",
       "References and guides",
       "The sample corpus",
@@ -354,6 +375,62 @@ const REQUIRED_ROUTES = [
       ...MCP_TOOLS.map((tool) => tool.name),
     ],
   },
+  {
+    id: "learn",
+    route: "/learn/",
+    file: "learn/index.html",
+    listing: false,
+    headings: ["Start with G2", "The lessons", "Where to go next", ...learnLessons.map((lesson) => lesson.title)],
+  },
+  {
+    id: "examples",
+    route: "/examples/",
+    file: "examples/index.html",
+    listing: false,
+    headings: ["Examples gallery", "How to run a sample", "Search samples", "Category"],
+  },
+  ...SAMPLES.map((sample) => ({
+    id: `example-${sample.slug}`,
+    route: `/examples/${sample.slug}/`,
+    file: `examples/${sample.slug}/index.html`,
+    listing: false,
+    headings: [sample.title, sample.feature, "Source", "Rendered output", "Open in the playground", "Provenance"],
+  })),
+  {
+    id: "conformance",
+    route: "/conformance/",
+    file: "conformance/index.html",
+    listing: false,
+    headings: [
+      "The conformance record",
+      "R8 conformance classes",
+      "How to run the suite",
+      "Per-runtime matrix",
+      "Update timestamp",
+      "485 / 485",
+    ],
+  },
+  {
+    id: "roadmap",
+    route: "/roadmap/",
+    file: "roadmap/index.html",
+    listing: false,
+    headings: ["In progress", "Recently shipped", "How to follow the roadmap", engine.version],
+  },
+  {
+    id: "search",
+    route: "/search/",
+    file: "search/index.html",
+    listing: false,
+    headings: ["Search the site", "Using the index", "/search-index.json"],
+  },
+  ...LOCALES.filter((locale) => locale.id !== "en").map((locale) => ({
+    id: `locale-${locale.id}`,
+    route: locale.route,
+    file: `${locale.id}/index.html`,
+    listing: false,
+    headings: [TRANSLATIONS[locale.id].ctaStart, "485 / 485 conformance cases"],
+  })),
 ];
 
 // Files that must exist, be non-empty, and — where it matters — say something.
@@ -366,6 +443,15 @@ const REQUIRED_FILES = [
   { file: "CNAME", min: 4, label: "custom domain (CNAME)", contains: ["www.selagraph.org"] },
   { file: ".well-known/selagraph.json", min: 500, label: "site descriptor", contains: ["selagraph", "cargo install selagraph-cli"] },
   { file: "server.json", min: 250, label: "MCP server descriptor", contains: ["selagraph", "selagraph_check"] },
+  { file: "rss.xml", min: 400, label: "RSS feed", contains: ["<rss", "Selagraph"] },
+  { file: "feed.json", min: 400, label: "JSON Feed", contains: ["https://jsonfeed.org/version/1.1", "Selagraph", "items"] },
+  { file: "llms.txt", min: 800, label: "llms.txt", contains: ["# Selagraph", "## Start", "/llms-full.txt", "/start/index.md"] },
+  { file: "llms-full.txt", min: 20000, label: "llms-full.txt", contains: ["# Selagraph", "canonical_url:", "## "] },
+  { file: "sitemap.md", min: 1500, label: "Markdown sitemap", contains: ["# Selagraph sitemap", "last updated", "Markdown"] },
+  { file: "status.json", min: 1000, label: "status.json", contains: ['"schemaVersion"', '"version": "0.0.19"', '"conformance"', '"capabilities"'] },
+  { file: "search-index.json", min: 1000, label: "search index", contains: ['"entries"', "www.selagraph.org/about/"] },
+  { file: "schemas/status.schema.json", min: 500, label: "status JSON Schema", contains: ["$schema", "capabilities"] },
+  { file: "og-image.svg", min: 300, label: "Open Graph image", contains: ["<svg", "Selagraph"] },
 ];
 
 // Claims the site must never make, in either direction. The implementation is
@@ -439,6 +525,11 @@ const GROUP_USE_CASES = "Use cases are complete and accurate";
 const GROUP_COMPARE = "Comparisons and migration are complete";
 const GROUP_START = "Quickstarts match the package channels";
 const GROUP_TOOLS = "Tools surface matches status.mjs";
+const GROUP_DOCS = "Docs hub, learn path and working-draft claims";
+const GROUP_EXAMPLES = "Examples gallery and playground presets";
+const GROUP_STATUS_SPLIT = "Status, conformance, roadmap and status.json";
+const GROUP_AGENT = "Agent surface, structured data and feeds";
+const GROUP_SEARCH = "Search, last-updated metadata and build provenance";
 
 const results = [];
 
@@ -1539,6 +1630,572 @@ if (offenders.length) {
   }
 }
 
+
+/** Parse every JSON-LD script on a page; throws on invalid JSON. */
+function jsonLdEntries(html) {
+  const entries = [];
+  for (const match of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+    entries.push(JSON.parse(match[1]));
+  }
+  return entries;
+}
+
+function ldTypes(entries) {
+  const types = new Set();
+  const walk = (value) => {
+    if (Array.isArray(value)) return value.forEach(walk);
+    if (!value || typeof value !== "object") return;
+    const type = value["@type"];
+    if (typeof type === "string") types.add(type);
+    else if (Array.isArray(type)) type.forEach((entry) => types.add(entry));
+    if (value["@graph"]) walk(value["@graph"]);
+  };
+  walk(entries);
+  return types;
+}
+
+function parseFrontmatter(text) {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  if (!match) return null;
+  const data = {};
+  for (const line of match[1].split(/\r?\n/)) {
+    const at = line.indexOf(":");
+    if (at === -1) continue;
+    const key = line.slice(0, at).trim();
+    let value = line.slice(at + 1).trim();
+    if (value.startsWith('"') && value.endsWith('"')) {
+      try {
+        value = JSON.parse(value);
+      } catch {
+        value = value.slice(1, -1);
+      }
+    }
+    data[key] = value;
+  }
+  return data;
+}
+
+/** Map a path on this site to a file in dist, or null for the separate /docs/ collection. */
+function distFileForSitePath(pathname) {
+  const clean = pathname.split(/[?#]/)[0];
+  if (clean.startsWith("/docs/") || clean === "/docs") return null;
+  if (clean === "/" || clean === "") return join(siteDir, "index.html");
+  if (clean.endsWith("/")) return join(siteDir, clean.slice(1), "index.html");
+  return join(siteDir, clean.slice(1));
+}
+
+
+// 12. Docs hub, learn path and working-draft claims.
+{
+  const problems = [];
+  const specFile = join(siteDir, "specifications/index.html");
+  const specHtml = existsSync(specFile) ? readFileSync(specFile, "utf8") : "";
+  const specText = pageText(specHtml);
+  if (!specHtml) problems.push("missing /specifications/");
+  for (const needle of ["Start with G2", START_HERE.title, "working draft", "Working draft", "HTML", "PDF", "XML", "RXL"]) {
+    if (!specText.includes(needle)) problems.push(`/specifications/ missing "${needle}"`);
+  }
+  for (const doc of allDocuments) {
+    if (!specText.includes(doc.title)) problems.push(`/specifications/ missing title "${doc.title}"`);
+    for (const href of [doc.href, doc.sourceHref, ...doc.formats.map((format) => format.href)]) {
+      if (!specHtml.includes(`href="${href}"`)) problems.push(`/specifications/ missing link ${href}`);
+    }
+  }
+  for (const bad of [/normative series/i, /Every document is published at/i]) {
+    if (bad.test(specText)) problems.push("/specifications/ carries old draft wording");
+  }
+  if (!specHtml.includes('href="/learn/"')) problems.push("/specifications/ does not link /learn/");
+  if (!specHtml.includes('href="/examples/"')) problems.push("/specifications/ does not link /examples/");
+
+  // /docs/ belongs to the deployed Metanorma collection; the site must not shadow it.
+  if (existsSync(join(siteDir, "docs")) || existsSync(join(siteDir, "docs/index.html"))) {
+    problems.push("the site build shadows /docs/");
+  }
+  for (const source of ["src/pages/docs.astro", "src/pages/docs/index.astro", "public/docs"]) {
+    if (existsSync(source)) problems.push(`the site source defines ${source}`);
+  }
+
+  const aboutFile = join(siteDir, "about/index.html");
+  const aboutHtml = existsSync(aboutFile) ? readFileSync(aboutFile, "utf8") : "";
+  const aboutText = pageText(aboutHtml);
+  if (!/working drafts/i.test(aboutText)) problems.push("/about/ lacks working-draft wording");
+  if (/edition-5 specification is published\b/i.test(aboutText)) problems.push("/about/ says the specification is published without working-draft status");
+  if (/programmative/i.test(aboutHtml)) problems.push("/about/ contains the programmative typo");
+
+  const learnFile = join(siteDir, "learn/index.html");
+  const learnHtml = existsSync(learnFile) ? readFileSync(learnFile, "utf8") : "";
+  if (!learnHtml) {
+    problems.push("missing /learn/");
+  } else {
+    for (const lesson of learnLessons) {
+      if (!pageText(learnHtml).includes(lesson.title)) problems.push(`/learn/ missing lesson "${lesson.title}"`);
+      for (const link of lesson.links) {
+        if (!learnHtml.includes(`href="${link.href}"`)) problems.push(`/learn/ missing link ${link.href}`);
+      }
+    }
+    for (const href of ['href="/playground/"', 'href="/examples/"', 'href="https://www.selagraph.org/docs/"']) {
+      if (!learnHtml.includes(href)) problems.push(`/learn/ missing ${href}`);
+    }
+  }
+  if (problems.length) {
+    fail(GROUP_DOCS, "docs hub, learn path and working-draft claims", problems.slice(0, 8).join(" | "));
+  } else {
+    pass(GROUP_DOCS, "docs hub, learn path and working-draft claims", `${allDocuments.length} documents, ${learnLessons.length} lessons`);
+  }
+}
+
+// 13. Examples gallery and playground presets.
+{
+  const problems = [];
+  const galleryFile = join(siteDir, "examples/index.html");
+  const galleryHtml = existsSync(galleryFile) ? readFileSync(galleryFile, "utf8") : "";
+  if (!galleryHtml) {
+    problems.push("missing /examples/");
+  } else {
+    const cards = (galleryHtml.match(/<article[^>]*\bdata-sample\b/g) || []).length;
+    if (cards !== SAMPLES.length) problems.push(`/examples/ has ${cards} cards for ${SAMPLES.length} samples`);
+    for (const id of ["example-search", "example-category", "example-count"]) {
+      if (!galleryHtml.includes(`id="${id}"`)) problems.push(`/examples/ missing filter control ${id}`);
+    }
+    if (!/aria-live="polite"/.test(galleryHtml)) problems.push("/examples/ filter count is not a live region");
+  }
+  for (const sample of SAMPLES) {
+    if (galleryHtml) {
+      if (!galleryHtml.includes(`href="/examples/${sample.slug}/"`)) problems.push(`/examples/ missing detail link ${sample.slug}`);
+      if (!galleryHtml.includes(`href="${playgroundUrlForSample(sample.slug)}"`)) problems.push(`/examples/ missing playground link ${sample.slug}`);
+    }
+    const file = join(siteDir, "examples", sample.slug, "index.html");
+    if (!existsSync(file)) {
+      problems.push(`/examples/${sample.slug}/ missing`);
+      continue;
+    }
+    const html = readFileSync(file, "utf8");
+    const text = mainText(html);
+    for (const needle of [sample.title, sample.feature, sample.file]) {
+      if (!text.includes(needle)) problems.push(`/examples/${sample.slug}/ missing "${needle.slice(0, 40)}"`);
+    }
+    if (!html.includes(`href="${playgroundUrlForSample(sample.slug)}"`)) {
+      problems.push(`/examples/${sample.slug}/ missing playground link`);
+    }
+    if (!(html.includes("<iframe") || text.includes("does not read model or data files"))) {
+      problems.push(`/examples/${sample.slug}/ has neither rendered output nor diagnostics`);
+    }
+  }
+  const playgroundFile = join(siteDir, "playground/index.html");
+  const playgroundHtml = existsSync(playgroundFile) ? readFileSync(playgroundFile, "utf8") : "";
+  for (const needle of ["Example preset", "Copy permalink", "Download .sel", "examples gallery", "?doc="]) {
+    if (!playgroundHtml.includes(needle)) problems.push(`/playground/ page copy missing "${needle}"`);
+  }
+  const playgroundVue = readFileSync("src/components/Playground.vue", "utf8");
+  for (const needle of ["import.meta.glob", "resolveDocParam", "permalinkFor", "downloadSource", "copyPermalink", "Examples gallery"]) {
+    if (!playgroundVue.includes(needle)) problems.push(`Playground.vue missing ${needle}`);
+  }
+  const playgroundState = readFileSync("src/lib/playground-state.mjs", "utf8");
+  for (const needle of ["encodeDocParam", "decodeDocParam", "permalinkFor", "resolveDocParam"]) {
+    if (!playgroundState.includes(needle)) problems.push(`playground-state.mjs missing ${needle}`);
+  }
+  if (problems.length) {
+    fail(GROUP_EXAMPLES, "examples gallery and playground presets", problems.slice(0, 8).join(" | "));
+  } else {
+    pass(GROUP_EXAMPLES, "examples gallery and playground presets", `${SAMPLES.length} samples, presets and permalinks`);
+  }
+}
+
+// 14. Status, Conformance, Roadmap and /status.json from the same data.
+{
+  const problems = [];
+  const statusFile = join(siteDir, "status/index.html");
+  const statusHtml = existsSync(statusFile) ? readFileSync(statusFile, "utf8") : "";
+  const statusText = pageText(statusHtml);
+  for (const id of ["capability-search", "capability-category", "capability-state", "capability-runtime", "capability-count"]) {
+    if (!statusHtml.includes(`id="${id}"`)) problems.push(`/status/ missing filter control ${id}`);
+  }
+  const rows = (statusHtml.match(/<tr[^>]*\bdata-capability\b/g) || []).length;
+  if (rows !== capabilities.length) problems.push(`/status/ has ${rows} capability rows for ${capabilities.length} capabilities`);
+  for (const capability of capabilities) {
+    if (!statusHtml.includes(`data-category="${capability.category}"`)) problems.push(`/status/ missing category ${capability.category}`);
+    if (!statusHtml.includes(`data-runtime="${capability.runtime}"`)) problems.push(`/status/ missing runtime ${capability.runtime}`);
+    if (!says(statusText, capability.name)) problems.push(`/status/ missing capability ${capability.name}`);
+  }
+  for (const href of ['href="/conformance/"', 'href="/roadmap/"', 'href="/status.json"']) {
+    if (!statusHtml.includes(href)) problems.push(`/status/ missing ${href}`);
+  }
+
+  const conformanceFile = join(siteDir, "conformance/index.html");
+  const conformanceHtml = existsSync(conformanceFile) ? readFileSync(conformanceFile, "utf8") : "";
+  const conformanceText = pageText(conformanceHtml);
+  if (!conformanceHtml) {
+    problems.push("missing /conformance/");
+  } else {
+    for (const needle of ["485 / 485", CONFORMANCE.updated, "selagraph test --conformance testsuite/", "python3 testsuite/tools/validate.py"]) {
+      if (!conformanceText.includes(needle)) problems.push(`/conformance/ missing "${needle}"`);
+    }
+    for (const entry of CONFORMANCE.classes) {
+      if (!conformanceText.includes(entry.name)) problems.push(`/conformance/ missing class ${entry.name}`);
+      if (!conformanceText.includes(String(entry.cases))) problems.push(`/conformance/ missing class count ${entry.cases}`);
+    }
+    for (const href of [CONFORMANCE.suiteRepo, CONFORMANCE.r8Href, CONFORMANCE.ciHref, ...CONFORMANCE.runtimes.map((runtime) => runtime.href), ...CONFORMANCE.runtimes.map((runtime) => runtime.quickstart)]) {
+      if (!conformanceHtml.includes(`href="${href}"`)) problems.push(`/conformance/ missing link ${href}`);
+    }
+  }
+
+  const roadmapFile = join(siteDir, "roadmap/index.html");
+  const roadmapHtml = existsSync(roadmapFile) ? readFileSync(roadmapFile, "utf8") : "";
+  if (!roadmapHtml) {
+    problems.push("missing /roadmap/");
+  } else {
+    const roadmapText = pageText(roadmapHtml);
+    for (const entry of landing) {
+      if (!roadmapText.toLowerCase().includes(entry.name.toLowerCase())) problems.push(`/roadmap/ missing ${entry.name}`);
+      if (!roadmapHtml.includes(entry.href)) problems.push(`/roadmap/ missing link to ${entry.ref}`);
+    }
+    if (landing.length === 0 && !/nothing in progress/i.test(roadmapText)) problems.push("/roadmap/ lacks the nothing-in-progress statement");
+    if (!roadmapHtml.includes('href="/status.json"')) problems.push("/roadmap/ missing status.json link");
+  }
+
+  const statusJsonFile = join(siteDir, "status.json");
+  if (!existsSync(statusJsonFile)) {
+    problems.push("missing /status.json");
+  } else {
+    try {
+      const data = JSON.parse(readFileSync(statusJsonFile, "utf8"));
+      if (!data.schema || !data.schema.endsWith("/schemas/status.schema.json")) problems.push("status.json schema link missing");
+      if (!/^\d+\.\d+\.\d+$/.test(data.schemaVersion ?? "")) problems.push("status.json schemaVersion invalid");
+      if (data.version !== engine.version) problems.push(`status.json version ${data.version} != ${engine.version}`);
+      if (data.updated !== engine.updated) problems.push(`status.json updated ${data.updated} != ${engine.updated}`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(data.generated ?? "")) problems.push("status.json generated date invalid");
+      if (data.license !== engine.license) problems.push("status.json license mismatch");
+      for (const key of ["status", "conformance", "roadmap", "release", "repository", "specifications", "llms", "descriptor", "feed"]) {
+        if (!data.links?.[key]) problems.push(`status.json missing link ${key}`);
+      }
+      if (data.conformance?.cases !== CONFORMANCE.cases || data.conformance?.passed !== CONFORMANCE.passed) problems.push("status.json conformance counts mismatch");
+      if (data.conformance?.documents !== CONFORMANCE.documents) problems.push("status.json conformance documents mismatch");
+      if ((data.conformance?.classes ?? []).length !== CONFORMANCE.classes.length) problems.push("status.json class count mismatch");
+      for (const [index, entry] of (data.conformance?.classes ?? []).entries()) {
+        const expected = CONFORMANCE.classes[index];
+        if (!expected || entry.id !== expected.id || entry.cases !== expected.cases) problems.push(`status.json class ${entry.id} mismatch`);
+      }
+      if ((data.capabilities ?? []).length !== capabilities.length) problems.push("status.json capability count mismatch");
+      const byId = Object.fromEntries((data.capabilities ?? []).map((entry) => [entry.id, entry]));
+      for (const capability of capabilities) {
+        const entry = byId[capability.id];
+        if (!entry) { problems.push(`status.json missing capability ${capability.id}`); continue; }
+        for (const field of ["name", "state", "category", "since", "runtime", "where", "ref", "href"]) {
+          if (entry[field] !== capability[field]) problems.push(`status.json ${capability.id}.${field} mismatch`);
+        }
+      }
+      for (const crate of crates) {
+        const entry = (data.crates ?? []).find((candidate) => candidate.name === crate.name);
+        if (!entry || entry.version !== crate.version) problems.push(`status.json crate ${crate.name} version mismatch`);
+      }
+      for (const pkg of packages) {
+        const entry = (data.packages ?? []).find((candidate) => candidate.registry === pkg.registry);
+        if (!entry || entry.version !== pkg.currentVersion) problems.push(`status.json package ${pkg.registry} version mismatch`);
+      }
+      for (const [key, link] of Object.entries(data.links ?? {})) {
+        if (typeof link === "string" && link.startsWith(SITE_ORIGIN)) {
+          const target = distFileForSitePath(new URL(link).pathname);
+          if (target && !existsSync(target)) problems.push(`status.json link ${key} does not resolve: ${link}`);
+        }
+      }
+    } catch (error) {
+      problems.push(`status.json is not valid JSON: ${error.message}`);
+    }
+  }
+  const schemaFile = join(siteDir, "schemas/status.schema.json");
+  if (!existsSync(schemaFile)) {
+    problems.push("missing /schemas/status.schema.json");
+  } else {
+    try {
+      const schema = JSON.parse(readFileSync(schemaFile, "utf8"));
+      for (const key of ["schemaVersion", "version", "updated", "conformance", "capabilities"]) {
+        if (!(schema.required ?? []).includes(key)) problems.push(`status schema missing required ${key}`);
+      }
+    } catch (error) {
+      problems.push(`status schema is not valid JSON: ${error.message}`);
+    }
+  }
+  if (problems.length) {
+    fail(GROUP_STATUS_SPLIT, "status, conformance, roadmap and status.json render from the same data", problems.slice(0, 10).join(" | "));
+  } else {
+    pass(GROUP_STATUS_SPLIT, "status, conformance, roadmap and status.json render from the same data", `${capabilities.length} capabilities, ${CONFORMANCE.classes.length} classes`);
+  }
+}
+
+// 15. Agent surface, structured data and feeds.
+{
+  const problems = [];
+  const llmsFile = join(siteDir, "llms.txt");
+  const llmsFullFile = join(siteDir, "llms-full.txt");
+  const sitemapMdFile = join(siteDir, "sitemap.md");
+  for (const file of [llmsFile, llmsFullFile, sitemapMdFile]) {
+    if (!existsSync(file)) problems.push(`missing ${relative(siteDir, file)}`);
+  }
+  if (existsSync(llmsFile)) {
+    const llms = readFileSync(llmsFile, "utf8");
+    for (const needle of ["# Selagraph", "## Start", "## Documentation", "## News", "/llms-full.txt", "/start/index.md", "/learn/index.md", "/examples/index.md", "/specifications/index.md"]) {
+      if (!llms.includes(needle)) problems.push(`llms.txt missing "${needle}"`);
+    }
+    for (const match of llms.matchAll(/\((https:\/\/www\.selagraph\.org\/[^)]+)\)/g)) {
+      const url = new URL(match[1]);
+      const target = distFileForSitePath(url.pathname);
+      if (target && !existsSync(target)) problems.push(`llms.txt link does not resolve: ${url.pathname}`);
+    }
+  }
+  if (existsSync(llmsFullFile)) {
+    const full = readFileSync(llmsFullFile, "utf8");
+    if (!full.includes("canonical_url:")) problems.push("llms-full.txt lacks Markdown twin frontmatter");
+    if ((full.match(/^# /gm) || []).length < 10) problems.push("llms-full.txt is too thin");
+  }
+  if (existsSync(sitemapMdFile)) {
+    const md = readFileSync(sitemapMdFile, "utf8");
+    for (const match of md.matchAll(/\((https:\/\/www\.selagraph\.org\/[^)]+)\)/g)) {
+      const url = new URL(match[1]);
+      const target = distFileForSitePath(url.pathname);
+      if (target && !existsSync(target)) problems.push(`sitemap.md link does not resolve: ${url.pathname}`);
+    }
+    if (!md.includes("last updated")) problems.push("sitemap.md lacks last-updated dates");
+  }
+
+  // Per-page Markdown twins and alternates.
+  let twins = 0;
+  const orgOk = (entries) => {
+    const types = ldTypes(entries);
+    for (const type of ["Organization", "WebSite", "SoftwareSourceCode", "SoftwareApplication", "BreadcrumbList"]) {
+      if (!types.has(type)) return `missing ${type}`;
+    }
+    const organization = entries.find((entry) => entry["@type"] === "Organization");
+    if (!organization || !Array.isArray(organization.sameAs) || !organization.sameAs.includes("https://github.com/selagraph")) {
+      return "Organization sameAs incomplete";
+    }
+    return null;
+  };
+  for (const file of htmlFiles) {
+    const rel = relative(siteDir, file);
+    if (rel === "404.html" || rel.endsWith("/404.html")) continue;
+    const html = readFileSync(file, "utf8");
+    if (/http-equiv="refresh"/i.test(html)) continue;
+    const twinRel = rel.replace(/\.html$/, ".md");
+    const twinFile = join(siteDir, twinRel);
+    if (!existsSync(twinFile)) {
+      problems.push(`missing Markdown twin ${twinRel}`);
+      continue;
+    }
+    twins += 1;
+    const twin = readFileSync(twinFile, "utf8");
+    const fm = parseFrontmatter(twin);
+    const canonicalMatch = /<link\s+rel="canonical"\s+href="([^"]+)"/i.exec(html);
+    if (!fm?.canonical_url) problems.push(`${twinRel}: missing canonical_url frontmatter`);
+    else if (!canonicalMatch || canonicalMatch[1] !== fm.canonical_url) problems.push(`${twinRel}: canonical_url does not match page`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fm?.last_updated ?? "")) problems.push(`${twinRel}: missing last_updated frontmatter`);
+    const lastMatch = /<time[^>]*data-last-updated[^>]*>([^<]+)<\/time>/.exec(html);
+    if (!lastMatch || lastMatch[1].trim() !== fm?.last_updated) problems.push(`${twinRel}: last_updated does not match page`);
+    if (!/^# /m.test(twin)) problems.push(`${twinRel}: no Markdown heading`);
+    const twinPath = `/${twinRel}`;
+    if (!html.includes(`href="${twinPath}"`)) problems.push(`${rel}: no alternate markdown link to ${twinPath}`);
+
+    let entries;
+    try {
+      entries = jsonLdEntries(html);
+    } catch (error) {
+      problems.push(`${rel}: invalid JSON-LD (${error.message})`);
+      entries = [];
+    }
+    if (!entries.length) problems.push(`${rel}: no JSON-LD`);
+    const orgProblem = orgOk(entries);
+    if (orgProblem) problems.push(`${rel}: JSON-LD ${orgProblem}`);
+    if (!/<meta\s+property="og:image"\s+content="https:\/\/www\.selagraph\.org\/og-image\.svg"/i.test(html)) {
+      problems.push(`${rel}: missing og:image`);
+    }
+    if (!/<meta\s+name="twitter:card"\s+content="summary_large_image"/i.test(html)) {
+      problems.push(`${rel}: missing twitter:card summary_large_image`);
+    }
+  }
+
+  // BlogPosting, TechArticle and article metadata.
+  const blogDirs = readdirSync(join(siteDir, "blog")).filter((entry) => {
+    if (!/^\d{4}-\d{2}-\d{2}-/.test(entry)) return false;
+    const file = join(siteDir, "blog", entry, "index.html");
+    return existsSync(file) && !/http-equiv="refresh"/i.test(readFileSync(file, "utf8"));
+  });
+  for (const dir of blogDirs) {
+    const html = readFileSync(join(siteDir, "blog", dir, "index.html"), "utf8");
+    let entries = [];
+    try {
+      entries = jsonLdEntries(html);
+    } catch {
+      // Already reported.
+    }
+    const post = entries.find((entry) => entry["@type"] === "BlogPosting");
+    if (!post) problems.push(`/blog/${dir}/ lacks BlogPosting JSON-LD`);
+    else {
+      for (const field of ["headline", "datePublished", "dateModified", "author", "publisher", "mainEntityOfPage", "image"]) {
+        if (!post[field]) problems.push(`/blog/${dir}/ BlogPosting missing ${field}`);
+      }
+    }
+    for (const property of ["article:published_time", "article:modified_time", "article:section"]) {
+      if (!html.includes(`property="${property}"`)) problems.push(`/blog/${dir}/ missing ${property}`);
+    }
+    if (!/<meta\s+property="og:type"\s+content="article"/i.test(html)) problems.push(`/blog/${dir}/ og:type is not article`);
+  }
+  const aboutHtml = existsSync(join(siteDir, "about/index.html")) ? readFileSync(join(siteDir, "about/index.html"), "utf8") : "";
+  try {
+    if (aboutHtml && !ldTypes(jsonLdEntries(aboutHtml)).has("TechArticle")) problems.push("/about/ lacks TechArticle JSON-LD");
+  } catch {
+    // Already reported.
+  }
+
+  // Sitemap lastmod.
+  const sitemapFile = join(siteDir, "sitemap-0.xml");
+  if (existsSync(sitemapFile)) {
+    const xml = readFileSync(sitemapFile, "utf8");
+    const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)];
+    const missingLastmod = urls.filter((match) => !/<lastmod>\d{4}-\d{2}-\d{2}/.test(match[1]));
+    if (missingLastmod.length) problems.push(`${missingLastmod.length} sitemap entries lack lastmod`);
+  } else {
+    problems.push("missing sitemap-0.xml");
+  }
+
+  // JSON Feed.
+  const feedFile = join(siteDir, "feed.json");
+  if (existsSync(feedFile)) {
+    try {
+      const feed = JSON.parse(readFileSync(feedFile, "utf8"));
+      if (feed.version !== "https://jsonfeed.org/version/1.1") problems.push("feed.json is not JSON Feed 1.1");
+      if (!Array.isArray(feed.items) || feed.items.length !== blogDirs.length) {
+        problems.push(`feed.json has ${feed.items?.length ?? 0} items for ${blogDirs.length} posts`);
+      }
+      for (const item of feed.items ?? []) {
+        for (const field of ["id", "url", "title", "date_published", "content_text"]) {
+          if (!item[field]) problems.push(`feed.json item missing ${field}`);
+        }
+      }
+    } catch (error) {
+      problems.push(`feed.json is not valid JSON: ${error.message}`);
+    }
+  } else {
+    problems.push("missing feed.json");
+  }
+
+  // Search index.
+  const searchIndexFile = join(siteDir, "search-index.json");
+  if (existsSync(searchIndexFile)) {
+    try {
+      const index = JSON.parse(readFileSync(searchIndexFile, "utf8"));
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(index.generated ?? "")) problems.push("search-index.json generated date invalid");
+      if (index.version !== engine.version) problems.push("search-index.json version mismatch");
+      const entries = index.entries ?? [];
+      const urls = new Set(entries.map((entry) => entry.url));
+      if (entries.length < htmlFiles.length) problems.push("search-index.json has fewer entries than pages");
+      for (const file of htmlFiles) {
+        const rel = relative(siteDir, file);
+        if (rel === "404.html" || rel.endsWith("/404.html")) continue;
+        const html = readFileSync(file, "utf8");
+        if (/http-equiv="refresh"/i.test(html)) continue;
+        const route = rel === "index.html" ? "/" : `/${rel.replace(/index\.html$/, "")}`;
+        if (!urls.has(`${SITE_ORIGIN}${route}`)) problems.push(`search-index.json missing page ${route}`);
+      }
+      for (const doc of allDocuments) {
+        if (!urls.has(doc.href)) problems.push(`search-index.json missing document ${doc.href}`);
+      }
+      for (const dir of blogDirs) {
+        if (!urls.has(`${SITE_ORIGIN}/blog/${dir}/`)) problems.push(`search-index.json missing news post ${dir}`);
+      }
+      for (const entry of entries) {
+        for (const field of ["url", "title", "type", "text"]) {
+          if (!entry[field]) problems.push(`search index entry missing ${field}`);
+        }
+        if (entry.url.startsWith(SITE_ORIGIN)) {
+          const target = distFileForSitePath(new URL(entry.url).pathname);
+          if (target && !existsSync(target)) problems.push(`search index URL does not resolve: ${entry.url}`);
+        }
+      }
+    } catch (error) {
+      problems.push(`search-index.json is not valid JSON: ${error.message}`);
+    }
+  } else {
+    problems.push("missing search-index.json");
+  }
+  if (problems.length) {
+    fail(GROUP_AGENT, "agent surface, structured data and feeds are generated and valid", problems.slice(0, 10).join(" | "));
+  } else {
+    pass(GROUP_AGENT, "agent surface, structured data and feeds are generated and valid", `${twins} Markdown twins, JSON-LD, JSON Feed, search index`);
+  }
+}
+
+// 16. Search, desktop/mobile metadata, build provenance and content accuracy.
+{
+  const problems = [];
+  for (const file of htmlFiles) {
+    const rel = relative(siteDir, file);
+    if (rel === "404.html" || rel.endsWith("/404.html")) continue;
+    const html = readFileSync(file, "utf8");
+    if (/http-equiv="refresh"/i.test(html)) continue;
+    const route = rel === "index.html" ? "/" : `/${rel.replace(/index\.html$/, "")}`;
+    const text = pageText(html);
+    const expectedDate = lastUpdatedForPath(route);
+    const lastMatch = /<time[^>]*data-last-updated[^>]*>([^<]+)<\/time>/.exec(html);
+    if (!lastMatch || lastMatch[1].trim() !== expectedDate) problems.push(`${rel}: last-updated does not match site-meta (${expectedDate})`);
+    if (!text.includes(BUILD_DATE)) problems.push(`${rel}: build date missing from footer`);
+    if (!html.includes(BUILD_SHA_SHORT)) problems.push(`${rel}: build commit ${BUILD_SHA_SHORT} missing from footer`);
+    if (html.includes("/blob/main/rice.sel")) problems.push(`${rel}: rice.sel provenance still links to main`);
+    if (!html.includes(RICE_EDITION4.href)) problems.push(`${rel}: missing pinned edition-4 rice.sel link`);
+    if (/programmative/i.test(html)) problems.push(`${rel}: contains the programmative typo`);
+    if (/classifies and validates only/i.test(html) && rel !== "blog/2026-12-30-selagraph-0-0-7-to-0-0-15/index.html") {
+      problems.push(`${rel}: stale wasm crypto claim`);
+    }
+    if (!/<link\s+rel="alternate"\s+hreflang="en"/i.test(html) || !/<link\s+rel="alternate"\s+hreflang="x-default"/i.test(html)) {
+      problems.push(`${rel}: missing en/x-default hreflang scaffold`);
+    }
+  }
+  const homeHtml = existsSync(join(siteDir, "index.html")) ? readFileSync(join(siteDir, "index.html"), "utf8") : "";
+  for (const needle of [`hreflang="ja"`, `hreflang="fr"`, `${SITE_ORIGIN}/ja/`, `${SITE_ORIGIN}/fr/`]) {
+    if (!homeHtml.includes(needle)) problems.push(`/ missing hreflang ${needle}`);
+  }
+  for (const locale of LOCALES) {
+    const file = join(siteDir, locale.id === "en" ? "index.html" : `${locale.id}/index.html`);
+    if (!existsSync(file)) continue;
+    const html = readFileSync(file, "utf8");
+    if (!html.includes(`<html lang="${locale.htmlLang}"`)) problems.push(`/${locale.id === "en" ? "" : `${locale.id}/`} html lang is not ${locale.htmlLang}`);
+    for (const alternate of LOCALES) {
+      if (!html.includes(`hreflang="${alternate.htmlLang}"`)) problems.push(`/${locale.id}/ missing hreflang=${alternate.htmlLang}`);
+    }
+  }
+  if (!homeHtml.includes("edition-4") || !homeHtml.includes(RICE_EDITION4.short)) {
+    problems.push("/ lacks the edition-4 provenance caption");
+  }
+  const searchHtml = existsSync(join(siteDir, "search/index.html")) ? readFileSync(join(siteDir, "search/index.html"), "utf8") : "";
+  for (const needle of ['id="site-search"', 'role="search"', 'aria-live="polite"', 'fetch("/search-index.json")', "/search-index.json"]) {
+    if (!searchHtml.includes(needle)) problems.push(`/search/ missing "${needle}"`);
+  }
+  const digestFile = join(siteDir, "blog/2026-12-31-selagraph-0-0-17-to-0-0-19/index.html");
+  if (!existsSync(digestFile)) {
+    problems.push("missing the 0.0.17–0.0.19 news digest");
+  } else {
+    const digest = pageText(readFileSync(digestFile, "utf8"));
+    for (const needle of ["0.0.17", "0.0.18", "0.0.19", "pure-Rust", "selagraph-secret-v1", "selagraph-public-v1", "485"]) {
+      if (!digest.includes(needle)) problems.push(`release digest missing "${needle}"`);
+    }
+  }
+  const security = capabilities.find((entry) => entry.id === "security");
+  const securityText = security?.what.join(" ") ?? "";
+  if (!/pure-Rust authenticated encryption/.test(securityText)) problems.push("status.mjs security capability lacks pure-Rust wasm crypto");
+  if (!/no cryptographic <code>SG-Security-010<\/code> stubs/.test(securityText)) problems.push("status.mjs security capability lacks the no-stubs statement");
+  if (!/selagraph-secret-v1/.test(securityText) || !/selagraph-public-v1/.test(securityText)) problems.push("status.mjs security capability lacks the key envelope formats");
+  for (const file of ["index.html", "status/index.html", "conformance/index.html", "about/index.html"]) {
+    const full = join(siteDir, file);
+    if (!existsSync(full)) continue;
+    const text = pageText(readFileSync(full, "utf8"));
+    if (/classifies and validates only|reports SG-Security-010 for cryptographic/i.test(text)) problems.push(`${file}: contradictory wasm crypto claim`);
+    if (!/working draft/i.test(text)) problems.push(`${file}: no working-draft status claim`);
+  }
+  if (problems.length) {
+    fail(GROUP_SEARCH, "search, last-updated metadata, build provenance and content accuracy", problems.slice(0, 10).join(" | "));
+  } else {
+    pass(GROUP_SEARCH, "search, last-updated metadata, build provenance and content accuracy", `${htmlFiles.length} pages, build ${BUILD_DATE} ${BUILD_SHA_SHORT}`);
+  }
+}
+
 // Report.
 const order = [
   GROUP_ROUTES,
@@ -1558,6 +2215,11 @@ const order = [
   GROUP_COMPARE,
   GROUP_START,
   GROUP_TOOLS,
+  GROUP_DOCS,
+  GROUP_EXAMPLES,
+  GROUP_STATUS_SPLIT,
+  GROUP_AGENT,
+  GROUP_SEARCH,
 ];
 const tally = { pass: 0, fail: 0 };
 for (const group of order) {

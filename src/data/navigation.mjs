@@ -83,6 +83,9 @@ export const FOOTER_GROUPS = [
     label: "Start and learn",
     links: [
       { href: "/start/", label: "Get started" },
+      { href: "/learn/", label: "Learn" },
+      { href: "/examples/", label: "Examples" },
+      { href: "/specifications/", label: "Specifications" },
       { href: "/start/cli/", label: "Quickstart: CLI" },
       { href: "/start/python/", label: "Quickstart: Python" },
       { href: "/start/ruby/", label: "Quickstart: Ruby" },
@@ -137,6 +140,9 @@ export const FOOTER_GROUPS = [
     label: "Project",
     links: [
       { href: "/status/", label: "Status" },
+      { href: "/conformance/", label: "Conformance" },
+      { href: "/roadmap/", label: "Roadmap" },
+      { href: "/search/", label: "Search" },
       { href: "/about/", label: "About Selagraph" },
       { href: "/blog/", label: "News" },
       { href: "https://github.com/selagraph", label: "Community (GitHub)" },

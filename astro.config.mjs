@@ -2,12 +2,22 @@ import { defineConfig } from "astro/config";
 import vue from "@astrojs/vue";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import { lastUpdatedForUrl } from "./src/lib/site-meta.mjs";
 
 export default defineConfig({
   // Collapse whitespace to a single space (pre-7 behavior) instead of
   // JSX-style removal, which glued text to adjacent inline elements.
   compressHTML: true,
-  integrations: [vue(), sitemap()],
+  integrations: [
+    vue(),
+    sitemap({
+      // Every entry carries the same git-derived last-updated date the page
+      // footer and the Markdown twins show.
+      serialize(item) {
+        return { ...item, lastmod: lastUpdatedForUrl(item.loc) };
+      },
+    }),
+  ],
   vite: { plugins: [tailwindcss()] },
   site: "https://www.selagraph.org",
   redirects: {

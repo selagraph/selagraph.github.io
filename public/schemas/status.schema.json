@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.selagraph.org/schemas/status.schema.json",
+  "title": "Selagraph site status",
+  "description": "The machine-readable status of the Selagraph engine and site, generated from src/data/status.mjs and src/data/conformance.mjs.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "name",
+    "version",
+    "updated",
+    "generated",
+    "links",
+    "engine",
+    "crates",
+    "packages",
+    "conformance",
+    "capabilities"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema": { "type": "string" },
+    "schemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "name": { "type": "string" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "updated": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "generated": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "license": { "type": "string" },
+    "links": { "type": "object" },
+    "engine": { "type": "object" },
+    "counts": { "type": "object" },
+    "crates": { "type": "array", "minItems": 1 },
+    "packages": { "type": "array", "minItems": 1 },
+    "conformance": {
+      "type": "object",
+      "required": ["cases", "passed", "documents", "classes", "updated"],
+      "properties": {
+        "cases": { "type": "integer", "minimum": 1 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "documents": { "type": "integer", "minimum": 1 },
+        "classes": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "cases", "added", "scope"]
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "state", "category", "since", "runtime", "where", "ref", "href"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "state": { "enum": ["released", "in progress"] },
+          "where": { "type": "string" },
+          "ref": { "type": "string" },
+          "href": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  }
+}

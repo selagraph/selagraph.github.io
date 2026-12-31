@@ -1,0 +1,24 @@
+~~ Repeated clauses
+type: demo.section
+
+for s in sections[? type ~= "*.clause"] limit: 3 {
+  ~~ { s.title }
+  type: iso-standard.section.clause
+}
+
+repeat 3 as i {
+  {
+  type: note
+  index: { i.index }
+
+  This is repetition { i.index } of { i.length }.
+  }
+}
+
+if count(sections) > 0 {
+  {
+  type: note
+
+  The document has at least one section.
+  }
+}

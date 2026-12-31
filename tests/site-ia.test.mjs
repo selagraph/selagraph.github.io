@@ -41,6 +41,7 @@ import {
   packages,
 } from "../src/data/status.mjs";
 import { loadEngine } from "../src/lib/selagraph-wasm.mjs";
+import { SAMPLES } from "../src/data/samples.mjs";
 
 const SEMVER = /^\d+\.\d+\.\d+$/;
 const WASM_PATH = "public/wasm/selagraph.wasm";
@@ -90,11 +91,19 @@ test("every internal navigation and footer link resolves to a known route", () =
     "/privacy/",
     "/terms/",
     "/start/",
+    "/learn/",
+    "/examples/",
+    "/conformance/",
+    "/roadmap/",
+    "/search/",
     "/use-cases/",
     "/compare/",
     "/migrate/",
     "/tools/",
+    "/ja/",
+    "/fr/",
     ...QUICKSTARTS.map((entry) => entry.route),
+    ...SAMPLES.map((entry) => `/examples/${entry.slug}/`),
     ...USE_CASES.map((entry) => entry.route),
     ...COMPARISONS.map((entry) => entry.route),
   ]);

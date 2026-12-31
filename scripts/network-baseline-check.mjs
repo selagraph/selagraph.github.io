@@ -60,6 +60,56 @@ const REQUIRED_ROUTES = [
     label: "/news-data/newsml.xml",
     routes: ["/news-data/newsml.xml"],
   },
+  {
+    id: "conformance",
+    label: "/conformance/",
+    routes: ["/conformance/"],
+  },
+  {
+    id: "roadmap",
+    label: "/roadmap/",
+    routes: ["/roadmap/"],
+  },
+  {
+    id: "learn",
+    label: "/learn/",
+    routes: ["/learn/"],
+  },
+  {
+    id: "examples",
+    label: "/examples/",
+    routes: ["/examples/"],
+  },
+  {
+    id: "search",
+    label: "/search/",
+    routes: ["/search/"],
+  },
+  {
+    id: "llms",
+    label: "/llms.txt and /llms-full.txt",
+    routes: ["/llms.txt", "/llms-full.txt"],
+  },
+  {
+    id: "sitemap-md",
+    label: "/sitemap.md",
+    routes: ["/sitemap.md"],
+  },
+  {
+    id: "status-json",
+    label: "/status.json",
+    routes: ["/status.json"],
+  },
+  {
+    id: "search-index",
+    label: "/search-index.json",
+    routes: ["/search-index.json"],
+  },
+  {
+    id: "feed-json",
+    label: "/feed.json",
+    routes: ["/feed.json"],
+  },
 ];
 
 const MAX_REPORTED_BROKEN = 25;

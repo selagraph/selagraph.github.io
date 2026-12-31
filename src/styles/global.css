@@ -17,6 +17,10 @@
     amber  tilde ladder   ~~ ~~~ ~~~~   the structural sigils
     teal   declared names use, keys, blocks, module names
     rose   typed references  { … }  < … >  << … >>
+
+  Every text token meets WCAG 2.2 AA (4.5:1) against ground, panel and raised
+  in both themes; scripts/a11y-check.mjs computes the ratios and fails the
+  build if a token drops below.
 */
 
 @theme {
@@ -27,7 +31,7 @@
   --color-line-strong: #3d4757;
   --color-ink: #e7eaef;
   --color-dim: #909aa9;
-  --color-faint: #636c7b;
+  --color-faint: #828c9b;
 
   --color-sigil: #e8b44a;
   --color-struct: #7fd0c0;
@@ -46,7 +50,7 @@ html[data-theme="light"] {
   --color-line-strong: #b8b2a3;
   --color-ink: #1a1c21;
   --color-dim: #555b66;
-  --color-faint: #6f7683;
+  --color-faint: #5c636f;
 
   --color-sigil: #8a5f00;
   --color-struct: #0d6a5b;

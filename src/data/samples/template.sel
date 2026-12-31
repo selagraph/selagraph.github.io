@@ -1,0 +1,14 @@
+use glossarist
+use iso-standard
+
+template term-entry(c: glossarist.concept) -> iso-standard.term {
+  term: c.designation
+  definition: c.definition
+}
+
+~~ Terms
+type: iso-standard.section.terms
+
+{ term-entry(#paddy) }
+
+assert count(sections[? type ~= "*.section.terms"]) == 1

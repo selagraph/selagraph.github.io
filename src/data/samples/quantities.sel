@@ -1,0 +1,19 @@
+use math
+use units
+
+~~ Quantities and dates
+type: demo.section
+
+The time for 90 % of the kernels to pass is
+{ type: math.formula, surface: asciimath | t_90 = (0.5 (x - mu)^2) / sigma }.
+
+The moisture content shall not exceed { type: units.quantity, surface: asciiunits | 2.5 ± 0.1 µg }.
+
+The reference date is 2016-05-01; the interval is 2016-01-01/2017-01-01;
+the duration is P30D.
+
+let converted = { convert(2.5 µg, to: "g") }
+
+In grams: { converted }.
+
+The range 1..10 is iterable; 1..<10 excludes its end.

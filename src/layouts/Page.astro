@@ -13,12 +13,52 @@ interface Props {
   lede?: string;
   description?: string;
   toc?: Item[];
+  lang?: string;
+  schemaType?: string;
+  publishedDate?: string | Date;
+  modifiedDate?: string | Date;
+  section?: string;
+  tags?: string[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  canonical?: string;
+  image?: string;
+  alternates?: { hreflang: string; href: string }[];
 }
 
-const { title, kicker, lede, description, toc } = Astro.props;
+const {
+  title,
+  kicker,
+  lede,
+  description,
+  toc,
+  lang,
+  schemaType = "TechArticle",
+  publishedDate,
+  modifiedDate,
+  section,
+  tags,
+  jsonLd,
+  canonical,
+  image,
+  alternates,
+} = Astro.props;
 ---
 
-<Base title={`${title} — Selagraph`} description={description ?? lede} kicker={kicker}>
+<Base
+  title={`${title} — Selagraph`}
+  description={description ?? lede}
+  kicker={kicker}
+  lang={lang}
+  schemaType={schemaType}
+  publishedDate={publishedDate}
+  modifiedDate={modifiedDate}
+  section={section}
+  tags={tags}
+  jsonLd={jsonLd}
+  canonical={canonical}
+  image={image}
+  alternates={alternates}
+>
   <div class="mx-auto max-w-6xl px-6">
     <header class="border-b border-line pb-8 pt-12">
       {
@@ -42,12 +82,12 @@ const { title, kicker, lede, description, toc } = Astro.props;
         toc ? "lg:grid-cols-[minmax(0,1fr)_14rem]" : "",
       ]}
     >
-      <div class="prose-selagraph max-w-none pb-8 pt-4">
+      <div class="prose-selagraph max-w-none pb-8 pt-4 lg:col-start-1 lg:row-start-1">
         <slot />
       </div>
       {
         toc && (
-          <aside class="hidden pt-8 lg:block">
+          <aside class="order-first border-b border-line pb-6 pt-6 lg:order-none lg:col-start-2 lg:row-start-1 lg:sticky lg:top-20 lg:self-start lg:border-b-0 lg:pb-0 lg:pt-8">
             <TOC items={toc} />
           </aside>
         )

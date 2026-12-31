@@ -1,0 +1,11 @@
+use annotation
+use cham
+
+~~ 論語
+type: cham.piece
+id: xue-er
+
+子曰{1}學{/1}而時習之，不亦說乎。
+
+{1|pron|學而|xué ér}
+{1|meaning|學習}

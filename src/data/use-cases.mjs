@@ -10,6 +10,7 @@
 
 import { capabilities, engine } from "./status.mjs";
 import { document, DOCS } from "./specifications.mjs";
+import { EDITION5_REWRITE } from "./provenance.mjs";
 
 const capability = (id) => capabilities.find((entry) => entry.id === id);
 
@@ -65,7 +66,7 @@ This document specifies minimum requirements and test methods for rice
       {
         value: "1,444",
         label: "lines of rice.sel — a complete ISO standard as an edition-5 model fill-in",
-        href: "https://github.com/selagraph/selagraph/blob/main/rice.sel",
+        href: EDITION5_REWRITE.href,
       },
       {
         value: "7",
@@ -535,5 +536,5 @@ export const useCaseBySlug = (slug) => USE_CASES.find((entry) => entry.slug === 
 export const USE_CASE_RESOURCES = [
   { label: "The specification series", href: "/specifications/", text: "27 working-draft documents: Core 0–II, Extensions 1–11, references R1–R8 and guides G1–G5." },
   { label: "The published documents", href: DOCS, text: "The edition-5 series as published at selagraph.org/docs." },
-  { label: "The reference corpus", href: "https://github.com/selagraph/selagraph/blob/main/rice.sel", text: "rice.sel, the 1,444-line edition-5 model fill-in of an ISO standard." },
+  { label: "The reference corpus", href: EDITION5_REWRITE.href, text: "rice.sel, the 1,444-line edition-5 model fill-in of an ISO standard." },
 ];

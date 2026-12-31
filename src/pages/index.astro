@@ -8,6 +8,7 @@ import { excerpts } from "../data/excerpts.mjs";
 import { design } from "../data/design.mjs";
 import { capabilities, crates, engine, landing, packages } from "../data/status.mjs";
 import { USE_CASES } from "../data/use-cases.mjs";
+import { RICE_EDITION4 } from "../data/provenance.mjs";
 
 const capability = (id) => capabilities.find((entry) => entry.id === id);
 const packageById = (id) => packages.find((entry) => entry.id === id);
@@ -563,9 +564,12 @@ const sections = [
       mark={[1, 2]}
     />
     <p class="mt-3 max-w-3xl text-[13.5px] leading-relaxed text-faint">
-      Quoted verbatim from <code class="text-struct">rice.sel</code>, the
-      sample document. Every Selagraph listing on this site carries the line
-      numbers of that file in its gutter.
+      Quoted verbatim from the edition-4
+      <a href={RICE_EDITION4.href} class="text-struct hover:underline">rice.sel</a>
+      at commit <code>{RICE_EDITION4.short}</code> (2026-12-26) — the last
+      revision before the edition-5 model-fill-in rewrite. Every Selagraph
+      listing on this site carries the line numbers of that edition-4 file in
+      its gutter.
     </p>
   </section>
 

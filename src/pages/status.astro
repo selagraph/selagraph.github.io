@@ -7,6 +7,7 @@ import { capabilities, crates, engine, landing, packages, shipped } from "../dat
 const toc = [
   { id: "stands", label: "Where the implementation stands" },
   { id: "packages", label: "The packages" },
+  { id: "capabilities", label: "Capability table" },
   { id: "implemented", label: "Implemented today" },
   { id: "landing", label: "In progress" },
   { id: "limits", label: "What the implementation normalises" },
@@ -18,6 +19,9 @@ const capitalise = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
 const pending = packages.filter((entry) => entry.pendingVersion !== entry.currentVersion);
 const capability = (id) => capabilities.find((entry) => entry.id === id);
 const corpus = capability("corpus");
+const categories = [...new Set(capabilities.map((entry) => entry.category))].sort();
+const runtimes = [...new Set(capabilities.map((entry) => entry.runtime))].sort();
+const states = [...new Set(capabilities.map((entry) => entry.state))];
 ---
 <Page
   title="Status"
@@ -140,6 +144,90 @@ npm install selagraph`}</code></pre>
     )
   }
 
+  <h2 id="capabilities">Capability table</h2>
+
+  <p>
+    Filter the {capabilities.length} capabilities by category, state or runtime, or search their
+    names. The detailed inventory follows below; the same data is served as
+    <a href="/status.json">status.json</a>.
+  </p>
+
+  <form id="capability-filter-form" class="not-prose my-6 flex flex-wrap items-end gap-3" role="search" aria-label="Filter capabilities">
+    <label class="flex flex-col gap-1 font-mono text-[11px] uppercase tracking-widest text-dim">
+      Search capabilities
+      <input
+        id="capability-search"
+        type="search"
+        placeholder="e.g. security, wasm, conform"
+        class="w-56 rounded border border-line bg-panel px-3 py-1.5 font-mono text-[13px] normal-case tracking-normal text-ink"
+      />
+    </label>
+    <label class="flex flex-col gap-1 font-mono text-[11px] uppercase tracking-widest text-dim">
+      Category
+      <select id="capability-category" class="rounded border border-line bg-panel px-3 py-1.5 font-mono text-[13px] normal-case tracking-normal text-ink">
+        <option value="">All categories</option>
+        {categories.map((category) => <option value={category}>{category}</option>)}
+      </select>
+    </label>
+    <label class="flex flex-col gap-1 font-mono text-[11px] uppercase tracking-widest text-dim">
+      State
+      <select id="capability-state" class="rounded border border-line bg-panel px-3 py-1.5 font-mono text-[13px] normal-case tracking-normal text-ink">
+        <option value="">All states</option>
+        {states.map((state) => <option value={state}>{capitalise(state)}</option>)}
+      </select>
+    </label>
+    <label class="flex flex-col gap-1 font-mono text-[11px] uppercase tracking-widest text-dim">
+      Runtime
+      <select id="capability-runtime" class="rounded border border-line bg-panel px-3 py-1.5 font-mono text-[13px] normal-case tracking-normal text-ink">
+        <option value="">All runtimes</option>
+        {runtimes.map((runtime) => <option value={runtime}>{runtime}</option>)}
+      </select>
+    </label>
+    <p id="capability-count" class="font-mono text-[12px] text-dim" aria-live="polite" aria-atomic="true">
+      Showing {capabilities.length} of {capabilities.length} capabilities
+    </p>
+  </form>
+
+  <div class="not-prose overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Category</th>
+          <th>State</th>
+          <th>Since</th>
+          <th>Runtime</th>
+          <th>Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          capabilities.map((entry) => (
+            <tr
+              data-capability
+              data-category={entry.category}
+              data-state={entry.state}
+              data-runtime={entry.runtime}
+              data-search={`${entry.name} ${entry.category} ${entry.runtime} ${entry.where} ${entry.id}`.toLowerCase()}
+            >
+              <td>
+                <strong>{capitalise(entry.name)}</strong>
+                <span class="block text-[12.5px] text-dim">{entry.where}</span>
+              </td>
+              <td class="font-mono text-[12px]">{entry.category}</td>
+              <td class="font-mono text-[12px]">{entry.state}</td>
+              <td class="font-mono text-[12px]">{entry.since}</td>
+              <td class="font-mono text-[12px]">{entry.runtime}</td>
+              <td class="font-mono text-[12px]">
+                <a href={entry.href} class="text-struct hover:underline">{entry.ref}</a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
   <h2 id="implemented">Implemented today</h2>
 
   <p>
@@ -260,16 +348,24 @@ npm install selagraph`}</code></pre>
       the selagraph {engine.version} WebAssembly build of the engine.
     </li>
     <li>
+      <a href="/conformance/">Conformance</a> — 485 of 485 cases, the R8
+      conformance classes and how to run the suite; <a href="/roadmap/">Roadmap</a>
+      lists what is in progress; <a href="/status.json">status.json</a> is the
+      machine-readable form of this page.
+    </li>
+    <li>
       <a href="https://github.com/selagraph/testsuite">selagraph/testsuite</a> —
       the conformance suite (R8): 485 cases and the 21 syntax-v2 samples.
     </li>
     <li>
       <a href="/specifications/">The Selagraph specifications</a> — the
       edition-5 series: Core 0, Core I and Core II, Extensions 1–11,
-      references R1–R8 and guides G1–G5; the documents are published at
+      references R1–R8 and guides G1–G5, all published as working drafts; the
+      documents are served at
       <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a>, and
       <a href="https://github.com/selagraph/docs">selagraph/docs</a> holds the
-      sources.
+      sources. Start with <a href="/learn/">Learn</a> or
+      <a href="/examples/">Examples</a>.
     </li>
     <li>
       <a href="https://github.com/selagraph/selagraph">selagraph/selagraph</a>
@@ -285,3 +381,43 @@ npm install selagraph`}</code></pre>
     </li>
   </ul>
 </Page>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById("capability-filter-form");
+    var search = document.getElementById("capability-search");
+    var category = document.getElementById("capability-category");
+    var state = document.getElementById("capability-state");
+    var runtime = document.getElementById("capability-runtime");
+    var count = document.getElementById("capability-count");
+    var rows = Array.prototype.slice.call(document.querySelectorAll("[data-capability]"));
+    if (!form || !search || !category || !state || !runtime || !count) return;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+    });
+    function apply() {
+      var query = (search.value || "").trim().toLowerCase();
+      var categoryValue = category.value || "";
+      var stateValue = state.value || "";
+      var runtimeValue = runtime.value || "";
+      var shown = 0;
+      rows.forEach(function (row) {
+        var matchesCategory = !categoryValue || row.getAttribute("data-category") === categoryValue;
+        var matchesState = !stateValue || row.getAttribute("data-state") === stateValue;
+        var matchesRuntime = !runtimeValue || row.getAttribute("data-runtime") === runtimeValue;
+        var haystack = row.getAttribute("data-search") || "";
+        var matchesQuery = !query || query.split(/\s+/).every(function (word) {
+          return haystack.indexOf(word) !== -1;
+        });
+        var match = matchesCategory && matchesState && matchesRuntime && matchesQuery;
+        row.hidden = !match;
+        if (match) shown += 1;
+      });
+      count.textContent = "Showing " + shown + " of " + rows.length + " capabilities";
+    }
+    search.addEventListener("input", apply);
+    category.addEventListener("change", apply);
+    state.addEventListener("change", apply);
+    runtime.addEventListener("change", apply);
+  })();
+</script>

@@ -1,0 +1,13 @@
+use math
+use units
+
+~~ Quantitative sample
+type: demo.section
+
+The time for 90 % of the kernels to pass is
+{ type: math.formula, surface: asciimath | t_90 = (0.5 (x - mu)^2) / sigma }.
+
+The moisture content shall not exceed
+{ type: units.quantity, surface: asciiunits | 2.5 ± 0.1 µg }.
+
+Convert it: { convert(2.5 µg, to: "g") }.

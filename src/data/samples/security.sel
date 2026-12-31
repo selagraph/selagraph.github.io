@@ -1,0 +1,29 @@
+use security
+
+security {
+  classification: internal
+  levels: [public, internal, confidential, secret]
+}
+
+~~ Restricted clause
+type: demo.section
+
+{
+type: clause
+classification: confidential
+security.protected {
+  recipients: [alice, bob]
+  algorithm: aes-256-gcm
+}
+
+The moisture content shall not exceed 15 %.
+}
+
+security.chain-anchor {
+  id: anchor-1
+  parents: []
+  signer: alice
+  timestamp: 2026-12-26T10:00:00Z
+  payload-hash: "sha3-256:b94d27b9934d3e08"
+  signature: "ml-dsa:…"
+}

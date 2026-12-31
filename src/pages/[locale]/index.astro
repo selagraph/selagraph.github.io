@@ -1,0 +1,110 @@
+---
+import Base from "../../layouts/Base.astro";
+import StatusStrip from "../../components/StatusStrip.astro";
+import { engine } from "../../data/status.mjs";
+import {
+  LOCALES,
+  TRANSLATIONS,
+  hreflangAlternates,
+  localeForPath,
+} from "../../data/i18n.mjs";
+
+export function getStaticPaths() {
+  return LOCALES.filter((locale) => locale.id !== "en").map((locale) => ({
+    params: { locale: locale.id },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+const copy = TRANSLATIONS[locale.id];
+const alternateLocales = LOCALES.filter((entry) => entry.id !== locale.id);
+const alternates = hreflangAlternates(locale.route);
+---
+
+<Base
+  title={`Selagraph — ${copy.title}`}
+  description={copy.lede}
+  lang={locale.htmlLang}
+  dir={locale.dir}
+  schemaType="WebPage"
+  canonical={`https://www.selagraph.org${locale.route}`}
+  alternates={alternates}
+>
+  <section class="mx-auto max-w-6xl px-6 pb-4 pt-16 md:pt-20">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">
+      {copy.kicker}
+    </p>
+    <h1
+      class="mt-3 max-w-4xl font-mono text-3xl font-bold leading-[1.15] tracking-tight md:text-5xl"
+    >
+      {copy.title}
+    </h1>
+    <p class="mt-6 max-w-3xl text-lg leading-relaxed text-dim">
+      {copy.lede}
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/start/"
+        class="rounded bg-sigil px-5 py-2.5 font-mono text-[13px] font-bold text-ground transition-colors hover:opacity-90"
+      >
+        {copy.ctaStart}
+      </a>
+      <a
+        href="/playground/"
+        class="rounded border border-line px-5 py-2.5 font-mono text-[13px] font-medium text-ink transition-colors hover:border-line-strong"
+      >
+        {copy.ctaPlayground}
+      </a>
+      <a
+        href="/use-cases/"
+        class="rounded border border-line px-5 py-2.5 font-mono text-[13px] font-medium text-dim transition-colors hover:border-line-strong hover:text-ink"
+      >
+        {copy.ctaUseCases}
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-14">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">{copy.learnTitle}</p>
+    <h2 class="mt-2 font-mono text-2xl font-bold tracking-tight md:text-3xl">
+      <a href="/learn/" class="hover:underline">{copy.learnCta}</a>
+    </h2>
+    <p class="mt-3 max-w-3xl text-dim">{copy.learnBody}</p>
+    <p class="mt-4 max-w-3xl text-[14px] leading-relaxed text-dim">
+      <a href="/examples/" class="text-struct hover:underline">Examples</a>
+      <span class="mx-2">·</span>
+      <a href="/specifications/" class="text-struct hover:underline">Specifications</a>
+      <span class="mx-2">·</span>
+      <a href="/start/" class="text-struct hover:underline">Get started</a>
+      <span class="mx-2">·</span>
+      <a href="/search/" class="text-struct hover:underline">Search</a>
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-10">
+    <div class="rounded-lg border border-line bg-panel p-6">
+      <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">Edition 5 · working drafts</p>
+      <p class="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-dim">
+        {copy.docsNote}
+      </p>
+      <p class="mt-3 max-w-3xl text-[13.5px] leading-relaxed text-faint">
+        {engine.name} {engine.version} · 485 / 485 conformance cases
+        <span class="mx-2">·</span>
+        <a href="/" class="text-struct hover:underline">English</a>
+        <span class="mx-2">·</span>
+        {
+          alternateLocales.map((entry) => (
+            <a href={entry.route} hreflang={entry.htmlLang} class="text-struct hover:underline">
+              {entry.label}
+            </a>
+          ))
+        }
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 pb-10">
+    <StatusStrip />
+  </section>
+</Base>
