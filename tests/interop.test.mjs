@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { INTEROP, INTEROP_ISSUES } from "../src/data/interop.mjs";
+import { INTEROP, INTEROP_ISSUES, INTEROP_MERGED } from "../src/data/interop.mjs";
 import { capabilities, IN_PROGRESS, landing } from "../src/data/status.mjs";
 import { FOOTER_GROUPS } from "../src/data/navigation.mjs";
 import { USE_CASES } from "../src/data/use-cases.mjs";
@@ -32,9 +32,35 @@ test("the interchange contract keeps the reserved namespaces and the grammar inv
   assert.match(contract, /fixed-point|fixed point|C\(C\(d\)\)/);
   assert.match(contract, /delegat/i);
   assert.match(INTEROP.today.lead, /0\.0\.19/);
+  assert.match(INTEROP.today.lead, /merged on main/);
   assert.match(INTEROP.today.boundary, /not ship in selagraph 0\.0\.19/);
-  assert.match(INTEROP.conformance.proved.body, /485 of 485/);
-  assert.match(INTEROP.conformance.gaps, /selagraph\/testsuite#17/);
+  assert.match(INTEROP.today.boundary, /485-case suite/);
+  assert.match(INTEROP.conformance.proved.body, /508 of 508/);
+  assert.match(INTEROP.conformance.proved.body, /16 documents/);
+  assert.match(INTEROP.conformance.proved.body, /23 canonical LML interchange cases/);
+  assert.match(INTEROP.conformance.proved.body, /485-case suite/);
+  assert.match(INTEROP.conformance.gaps, /primmel\/primmel-ts#327/);
+  assert.match(INTEROP.conformance.gaps, /not yet in a release/);
+});
+
+test("the interchange page lists the merged pull requests that landed the proof", () => {
+  assert.deepEqual(
+    INTEROP_MERGED.map((entry) => entry.ref),
+    [
+      "selagraph/selagraph-rs#166",
+      "selagraph/selagraph-rs#167",
+      "selagraph/testsuite#18",
+      "selagraph/selagraph-models#6",
+      "selagraph/docs#64",
+      "selagraph/selagraph-rs#160",
+    ]
+  );
+  for (const entry of INTEROP_MERGED) {
+    assert.match(entry.href, /^https:\/\/github\.com\/selagraph\/.+pull\/\d+$/);
+    assert.ok(entry.title && entry.title.length > 10);
+  }
+  const harness = readFileSync("src/pages/lml-interchange.astro", "utf8");
+  assert.match(harness, /INTEROP\.merged/);
 });
 
 test("the interchange issue map names every program issue with a resolvable link", () => {
@@ -78,8 +104,13 @@ test("status.mjs records canonical LML interchange as in progress, not shipped",
   assert.equal(capability.ref, "selagraph/selagraph#38");
   assert.equal(capability.href, "https://github.com/selagraph/selagraph/issues/38");
   assert.match(capability.where, /^[a-z]/);
+  assert.match(capability.where, /implemented on main/);
+  assert.match(capability.where, /0\.0\.19/);
   assert.ok(capability.notYet && capability.notYetClause);
   assert.doesNotMatch(`${capability.where} ${capability.notYet} ${capability.what.join(" ")}`, /^released/);
+  assert.ok(capability.what.join(" ").includes("23 canonical LML interchange cases"));
+  assert.ok(capability.what.join(" ").includes("508-case suite"));
+  assert.ok(capability.what.join(" ").includes("registry/selm/1.0/"));
   assert.ok(landing.includes(capability));
   assert.doesNotThrow(() => new RegExp(capability.mention, "i"));
 });
@@ -175,6 +206,14 @@ test("the interchange page and descriptors are present in the sources", () => {
     assert.equal(descriptor.links?.interchange, "https://www.selagraph.org/lml-interchange/");
     assert.equal(descriptor.interchange?.profiles?.selm, "https://www.selagraph.org/ns/selm#");
     assert.equal(descriptor.interchange?.profiles?.primmel, "urn:primmel:vocab:");
+    assert.equal(descriptor.conformance?.cases, 508, `${file}: conformance cases`);
+    assert.equal(descriptor.conformance?.documents, 16, `${file}: conformance documents`);
+    assert.equal(descriptor.conformance?.interchangeCases, 23, `${file}: interchange cases`);
+    assert.equal(descriptor.conformance?.released?.cases, 485, `${file}: released conformance cases`);
+    assert.equal(descriptor.interchange?.interchangeCases, 23, `${file}: interchange document cases`);
+    assert.match(descriptor.interchange?.state ?? "", /implemented on main/);
+    assert.ok(descriptor.interchange?.profileModels?.selm, `${file}: selm profile model`);
+    assert.ok(descriptor.interchange?.profileModels?.primmel, `${file}: primmel profile model`);
   }
   const baseline = readFileSync("scripts/network-baseline-check.mjs", "utf8");
   assert.match(baseline, /"\/lml-interchange\/"/, "the network baseline does not require /lml-interchange/");

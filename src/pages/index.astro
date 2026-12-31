@@ -7,6 +7,7 @@ import CopyableCode from "../components/CopyableCode.astro";
 import { excerpts } from "../data/excerpts.mjs";
 import { design } from "../data/design.mjs";
 import { capabilities, crates, engine, landing, packages } from "../data/status.mjs";
+import { CONFORMANCE } from "../data/conformance.mjs";
 import { USE_CASES } from "../data/use-cases.mjs";
 import { RICE_EDITION4 } from "../data/provenance.mjs";
 
@@ -98,8 +99,8 @@ const trust = [
     href: engine.releaseHref,
   },
   {
-    value: "485 / 485",
-    label: "conformance cases pass across 15 edition-5 documents",
+    value: `${CONFORMANCE.passed} / ${CONFORMANCE.cases}`,
+    label: `conformance cases pass on main across ${CONFORMANCE.documents} documents (${CONFORMANCE.released.passed} / ${CONFORMANCE.released.cases} in released ${CONFORMANCE.released.version})`,
     href: capability("conformance").href,
   },
   {
@@ -402,8 +403,8 @@ const sections = [
             href={capability("conformance").href}
             class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-dim transition-colors hover:border-line-strong hover:text-ink"
           >
-            <span class="font-bold text-struct">485 / 485</span>
-            conformance cases
+            <span class="font-bold text-struct">{CONFORMANCE.passed} / {CONFORMANCE.cases}</span>
+            conformance cases on main
           </a>
         </li>
         <li>
@@ -830,7 +831,10 @@ const sections = [
       </p>
       <p class="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-dim">
         The <a href={capability("conformance").href} class="text-struct hover:underline">conformance suite</a>
-        passes 485 of 485 cases with all 21 syntax-v2 samples, and the edition-5
+        passes {CONFORMANCE.passed} of {CONFORMANCE.cases} cases on main ({CONFORMANCE.interchangeCases}
+        canonical LML interchange cases across {CONFORMANCE.documents} documents; the released{" "}
+        {CONFORMANCE.released.version} engine passes the {CONFORMANCE.released.cases}-case suite it
+        pins) with all 21 syntax-v2 samples, and the edition-5
         specifications are published as working drafts at
         <a href="https://www.selagraph.org/docs/" class="text-struct hover:underline">selagraph.org/docs</a>.
         The <a href="/playground/" class="text-struct hover:underline">browser playground</a>

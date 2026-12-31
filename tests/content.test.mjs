@@ -91,7 +91,9 @@ test("the wasm crypto claim is consistent and names the real 0.0.19 behaviour", 
   assert.doesNotMatch(raw, /reports <code>SG-Security-010<\/code> for cryptographic/);
   assert.equal(engine.version, "0.0.19");
   const conformance = capabilities.find((entry) => entry.id === "conformance");
-  assert.match(conformance.what.join(" "), /485/);
+  assert.match(conformance.what.join(" "), /508/);
+  assert.match(conformance.where, /485-case suite/);
+  assert.match(conformance.what.join(" "), /23 canonical LML interchange cases/);
 });
 
 test("the 0.0.17–0.0.19 news digest covers the three releases honestly", () => {

@@ -3,6 +3,7 @@ import Page from "../layouts/Page.astro";
 import CopyableCode from "../components/CopyableCode.astro";
 import StatusStrip from "../components/StatusStrip.astro";
 import { capabilities, crates, engine, packages } from "../data/status.mjs";
+import { CONFORMANCE } from "../data/conformance.mjs";
 import {
   CLI_GROUPS,
   CLI_VERBS,
@@ -12,7 +13,10 @@ import {
   FFI_EXPORTS,
   MCP_CONFIG,
   MCP_NOTES,
+  MCP_PROMPTS,
   MCP_PROTOCOL,
+  MCP_RELEASED,
+  MCP_RESOURCES,
   MCP_TOOLS,
   LML_PROFILE_SURFACE,
   RUNTIME_SDKS,
@@ -33,11 +37,12 @@ const toc = [
 ];
 
 const mcpExample = [
-  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05"}}',
+  `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"${MCP_PROTOCOL.protocolVersion}"}}`,
   '{"jsonrpc":"2.0","method":"notifications/initialized"}',
   '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}',
   '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"selagraph_describe","arguments":{"type":"rice.sample"}}}',
-  '{"jsonrpc":"2.0","id":4,"method":"shutdown"}',
+  '{"jsonrpc":"2.0","id":4,"method":"resources/read","params":{"uri":"selagraph://profiles/selm"}}',
+  '{"jsonrpc":"2.0","id":5,"method":"shutdown"}',
   '{"jsonrpc":"2.0","method":"exit"}',
 ].join("\n");
 
@@ -271,14 +276,25 @@ const editorCapability = TOOL_LINKS.editorSupport;
   <p>
     <code>selagraph mcp</code> runs the Model Context Protocol server over
     stdio on the same engine as the command line. It speaks{" "}
-    {MCP_PROTOCOL.messages} (the MCP stdio transport), protocol version{" "}
-    <code>{MCP_PROTOCOL.protocolVersion}</code>, and implements{" "}
+    {MCP_PROTOCOL.messages} (the MCP stdio transport) and negotiates the
+    protocol version in <code>initialize</code>: {MCP_PROTOCOL.versions.map((version, index) => (
+      <>
+        {index > 0 ? ", " : ""}
+        <code>{version}</code>
+      </>
+    ))} (latest <code>{MCP_PROTOCOL.protocolVersion}</code>). It implements{" "}
     {MCP_PROTOCOL.methods.map((method, index) => (
       <>
         {index > 0 ? ", " : ""}
         <code>{method}</code>
       </>
     ))}.
+  </p>
+  <p>
+    The merged server on main (selagraph/selagraph-rs#160, #166) exposes{" "}
+    {MCP_TOOLS.length} tools; selagraph-cli {MCP_RELEASED.version} shipped{" "}
+    {MCP_RELEASED.tools} tools at protocol version{" "}
+    <code>{MCP_RELEASED.protocolVersion}</code>.
   </p>
   <h3>Server command</h3>
   <div class="my-4">
@@ -289,7 +305,8 @@ const editorCapability = TOOL_LINKS.editorSupport;
     {MCP_TOOLS.length} tools expose the engine verbs to an agent. Every
     document tool takes <code>file</code> or <code>text</code> and an optional
     <code>base</code> directory for model imports; a result is a structured
-    JSON object in a text content block.
+    JSON object in <code>structuredContent</code> and the same JSON in a text
+    content block.
   </p>
   <div class="my-4 overflow-x-auto">
     <table>
@@ -311,6 +328,23 @@ const editorCapability = TOOL_LINKS.editorSupport;
       </tbody>
     </table>
   </div>
+  <h3>Resources and prompts</h3>
+  <p>
+    The server also serves resources over <code>resources/list</code>,{" "}
+    <code>resources/templates/list</code> and <code>resources/read</code>, and
+    prompts over <code>prompts/list</code> and <code>prompts/get</code>.
+  </p>
+  <ul>
+    {MCP_RESOURCES.map((item) => <li><code>{item}</code></li>)}
+  </ul>
+  <p>
+    Prompts: {MCP_PROMPTS.map((prompt, index) => (
+      <>
+        {index > 0 ? ", " : ""}
+        <code>{prompt}</code>
+      </>
+    ))}.
+  </p>
   <h3>Client configuration</h3>
   <p>An MCP client that launches stdio servers can be configured with:</p>
   <div class="my-4">
@@ -328,8 +362,10 @@ const editorCapability = TOOL_LINKS.editorSupport;
   <ul>
     {MCP_NOTES.map((note) => <li>{note}</li>)}
     <li>
-      The upgraded MCP surface is tracked in
-      <a href="https://github.com/selagraph/selagraph-rs/issues/148">selagraph/selagraph-rs#148</a>;
+      The MCP server upgrade is merged in
+      <a href="https://github.com/selagraph/selagraph-rs/pull/160">selagraph/selagraph-rs#160</a>
+      and the canonical LML tools in
+      <a href="https://github.com/selagraph/selagraph-rs/pull/166">selagraph/selagraph-rs#166</a>;
       the threat model and hardening in
       <a href="https://github.com/selagraph/selagraph-rs/issues/152">selagraph/selagraph-rs#152</a>.
     </li>
@@ -342,17 +378,21 @@ const editorCapability = TOOL_LINKS.editorSupport;
 
   <h2 id="interchange">{LML_PROFILE_SURFACE.heading}</h2>
   <p>{LML_PROFILE_SURFACE.lead}</p>
-  <h3>Shipped today in {engine.version}</h3>
+  <h3>Released in {engine.version}</h3>
   <ul>
     {LML_PROFILE_SURFACE.shipped.map((item) => <li>{item}</li>)}
+  </ul>
+  <h3>Merged on main — next release</h3>
+  <ul>
+    {LML_PROFILE_SURFACE.merged.map((item) => <li>{item}</li>)}
   </ul>
   <div class="my-4 overflow-x-auto">
     <table>
       <thead>
         <tr>
           <th>Surface</th>
-          <th>Shipped today</th>
-          <th>In progress</th>
+          <th>In {engine.version} / merged on main</th>
+          <th>Status</th>
           <th>Tracking issue</th>
         </tr>
       </thead>
@@ -398,9 +438,11 @@ const editorCapability = TOOL_LINKS.editorSupport;
     }
   </ul>
   <p class="text-[13px] leading-snug text-faint">
-    The descriptor records engine {engine.version}, 485 of 485 conformance
-    cases, the released runtime packages and the {capability("conformance").ref}
-    reference.
+    The descriptor records engine {engine.version}, {CONFORMANCE.passed} of{" "}
+    {CONFORMANCE.cases} conformance cases on main ({CONFORMANCE.released.passed}{" "}
+    of {CONFORMANCE.released.cases} in {CONFORMANCE.released.version}), the
+    released runtime packages and the{" "}
+    {capability("conformance").ref} reference.
   </p>
 
   <StatusStrip />

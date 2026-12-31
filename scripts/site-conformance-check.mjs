@@ -38,10 +38,14 @@ import {
   LML_PROFILE_SURFACE,
   MCP_CONFIG,
   MCP_NOTES,
+  MCP_PROMPTS,
+  MCP_PROTOCOL,
+  MCP_RELEASED,
+  MCP_RESOURCES,
   MCP_TOOLS,
   RUNTIME_SDKS,
 } from "../src/data/tools.mjs";
-import { INTEROP, INTEROP_ISSUES } from "../src/data/interop.mjs";
+import { INTEROP, INTEROP_ISSUES, INTEROP_MERGED } from "../src/data/interop.mjs";
 import { HELLO_WORLD, INSTALL_TABS, QUICKSTARTS, START_PATHS } from "../src/data/start.mjs";
 import {
   DOCS,
@@ -375,7 +379,7 @@ const REQUIRED_ROUTES = [
       INTEROP.program.heading,
       INTEROP.execution.heading,
       INTEROP.conformance.heading,
-      "Open issues and references",
+      "Merged pull requests, open issues and references",
       INTEROP.profiles.reserved[0].namespace,
       INTEROP.profiles.reserved[1].namespace,
     ],
@@ -431,7 +435,7 @@ const REQUIRED_ROUTES = [
       "How to run the suite",
       "Per-runtime matrix",
       "Update timestamp",
-      "485 / 485",
+      "508 / 508",
     ],
   },
   {
@@ -453,7 +457,7 @@ const REQUIRED_ROUTES = [
     route: locale.route,
     file: `${locale.id}/index.html`,
     listing: false,
-    headings: [TRANSLATIONS[locale.id].ctaStart, "485 / 485 conformance cases"],
+    headings: [TRANSLATIONS[locale.id].ctaStart, "508 / 508 conformance cases"],
   })),
 ];
 
@@ -1291,7 +1295,8 @@ if (offenders.length) {
     "Try the playground",
     "cargo install selagraph-cli",
     `v${engine.version}`,
-    "485 / 485",
+    "508 / 508",
+    "485 / 485 in released 0.0.19",
     "SG-Security-010 stubs",
     "2027",
     "working drafts",
@@ -1595,6 +1600,18 @@ if (offenders.length) {
     for (const tool of MCP_TOOLS) {
       if (!text.includes(tool.name)) problems.push(`/tools/: missing MCP tool ${tool.name}`);
     }
+    if (!text.includes(`${MCP_TOOLS.length} tools`)) problems.push("/tools/: does not state the MCP tool count");
+    if (!text.includes(MCP_PROTOCOL.protocolVersion)) problems.push("/tools/: missing the merged MCP protocol version");
+    for (const version of MCP_PROTOCOL.versions) {
+      if (!text.includes(version)) problems.push(`/tools/: missing MCP protocol version ${version}`);
+    }
+    for (const item of MCP_RESOURCES) {
+      if (!text.includes(item)) problems.push(`/tools/: missing MCP resource "${item.slice(0, 40)}"`);
+    }
+    for (const prompt of MCP_PROMPTS) {
+      if (!text.includes(prompt)) problems.push(`/tools/: missing MCP prompt ${prompt}`);
+    }
+    if (!text.includes(`${MCP_RELEASED.tools} tools`)) problems.push("/tools/: does not state the released MCP tool count");
     if (!text.includes("selagraph mcp")) problems.push("/tools/: missing the MCP server command");
     if (!text.includes("selagraph lsp")) problems.push("/tools/: missing the LSP server command");
     if (!text.includes("stdio")) problems.push("/tools/: missing the stdio transport");
@@ -1640,8 +1657,19 @@ if (offenders.length) {
         problems.push(`descriptor version ${descriptor.version} != ${engine.version}`);
       }
       if (descriptor.license !== engine.license) problems.push("descriptor licence mismatch");
-      if (descriptor.conformance?.cases !== 485 || descriptor.conformance?.passed !== 485) {
+      if (
+        descriptor.conformance?.cases !== CONFORMANCE.cases ||
+        descriptor.conformance?.passed !== CONFORMANCE.passed ||
+        descriptor.conformance?.documents !== CONFORMANCE.documents ||
+        descriptor.conformance?.interchangeCases !== CONFORMANCE.interchangeCases
+      ) {
         problems.push("descriptor conformance count mismatch");
+      }
+      if (
+        descriptor.conformance?.released?.cases !== CONFORMANCE.released.cases ||
+        descriptor.conformance?.released?.version !== CONFORMANCE.released.version
+      ) {
+        problems.push("descriptor released conformance count mismatch");
       }
       const verbs = descriptor.cli?.verbList ?? [];
       if (verbs.length !== CLI_VERBS.length || verbs.join(",") !== CLI_VERBS.map((entry) => entry.verb).join(",")) {
@@ -1658,6 +1686,9 @@ if (offenders.length) {
         }
       }
       if (descriptor.wasm?.sha256 !== engine.wasmSha256) problems.push("descriptor wasm sha256 mismatch");
+      if (descriptor.mcp?.protocolVersion !== MCP_PROTOCOL.protocolVersion) {
+        problems.push("descriptor MCP protocolVersion does not match tools.mjs");
+      }
     } catch (error) {
       problems.push(`descriptor is not valid JSON: ${error.message}`);
     }
@@ -1671,6 +1702,9 @@ if (offenders.length) {
       if (server.version !== engine.version) problems.push(`server.json version ${server.version} != ${engine.version}`);
       if (server.command !== "selagraph" || !Array.isArray(server.args) || server.args.join(" ") !== "mcp") {
         problems.push("server.json command is not `selagraph mcp`");
+      }
+      if (server.protocolVersion !== MCP_PROTOCOL.protocolVersion) {
+        problems.push("server.json protocolVersion does not match tools.mjs");
       }
       const tools = server.tools ?? [];
       if (tools.join(",") !== MCP_TOOLS.map((entry) => entry.name).join(",")) {
@@ -1855,6 +1889,10 @@ function distFileForSitePath(pathname) {
       if (!text.includes(issue.ref)) problems.push(`/lml-interchange/ missing issue ${issue.ref}`);
       if (!html.includes(issue.href)) problems.push(`/lml-interchange/ no link to ${issue.ref}`);
     }
+    for (const merged of INTEROP_MERGED) {
+      if (!text.includes(merged.ref)) problems.push(`/lml-interchange/ missing merged PR ${merged.ref}`);
+      if (!html.includes(merged.href)) problems.push(`/lml-interchange/ no link to merged PR ${merged.ref}`);
+    }
     for (const profile of INTEROP.profiles.reserved) {
       if (!text.includes(profile.namespace)) problems.push(`/lml-interchange/ missing namespace ${profile.namespace}`);
     }
@@ -1985,7 +2023,14 @@ function distFileForSitePath(pathname) {
   if (!conformanceHtml) {
     problems.push("missing /conformance/");
   } else {
-    for (const needle of ["485 / 485", CONFORMANCE.updated, "selagraph test --conformance testsuite/", "python3 testsuite/tools/validate.py"]) {
+    for (const needle of [
+      "508 / 508",
+      "485 / 485",
+      `${CONFORMANCE.interchangeCases} canonical LML interchange cases`,
+      CONFORMANCE.updated,
+      "selagraph test --conformance testsuite/",
+      "python3 testsuite/tools/validate.py",
+    ]) {
       if (!conformanceText.includes(needle)) problems.push(`/conformance/ missing "${needle}"`);
     }
     for (const entry of CONFORMANCE.classes) {
@@ -2028,6 +2073,8 @@ function distFileForSitePath(pathname) {
       }
       if (data.conformance?.cases !== CONFORMANCE.cases || data.conformance?.passed !== CONFORMANCE.passed) problems.push("status.json conformance counts mismatch");
       if (data.conformance?.documents !== CONFORMANCE.documents) problems.push("status.json conformance documents mismatch");
+      if (data.conformance?.interchangeCases !== CONFORMANCE.interchangeCases) problems.push("status.json interchange case count mismatch");
+      if (data.conformance?.released?.cases !== CONFORMANCE.released.cases || data.conformance?.released?.version !== CONFORMANCE.released.version) problems.push("status.json released conformance count mismatch");
       if ((data.conformance?.classes ?? []).length !== CONFORMANCE.classes.length) problems.push("status.json class count mismatch");
       for (const [index, entry] of (data.conformance?.classes ?? []).entries()) {
         const expected = CONFORMANCE.classes[index];

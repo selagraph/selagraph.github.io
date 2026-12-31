@@ -44,7 +44,7 @@ export const engine = {
   licenseHref: "https://github.com/selagraph/selagraph-rs/blob/main/LICENSE",
   released: "2026-12-31",
   /** The date the status inventory was last checked against the releases. */
-  updated: "2026-12-31",
+  updated: "2027-01-01",
 };
 
 /** The engine crates, released on crates.io. */
@@ -264,13 +264,14 @@ export const capabilities = [
     href: "https://github.com/selagraph/selagraph/issues/21",
     mention: "(?:conformance suite|conformance)",
     where:
-      "passing — 485 of 485 cases across all 15 edition-5 documents, with the 21 syntax-v2 samples and the profile and standard model libraries",
+      "passing — 508 of 508 cases across the 16 documents of the suite on main (23 canonical LML interchange cases in 7 clause files), with the 21 syntax-v2 samples and the standard and profile model libraries; the released 0.0.19 engine passes the 485-case suite it pins",
     what: [
       "the one suite every runtime runs (R8), in <a href=\"https://github.com/selagraph/testsuite\">selagraph/testsuite</a>",
-      "485 cases covering Core 0, Core I and Core II, R7 and Extensions 1–11 (the document profile, schema import, includes and data files, projections, templates, rules, value algebra, security, annotations, domains, change and collections) and the domain model library (iso-standard, relaton, glossarist, pubid, unitsml, edoxen, CHAM)",
+      "508 cases on main covering Core 0, Core I and Core II, R7 and Extensions 1–12 (the document profile, schema import, includes and data files, projections, templates, rules, value algebra, security, annotations, domains, change, collections and canonical LML interchange) and the domain model library (iso-standard, relaton, glossarist, pubid, unitsml, edoxen, CHAM) plus the selm and primmel profile models",
+      "the 23 canonical LML interchange cases of the interchange document, covering core LML canonicalization, the canonical form and fixed point, the selm and primmel profiles, mixed-profile capability outcomes, unknown-profile refusal and profile manifests (SG-Profile-001, SG-Profile-002, SG-Profile-003)",
       "the 21 syntax-v2 samples, the rice model the fill-in and nesting samples import, and the mirrored library models",
-      "the five conformance classes — <code>reader</code>, <code>evaluator</code>, <code>validator</code>, <code>projector</code> and <code>engine</code> — cumulative, selectable with <code>selagraph test --conformance --class</code>",
-      "the validator gate <code>tools/validate.py</code> and the runner <code>selagraph test --conformance</code>",
+      "the five conformance classes — <code>reader</code> (18 cases), <code>evaluator</code> (38), <code>validator</code> (101), <code>projector</code> (137) and <code>engine</code> (508) — cumulative, selectable with <code>selagraph test --conformance --class</code>",
+      "the validator gate <code>tools/validate.py</code> (with the canonical LML and profile manifest checks of <code>tools/canonical_lml.py</code>) and the runner <code>selagraph test --conformance</code>",
     ],
   },
   {
@@ -465,15 +466,17 @@ export const capabilities = [
     ref: "selagraph/selagraph#38",
     href: "https://github.com/selagraph/selagraph/issues/38",
     mention: "canonical LML interchange",
-    where: "an open program across the selagraph, primmel and lutaml repositories",
-    notYet: "not yet part of a release",
+    where: "implemented on main (selagraph/selagraph-rs#166, #167) and in progress toward the next release; not in 0.0.19",
+    notYet: "not yet in a release (0.0.19 ships neither canonical LML interchange nor the 24-tool MCP server)",
     notYetClause:
-      "the canonical LML profile and Primmel embedding are not yet part of a release",
+      "the canonical LML interchange is merged on main and lands in the next release; 0.0.19 carries only the LML foundation",
     what: [
-      "canonical LML (RS 3001 and RS 3010) as the interchange interface, with no new LML keywords and profile models in the reserved <code>primmel</code> (<code>urn:primmel:vocab:</code>) and <code>selm</code> (<code>https://www.selagraph.org/ns/selm#</code>) namespaces",
-      "profile manifests and capability negotiation, lossless preservation of foreign-profile data, and a deterministic canonical form with a fixed-point round trip",
-      "Selagraph embedding Primmel models as canonical LML external model libraries and delegating Primmel executable semantics through an evaluator adapter, without reimplementing them",
-      "the umbrella issues <a href=\"https://github.com/selagraph/selagraph/issues/38\">selagraph/selagraph#38</a> and <a href=\"https://github.com/primmel/spec/issues/108\">primmel/spec#108</a>, with engine work in selagraph/selagraph-rs#161–#165, the specification in selagraph/docs#63 and the conformance fixtures in selagraph/testsuite#17",
+      "canonical LML 1.0 import, validation, construct coverage, source maps and deterministic export through lutaml-rs (<code>selagraph import</code>, <code>selagraph export</code>, the LML interchange API and the <code>selagraph_import_lml</code> / <code>selagraph_export_lml</code> C ABI and wasm entry points); <code>project --target lml</code> keeps its legacy-compatible instance-text form",
+      "the Selagraph profile <code>selm</code> (<code>https://www.selagraph.org/ns/selm#</code>) and the Primmel profile <code>primmel</code> (<code>urn:primmel:vocab:</code>): profile manifests, <code>require &quot;&lt;profile&gt;/&lt;version&gt;&quot;</code>, namespace declarations, capability negotiation and lossless foreign-profile preservation, with the <code>selagraph profile list|info|validate|model|manifest</code> verbs",
+      "Selagraph embedding the Primmel profile model as an external canonical LML model library (<code>use primmel</code>, vocabulary and <code>model.describe</code>) and delegating its executable semantics through the external evaluator adapter (<code>selagraph evaluator check|coverage|verdict|evaluate</code>, the <code>selagraph-evaluator/1</code> protocol, degraded <code>SG-Evaluator-001</code> and no fabricated verdict), without reimplementing Primmel semantics",
+      "the <code>selm</code> and <code>primmel</code> profile model libraries published in <a href=\"https://github.com/selagraph/selagraph-models\">selagraph/selagraph-models</a> (<code>registry/selm/1.0/</code>, <code>registry/primmel/1.0/</code>, each with its canonical LML <code>manifest.lml</code>)",
+      "the merged conformance proof: 23 canonical LML interchange cases in 7 clause files of the 508-case suite (16 documents), covering core LML, the canonical form and fixed point, the selm, primmel and mixed profiles, unknown-profile refusal and the profile manifest diagnostics (selagraph/testsuite#18, selagraph/selagraph-rs#166–#167)",
+      "the umbrella issues <a href=\"https://github.com/selagraph/selagraph/issues/38\">selagraph/selagraph#38</a> and <a href=\"https://github.com/primmel/spec/issues/108\">primmel/spec#108</a>; the remaining open items are the Primmel-side migration (primmel/primmel-ts#324–#327) and the cross-implementation contract evidence (lutaml/lutaml#2111, lutaml/lutaml-rs#205)",
     ],
   },
   {
@@ -489,7 +492,7 @@ export const capabilities = [
     where: "released in the engine from 0.0.19",
     what: [
       "<code>selagraph repl</code> evaluates expressions interactively; <code>selagraph explain</code> prints the steps of an evaluation",
-      "<code>selagraph mcp</code> — the Model Context Protocol server exposing parse, check, evaluate, project, describe, matrix, round-trip and the suite over stdio",
+      "<code>selagraph mcp</code> — the Model Context Protocol server over stdio: 0.0.19 shipped 8 tools; the merged server on main exposes 24 tools (the 19 engine tools of selagraph/selagraph-rs#160 plus the 5 canonical LML, profile and evaluator tools of #166), protocol versions 2024-11-05 to 2025-11-25, specification/model/type/diagnostic/profile resources and the validate, fix, project, convert, protect and review prompts",
     ],
   },
   {
@@ -537,7 +540,8 @@ export const capabilities = [
     where: "released in selagraph/selagraph-models",
     what: [
       "seven model families — iso-standard, relaton, glossarist, pubid, unitsml, edoxen, CHAM — with namespaces, classes, attributes, mappings, regions and profiles",
-      "the registry layout <code>registry/&lt;module&gt;/&lt;version&gt;/model.selm</code>, an index with checksums, and the 485-case conformance suite",
+      "the <code>selm</code> and <code>primmel</code> canonical LML profile model libraries (<code>registry/selm/1.0/</code>, <code>registry/primmel/1.0/</code>), each with its canonical LML <code>manifest.lml</code> (selagraph-models#6)",
+      "the registry layout <code>registry/&lt;module&gt;/&lt;version&gt;/model.selm</code>, an index with checksums, and the 508-case conformance suite",
     ],
   },
   {
