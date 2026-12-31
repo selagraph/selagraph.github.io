@@ -123,7 +123,7 @@ const REQUIRED_ROUTES = [
       "Rules and derivation",
       "Executable conformance",
       "Purity",
-      "Released in selagraph 0.0.16",
+      "Released in selagraph 0.0.17",
     ],
   },
   {
