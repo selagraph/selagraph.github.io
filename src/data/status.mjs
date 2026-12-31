@@ -261,10 +261,11 @@ export const capabilities = [
     mention: "(?:browser playground|playground)",
     where: `released on this site at /playground/, running the selagraph ${engine.version} WebAssembly build of the engine`,
     what: [
-      "a document editor and a Run action showing the engine's diagnostics, the evaluated model graph, a projection panel and the model description of a type (model.describe)",
+      "a document editor with Run and Format actions: Run shows the engine's diagnostics, the evaluated model graph, a projection panel and the model description of a type (model.describe); Format rewrites the document in place in canonical form (<code>selagraph_fmt</code>)",
       "targets <code>json</code>, <code>yaml</code>, <code>xml</code>, <code>csv</code>, <code>text</code>, <code>jsonld</code> and <code>html</code>, with a sandboxed HTML preview",
       "the release's <code>selagraph.wasm</code> (sha256 <code>8cff206f…</code>), pinned to 0.0.16 and served from this site",
       "the engine runs by its C ABI in the browser — no rule of the language is re-implemented",
+      "the browser build reads no model files or registry; documents are checked against the engine's built-in vocabulary",
     ],
   },
   {
@@ -441,15 +442,19 @@ export const capabilities = [
   {
     id: "editor-support",
     name: "editor support",
-    state: RELEASED,
+    state: IN_PROGRESS,
     ref: "selagraph/selagraph#31",
     href: "https://github.com/selagraph/selagraph/issues/31",
     mention: null,
-    where: "released in selagraph/tree-sitter-selagraph and selagraph/vscode-selagraph",
+    where: "source-available in selagraph/tree-sitter-selagraph and selagraph/vscode-selagraph",
+    notYet: "not yet published as a package or in the VS Code Marketplace",
+    notYetClause:
+      "the tree-sitter grammar and the VS Code extension are source-available in their repositories, but not yet published as packages",
     what: [
-      "the tree-sitter grammar for syntax v2 with highlight queries and corpus tests (<a href=\"https://github.com/selagraph/tree-sitter-selagraph\">selagraph/tree-sitter-selagraph</a>)",
-      "the VS Code extension with the language client for <code>selagraph lsp</code> and a TextMate grammar (<a href=\"https://github.com/selagraph/vscode-selagraph\">selagraph/vscode-selagraph</a>)",
+      "the tree-sitter grammar for syntax v2 with highlight queries and corpus tests, source-available at <a href=\"https://github.com/selagraph/tree-sitter-selagraph\">selagraph/tree-sitter-selagraph</a>",
+      "the source of the VS Code extension with the language client for <code>selagraph lsp</code> and a TextMate grammar, at <a href=\"https://github.com/selagraph/vscode-selagraph\">selagraph/vscode-selagraph</a>",
       "the <code>application/selagraph</code> media type and suffix registration dossier in <code>iana/</code>",
+      "both repositories are source-available; neither has a tagged release, a published package or a VS Code Marketplace listing",
     ],
   },
 ];

@@ -95,11 +95,24 @@ test("the engine projects to every target the playground offers", async () => {
   assert.match(svg.output, /<svg/);
 });
 
-test("the engine formats the canonical text", async () => {
+test("the engine formats the canonical text in place and idempotently", async () => {
   const wasm = await loadEngine(readFileSync(WASM_PATH));
   const formatted = wasm.fmt(DOCUMENT);
   assert.equal(formatted.ok, true);
   assert.match(formatted.text, /^~~ A notebook-style document/);
+  assert.match(
+    formatted.text,
+    /\n\{\n  type: note\n\n  The moisture limit is \{ moisture \}\.\n\}\n/
+  );
+  assert.equal(wasm.fmt(formatted.text).text, formatted.text, "formatting is not idempotent");
+  assert.deepEqual(wasm.evaluate(formatted.text).graph, wasm.evaluate(DOCUMENT).graph);
+
+  const bad = wasm.fmt("{\ntype: note\n\nunclosed\n");
+  assert.equal(bad.ok, false);
+  assert.ok(bad.diagnostics.length > 0);
+  assert.match(bad.diagnostics[0].code, /^SG-/);
+  assert.ok(bad.diagnostics[0].message.length > 0);
+  assert.equal(bad.text, undefined);
 });
 
 test("the engine describes a type and lists the available types", async () => {

@@ -119,3 +119,14 @@ test("the shipped and landing lists partition the capabilities", () => {
   assert.deepEqual(landing, capabilities.filter((entry) => entry.state === IN_PROGRESS));
   assert.equal(shipped.length + landing.length, capabilities.length);
 });
+
+test("editor support is source-available, not claimed as a published package", () => {
+  const editor = byId["editor-support"];
+  assert.ok(editor, "no editor-support capability");
+  assert.equal(editor.state, IN_PROGRESS);
+  assert.match(editor.where, /source-available/);
+  assert.doesNotMatch(editor.where, /^released/);
+  assert.match(editor.what.join(" "), /neither has a tagged release|no published package/);
+  assert.ok(editor.notYet);
+  assert.ok(editor.notYetClause);
+});

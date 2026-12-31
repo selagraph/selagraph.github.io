@@ -29,6 +29,8 @@ const engineVersion = ref("");
 const loading = ref(true);
 const loadError = ref("");
 const running = ref(false);
+const formatting = ref(false);
+const formatMessage = ref("");
 const runError = ref("");
 const diagnostics = ref(null);
 const graph = ref(null);
@@ -123,6 +125,37 @@ function run() {
   }
 }
 
+function formatDocument() {
+  if (!wasm.value || formatting.value) return;
+  const before = source.value;
+  formatting.value = true;
+  formatMessage.value = "";
+  try {
+    const result = wasm.value.fmt(before);
+    if (result.ok) {
+      const formatted = typeof result.text === "string" ? result.text : before;
+      source.value = formatted;
+      formatMessage.value = formatted === before ? "Already in canonical form." : "Formatted.";
+    } else {
+      const diagnosticsList = result.diagnostics ?? [];
+      diagnostics.value = diagnosticsList;
+      graph.value = null;
+      projection.value = "";
+      projectionDiagnostics.value = [];
+      describeResult.value = null;
+      describeDiagnostics.value = [];
+      const first = diagnosticsList[0];
+      formatMessage.value = first
+        ? `Could not format: ${first.code} ${first.message}`
+        : "Could not format the document.";
+    }
+  } catch (error) {
+    formatMessage.value = `Could not format: ${message(error)}`;
+  } finally {
+    formatting.value = false;
+  }
+}
+
 function scheduleRun() {
   if (!wasm.value) return;
   clearTimeout(timer);
@@ -191,16 +224,32 @@ const htmlPreview = computed(() => target.value === "html" && htmlView.value ===
       <section class="overflow-hidden rounded-lg border border-line bg-panel">
         <header class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-3 py-2">
           <span class="font-mono text-[11px] uppercase tracking-widest text-dim">Document</span>
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center justify-end gap-3">
             <span class="hidden font-mono text-[11px] text-faint sm:inline">Ctrl/⌘ + Enter</span>
             <button
               type="button"
+              class="rounded border border-line px-3 py-1.5 font-mono text-[12px] text-ink transition-colors hover:border-line-strong disabled:opacity-50"
+              title="Rewrite the document in the engine's canonical form (selagraph fmt)"
+              :disabled="!wasm || formatting || running"
+              @click="formatDocument"
+            >
+              Format
+            </button>
+            <button
+              type="button"
               class="rounded bg-sigil px-3 py-1.5 font-mono text-[12px] font-bold text-ground transition-opacity hover:opacity-90 disabled:opacity-50"
-              :disabled="!wasm || running"
+              :disabled="!wasm || running || formatting"
               @click="run"
             >
               Run
             </button>
+            <span
+              v-show="formatMessage"
+              class="basis-full text-right font-mono text-[11px] text-faint sm:basis-auto"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >{{ formatMessage }}</span>
           </div>
         </header>
         <textarea
