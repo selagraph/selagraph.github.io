@@ -365,7 +365,7 @@ const llms = [
   `- Conformance suite (R8): ${CONFORMANCE.passed} of ${CONFORMANCE.cases} cases across ${CONFORMANCE.documents} edition-5 documents; ${CONFORMANCE.samples} syntax-v2 samples; classes reader ${CONFORMANCE.classes[0].cases}, evaluator ${CONFORMANCE.classes[1].cases}, validator ${CONFORMANCE.classes[2].cases}, projector ${CONFORMANCE.classes[3].cases}, engine ${CONFORMANCE.classes[4].cases}.`,
   "- The edition-5 specification series (27 documents) is published as working drafts at https://www.selagraph.org/docs/ — not yet approved standards.",
   "- Every HTML page has a Markdown twin at `<route>index.md`, with provenance frontmatter (canonical_url, last_updated).",
-  "- Machine-readable data: https://www.selagraph.org/status.json, https://www.selagraph.org/.well-known/selagraph.json, https://www.selagraph.org/server.json, https://www.selagraph.org/search-index.json, https://www.selagraph.org/feed.json, https://www.selagraph.org/sitemap.md.",
+  "- Machine-readable data: https://www.selagraph.org/status.json, https://www.selagraph.org/well-known/selagraph.json, https://www.selagraph.org/server.json, https://www.selagraph.org/search-index.json, https://www.selagraph.org/feed.json, https://www.selagraph.org/sitemap.md.",
   "",
 ];
 for (const section of sections) {

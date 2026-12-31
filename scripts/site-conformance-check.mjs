@@ -441,7 +441,7 @@ const REQUIRED_FILES = [
   { file: "robots.txt", min: 60, label: "robots.txt", contains: ["Sitemap: https://www.selagraph.org"] },
   { file: "favicon.svg", min: 120, label: "favicon" },
   { file: "CNAME", min: 4, label: "custom domain (CNAME)", contains: ["www.selagraph.org"] },
-  { file: ".well-known/selagraph.json", min: 500, label: "site descriptor", contains: ["selagraph", "cargo install selagraph-cli"] },
+  { file: "well-known/selagraph.json", min: 500, label: "site descriptor", contains: ["selagraph", "cargo install selagraph-cli"] },
   { file: "server.json", min: 250, label: "MCP server descriptor", contains: ["selagraph", "selagraph_check"] },
   { file: "rss.xml", min: 400, label: "RSS feed", contains: ["<rss", "Selagraph"] },
   { file: "feed.json", min: 400, label: "JSON Feed", contains: ["https://jsonfeed.org/version/1.1", "Selagraph", "items"] },
@@ -1569,9 +1569,9 @@ if (offenders.length) {
     }
   }
   // The descriptors are machine-readable and agree with status.mjs.
-  const descriptorFile = join(siteDir, ".well-known/selagraph.json");
+  const descriptorFile = join(siteDir, "well-known/selagraph.json");
   if (!existsSync(descriptorFile)) {
-    problems.push("missing .well-known/selagraph.json");
+    problems.push("missing well-known/selagraph.json");
   } else {
     try {
       const descriptor = JSON.parse(readFileSync(descriptorFile, "utf8"));

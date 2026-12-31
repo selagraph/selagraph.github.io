@@ -357,7 +357,7 @@ test("the C ABI, wasm and editor surface are recorded accurately", () => {
 });
 
 test("the machine-readable descriptors agree with status.mjs and tools.mjs", () => {
-  const descriptor = JSON.parse(readFileSync("public/.well-known/selagraph.json", "utf8"));
+  const descriptor = JSON.parse(readFileSync("public/well-known/selagraph.json", "utf8"));
   assert.equal(descriptor.version, engine.version);
   assert.equal(descriptor.license, engine.license);
   assert.equal(descriptor.conformance.cases, 485);
@@ -384,7 +384,7 @@ test("the machine-readable descriptors agree with status.mjs and tools.mjs", () 
   assert.deepEqual(server.args, ["mcp"]);
   assert.deepEqual(server.tools, MCP_TOOLS.map((entry) => entry.name));
   assert.equal(server.install.cargo, crates.find((entry) => entry.id === "cli").install);
-  assert.ok(DISCOVERY.some((entry) => entry.href === "/.well-known/selagraph.json"));
+  assert.ok(DISCOVERY.some((entry) => entry.href === "/well-known/selagraph.json"));
   assert.ok(DISCOVERY.some((entry) => entry.href === "/server.json"));
 });
 

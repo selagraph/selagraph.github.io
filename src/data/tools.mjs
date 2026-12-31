@@ -196,8 +196,8 @@ export const WASM_BUILDS = [
 /** Machine-readable discovery documents served from public/. */
 export const DISCOVERY = [
   {
-    label: ".well-known/selagraph.json",
-    href: "/.well-known/selagraph.json",
+    label: "well-known/selagraph.json",
+    href: "/well-known/selagraph.json",
     what: "site and engine descriptor: version, conformance, packages, CLI, MCP tools and wasm checksum.",
   },
   {

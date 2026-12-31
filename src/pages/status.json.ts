@@ -35,7 +35,7 @@ export const GET: APIRoute = () => {
       learn: `${SITE}/learn/`,
       search: `${SITE}/search/`,
       llms: `${SITE}/llms.txt`,
-      descriptor: `${SITE}/.well-known/selagraph.json`,
+      descriptor: `${SITE}/well-known/selagraph.json`,
       feed: `${SITE}/feed.json`,
     },
     engine: {
