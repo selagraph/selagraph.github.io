@@ -86,6 +86,11 @@ const REQUIRED_ROUTES = [
     routes: ["/search/"],
   },
   {
+    id: "lml-interchange",
+    label: "/lml-interchange/",
+    routes: ["/lml-interchange/"],
+  },
+  {
     id: "llms",
     label: "/llms.txt and /llms-full.txt",
     routes: ["/llms.txt", "/llms-full.txt"],

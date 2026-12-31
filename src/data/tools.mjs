@@ -145,6 +145,85 @@ export const MCP_NOTES = [
   "Treat documents and model files from untrusted sources as untrusted input; the threat model and hardening work is tracked in selagraph/selagraph-rs#152.",
 ];
 
+/** The LML and profile surface: shipped entry points and the open program. */
+export const LML_PROFILE_SURFACE = {
+  status: "in progress",
+  heading: "LML interchange and profile negotiation",
+  lead:
+    "The canonical LML interchange program defines the profile, manifest and evaluator surface for Selagraph and Primmel. It is in progress and none of the new verbs, exports or tools below are in selagraph-cli 0.0.19; the shipped LML entry points are listed first.",
+  shipped: [
+    "the lml projection target and LML data files",
+    "LML model import from a .lml model file and .selm model files",
+    "the model registry and selagraph.lock",
+    "selagraph fmt and selagraph round-trip",
+  ],
+  rows: [
+    {
+      surface: "CLI verbs",
+      today: "project --target lml, fmt, round-trip, lock, check",
+      planned:
+        "canonical LML import and export and profile validation and info verbs, keeping project --target lml compatible or clearly versioned",
+      ref: "selagraph/selagraph-rs#165",
+      href: "https://github.com/selagraph/selagraph-rs/issues/165",
+    },
+    {
+      surface: "C ABI and wasm",
+      today:
+        "selagraph_parse, selagraph_project, selagraph_materialize, selagraph_fmt, selagraph_round_trip",
+      planned:
+        "LML and profile interchange entry points and versioned ABI documentation, with smoke tests and wasm parity",
+      ref: "selagraph/selagraph-rs#165",
+      href: "https://github.com/selagraph/selagraph-rs/issues/165",
+    },
+    {
+      surface: "MCP server",
+      today:
+        "8 tools over stdio — parse, check, evaluate, project, describe, matrix, round-trip and test",
+      planned:
+        "LML and profile interchange tools, resources and prompts, profile manifests, and Primmel evaluator diagnostics when configured",
+      ref: "selagraph/selagraph-rs#165",
+      href: "https://github.com/selagraph/selagraph-rs/issues/165",
+    },
+    {
+      surface: "Runtime SDKs",
+      today: "Python, Ruby and TypeScript bind the C ABI and the wasm build",
+      planned:
+        "the new interchange surface bound and tested across all three runtimes, with parity checks in CI",
+      ref: "selagraph/selagraph-rs#165",
+      href: "https://github.com/selagraph/selagraph-rs/issues/165",
+    },
+    {
+      surface: "Evaluator adapter and capability negotiation",
+      today: "none — Selagraph runs only its own evaluation",
+      planned:
+        "an optional adapter that invokes an external Primmel evaluator (CLI and/or MCP/FFI) and returns structured diagnostics and results with provenance; absent or unavailable, it preserves data, reports a diagnostic and returns no verdict",
+      ref: "selagraph/selagraph-rs#164",
+      href: "https://github.com/selagraph/selagraph-rs/issues/164",
+    },
+    {
+      surface: "Profile manifests",
+      today: "none",
+      planned:
+        "machine-readable profile manifests and capability declarations: which profile versions the processor owns, and which evaluator identifiers it implements or delegates",
+      ref: "selagraph/docs#63",
+      href: "https://github.com/selagraph/docs/issues/63",
+    },
+  ],
+  negotiation: [
+    "A profile manifest declares the profile name, version, namespace, URI, construct list and an optional evaluator identifier.",
+    "A processor publishes a machine-readable capability record: the profile versions it owns and the evaluator identifiers it implements or can delegate to. Absence of a declaration is not a claim of support.",
+    "Execution is delegated only when explicitly enabled; otherwise the processor refuses with a structured diagnostic naming the profile, version, namespace, URI and evaluator.",
+    "A foreign profile is still parsed, preserved and canonicalized; the refusal applies to execution only.",
+    "Selagraph never reimplements Primmel semantics and never fabricates a verdict: when the evaluator is unavailable it preserves the data and reports the gap.",
+  ],
+  links: [
+    { label: "LML interchange", href: "/lml-interchange/" },
+    { label: "selagraph/selagraph#38", href: "https://github.com/selagraph/selagraph/issues/38" },
+    { label: "selagraph/selagraph-rs#165", href: "https://github.com/selagraph/selagraph-rs/issues/165" },
+    { label: "selagraph/selagraph-rs#164", href: "https://github.com/selagraph/selagraph-rs/issues/164" },
+  ],
+};
+
 /** The editor and language-server surface. */
 export const EDITOR_SUPPORT = [
   {

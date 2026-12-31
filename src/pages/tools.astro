@@ -14,6 +14,7 @@ import {
   MCP_NOTES,
   MCP_PROTOCOL,
   MCP_TOOLS,
+  LML_PROFILE_SURFACE,
   RUNTIME_SDKS,
   TOOL_LINKS,
   WASM_BUILDS,
@@ -27,6 +28,7 @@ const toc = [
   { id: "abi", label: "C ABI and WebAssembly" },
   { id: "editors", label: "Editors and LSP" },
   { id: "mcp", label: "MCP server" },
+  { id: "interchange", label: "LML interchange and profile negotiation" },
   { id: "discovery", label: "Machine-readable discovery" },
 ];
 
@@ -336,6 +338,49 @@ const editorCapability = TOOL_LINKS.editorSupport;
     The interactive and agent tools are tracked in
     <a href={TOOL_LINKS.interactiveCapability.href}>{TOOL_LINKS.interactiveCapability.ref}</a> ({TOOL_LINKS.interactiveCapability.where}).
     Read the use case: <a href="/use-cases/agents/">AI agents and governed context</a>.
+  </p>
+
+  <h2 id="interchange">{LML_PROFILE_SURFACE.heading}</h2>
+  <p>{LML_PROFILE_SURFACE.lead}</p>
+  <h3>Shipped today in {engine.version}</h3>
+  <ul>
+    {LML_PROFILE_SURFACE.shipped.map((item) => <li>{item}</li>)}
+  </ul>
+  <div class="my-4 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Surface</th>
+          <th>Shipped today</th>
+          <th>In progress</th>
+          <th>Tracking issue</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          LML_PROFILE_SURFACE.rows.map((row) => (
+            <tr>
+              <td class="font-mono text-[12.5px] font-semibold">{row.surface}</td>
+              <td>{row.today}</td>
+              <td>{row.planned}</td>
+              <td class="font-mono text-[12.5px]">
+                <a href={row.href}>{row.ref}</a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <h3>Capability negotiation</h3>
+  <ul>
+    {LML_PROFILE_SURFACE.negotiation.map((item) => <li>{item}</li>)}
+  </ul>
+  <p class="text-[13px] leading-snug text-faint">
+    The contract, the reserved namespaces and the issue map are on
+    <a href="/lml-interchange/" class="text-struct hover:underline">LML interchange</a>.
+    The capability is <a href={capability("lml-interchange").href}>{capability("lml-interchange").ref}</a>
+    — {" "}{capability("lml-interchange").where}.
   </p>
 
   <h2 id="discovery">Machine-readable discovery</h2>

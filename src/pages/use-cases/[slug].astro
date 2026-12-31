@@ -19,6 +19,7 @@ const toc = [
   { id: "problem", label: "The problem" },
   { id: "example", label: "An example" },
   { id: "today", label: "What the engine provides today" },
+  ...(useCase.embedding ? [{ id: "embedding", label: useCase.embedding.title }] : []),
   { id: "proof", label: "Proof and metrics" },
   { id: "next", label: "Next step" },
 ];
@@ -76,6 +77,25 @@ const jsonLd = {
     </p>
     <p class="mt-2 text-[14px] leading-relaxed text-dim">{useCase.today.boundary}</p>
   </div>
+
+  {
+    useCase.embedding && (
+      <>
+        <h2 id="embedding">{useCase.embedding.title}</h2>
+        <p>{useCase.embedding.body}</p>
+        <ul>
+          {useCase.embedding.points.map((point) => <li>{point}</li>)}
+        </ul>
+        <ul>
+          {useCase.embedding.links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
 
   <h2 id="proof">Proof and metrics</h2>
   <dl class="my-6 grid gap-4 sm:grid-cols-2">
