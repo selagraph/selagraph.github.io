@@ -116,6 +116,7 @@ export const FOOTER_GROUPS = [
       { href: "/specifications/", label: "Specifications" },
       { href: "/model-graph/", label: "The model graph" },
       { href: "/model-authoring/", label: "Authoring a model" },
+      { href: "/lml-interchange/", label: "LML interchange" },
       { href: "/interpretive/", label: "Evaluation" },
       { href: "/model/", label: "Semantic model" },
       { href: "/why/", label: "Declared semantics" },

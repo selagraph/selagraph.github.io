@@ -338,7 +338,7 @@ const sections = [
   {
     heading: "Documentation",
     pages: pages.filter((page) =>
-      ["/specifications/", "/model-graph/", "/model-authoring/", "/interpretive/", "/syntax/", "/grammar/", "/model/", "/why/", "/tools/", "/compare/", "/migrate/", "/use-cases/"].some(
+      ["/specifications/", "/model-graph/", "/model-authoring/", "/lml-interchange/", "/interpretive/", "/syntax/", "/grammar/", "/model/", "/why/", "/tools/", "/compare/", "/migrate/", "/use-cases/"].some(
         (prefix) => page.route === prefix || page.route.startsWith(prefix)
       )
     ),
@@ -364,6 +364,7 @@ const llms = [
   `- Engine ${engine.name} ${engine.version} (MIT), released ${engine.released}; CLI ${engine.cliName} ${engine.cliVersion}.`,
   `- Conformance suite (R8): ${CONFORMANCE.passed} of ${CONFORMANCE.cases} cases across ${CONFORMANCE.documents} edition-5 documents; ${CONFORMANCE.samples} syntax-v2 samples; classes reader ${CONFORMANCE.classes[0].cases}, evaluator ${CONFORMANCE.classes[1].cases}, validator ${CONFORMANCE.classes[2].cases}, projector ${CONFORMANCE.classes[3].cases}, engine ${CONFORMANCE.classes[4].cases}.`,
   "- The edition-5 specification series (27 documents) is published as working drafts at https://www.selagraph.org/docs/ — not yet approved standards.",
+  "- Canonical LML interchange: canonical LML (RS 3001 and RS 3010) is the interchange interface; the selm and primmel profile namespaces, profile manifests, lossless foreign-profile preservation and Primmel embedding are an open program (in progress) — https://www.selagraph.org/lml-interchange/ (umbrellas selagraph/selagraph#38 and primmel/spec#108).",
   "- Every HTML page has a Markdown twin at `<route>index.md`, with provenance frontmatter (canonical_url, last_updated).",
   "- Machine-readable data: https://www.selagraph.org/status.json, https://www.selagraph.org/well-known/selagraph.json, https://www.selagraph.org/server.json, https://www.selagraph.org/search-index.json, https://www.selagraph.org/feed.json, https://www.selagraph.org/sitemap.md.",
   "",
@@ -380,6 +381,7 @@ llms.push(
   "- [The edition-5 specification series](https://www.selagraph.org/docs/): the 27 working drafts served by the selagraph/docs Metanorma collection.",
   "- [G2: A document in ten minutes](https://www.selagraph.org/docs/documents/g2/document.html): the recommended starting document.",
   "- [R8: Conformance suite](https://www.selagraph.org/docs/documents/r8/document.html): the executable specification.",
+  "- [LutaML language works](https://www.lutaml.org/docs/): RS 3001 LutaML Language and RS 3010 LutaML LML declarations, the canonical LML core.",
   "",
   "## Optional",
   "",

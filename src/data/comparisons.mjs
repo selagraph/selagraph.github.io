@@ -372,7 +372,40 @@ export const MIGRATION = {
     { label: "G5: The toolchain", href: document("g5") },
     { label: "Extension 2: Surfaces and data", href: document("ext-surfaces") },
     { label: "The specification series", href: DOCS },
+    { label: "LML interchange", href: "/lml-interchange/" },
   ],
+  interchange: {
+    heading: "Canonical LML interchange",
+    body:
+      "Document conversion is one direction of interoperability; model exchange is the other. Canonical LML (RS 3001 and RS 3010) is the interchange interface between Selagraph, Primmel and other LML tools. The canonical LML interchange program is an open program, in progress: it is not part of selagraph 0.0.19 and its issues are listed below.",
+    points: [
+      "A profile is a canonical LML model package plus a manifest in a reserved namespace: primmel (urn:primmel:vocab:) and selm (https://www.selagraph.org/ns/selm#). No new LML keywords are added.",
+      "A .selm model today is LML plus Selagraph extension declarations; the program defines the Selagraph profile as canonical LML so it round-trips losslessly and exports deterministically.",
+      "Selagraph embeds Primmel models as canonical LML external model libraries through the normal model import and registry, preserves Primmel-only constructs, and delegates Primmel executable semantics through an evaluator adapter without reimplementing them.",
+    ],
+    issues: [
+      {
+        ref: "selagraph/selagraph#38",
+        href: "https://github.com/selagraph/selagraph/issues/38",
+        text: "Canonical LML interchange program: Selagraph and Primmel — open.",
+      },
+      {
+        ref: "selagraph/selagraph-rs#161",
+        href: "https://github.com/selagraph/selagraph-rs/issues/161",
+        text: "Full canonical LML 1.0 support in the engine: parse, import, materialize and canonical export — open.",
+      },
+      {
+        ref: "lutaml/docs#27",
+        href: "https://github.com/lutaml/docs/issues/27",
+        text: "The canonical LML profile and interchange contract — open.",
+      },
+      {
+        ref: "primmel/spec#108",
+        href: "https://github.com/primmel/spec/issues/108",
+        text: "Canonical LML interchange program: Primmel and Selagraph — open.",
+      },
+    ],
+  },
   missing: {
     title: "Missing importers and adapters",
     text: "Direct DocBook, DITA, RST and LaTeX surfaces are not built yet; RST, LaTeX and DocBook reach Selagraph through Pandoc JSON. The interop adapters (NISO STS, JATS, DITA, S1000D, iiRDS/H, AAS, LinkML/SHACL/OWL) are tracked in the open issue; the converter's own release is tracked by the engine reference issue.",

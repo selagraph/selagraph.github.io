@@ -636,6 +636,12 @@ const sections = [
       file outside the language.
       <a href="/model-authoring/" class="text-struct hover:underline">Authoring a model</a>.
     </p>
+
+    <p class="mt-3 max-w-3xl text-[14px] leading-relaxed text-dim">
+      Models cross tools as canonical LML — RS 3001 and RS 3010. The profile
+      contract, the selm profile and Primmel interoperability are an open
+      program: <a href="/lml-interchange/" class="text-struct hover:underline">LML interchange</a> (in progress).
+    </p>
   </section>
 
   <section class="mx-auto max-w-6xl px-6 py-14">
@@ -832,9 +838,18 @@ const sections = [
         runs the same engine in the browser. {
           landing.length === 0
             ? "Every capability in the status inventory is released"
-            : `Every capability in the status inventory is released except ${landing
-                .map((entry) => entry.name)
-                .join(", ")}, ${landing.length === 1 ? "which is" : "which are"} in progress`
+            : (
+                <>
+                  Every capability in the status inventory is released except{" "}
+                  {landing.map((entry, index) => (
+                    <>
+                      {index > 0 ? ", " : ""}
+                      <a href={entry.href} class="text-struct hover:underline">{entry.name}</a>
+                    </>
+                  ))}
+                  , {landing.length === 1 ? "which is" : "which are"} in progress
+                </>
+              )
         }; the
         <a href="/status/" class="text-struct hover:underline">Status</a> page
         has the full inventory.

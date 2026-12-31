@@ -371,6 +371,7 @@ export const learnLessons = [
       "A vocabulary is written in the language: classes become types, attributes become slots. Import an LML or .selm model and fill it in a document.",
     links: [
       { label: "Authoring a model", href: "/model-authoring/" },
+      { label: "LML interchange", href: "/lml-interchange/" },
       { label: "G3: Authoring a model in LML", href: document("g3"), kind: "doc" },
       { label: "Extension 1: Model import and vocabulary", href: document("ext-model"), kind: "doc" },
       { label: "Sample: fill-in.sel", href: playgroundUrlForSample("fill-in"), kind: "playground" },

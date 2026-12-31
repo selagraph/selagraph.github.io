@@ -57,6 +57,24 @@ This document specifies minimum requirements and test methods for rice
       boundary:
         "NISO STS, JATS, DITA and S1000D adapters are not built yet; the alignment roadmap and the rice.sel standards-as-code case study are tracked in the open issues below.",
     },
+    embedding: {
+      title: "Embedding Primmel models",
+      body:
+        "Primmel is the executable smart-standards platform: it owns executable standard semantics — subjects, requirements and limits (OCL), conformance tests, verdicts, evidence, processes and state machines, forms and passports. The canonical LML interchange program makes Primmel a versioned canonical LML profile in the reserved namespace urn:primmel:vocab: and Selagraph a full canonical LML participant, with no new LML keywords and no lossy common denominator.",
+      points: [
+        "Selagraph embeds Primmel models as canonical LML external model libraries, imported like the Relaton, Glossarist and UnitsML models: profile classes appear in types.available and model.describe, and documents can fill and reference Primmel typed nodes.",
+        "Primmel-only constructs are preserved as typed graph data with their source provenance — never silently dropped, flattened or reinterpreted — and the registry and lockfile pin the Primmel package version and checksum.",
+        "Selagraph does not reimplement Primmel semantics. An optional evaluator adapter delegates Primmel checks and evaluation; when the evaluator is absent or not enabled, Selagraph preserves the data, reports a structured diagnostic and returns no verdict — it never fabricates one.",
+        "The program is in progress and not part of selagraph 0.0.19: the Selagraph side is tracked in selagraph/selagraph#38 with engine work in selagraph/selagraph-rs#163 and selagraph/selagraph-rs#164, and the Primmel side in primmel/spec#108.",
+      ],
+      links: [
+        { label: "LML interchange", href: "/lml-interchange/" },
+        { label: "selagraph/selagraph#38", href: "https://github.com/selagraph/selagraph/issues/38" },
+        { label: "primmel/spec#108", href: "https://github.com/primmel/spec/issues/108" },
+        { label: "selagraph/selagraph-rs#163", href: "https://github.com/selagraph/selagraph-rs/issues/163" },
+        { label: "selagraph/selagraph-rs#164", href: "https://github.com/selagraph/selagraph-rs/issues/164" },
+      ],
+    },
     metrics: [
       {
         value: "485 / 485",
@@ -95,6 +113,11 @@ This document specifies minimum requirements and test methods for rice
         href: "/specifications/",
         text: "Core 0, Core I and Core II, Extensions 1–11 and the references and guides — published as working drafts.",
       },
+      {
+        label: "LML interchange and Primmel embedding",
+        href: "/lml-interchange/",
+        text: "The canonical LML profile contract, the selm profile and Primmel interoperability (in progress).",
+      },
     ],
     issues: [
       {
@@ -106,6 +129,16 @@ This document specifies minimum requirements and test methods for rice
         ref: "selagraph/selagraph-rs#149",
         href: "https://github.com/selagraph/selagraph-rs/issues/149",
         text: "Interoperability adapters for NISO STS, JATS, DITA, S1000D, iiRDS/H, AAS and LinkML/SHACL/OWL — open.",
+      },
+      {
+        ref: "selagraph/selagraph#38",
+        href: "https://github.com/selagraph/selagraph/issues/38",
+        text: "Canonical LML interchange program: Selagraph and Primmel — open.",
+      },
+      {
+        ref: "primmel/spec#108",
+        href: "https://github.com/primmel/spec/issues/108",
+        text: "Canonical LML interchange program: Primmel and Selagraph — open.",
       },
     ],
   },

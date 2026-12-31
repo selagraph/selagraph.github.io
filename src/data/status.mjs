@@ -456,6 +456,27 @@ export const capabilities = [
     ],
   },
   {
+    id: "lml-interchange",
+    category: "Interoperability",
+    since: "—",
+    runtime: "Rust engine, CLI, C ABI, wasm, MCP",
+    name: "canonical LML interchange",
+    state: IN_PROGRESS,
+    ref: "selagraph/selagraph#38",
+    href: "https://github.com/selagraph/selagraph/issues/38",
+    mention: "canonical LML interchange",
+    where: "an open program across the selagraph, primmel and lutaml repositories",
+    notYet: "not yet part of a release",
+    notYetClause:
+      "the canonical LML profile and Primmel embedding are not yet part of a release",
+    what: [
+      "canonical LML (RS 3001 and RS 3010) as the interchange interface, with no new LML keywords and profile models in the reserved <code>primmel</code> (<code>urn:primmel:vocab:</code>) and <code>selm</code> (<code>https://www.selagraph.org/ns/selm#</code>) namespaces",
+      "profile manifests and capability negotiation, lossless preservation of foreign-profile data, and a deterministic canonical form with a fixed-point round trip",
+      "Selagraph embedding Primmel models as canonical LML external model libraries and delegating Primmel executable semantics through an evaluator adapter, without reimplementing them",
+      "the umbrella issues <a href=\"https://github.com/selagraph/selagraph/issues/38\">selagraph/selagraph#38</a> and <a href=\"https://github.com/primmel/spec/issues/108\">primmel/spec#108</a>, with engine work in selagraph/selagraph-rs#161–#165, the specification in selagraph/docs#63 and the conformance fixtures in selagraph/testsuite#17",
+    ],
+  },
+  {
     id: "interactive-tools",
     category: "Tooling",
     since: "0.0.19",

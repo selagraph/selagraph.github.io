@@ -11,6 +11,7 @@ import { engine } from "../../data/status.mjs";
 const toc = [
   { id: "glance", label: "At a glance" },
   { id: "pages", label: "Comparisons" },
+  { id: "interchange", label: "Model interchange" },
   { id: "migrate", label: "Migrating" },
 ];
 ---
@@ -89,6 +90,18 @@ const toc = [
       ))
     }
   </div>
+
+  <h2 id="interchange">Model interchange</h2>
+  <p>
+    The comparisons above are between document formats. Exchanging models
+    between tools is a separate contract: canonical LML (RS 3001 and RS 3010)
+    is the interchange interface, with versioned profiles in reserved
+    namespaces (primmel and selm) and no new LML keywords. The canonical LML
+    interchange program is an open program (in progress): read
+    <a href="/lml-interchange/" class="text-struct hover:underline">LML interchange</a>
+    or track
+    <a href="https://github.com/selagraph/selagraph/issues/38" class="text-struct hover:underline">selagraph/selagraph#38</a>.
+  </p>
 
   <h2 id="migrate">Migrating</h2>
   <p>

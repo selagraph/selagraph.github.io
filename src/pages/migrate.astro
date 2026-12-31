@@ -14,6 +14,7 @@ const toc = [
   { id: "convert", label: "Convert with selagraph convert" },
   { id: "pandoc-json", label: "Pandoc JSON" },
   { id: "loss", label: "The loss report" },
+  { id: "interchange", label: "Canonical LML interchange" },
   { id: "checklist", label: "Checklist" },
   { id: "missing", label: "Missing importers" },
   { id: "references", label: "References" },
@@ -165,6 +166,25 @@ class: lossless | lossy | normalized`}
       </tbody>
     </table>
   </div>
+
+  <h2 id="interchange">{MIGRATION.interchange.heading}</h2>
+  <p>{MIGRATION.interchange.body}</p>
+  <ul>
+    {MIGRATION.interchange.points.map((point) => <li>{point}</li>)}
+  </ul>
+  <ul>
+    {
+      MIGRATION.interchange.issues.map((issue) => (
+        <li>
+          <a href={issue.href}>{issue.ref}</a> — {issue.text}
+        </li>
+      ))
+    }
+    <li>
+      <a href="/lml-interchange/">LML interchange</a> — the contract, the
+      reserved profile namespaces and the issue map.
+    </li>
+  </ul>
 
   <h2 id="checklist">Migration checklist</h2>
   <ul>

@@ -18,6 +18,19 @@
     "status": "working-draft",
     "url": "https://www.selagraph.org/docs/"
   },
+  "interchange": {
+    "status": "in progress",
+    "page": "https://www.selagraph.org/lml-interchange/",
+    "profiles": {
+      "selm": "https://www.selagraph.org/ns/selm#",
+      "primmel": "urn:primmel:vocab:"
+    },
+    "issues": {
+      "selagraph": "https://github.com/selagraph/selagraph/issues/38",
+      "primmel": "https://github.com/primmel/spec/issues/108",
+      "lml": "https://github.com/lutaml/docs/issues/27"
+    }
+  },
   "crates": [
     {
       "name": "selagraph",
@@ -116,6 +129,7 @@
   "links": {
     "start": "https://www.selagraph.org/start/",
     "tools": "https://www.selagraph.org/tools/",
+    "interchange": "https://www.selagraph.org/lml-interchange/",
     "playground": "https://www.selagraph.org/playground/",
     "useCases": "https://www.selagraph.org/use-cases/",
     "compare": "https://www.selagraph.org/compare/",

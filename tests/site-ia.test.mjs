@@ -79,6 +79,7 @@ test("every internal navigation and footer link resolves to a known route", () =
     "/syntax/review/",
     "/model-graph/",
     "/model-authoring/",
+    "/lml-interchange/",
     "/interpretive/",
     "/playground/",
     "/grammar/",

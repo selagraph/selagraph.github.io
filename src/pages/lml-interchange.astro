@@ -1,0 +1,221 @@
+---
+import Page from "../layouts/Page.astro";
+import CopyableCode from "../components/CopyableCode.astro";
+import StatusStrip from "../components/StatusStrip.astro";
+import { INTEROP } from "../data/interop.mjs";
+import { capabilities, engine } from "../data/status.mjs";
+
+const capability = (id) => capabilities.find((entry) => entry.id === id);
+const lmlImport = capability("lml-import");
+const conformance = capability("conformance");
+const interchange = capability("lml-interchange");
+
+const toc = [
+  { id: "contract", label: "The interchange contract" },
+  { id: "profiles", label: "Profiles and namespaces" },
+  { id: "exchange", label: "How the packages exchange" },
+  { id: "today", label: "What Selagraph provides today" },
+  { id: "program", label: "The interchange program" },
+  { id: "execution", label: "Native execution and delegated semantics" },
+  { id: "conformance", label: "Conformance proof" },
+  { id: "references", label: "Open issues and references" },
+];
+---
+
+<Page
+  title={INTEROP.title}
+  kicker={INTEROP.kicker}
+  lede={INTEROP.lede}
+  description={INTEROP.description}
+  toc={toc}
+  schemaType="TechArticle"
+  section="Interoperability"
+  tags={["canonical LML", "profiles", "Primmel", "interchange", "Selagraph profile"]}
+>
+  <p class="font-mono text-[12px] uppercase tracking-widest text-faint">
+    <a href="/use-cases/standards-as-code/" class="text-struct hover:underline">Standards as code</a>
+    <span class="mx-2">·</span>
+    <a href="/tools/#interchange" class="text-struct hover:underline">Tools</a>
+    <span class="mx-2">·</span>
+    <a href="/migrate/#interchange" class="text-struct hover:underline">Migrate</a>
+  </p>
+
+  <div class="my-6 rounded-lg border border-line bg-panel p-5">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">Status</p>
+    <p class="mt-2 text-[14px] leading-relaxed text-dim">
+      The canonical LML interchange program is an open program. It is in progress
+      and is not part of {engine.name} {engine.version}; track it in
+      <a href={interchange.href} class="text-struct hover:underline">{interchange.ref}</a>.
+      The LML foundation that ships today is recorded in
+      <a href={lmlImport.href} class="text-struct hover:underline">{lmlImport.ref}</a> ({lmlImport.where}).
+    </p>
+  </div>
+
+  <h2 id="contract">{INTEROP.contract.heading}</h2>
+  <p>{INTEROP.contract.intro}</p>
+  <div class="mt-6 space-y-4">
+    {
+      INTEROP.contract.rules.map((rule) => (
+        <section class="rounded-lg border border-line bg-panel p-5">
+          <h3 class="mt-0 font-mono text-[14px] font-bold text-ink">{rule.title}</h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-dim">{rule.body}</p>
+        </section>
+      ))
+    }
+  </div>
+
+  <h2 id="profiles">{INTEROP.profiles.heading}</h2>
+  <p>{INTEROP.profiles.intro}</p>
+  <div class="my-6 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Profile</th>
+          <th>Prefix</th>
+          <th>Namespace URI</th>
+          <th>What it carries</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          INTEROP.profiles.reserved.map((profile) => (
+            <tr>
+              <td class="font-mono text-[12.5px] font-semibold">{profile.profile}</td>
+              <td><code>{profile.prefix}</code></td>
+              <td><code>{profile.namespace}</code></td>
+              <td>{profile.carries}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="text-[13.5px] leading-relaxed text-dim">{INTEROP.profiles.note}</p>
+
+  <h2 id="exchange">{INTEROP.exchange.heading}</h2>
+  <p>{INTEROP.exchange.intro}</p>
+  <div class="mt-6 grid gap-4 md:grid-cols-3">
+    {
+      INTEROP.exchange.carriers.map((carrier) => (
+        <div class="rounded-lg border border-line bg-panel p-5">
+          <p class="font-mono text-[14px] font-bold text-sigil">{carrier.name}</p>
+          <p class="mt-2 text-[13.5px] leading-relaxed text-dim">{carrier.what}</p>
+        </div>
+      ))
+    }
+  </div>
+  <ol class="mt-6">
+    {
+      INTEROP.exchange.steps.map((step) => (
+        <li>
+          <strong>{step.title}</strong> — {step.body}
+        </li>
+      ))
+    }
+  </ol>
+  <div class="my-6">
+    <CopyableCode
+      code={INTEROP.exchange.sketch.code}
+      label={INTEROP.exchange.sketch.label}
+      language={INTEROP.exchange.sketch.language}
+      copy={false}
+    />
+  </div>
+
+  <h2 id="today">{INTEROP.today.heading}</h2>
+  <p>{INTEROP.today.lead}</p>
+  <ul>
+    {INTEROP.today.points.map((point) => <li>{point}</li>)}
+  </ul>
+  <div class="my-6 rounded-lg border border-line bg-panel p-5">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">
+      What is not built yet
+    </p>
+    <p class="mt-2 text-[14px] leading-relaxed text-dim">{INTEROP.today.boundary}</p>
+  </div>
+
+  <h2 id="program">{INTEROP.program.heading}</h2>
+  <p>{INTEROP.program.lead}</p>
+  {
+    INTEROP.program.groups.map((group) => (
+      <section class="mt-6">
+        <h3 class="font-mono text-lg font-bold text-ink">{group.label}</h3>
+        <p class="mt-2 text-[14px] leading-relaxed text-dim">{group.summary}</p>
+        <ul class="mt-3">
+          {group.umbrella && (
+            <li>
+              <a href={group.umbrella.href} class="font-mono text-[12.5px] text-struct hover:underline">
+                {group.umbrella.ref}
+              </a>{" "}
+              — {group.umbrella.title}
+            </li>
+          )}
+          {group.items.map((issue) => (
+            <li>
+              <a href={issue.href} class="font-mono text-[12.5px] text-struct hover:underline">
+                {issue.ref}
+              </a>{" "}
+              — {issue.title}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <h2 id="execution">{INTEROP.execution.heading}</h2>
+  <p>{INTEROP.execution.intro}</p>
+  <div class="mt-6 grid gap-4 md:grid-cols-2">
+    {
+      INTEROP.execution.sides.map((side) => (
+        <div class="rounded-lg border border-line bg-panel p-5">
+          <p class="font-mono text-[13px] font-bold text-sigil">{side.label}</p>
+          <ul class="mt-3 space-y-2">
+            {side.points.map((point) => (
+              <li class="text-[13.5px] leading-snug text-dim">{point}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <ul class="mt-4">
+    {INTEROP.execution.rules.map((rule) => <li>{rule}</li>)}
+  </ul>
+
+  <h2 id="conformance">{INTEROP.conformance.heading}</h2>
+  <div class="my-6 rounded-lg border border-line bg-panel p-5">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">
+      {INTEROP.conformance.proved.label}
+    </p>
+    <p class="mt-2 text-[14px] leading-relaxed text-dim">{INTEROP.conformance.proved.body}</p>
+    <p class="mt-3 font-mono text-[13px]">
+      <a href="/conformance/" class="text-struct hover:underline">The conformance record</a>
+      <span class="mx-2">·</span>
+      <a href={conformance.href} class="text-struct hover:underline">{conformance.ref}</a>
+    </p>
+  </div>
+  <h3>{INTEROP.conformance.planned.label}</h3>
+  <ul>
+    {INTEROP.conformance.planned.points.map((point) => <li>{point}</li>)}
+  </ul>
+  <p class="text-[13.5px] leading-relaxed text-dim">{INTEROP.conformance.gaps}</p>
+
+  <h2 id="references">Open issues and references</h2>
+  <p>
+    Open issues are listed under <a href="#program" class="text-struct hover:underline">the interchange program</a>
+    above, with the umbrella issues <a href={interchange.href}>{interchange.ref}</a> and
+    <a href="https://github.com/primmel/spec/issues/108">primmel/spec#108</a>.
+  </p>
+  <ul>
+    {
+      INTEROP.references.map((entry) => (
+        <li>
+          <a href={entry.href}>{entry.label}</a> — {entry.text}
+        </li>
+      ))
+    }
+  </ul>
+
+  <StatusStrip />
+</Page>

@@ -35,11 +35,13 @@ import {
   CLI_VERBS,
   DISCOVERY,
   FFI_EXPORTS,
+  LML_PROFILE_SURFACE,
   MCP_CONFIG,
   MCP_NOTES,
   MCP_TOOLS,
   RUNTIME_SDKS,
 } from "../src/data/tools.mjs";
+import { INTEROP, INTEROP_ISSUES } from "../src/data/interop.mjs";
 import { HELLO_WORLD, INSTALL_TABS, QUICKSTARTS, START_PATHS } from "../src/data/start.mjs";
 import {
   DOCS,
@@ -311,6 +313,7 @@ const REQUIRED_ROUTES = [
       "An example",
       "What the engine provides today",
       "What is not built yet",
+      ...(useCase.embedding ? [useCase.embedding.title] : []),
       "Proof and metrics",
       "Next step",
       "Open issues and references",
@@ -321,7 +324,7 @@ const REQUIRED_ROUTES = [
     route: "/compare/",
     file: "compare/index.html",
     listing: false,
-    headings: ["At a glance", "Comparisons", "Migrating", ...COMPARISONS.map((entry) => entry.name)],
+    headings: ["At a glance", "Comparisons", "Model interchange", "Migrating", ...COMPARISONS.map((entry) => entry.name)],
   },
   ...COMPARISONS.map((comparison) => ({
     id: `compare-${comparison.id}`,
@@ -347,6 +350,7 @@ const REQUIRED_ROUTES = [
       "Convert with selagraph convert",
       "Pandoc JSON",
       "The loss report",
+      "Canonical LML interchange",
       "Migration checklist",
       "Missing importers and adapters",
       "References",
@@ -355,6 +359,25 @@ const REQUIRED_ROUTES = [
       "--from markdown",
       "--from pandoc-json",
       "loss:",
+    ],
+  },
+  {
+    id: "lml-interchange",
+    route: INTEROP.route,
+    file: "lml-interchange/index.html",
+    listing: false,
+    headings: [
+      INTEROP.title,
+      INTEROP.contract.heading,
+      INTEROP.profiles.heading,
+      INTEROP.exchange.heading,
+      INTEROP.today.heading,
+      INTEROP.program.heading,
+      INTEROP.execution.heading,
+      INTEROP.conformance.heading,
+      "Open issues and references",
+      INTEROP.profiles.reserved[0].namespace,
+      INTEROP.profiles.reserved[1].namespace,
     ],
   },
   {
@@ -373,6 +396,7 @@ const REQUIRED_ROUTES = [
       "selagraph lsp",
       "23 verbs",
       ...MCP_TOOLS.map((tool) => tool.name),
+      LML_PROFILE_SURFACE.heading,
     ],
   },
   {
@@ -526,6 +550,7 @@ const GROUP_COMPARE = "Comparisons and migration are complete";
 const GROUP_START = "Quickstarts match the package channels";
 const GROUP_TOOLS = "Tools surface matches status.mjs";
 const GROUP_DOCS = "Docs hub, learn path and working-draft claims";
+const GROUP_INTEROP = "LML interchange page matches the program data";
 const GROUP_EXAMPLES = "Examples gallery and playground presets";
 const GROUP_STATUS_SPLIT = "Status, conformance, roadmap and status.json";
 const GROUP_AGENT = "Agent surface, structured data and feeds";
@@ -1333,6 +1358,14 @@ if (offenders.length) {
     for (const item of useCase.next) {
       if (!html.includes(`href="${item.href}"`)) problems.push(`${useCase.route}: missing next link ${item.href}`);
     }
+    if (useCase.embedding) {
+      for (const needle of [useCase.embedding.title, useCase.embedding.body, ...useCase.embedding.points]) {
+        if (!text.includes(needle)) problems.push(`${useCase.route}: missing embedding copy "${needle.slice(0, 40)}"`);
+      }
+      for (const link of useCase.embedding.links) {
+        if (!html.includes(`href="${link.href}"`)) problems.push(`${useCase.route}: missing embedding link ${link.href}`);
+      }
+    }
     for (const issue of useCase.issues) {
       if (!text.includes(issue.ref)) problems.push(`${useCase.route}: missing issue ${issue.ref}`);
       if (!html.includes(issue.href)) problems.push(`${useCase.route}: no link to ${issue.ref}`);
@@ -1398,6 +1431,8 @@ if (offenders.length) {
       if (!html.includes(`href="${comparison.route}"`)) problems.push(`/compare/: missing link ${comparison.route}`);
       if (!text.includes(comparison.name)) problems.push(`/compare/: missing ${comparison.name}`);
     }
+    if (!text.includes("Model interchange")) problems.push("/compare/: missing the Model interchange section");
+    if (!html.includes('href="/lml-interchange/"')) problems.push("/compare/: no link to /lml-interchange/");
   } else {
     problems.push("/compare/: missing page");
   }
@@ -1435,6 +1470,14 @@ if (offenders.length) {
     for (const link of MIGRATION.links) {
       if (!html.includes(`href="${link.href}"`)) problems.push(`/migrate/: missing link ${link.label}`);
     }
+    for (const needle of [MIGRATION.interchange.heading, MIGRATION.interchange.body, ...MIGRATION.interchange.points]) {
+      if (!text.includes(needle)) problems.push(`/migrate/: missing interchange copy "${needle.slice(0, 40)}"`);
+    }
+    for (const issue of MIGRATION.interchange.issues) {
+      if (!text.includes(issue.ref)) problems.push(`/migrate/: missing interchange issue ${issue.ref}`);
+      if (!html.includes(issue.href)) problems.push(`/migrate/: no link to ${issue.ref}`);
+    }
+    if (!html.includes('href="/lml-interchange/"')) problems.push("/migrate/: no link to /lml-interchange/");
   } else {
     problems.push("/migrate/: missing page");
   }
@@ -1502,12 +1545,16 @@ if (offenders.length) {
     if (!html.includes('href="/playground/"')) problems.push(`${runtime.route}: no link to /playground/`);
   }
   // Every install command on any page names a real package of this project.
+  // A dated news post states what was true on its date and is history, as in
+  // the copy check above, so it is not held to today's package list.
   const allowed = new Set(["selagraph", "selagraph-cli"]);
   for (const file of htmlFiles) {
+    const rel = relative(siteDir, file);
+    if (DATED_POST.test(rel)) continue;
     const html = readFileSync(file, "utf8");
     for (const match of html.matchAll(/\b(?:cargo install|pip install|gem install|npm install)\s+([a-z0-9-]+)/g)) {
       if (!allowed.has(match[1])) {
-        problems.push(`${relative(siteDir, file)}: install command names unknown package "${match[1]}"`);
+        problems.push(`${rel}: install command names unknown package "${match[1]}"`);
       }
     }
   }
@@ -1557,6 +1604,20 @@ if (offenders.length) {
     }
     for (const entry of DISCOVERY) {
       if (!html.includes(`href="${entry.href}"`)) problems.push(`/tools/: missing discovery link ${entry.href}`);
+    }
+    if (!text.includes(LML_PROFILE_SURFACE.heading)) problems.push("/tools/: missing the LML interchange section heading");
+    if (!html.includes('href="/lml-interchange/"')) problems.push("/tools/: no link to /lml-interchange/");
+    if (!text.includes(LML_PROFILE_SURFACE.status)) problems.push("/tools/: interchange surface does not say in progress");
+    for (const row of LML_PROFILE_SURFACE.rows) {
+      if (!text.includes(row.surface)) problems.push(`/tools/: missing interchange surface ${row.surface}`);
+      if (!text.includes(row.planned)) problems.push(`/tools/: missing interchange plan for ${row.surface}`);
+      if (!html.includes(row.href)) problems.push(`/tools/: missing interchange issue ${row.ref}`);
+    }
+    for (const item of LML_PROFILE_SURFACE.negotiation) {
+      if (!text.includes(item)) problems.push(`/tools/: missing negotiation point "${item.slice(0, 40)}"`);
+    }
+    for (const link of LML_PROFILE_SURFACE.links) {
+      if (!html.includes(`href="${link.href}"`)) problems.push(`/tools/: missing interchange link ${link.label}`);
     }
     if (!text.includes(engine.wasmPath)) problems.push("/tools/: missing the wasm path");
     if (!text.includes(engine.wasmSha256)) problems.push("/tools/: missing the wasm sha256");
@@ -1744,6 +1805,103 @@ function distFileForSitePath(pathname) {
   }
 }
 
+// 12b. The LML interchange page, its issue map and the interchange links.
+{
+  const problems = [];
+  const file = join(siteDir, "lml-interchange/index.html");
+  if (!existsSync(file)) {
+    problems.push("missing /lml-interchange/");
+  } else {
+    const html = readFileSync(file, "utf8");
+    const text = mainText(html);
+    const interchange = capabilities.find((entry) => entry.id === "lml-interchange");
+    if (!interchange) {
+      problems.push("status.mjs has no lml-interchange capability");
+    } else {
+      if (interchange.state !== IN_PROGRESS) problems.push("lml-interchange is not recorded as in progress");
+      if (!saysState(text, interchange)) problems.push("/lml-interchange/ does not say in progress");
+      if (!html.includes(interchange.href)) problems.push(`/lml-interchange/ does not link ${interchange.ref}`);
+    }
+    for (const needle of [
+      INTEROP.lede,
+      INTEROP.contract.intro,
+      ...INTEROP.contract.rules.flatMap((rule) => [rule.title, rule.body]),
+      INTEROP.profiles.intro,
+      INTEROP.profiles.note,
+      ...INTEROP.profiles.reserved.flatMap((profile) => [profile.profile, profile.prefix, profile.namespace, profile.carries]),
+      INTEROP.exchange.intro,
+      ...INTEROP.exchange.carriers.flatMap((carrier) => [carrier.name, carrier.what]),
+      ...INTEROP.exchange.steps.flatMap((step) => [step.title, step.body]),
+      INTEROP.exchange.sketch.label,
+      INTEROP.today.lead,
+      ...INTEROP.today.points,
+      INTEROP.today.boundary,
+      INTEROP.program.lead,
+      ...INTEROP.program.groups.flatMap((group) => [group.label, group.summary]),
+      INTEROP.execution.intro,
+      ...INTEROP.execution.sides.flatMap((side) => [side.label, ...side.points]),
+      ...INTEROP.execution.rules,
+      INTEROP.conformance.proved.body,
+      ...INTEROP.conformance.planned.points,
+      INTEROP.conformance.gaps,
+      ...INTEROP.references.flatMap((entry) => [entry.label]),
+    ]) {
+      if (!text.includes(needle)) problems.push(`/lml-interchange/ missing copy "${String(needle).slice(0, 50)}"`);
+    }
+    for (const entry of INTEROP.references) {
+      if (!html.includes(entry.href)) problems.push(`/lml-interchange/ no link to ${entry.href}`);
+    }
+    for (const issue of INTEROP_ISSUES) {
+      if (!text.includes(issue.ref)) problems.push(`/lml-interchange/ missing issue ${issue.ref}`);
+      if (!html.includes(issue.href)) problems.push(`/lml-interchange/ no link to ${issue.ref}`);
+    }
+    for (const profile of INTEROP.profiles.reserved) {
+      if (!text.includes(profile.namespace)) problems.push(`/lml-interchange/ missing namespace ${profile.namespace}`);
+    }
+    if (!html.includes('href="/tools/#interchange"')) problems.push("/lml-interchange/ no link to the tools interchange section");
+    if (!html.includes('href="/migrate/#interchange"')) problems.push("/lml-interchange/ no link to the migrate interchange section");
+  }
+  // The interchange surfaces on the linked pages link back.
+  for (const [rel, href] of [
+    ["tools/index.html", "/lml-interchange/"],
+    ["migrate/index.html", "/lml-interchange/"],
+    ["compare/index.html", "/lml-interchange/"],
+    ["learn/index.html", "/lml-interchange/"],
+    ["index.html", "/lml-interchange/"],
+    ["use-cases/standards-as-code/index.html", "/lml-interchange/"],
+  ]) {
+    const full = join(siteDir, rel);
+    if (existsSync(full) && !readFileSync(full, "utf8").includes(`href="${href}"`)) {
+      problems.push(`${rel}: no link to ${href}`);
+    }
+  }
+  // The agent-facing descriptor records the program as in progress.
+  const descriptorFile = join(siteDir, "well-known/selagraph.json");
+  if (existsSync(descriptorFile)) {
+    try {
+      const descriptor = JSON.parse(readFileSync(descriptorFile, "utf8"));
+      if (descriptor.interchange?.status !== IN_PROGRESS) problems.push("descriptor interchange status is not in progress");
+      if (!descriptor.links?.interchange) problems.push("descriptor lacks links.interchange");
+      for (const namespace of Object.values(descriptor.interchange?.profiles ?? {})) {
+        if (!INTEROP.profiles.reserved.some((profile) => profile.namespace === namespace)) {
+          problems.push(`descriptor carries an unknown interchange namespace ${namespace}`);
+        }
+      }
+    } catch (error) {
+      problems.push(`descriptor is not valid JSON: ${error.message}`);
+    }
+  }
+  if (problems.length) {
+    fail(GROUP_INTEROP, "LML interchange page, links and descriptor match the program data", problems.slice(0, 10).join(" | "));
+  } else {
+    pass(
+      GROUP_INTEROP,
+      "LML interchange page, links and descriptor match the program data",
+      `${INTEROP_ISSUES.length} issues, ${INTEROP.profiles.reserved.length} profile namespaces`
+    );
+  }
+}
+
 // 13. Examples gallery and playground presets.
 {
   const problems = [];
@@ -1865,7 +2023,7 @@ function distFileForSitePath(pathname) {
       if (data.updated !== engine.updated) problems.push(`status.json updated ${data.updated} != ${engine.updated}`);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(data.generated ?? "")) problems.push("status.json generated date invalid");
       if (data.license !== engine.license) problems.push("status.json license mismatch");
-      for (const key of ["status", "conformance", "roadmap", "release", "repository", "specifications", "llms", "descriptor", "feed"]) {
+      for (const key of ["status", "conformance", "roadmap", "release", "repository", "specifications", "llms", "descriptor", "feed", "interchange"]) {
         if (!data.links?.[key]) problems.push(`status.json missing link ${key}`);
       }
       if (data.conformance?.cases !== CONFORMANCE.cases || data.conformance?.passed !== CONFORMANCE.passed) problems.push("status.json conformance counts mismatch");
@@ -1933,7 +2091,7 @@ function distFileForSitePath(pathname) {
   }
   if (existsSync(llmsFile)) {
     const llms = readFileSync(llmsFile, "utf8");
-    for (const needle of ["# Selagraph", "## Start", "## Documentation", "## News", "/llms-full.txt", "/start/index.md", "/learn/index.md", "/examples/index.md", "/specifications/index.md"]) {
+    for (const needle of ["# Selagraph", "## Start", "## Documentation", "## News", "/llms-full.txt", "/start/index.md", "/learn/index.md", "/examples/index.md", "/specifications/index.md", "/lml-interchange/index.md"]) {
       if (!llms.includes(needle)) problems.push(`llms.txt missing "${needle}"`);
     }
     for (const match of llms.matchAll(/\((https:\/\/www\.selagraph\.org\/[^)]+)\)/g)) {
@@ -2216,6 +2374,7 @@ const order = [
   GROUP_START,
   GROUP_TOOLS,
   GROUP_DOCS,
+  GROUP_INTEROP,
   GROUP_EXAMPLES,
   GROUP_STATUS_SPLIT,
   GROUP_AGENT,
