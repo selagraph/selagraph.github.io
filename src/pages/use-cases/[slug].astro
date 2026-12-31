@@ -1,0 +1,146 @@
+---
+import Page from "../../layouts/Page.astro";
+import CopyableCode from "../../components/CopyableCode.astro";
+import StatusStrip from "../../components/StatusStrip.astro";
+import { USE_CASES, USE_CASE_RESOURCES } from "../../data/use-cases.mjs";
+import { engine } from "../../data/status.mjs";
+
+export function getStaticPaths() {
+  return USE_CASES.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { useCase: entry },
+  }));
+}
+
+const { useCase } = Astro.props;
+const sibling = USE_CASES.filter((entry) => entry.slug !== useCase.slug);
+
+const toc = [
+  { id: "problem", label: "The problem" },
+  { id: "example", label: "An example" },
+  { id: "today", label: "What the engine provides today" },
+  { id: "proof", label: "Proof and metrics" },
+  { id: "next", label: "Next step" },
+];
+
+const jsonLd = {
+  "@type": "TechArticle",
+  headline: useCase.title,
+  description: useCase.summary,
+  about: useCase.audience,
+  url: `https://www.selagraph.org${useCase.route}`,
+  isPartOf: "https://www.selagraph.org/use-cases/",
+  mentions: useCase.issues.map((issue) => issue.ref),
+};
+---
+
+<Page
+  title={useCase.title}
+  kicker={useCase.kicker}
+  lede={useCase.lede}
+  description={`${useCase.title} with Selagraph — ${useCase.summary}`}
+  toc={toc}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <p class="font-mono text-[12px] uppercase tracking-widest text-faint">
+    <a href="/use-cases/" class="text-struct hover:underline">Use cases</a>
+    <span class="mx-2">·</span>
+    {useCase.audience}
+  </p>
+
+  <h2 id="problem">The problem</h2>
+  <p>{useCase.problem}</p>
+  <ul>
+    {useCase.problemPoints.map((point) => <li>{point}</li>)}
+  </ul>
+
+  <h2 id="example">An example</h2>
+  <p class="font-mono text-[13px] font-bold text-ink">{useCase.example.title}</p>
+  <div class="mt-3">
+    <CopyableCode
+      code={useCase.example.code}
+      label={useCase.example.caption}
+      language="sel"
+    />
+  </div>
+  <p class="mt-3 text-[14px] leading-relaxed text-dim">{useCase.example.note}</p>
+
+  <h2 id="today">What the engine provides today</h2>
+  <p>{useCase.today.lead}</p>
+  <ul>
+    {useCase.today.points.map((point) => <li>{point}</li>)}
+  </ul>
+  <div class="my-6 rounded-lg border border-line bg-panel p-5">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">
+      What is not built yet
+    </p>
+    <p class="mt-2 text-[14px] leading-relaxed text-dim">{useCase.today.boundary}</p>
+  </div>
+
+  <h2 id="proof">Proof and metrics</h2>
+  <dl class="my-6 grid gap-4 sm:grid-cols-2">
+    {
+      useCase.metrics.map((metric) => (
+        <div class="rounded-lg border border-line bg-panel p-5">
+          <dt class="font-mono text-xl font-bold text-sigil">{metric.value}</dt>
+          <dd class="mt-2 text-[13px] leading-snug text-dim">
+            <a href={metric.href} class="hover:text-ink hover:underline">
+              {metric.label}
+            </a>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="text-[13.5px] leading-relaxed text-faint">
+    The reference engine is {engine.name} {engine.version}; the edition-5
+    specifications are published as working drafts. The
+    <a href="/status/" class="text-struct hover:underline">Status</a> page holds
+    the full inventory.
+  </p>
+
+  <h2 id="next">Next step</h2>
+  <ul>
+    {
+      useCase.next.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a> — {item.text}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 id="issues">Open issues and references</h2>
+  <ul>
+    {
+      useCase.issues.map((issue) => (
+        <li>
+          <a href={issue.href}>{issue.ref}</a> — {issue.text}
+        </li>
+      ))
+    }
+    {
+      USE_CASE_RESOURCES.map((resource) => (
+        <li>
+          <a href={resource.href}>{resource.label}</a> — {resource.text}
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="mt-6 font-mono text-[12px] text-faint">
+    Other use cases:{" "}
+    {
+      sibling.map((entry, index) => (
+        <>
+          {index > 0 ? " · " : ""}
+          <a href={entry.route} class="text-struct hover:underline">
+            {entry.cardTitle}
+          </a>
+        </>
+      ))
+    }
+  </p>
+
+  <StatusStrip />
+</Page>

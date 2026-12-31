@@ -1,0 +1,60 @@
+---
+import { escapeHtml, tokenizeLine } from "../lib/selagraph-highlight.mjs";
+
+interface Props {
+  code: string;
+  /** Accessible label and figure caption. */
+  label?: string;
+  /** `sel` renders the syntax highlighter; anything else is plain code. */
+  language?: string;
+  /** Show the copy-to-clipboard button (default true). */
+  copy?: boolean;
+  class?: string;
+}
+
+const { code, label = "Code", language = "text", copy = true, class: className } = Astro.props;
+
+function highlightSel(source: string): string {
+  return source
+    .split("\n")
+    .map((line) =>
+      tokenizeLine(line)
+        .map((segment) =>
+          segment.cls
+            ? `<span class="${segment.cls}"${segment.depth ? ` data-depth="${segment.depth}"` : ""}>${escapeHtml(segment.text)}</span>`
+            : escapeHtml(segment.text)
+        )
+        .join("")
+    )
+    .join("\n");
+}
+
+const rendered = language === "sel" ? highlightSel(code) : escapeHtml(code);
+---
+
+<div
+  class:list={["copyable-code overflow-hidden rounded-lg border border-line bg-panel", className]}
+>
+  <div
+    class="flex items-center justify-between gap-3 border-b border-line px-3 py-2 font-mono text-[11px] uppercase tracking-widest text-dim"
+  >
+    <span>{label}</span>
+    {
+      copy && (
+        <button
+          type="button"
+          class="copy-button rounded border border-line px-2 py-0.5 font-mono text-[11px] normal-case tracking-normal text-dim transition-colors hover:border-line-strong hover:text-ink"
+          data-copy-button
+          aria-label={`Copy ${label}`}
+        >
+          Copy
+        </button>
+      )
+    }
+  </div>
+  <pre
+    tabindex="0"
+    aria-label={label}
+    class="overflow-x-auto py-3 text-ink"
+  ><code data-copy-source set:html={rendered} /></pre>
+</div>

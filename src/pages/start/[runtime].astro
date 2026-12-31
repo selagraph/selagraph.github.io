@@ -1,0 +1,122 @@
+---
+import Page from "../../layouts/Page.astro";
+import CopyableCode from "../../components/CopyableCode.astro";
+import StatusStrip from "../../components/StatusStrip.astro";
+import { QUICKSTARTS } from "../../data/start.mjs";
+import { capabilities, engine } from "../../data/status.mjs";
+
+export function getStaticPaths() {
+  return QUICKSTARTS.map((entry) => ({
+    params: { runtime: entry.slug },
+    props: { runtime: entry },
+  }));
+}
+
+const { runtime } = Astro.props;
+const otherQuickstarts = QUICKSTARTS.filter((entry) => entry.slug !== runtime.slug);
+const capability = (id) => capabilities.find((entry) => entry.id === id);
+
+const toc = [
+  { id: "install", label: "Install" },
+  { id: "hello", label: "Hello world" },
+  { id: "how", label: "How it works" },
+  { id: "next", label: "Next steps" },
+];
+---
+
+<Page
+  title={runtime.title}
+  kicker={runtime.kicker}
+  lede={runtime.lede}
+  description={`${runtime.title} — install ${runtime.install[0]} (${runtime.version}) and run a Selagraph document.`}
+  toc={toc}
+>
+  <h2 id="install">Install</h2>
+  <p>
+    <strong>{runtime.registry}</strong> · version{" "}
+    <a href={runtime.href}>{runtime.version}</a> ·{" "}
+    <a href={runtime.href}>{runtime.install[0]}</a>
+  </p>
+  <div class="mt-4">
+    {
+      runtime.install.map((command) => (
+        <CopyableCode code={command} label={`Install · ${runtime.title}`} language="sh" />
+      ))
+    }
+  </div>
+  <p class="mt-4 text-[14px] leading-relaxed text-dim">{runtime.binds}</p>
+
+  <h2 id="hello">Hello world</h2>
+  <p>
+    The document below uses the engine's built-in vocabulary, so it runs without
+    a model file. Save it as <code>hello.sel</code> or pass it as a string.
+  </p>
+  <div class="mt-4">
+    <CopyableCode
+      code={runtime.snippet}
+      label={`${runtime.title} quickstart`}
+      language={runtime.snippetLabel ?? "text"}
+    />
+  </div>
+  {
+    runtime.cSnippet && (
+      <>
+        <h3>The C ABI call</h3>
+        <div class="mt-3">
+          <CopyableCode code={runtime.cSnippet} label="C ABI · selagraph_parse" language="c" />
+        </div>
+      </>
+    )
+  }
+
+  <h2 id="how">How it works</h2>
+  <ol>
+    {
+      runtime.steps.map((step) => (
+        <li>
+          <strong>{step.title}</strong> — {step.body}
+        </li>
+      ))
+    }
+  </ol>
+  <p>
+    Every runtime binds the same engine — no rule of the language is
+    re-implemented. The conformance suite every runtime runs is
+    <a href={capability("conformance").href}>{capability("conformance").ref}</a>;
+    the full verb inventory is on <a href="/tools/">Tools</a>.
+  </p>
+
+  <h2 id="next">Next steps</h2>
+  <ul>
+    {
+      runtime.links.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))
+    }
+    <li>
+      <a href="/start/">All quickstarts</a> — choose another path or install
+      channel.
+    </li>
+    <li>
+      <a href="/playground/">Playground</a> — run the selagraph {engine.version}
+      engine in the browser.
+    </li>
+  </ul>
+  <p class="mt-4 font-mono text-[12px] text-faint">
+    Other runtimes:{" "}
+    {
+      otherQuickstarts.map((entry, index) => (
+        <>
+          {index > 0 ? " · " : ""}
+          <a href={entry.route} class="text-struct hover:underline">
+            {entry.title}
+          </a>
+        </>
+      ))
+    }
+  </p>
+
+  <StatusStrip />
+</Page>

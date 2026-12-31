@@ -1,0 +1,131 @@
+---
+import CopyableCode from "./CopyableCode.astro";
+
+interface InstallCommand {
+  command: string;
+  note: string;
+}
+
+interface Tab {
+  id: string;
+  label: string;
+  registry: string;
+  commands: InstallCommand[];
+  version: string;
+  href: string;
+  quickstart: string;
+}
+
+interface Props {
+  tabs: Tab[];
+}
+
+const { tabs } = Astro.props;
+---
+
+<div class="install-tabs" data-install-tabs>
+  <div
+    role="tablist"
+    aria-label="Install channel"
+    class="flex flex-wrap gap-2 font-mono text-[12.5px]"
+  >
+    {
+      tabs.map((tab, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`install-tab-${tab.id}`}
+          aria-controls={`install-panel-${tab.id}`}
+          aria-selected={index === 0 ? "true" : "false"}
+          tabindex={index === 0 ? "0" : "-1"}
+          data-tab={tab.id}
+          class="install-tab rounded border border-line px-3 py-1.5 transition-colors hover:border-line-strong aria-selected:border-sigil aria-selected:bg-panel aria-selected:font-semibold aria-selected:text-ink text-dim"
+        >
+          {tab.label}
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    tabs.map((tab, index) => (
+      <div
+        role="tabpanel"
+        id={`install-panel-${tab.id}`}
+        aria-labelledby={`install-tab-${tab.id}`}
+        data-panel={tab.id}
+        hidden={index !== 0}
+        tabindex="0"
+        class="mt-4"
+      >
+        <p class="text-[13px] leading-snug text-dim">
+          {tab.registry} ·{" "}
+          <a href={tab.href} class="text-struct hover:underline">
+            version {tab.version}
+          </a>{" "}
+          ·{" "}
+          <a href={tab.quickstart} class="text-struct hover:underline">
+            {tab.label} quickstart
+          </a>
+        </p>
+        <div class="mt-3 space-y-3">
+          {tab.commands.map((entry) => (
+            <>
+              <CopyableCode
+                code={entry.command}
+                label={`${tab.label} install`}
+                language="sh"
+              />
+              <p class="text-[12.5px] leading-snug text-faint">{entry.note}</p>
+            </>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  (function () {
+    var containers = Array.prototype.slice.call(document.querySelectorAll("[data-install-tabs]"));
+    containers.forEach(function (container) {
+      var tabs = Array.prototype.slice.call(container.querySelectorAll('[role="tab"]'));
+      var panels = Array.prototype.slice.call(container.querySelectorAll('[role="tabpanel"]'));
+      if (!tabs.length) return;
+
+      function select(index, focus) {
+        tabs.forEach(function (tab, i) {
+          var selected = i === index;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          tab.setAttribute("tabindex", selected ? "0" : "-1");
+          if (selected && focus) tab.focus();
+        });
+        panels.forEach(function (panel, i) {
+          panel.hidden = i !== index;
+        });
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener("click", function () {
+          select(index, false);
+        });
+        tab.addEventListener("keydown", function (event) {
+          var next = null;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % tabs.length;
+          else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = tabs.length - 1;
+          else if (event.key === " ") {
+            event.preventDefault();
+            select(index, false);
+            return;
+          }
+          if (next !== null) {
+            event.preventDefault();
+            select(next, true);
+          }
+        });
+      });
+    });
+  })();
+</script>

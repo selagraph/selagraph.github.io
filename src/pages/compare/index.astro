@@ -1,0 +1,107 @@
+---
+import Page from "../../layouts/Page.astro";
+import StatusStrip from "../../components/StatusStrip.astro";
+import {
+  COMPARISONS,
+  DIMENSIONS,
+  SELAGRAPH_POSITION,
+} from "../../data/comparisons.mjs";
+import { engine } from "../../data/status.mjs";
+
+const toc = [
+  { id: "glance", label: "At a glance" },
+  { id: "pages", label: "Comparisons" },
+  { id: "migrate", label: "Migrating" },
+];
+---
+
+<Page
+  title="Compare"
+  kicker="Compare"
+  lede="How Selagraph relates to the incumbent document formats and toolchains — at-a-glance feature tables for AsciiDoc and Antora, Markdown docs-as-code, DocBook and DITA, and a brief context for RST and LaTeX — with when to choose each."
+  description="Compare Selagraph with AsciiDoc/Antora, Markdown docs-as-code, DocBook/DITA, RST and LaTeX: semantics, vocabulary authoring, validation, projections, diff/merge, model-as-data, licenses and maturity."
+  toc={toc}
+>
+  <h2 id="glance">At a glance</h2>
+  <p>
+    The same eight dimensions for every comparison. Selagraph's column is the
+    engine at version {engine.version}; the specification series is published
+    as working drafts, and the engine is pre-1.0.
+  </p>
+  <div class="my-6 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Selagraph ({engine.version})</th>
+          {
+            COMPARISONS.map((comparison) => (
+              <th>{comparison.shortName}</th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          DIMENSIONS.map((dimension) => (
+            <tr>
+              <td class="font-mono text-[12.5px] font-semibold">{dimension.label}</td>
+              <td>{SELAGRAPH_POSITION[dimension.id]}</td>
+              {
+                COMPARISONS.map((comparison) => (
+                  <td>{comparison.incumbent[dimension.id]}</td>
+                ))
+              }
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="text-[13px] leading-snug text-faint">
+    Incumbent entries are a summary of each format's own documentation and
+    toolchain; licence and maturity statements name the project or standard
+    and its tooling. The Selagraph column is limited to what the status data
+    records for engine {engine.version}.
+  </p>
+
+  <h2 id="pages">Comparisons</h2>
+  <div class="mt-4 grid gap-4 sm:grid-cols-2">
+    {
+      COMPARISONS.map((comparison) => (
+        <a
+          href={comparison.route}
+          class="group flex flex-col rounded-lg border border-line bg-panel p-5 transition-colors hover:border-line-strong"
+        >
+          <p class="flex items-baseline justify-between gap-3">
+            <span class="font-mono text-[14px] font-bold text-ink group-hover:text-sigil">
+              {comparison.name}
+            </span>
+            <span class="font-mono text-[13px] text-faint" aria-hidden="true">
+              -&gt;
+            </span>
+          </p>
+          <p class="mt-2 flex-1 text-[13.5px] leading-snug text-dim">{comparison.summary}</p>
+          <p class="mt-3 font-mono text-[11px] uppercase tracking-wider text-faint">
+            {comparison.brief ? "Brief context" : "Full comparison"}
+          </p>
+        </a>
+      ))
+    }
+  </div>
+
+  <h2 id="migrate">Migrating</h2>
+  <p>
+    Ready to move a document? <a href="/migrate/">Migrate</a> lifts G1 and R2
+    into a site-native guide: the <code>selagraph convert</code> walkthrough
+    for AsciiDoc, Markdown and Pandoc JSON, the loss report, round-trip
+    classes and a migration checklist.
+  </p>
+  <ul>
+    <li><a href="/migrate/">Migrate</a> — the conversion guide and checklist.</li>
+    <li><a href="/start/">Get started</a> — install and run your first document.</li>
+    <li><a href="/use-cases/">Use cases</a> — what each audience builds with the engine today.</li>
+  </ul>
+
+  <StatusStrip />
+</Page>

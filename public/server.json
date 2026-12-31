@@ -1,0 +1,33 @@
+{
+  "name": "org.selagraph/selagraph",
+  "title": "Selagraph",
+  "description": "Model Context Protocol server for the Selagraph engine: parse, check, evaluate, project, describe, matrix, round-trip and conformance over stdio.",
+  "version": "0.0.19",
+  "websiteUrl": "https://www.selagraph.org/tools/#mcp",
+  "repository": {
+    "url": "https://github.com/selagraph/selagraph-rs",
+    "source": "github"
+  },
+  "license": "MIT",
+  "command": "selagraph",
+  "args": ["mcp"],
+  "transport": {
+    "type": "stdio",
+    "messages": "newline-delimited JSON-RPC 2.0"
+  },
+  "protocolVersion": "2024-11-05",
+  "install": {
+    "cargo": "cargo install selagraph-cli"
+  },
+  "tools": [
+    "selagraph_parse",
+    "selagraph_check",
+    "selagraph_evaluate",
+    "selagraph_project",
+    "selagraph_describe",
+    "selagraph_matrix",
+    "selagraph_round_trip",
+    "selagraph_test"
+  ],
+  "descriptor": "https://www.selagraph.org/.well-known/selagraph.json"
+}

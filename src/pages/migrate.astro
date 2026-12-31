@@ -1,0 +1,206 @@
+---
+import Page from "../layouts/Page.astro";
+import CopyableCode from "../components/CopyableCode.astro";
+import StatusStrip from "../components/StatusStrip.astro";
+import {
+  CONVERT_SURFACES,
+  MIGRATION,
+  ROUND_TRIP_CLASSES,
+} from "../data/comparisons.mjs";
+import { engine } from "../data/status.mjs";
+
+const toc = [
+  { id: "walkthrough", label: "Migration walkthrough" },
+  { id: "convert", label: "Convert with selagraph convert" },
+  { id: "pandoc-json", label: "Pandoc JSON" },
+  { id: "loss", label: "The loss report" },
+  { id: "checklist", label: "Checklist" },
+  { id: "missing", label: "Missing importers" },
+  { id: "references", label: "References" },
+];
+---
+
+<Page
+  title="Migrate"
+  kicker="Migration"
+  lede={MIGRATION.lede}
+  description="Migrate to Selagraph from AsciiDoc, Markdown, DocBook, DITA, RST or LaTeX: selagraph convert walkthroughs, the loss report, round-trip classes and a migration checklist from G1 and R2."
+  toc={toc}
+>
+  <h2 id="walkthrough">Migration walkthrough</h2>
+  <p>
+    The converter is released in the engine from {engine.version}. It reads
+    AsciiDoc, Markdown and Pandoc JSON as surfaces into the model graph and
+    projects Selagraph back to AsciiDoc and Markdown. It reports every
+    difference it cannot carry — nothing is dropped silently.
+  </p>
+  <ol>
+    {
+      MIGRATION.steps.map((step) => (
+        <li>
+          <strong>{step.title}</strong> — {step.body}
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2 id="convert">Convert with selagraph convert</h2>
+  <p>
+    The surfaces are <code>sel</code>, <code>asciidoc</code> (alias
+    <code>adoc</code>), <code>markdown</code> (alias <code>md</code>) and
+    <code>pandoc-json</code> (alias <code>pandoc</code>). Without
+    <code>--to</code>, the output is Selagraph.
+  </p>
+  <div class="my-6 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Surface</th>
+          <th>Direction</th>
+          <th>Import example</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          CONVERT_SURFACES.map((surface) => (
+            <tr>
+              <td class="font-mono text-[12.5px]">
+                {surface.name}
+                <span class="text-faint"> ({surface.aliases.join(", ")})</span>
+              </td>
+              <td>{surface.direction}</td>
+              <td><code>{surface.example}</code></td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="my-6">
+    <CopyableCode
+      code={MIGRATION.commands.join("\n")}
+      label="selagraph convert walkthrough"
+      language="sh"
+    />
+  </div>
+  <p>
+    Round-trip a Selagraph document to measure what the target surface can
+    carry. With <code>--from sel --to asciidoc|markdown --round-trip</code>,
+    the engine projects the graph, reads the projection back into a graph and
+    prints every difference between the two graphs.
+  </p>
+
+  <h2 id="pandoc-json">Pandoc JSON</h2>
+  <p>
+    Pandoc JSON is the bridge for formats the converter does not read
+    directly. Generate the Pandoc JSON with Pandoc, then convert it to
+    Selagraph:
+  </p>
+  <div class="my-4">
+    <CopyableCode
+      code={`# RST
+pandoc guide.rst -t json -o guide.pandoc.json
+selagraph convert guide.pandoc.json --from pandoc-json --to sel --out guide.sel
+
+# LaTeX
+pandoc guide.tex -t json -o guide.pandoc.json
+selagraph convert guide.pandoc.json --from pandoc-json --to sel --out guide.sel
+
+# DocBook
+pandoc book.xml -f docbook -t json -o book.pandoc.json
+selagraph convert book.pandoc.json --from pandoc-json --to sel --out book.sel`}
+      label="Pandoc JSON → Selagraph"
+      language="sh"
+    />
+  </div>
+  <p>
+    There is no direct DocBook, DITA, RST or LaTeX surface in
+    <code>selagraph convert</code>; those importers and the wider
+    interoperability adapters are tracked in
+    <a href="https://github.com/selagraph/selagraph-rs/issues/149">selagraph/selagraph-rs#149</a>.
+    DocBook, RST and LaTeX can go through Pandoc JSON today; DITA has no
+    importer yet.
+  </p>
+
+  <h2 id="loss">The loss report</h2>
+  <p>
+    A conversion prints each construct a surface cannot carry to standard
+    error as <code>loss: &lt;path&gt;: &lt;reason&gt;</code>. A round trip
+    additionally prints <code>difference: &lt;path&gt;</code> for each
+    difference between the graphs and the class of the round trip:
+    <code>class: lossless</code>, <code>class: lossy</code> or
+    <code>class: normalized</code>.
+  </p>
+  <div class="my-4">
+    <CopyableCode
+      code={`loss: <path>: <reason>
+difference: <path>
+class: lossless | lossy | normalized`}
+      label="Loss report line formats"
+      language="text"
+      copy={false}
+    />
+  </div>
+  <div class="my-6 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Surface</th>
+          <th>Construct</th>
+          <th>Class</th>
+          <th>Loss</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          ROUND_TRIP_CLASSES.map((row) => (
+            <tr>
+              <td class="font-mono text-[12.5px]">{row.surface}</td>
+              <td>{row.construct}</td>
+              <td class="font-mono text-[12.5px]">{row.className}</td>
+              <td>{row.loss}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="checklist">Migration checklist</h2>
+  <ul>
+    {MIGRATION.checklist.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <h2 id="missing">Missing importers and adapters</h2>
+  <p>{MIGRATION.missing.text}</p>
+  <ul>
+    {
+      MIGRATION.missing.issues.map((issue) => (
+        <li>
+          <a href={issue.href}>{issue.ref}</a> — {issue.text}
+        </li>
+      ))
+    }
+    <li>
+      See <a href="/compare/">Compare</a> for the per-format comparison and
+      when to choose each.
+    </li>
+  </ul>
+
+  <h2 id="references">References</h2>
+  <ul>
+    {
+      MIGRATION.links.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))
+    }
+    <li>
+      <a href="/start/">Get started</a> — install the CLI and run your first
+      document.
+    </li>
+  </ul>
+
+  <StatusStrip />
+</Page>

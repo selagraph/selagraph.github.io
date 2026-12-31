@@ -1,0 +1,79 @@
+---
+import Page from "../../layouts/Page.astro";
+import StatusStrip from "../../components/StatusStrip.astro";
+import { USE_CASES } from "../../data/use-cases.mjs";
+import { engine } from "../../data/status.mjs";
+
+const jsonLd = {
+  "@type": "ItemList",
+  name: "Selagraph use cases",
+  itemListElement: USE_CASES.map((useCase, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: useCase.title,
+    description: useCase.summary,
+    url: `https://www.selagraph.org${useCase.route}`,
+  })),
+};
+---
+
+<Page
+  title="Use cases"
+  kicker="Use cases"
+  lede="Who Selagraph is for: standards editors, regulated manufacturers, knowledge engineers, security and compliance teams, and AI agent builders. Each page states the problem, shows an example, and says exactly what the engine provides today."
+  description="Selagraph use cases: standards as code, regulated publishing and compliance, domain models and knowledge graphs, security and provenance, and AI agents with governed context."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <h2 id="audiences">Five audiences, one engine</h2>
+  <p>
+    Selagraph is a model-graph authoring language: a document is a typed,
+    executable model graph. Each page below follows the same outline — the
+    problem, an example in the language, what the engine provides today at
+    version {engine.version}, the proof, and the next step.
+  </p>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {
+      USE_CASES.map((useCase) => (
+        <a
+          href={useCase.route}
+          class="group flex flex-col rounded-lg border border-line bg-panel p-5 transition-colors hover:border-line-strong"
+        >
+          <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">
+            {useCase.audience}
+          </p>
+          <p class="mt-2 flex items-baseline justify-between gap-3">
+            <span class="font-mono text-[15px] font-bold text-ink group-hover:text-sigil">
+              {useCase.cardTitle}
+            </span>
+            <span class="font-mono text-[13px] text-faint" aria-hidden="true">
+              -&gt;
+            </span>
+          </p>
+          <p class="mt-2 flex-1 text-[14px] leading-relaxed text-dim">{useCase.summary}</p>
+          <p class="mt-3 font-mono text-[12px] text-struct">Read the use case →</p>
+        </a>
+      ))
+    }
+  </div>
+
+  <h2 id="outline">How to read a use-case page</h2>
+  <ul>
+    <li><strong>The problem</strong> — what the audience has today and why it costs them.</li>
+    <li><strong>An example</strong> — a snippet in the language, with its source.</li>
+    <li><strong>What the engine provides today</strong> — accurate to engine {engine.version}, with what is not built yet stated plainly.</li>
+    <li><strong>Proof and metrics</strong> — the conformance cases and counts the project can show.</li>
+    <li><strong>Next step</strong> — where to go from here, with open issues for the gaps.</li>
+  </ul>
+
+  <h2 id="other-views">Other ways to look at it</h2>
+  <ul>
+    <li><a href="/start/">Get started</a> — choose a path and run your first document.</li>
+    <li><a href="/compare/">Compare</a> — how Selagraph relates to AsciiDoc, Markdown, DocBook, DITA, RST and LaTeX.</li>
+    <li><a href="/tools/">Tools</a> — the CLI, runtimes, C ABI, wasm, LSP and MCP server.</li>
+    <li><a href="/status/">Status</a> — the full inventory of what is released and what is in progress.</li>
+  </ul>
+
+  <StatusStrip />
+</Page>
