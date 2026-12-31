@@ -6,11 +6,18 @@
   "license": "MIT",
   "repository": "https://github.com/selagraph/selagraph-rs",
   "conformance": {
-    "cases": 485,
-    "passed": 485,
-    "documents": 15,
+    "cases": 508,
+    "passed": 508,
+    "documents": 16,
+    "interchangeCases": 23,
     "samples": 21,
-    "suite": "https://github.com/selagraph/testsuite"
+    "suite": "https://github.com/selagraph/testsuite",
+    "released": {
+      "version": "0.0.19",
+      "cases": 485,
+      "passed": 485,
+      "documents": 15
+    }
   },
   "specification": {
     "series": "edition 5",
@@ -29,6 +36,20 @@
       "selagraph": "https://github.com/selagraph/selagraph/issues/38",
       "primmel": "https://github.com/primmel/spec/issues/108",
       "lml": "https://github.com/lutaml/docs/issues/27"
+    },
+    "state": "implemented on main (selagraph/selagraph-rs#166, #167; selagraph/testsuite#18); in progress toward the next release; not in 0.0.19",
+    "interchangeCases": 23,
+    "interchangeFiles": 7,
+    "profileModels": {
+      "selm": "https://github.com/selagraph/selagraph-models/tree/main/registry/selm/1.0",
+      "primmel": "https://github.com/selagraph/selagraph-models/tree/main/registry/primmel/1.0"
+    },
+    "merged": {
+      "engine": "https://github.com/selagraph/selagraph-rs/pull/166",
+      "testsuite": "https://github.com/selagraph/selagraph-rs/pull/167",
+      "interchangeCases": "https://github.com/selagraph/testsuite/pull/18",
+      "profileModels": "https://github.com/selagraph/selagraph-models/pull/6",
+      "specification": "https://github.com/selagraph/docs/pull/64"
     }
   },
   "crates": [
@@ -107,17 +128,48 @@
   "mcp": {
     "command": "selagraph mcp",
     "transport": "stdio",
-    "protocolVersion": "2024-11-05",
+    "protocolVersion": "2025-11-25",
+    "protocolVersions": [
+      "2025-11-25",
+      "2025-06-18",
+      "2025-03-26",
+      "2024-11-05"
+    ],
+    "releasedTools": 8,
     "descriptor": "https://www.selagraph.org/server.json",
     "tools": [
       "selagraph_parse",
       "selagraph_check",
+      "selagraph_fmt",
+      "selagraph_diff",
+      "selagraph_merge",
+      "selagraph_review",
       "selagraph_evaluate",
+      "selagraph_materialize",
       "selagraph_project",
-      "selagraph_describe",
+      "selagraph_render",
+      "selagraph_convert",
       "selagraph_matrix",
       "selagraph_round_trip",
-      "selagraph_test"
+      "selagraph_lock",
+      "selagraph_test",
+      "selagraph_protect",
+      "selagraph_verify_chain",
+      "selagraph_describe",
+      "selagraph_types",
+      "selagraph_import_lml",
+      "selagraph_export_lml",
+      "selagraph_profile_info",
+      "selagraph_profile_validate",
+      "selagraph_evaluator_check"
+    ],
+    "prompts": [
+      "validate",
+      "fix",
+      "project",
+      "convert",
+      "protect",
+      "review"
     ]
   },
   "wasm": {

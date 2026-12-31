@@ -23,6 +23,9 @@ import {
   FFI_EXPORTS,
   MCP_CONFIG,
   MCP_NOTES,
+  MCP_PROMPTS,
+  MCP_PROTOCOL,
+  MCP_RESOURCES,
   MCP_TOOLS,
   RUNTIME_SDKS,
   WASM_BUILDS,
@@ -192,7 +195,8 @@ test("every use case follows problem, example, today, proof, next step", () => {
 
 test("use-case claims stay inside what status.mjs records for 0.0.19", () => {
   const raw = readFileSync("src/data/use-cases.mjs", "utf8");
-  assert.match(raw, /485 \/ 485/);
+  assert.match(raw, /508 \/ 508/);
+  assert.match(raw, /485 \/ 485 in released 0\.0\.19/);
   assert.match(raw, /pure-Rust/);
   assert.doesNotMatch(raw, /classifies and validates only/);
   assert.doesNotMatch(raw, /reports SG-Security-010 for cryptographic/);
@@ -257,7 +261,8 @@ test("licence and maturity claims name their sources honestly", () => {
   assert.match(rst.incumbent.license, /LPPL/);
   assert.match(SELAGRAPH_POSITION.license, /MIT/);
   assert.match(SELAGRAPH_POSITION.maturity, /0\.0\.19/);
-  assert.match(SELAGRAPH_POSITION.maturity, /485 of 485/);
+  assert.match(SELAGRAPH_POSITION.maturity, /508 of 508/);
+  assert.match(SELAGRAPH_POSITION.maturity, /485 of 485 in released 0\.0\.19/);
   assert.match(SELAGRAPH_POSITION.maturity, /working-draft/);
 });
 
@@ -300,20 +305,43 @@ test("the CLI inventory is the 23 verbs of selagraph-cli 0.0.19", () => {
   assert.ok(CLI_VERBS.every((entry) => entry.usage && entry.what));
 });
 
-test("the MCP server lists its 8 tools, config and security notes", () => {
+test("the merged MCP server lists its 24 tools, resources, prompts, config and security notes", () => {
+  assert.equal(MCP_TOOLS.length, 24);
   assert.deepEqual(
     MCP_TOOLS.map((tool) => tool.name),
     [
       "selagraph_parse",
       "selagraph_check",
+      "selagraph_fmt",
+      "selagraph_diff",
+      "selagraph_merge",
+      "selagraph_review",
       "selagraph_evaluate",
+      "selagraph_materialize",
       "selagraph_project",
-      "selagraph_describe",
+      "selagraph_render",
+      "selagraph_convert",
       "selagraph_matrix",
       "selagraph_round_trip",
+      "selagraph_lock",
       "selagraph_test",
+      "selagraph_protect",
+      "selagraph_verify_chain",
+      "selagraph_describe",
+      "selagraph_types",
+      "selagraph_import_lml",
+      "selagraph_export_lml",
+      "selagraph_profile_info",
+      "selagraph_profile_validate",
+      "selagraph_evaluator_check",
     ]
   );
+  assert.equal(MCP_PROTOCOL.protocolVersion, "2025-11-25");
+  assert.deepEqual(MCP_PROTOCOL.versions, ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]);
+  assert.ok(MCP_PROTOCOL.methods.includes("resources/read"));
+  assert.ok(MCP_PROTOCOL.methods.includes("prompts/get"));
+  assert.ok(MCP_RESOURCES.some((item) => item.includes("selagraph://profiles")));
+  assert.deepEqual(MCP_PROMPTS, ["validate", "fix", "project", "convert", "protect", "review"]);
   assert.equal(MCP_CONFIG.mcpServers.selagraph.command, "selagraph");
   assert.deepEqual(MCP_CONFIG.mcpServers.selagraph.args, ["mcp"]);
   assert.ok(MCP_NOTES.some((note) => note.includes("local stdio process")));
@@ -361,12 +389,16 @@ test("the machine-readable descriptors agree with status.mjs and tools.mjs", () 
   const descriptor = JSON.parse(readFileSync("public/well-known/selagraph.json", "utf8"));
   assert.equal(descriptor.version, engine.version);
   assert.equal(descriptor.license, engine.license);
-  assert.equal(descriptor.conformance.cases, 485);
-  assert.equal(descriptor.conformance.passed, 485);
+  assert.equal(descriptor.conformance.cases, 508);
+  assert.equal(descriptor.conformance.passed, 508);
+  assert.equal(descriptor.conformance.documents, 16);
+  assert.equal(descriptor.conformance.interchangeCases, 23);
+  assert.equal(descriptor.conformance.released.cases, 485);
   assert.equal(descriptor.specification.status, "working-draft");
   assert.equal(descriptor.cli.verbs, 23);
   assert.deepEqual(descriptor.cli.verbList, CLI_VERBS.map((entry) => entry.verb));
   assert.deepEqual(descriptor.mcp.tools, MCP_TOOLS.map((entry) => entry.name));
+  assert.equal(descriptor.mcp.protocolVersion, MCP_PROTOCOL.protocolVersion);
   assert.equal(descriptor.wasm.sha256, engine.wasmSha256);
   for (const pkg of packages) {
     const entry = descriptor.packages.find((candidate) => candidate.registry === pkg.registry);
@@ -383,6 +415,7 @@ test("the machine-readable descriptors agree with status.mjs and tools.mjs", () 
   assert.equal(server.version, engine.version);
   assert.equal(server.command, "selagraph");
   assert.deepEqual(server.args, ["mcp"]);
+  assert.equal(server.protocolVersion, MCP_PROTOCOL.protocolVersion);
   assert.deepEqual(server.tools, MCP_TOOLS.map((entry) => entry.name));
   assert.equal(server.install.cargo, crates.find((entry) => entry.id === "cli").install);
   assert.ok(DISCOVERY.some((entry) => entry.href === "/well-known/selagraph.json"));

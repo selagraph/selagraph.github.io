@@ -60,12 +60,12 @@ This document specifies minimum requirements and test methods for rice
     embedding: {
       title: "Embedding Primmel models",
       body:
-        "Primmel is the executable smart-standards platform: it owns executable standard semantics — subjects, requirements and limits (OCL), conformance tests, verdicts, evidence, processes and state machines, forms and passports. The canonical LML interchange program makes Primmel a versioned canonical LML profile in the reserved namespace urn:primmel:vocab: and Selagraph a full canonical LML participant, with no new LML keywords and no lossy common denominator.",
+        "Primmel is the executable smart-standards platform: it owns executable standard semantics — subjects, requirements and limits (OCL), conformance tests, verdicts, evidence, processes and state machines, forms and passports. The canonical LML interchange makes Primmel a versioned canonical LML profile in the reserved namespace urn:primmel:vocab: and Selagraph a full canonical LML participant, with no new LML keywords and no lossy common denominator. The Selagraph side is merged on main (selagraph/selagraph-rs#166–#167, selagraph/testsuite#18, selagraph/selagraph-models#6) and in progress toward the next release; it is not part of 0.0.19.",
       points: [
-        "Selagraph embeds Primmel models as canonical LML external model libraries, imported like the Relaton, Glossarist and UnitsML models: profile classes appear in types.available and model.describe, and documents can fill and reference Primmel typed nodes.",
-        "Primmel-only constructs are preserved as typed graph data with their source provenance — never silently dropped, flattened or reinterpreted — and the registry and lockfile pin the Primmel package version and checksum.",
-        "Selagraph does not reimplement Primmel semantics. An optional evaluator adapter delegates Primmel checks and evaluation; when the evaluator is absent or not enabled, Selagraph preserves the data, reports a structured diagnostic and returns no verdict — it never fabricates one.",
-        "The program is in progress and not part of selagraph 0.0.19: the Selagraph side is tracked in selagraph/selagraph#38 with engine work in selagraph/selagraph-rs#163 and selagraph/selagraph-rs#164, and the Primmel side in primmel/spec#108.",
+        "On main: Selagraph embeds Primmel models as canonical LML external model libraries, imported like the Relaton, Glossarist and UnitsML models: profile classes appear in types.available and model.describe, and documents can fill and reference Primmel typed nodes.",
+        "On main: Primmel-only constructs are preserved as typed graph data with their source provenance — never silently dropped, flattened or reinterpreted — and the registry and lockfile pin the Primmel package version and checksum; the selm and primmel profile model libraries are published in selagraph/selagraph-models.",
+        "Selagraph does not reimplement Primmel semantics. An optional evaluator adapter delegates Primmel checks and evaluation; when the evaluator is absent or not enabled, Selagraph preserves the data, reports the explicit degraded diagnostic SG-Evaluator-001 and returns no verdict — it never fabricates one.",
+        "The programme is in progress on the Primmel and shared-contract side and merged on main for Selagraph: the Selagraph side is tracked in selagraph/selagraph#38 with engine work in selagraph/selagraph-rs#166 and the interchange cases in selagraph/testsuite#18, and the Primmel side in primmel/spec#108; the interchange is not yet in a release (0.0.19).",
       ],
       links: [
         { label: "LML interchange", href: "/lml-interchange/" },
@@ -77,8 +77,8 @@ This document specifies minimum requirements and test methods for rice
     },
     metrics: [
       {
-        value: "485 / 485",
-        label: "conformance cases pass across all 15 edition-5 documents",
+        value: "508 / 508",
+        label: "conformance cases pass on main across 16 documents, 23 of them canonical LML interchange (485 / 485 in released 0.0.19)",
         href: capability("conformance").href,
       },
       {
@@ -116,7 +116,7 @@ This document specifies minimum requirements and test methods for rice
       {
         label: "LML interchange and Primmel embedding",
         href: "/lml-interchange/",
-        text: "The canonical LML profile contract, the selm profile and Primmel interoperability (in progress).",
+        text: "The canonical LML profile contract, the selm profile and Primmel interoperability — merged on main and in progress toward the next release.",
       },
     ],
     issues: [
@@ -133,12 +133,12 @@ This document specifies minimum requirements and test methods for rice
       {
         ref: "selagraph/selagraph#38",
         href: "https://github.com/selagraph/selagraph/issues/38",
-        text: "Canonical LML interchange program: Selagraph and Primmel — open.",
+        text: "Canonical LML interchange: Selagraph and Primmel — Selagraph side merged on main, umbrella open.",
       },
       {
         ref: "primmel/spec#108",
         href: "https://github.com/primmel/spec/issues/108",
-        text: "Canonical LML interchange program: Primmel and Selagraph — open.",
+        text: "Canonical LML interchange: Primmel and Selagraph — open on the Primmel side.",
       },
     ],
   },
@@ -211,8 +211,8 @@ Determine the mass fraction of moisture in accordance with ISO 712.
         href: capability("security").href,
       },
       {
-        value: "485 / 485",
-        label: "conformance cases pass across all 15 edition-5 documents",
+        value: "508 / 508",
+        label: "conformance cases pass on main across 16 documents (485 / 485 in released 0.0.19)",
         href: capability("conformance").href,
       },
       {
@@ -323,8 +323,8 @@ designation { text: paddy, locale: "en", status: preferred }
         href: capability("json-schema").href,
       },
       {
-        value: "485 / 485",
-        label: "conformance cases pass across all 15 edition-5 documents",
+        value: "508 / 508",
+        label: "conformance cases pass on main across 16 documents (485 / 485 in released 0.0.19)",
         href: capability("conformance").href,
       },
     ],
@@ -424,8 +424,8 @@ The clause is confidential.
         href: capability("security").href,
       },
       {
-        value: "485 / 485",
-        label: "conformance cases pass across all 15 edition-5 documents",
+        value: "508 / 508",
+        label: "conformance cases pass on main across 16 documents (485 / 485 in released 0.0.19)",
         href: capability("conformance").href,
       },
       {
@@ -497,25 +497,25 @@ assert count(sections[? type ~= "*.clause"]) >= 1`,
     today: {
       lead: "The interactive and agent tools are released in the engine from 0.0.19:",
       points: [
-        "selagraph mcp — the Model Context Protocol server over stdio, exposing 8 tools: selagraph_parse, selagraph_check, selagraph_evaluate, selagraph_project, selagraph_describe, selagraph_matrix, selagraph_round_trip and selagraph_test",
-        "every document tool takes file or text and an optional base directory; results are structured JSON in a text content block, and diagnostics carry the same {file, code, path, slot, value, message, span} shape as the CLI",
+        "selagraph mcp — the Model Context Protocol server over stdio: 0.0.19 shipped 8 tools; the merged server on main exposes 24 tools (parse, check, fmt, diff, merge, review, evaluate, materialize, project, render, convert, matrix, round-trip, lock, test, protect, verify-chain, describe, types, import_lml, export_lml, profile_info, profile_validate and evaluator_check), with specification/model/type/diagnostic/profile resources and 6 prompts",
+        "every document tool takes file or text and an optional base directory; results are structured JSON in structuredContent and a text content block, and diagnostics carry the same {file, code, path, slot, value, constraint, message, suggestion, span} shape as the CLI",
         "selagraph repl and selagraph explain for interactive inspection of an expression or slot",
         "typed graph exports: json, jsonld, yaml, xml, json-schema (draft 2020-12) and canonical graph serialization; model.describe and types.available introspection",
         "pure evaluation — the same graph and options give the same output; assertions and static checking run without evaluating the document",
         "the C ABI (selagraph-ffi 0.0.19), the browser wasm build and the runtime packages on PyPI, RubyGems and npm",
       ],
       boundary:
-        "The MCP server is a local stdio process with no network listener and no authentication; it runs with the invoking user's permissions. A modern MCP upgrade and a threat model are tracked in the open issues below. There is no hosted MCP service.",
+        "The MCP server is a local stdio process with no network listener and no authentication; it runs with the invoking user's permissions. The merged MCP upgrade (selagraph/selagraph-rs#160) and the canonical LML tools (#166) are on main for the next release; 0.0.19 shipped 8 tools. The threat model and hardening are tracked in selagraph/selagraph-rs#152. There is no hosted MCP service.",
     },
     metrics: [
       {
-        value: "8",
-        label: "MCP tools over stdio, on the same engine as the CLI",
+        value: "24",
+        label: "MCP tools over stdio on the merged server (8 shipped in 0.0.19)",
         href: "/tools/#mcp",
       },
       {
-        value: "485 / 485",
-        label: "conformance cases the engine passes, shared by every runtime",
+        value: "508 / 508",
+        label: "conformance cases the engine passes on main, shared by every runtime (485 / 485 in released 0.0.19)",
         href: capability("conformance").href,
       },
       {

@@ -1,7 +1,7 @@
 {
   "name": "org.selagraph/selagraph",
   "title": "Selagraph",
-  "description": "Model Context Protocol server for the Selagraph engine: parse, check, evaluate, project, describe, matrix, round-trip and conformance over stdio.",
+  "description": "Model Context Protocol server for the Selagraph engine: parse, check, fmt, diff, merge, review, evaluate, materialize, project, render, convert, matrix, round-trip, lock, test, protect, verify-chain, describe, types, canonical LML import/export, profile inspection/validation and evaluator delegation over stdio.",
   "version": "0.0.19",
   "websiteUrl": "https://www.selagraph.org/tools/#mcp",
   "repository": {
@@ -15,19 +15,37 @@
     "type": "stdio",
     "messages": "newline-delimited JSON-RPC 2.0"
   },
-  "protocolVersion": "2024-11-05",
+  "protocolVersion": "2025-11-25",
+  "protocolVersions": ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"],
   "install": {
     "cargo": "cargo install selagraph-cli"
   },
   "tools": [
     "selagraph_parse",
     "selagraph_check",
+    "selagraph_fmt",
+    "selagraph_diff",
+    "selagraph_merge",
+    "selagraph_review",
     "selagraph_evaluate",
+    "selagraph_materialize",
     "selagraph_project",
-    "selagraph_describe",
+    "selagraph_render",
+    "selagraph_convert",
     "selagraph_matrix",
     "selagraph_round_trip",
-    "selagraph_test"
+    "selagraph_lock",
+    "selagraph_test",
+    "selagraph_protect",
+    "selagraph_verify_chain",
+    "selagraph_describe",
+    "selagraph_types",
+    "selagraph_import_lml",
+    "selagraph_export_lml",
+    "selagraph_profile_info",
+    "selagraph_profile_validate",
+    "selagraph_evaluator_check"
   ],
+  "prompts": ["validate", "fix", "project", "convert", "protect", "review"],
   "descriptor": "https://www.selagraph.org/well-known/selagraph.json"
 }

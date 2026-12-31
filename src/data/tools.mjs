@@ -108,17 +108,51 @@ export const FFI_EXPANDED = [
   "lock",
 ];
 
-/** The 8 tools of selagraph mcp 0.0.19, as tools/list returns them. */
+/** The 24 tools of the merged selagraph mcp server (selagraph/selagraph-rs#160, #166), as tools/list returns them. */
 export const MCP_TOOLS = [
   { name: "selagraph_parse", what: "the model graph JSON and the parse diagnostics" },
   { name: "selagraph_check", what: "the diagnostics of parsing, static checking and evaluation" },
+  { name: "selagraph_fmt", what: "the canonical form, whether it changed, and optionally the unified diff" },
+  { name: "selagraph_diff", what: "the semantic diff of two documents by node identity and slot (Extension 10)" },
+  { name: "selagraph_merge", what: "the three-way merge: the merged text and graph, or the conflicts (SG-Diff-002)" },
+  { name: "selagraph_review", what: "the review annotations and their resolution states, with an optional baseline diff" },
   { name: "selagraph_evaluate", what: "the evaluated graph JSON" },
+  { name: "selagraph_materialize", what: "the instances written through the model's wire mapping (json, yaml, xml, toml, key_value)" },
   { name: "selagraph_project", what: "the projected output of a target (json by default)" },
-  { name: "selagraph_describe", what: "model.describe(<type>) and the class's JSON Schema" },
+  { name: "selagraph_render", what: "a projection with the render options: theme, highlighting, source map, streaming chunks and the materialization view" },
+  { name: "selagraph_convert", what: "conversion between Selagraph, AsciiDoc, Markdown, reStructuredText, CHAM and Pandoc JSON, with the loss report" },
   { name: "selagraph_matrix", what: "the projection matrix rows of the loaded models" },
   { name: "selagraph_round_trip", what: "the loss report of the canonical round trip" },
-  { name: "selagraph_test", what: "the conformance suite report from a directory or an in-memory file map" },
+  { name: "selagraph_lock", what: "the resolved lockfile text and entries (verified against selagraph.lock)" },
+  { name: "selagraph_test", what: "the conformance suite report from a directory or an in-memory file map, optionally one class" },
+  { name: "selagraph_protect", what: "the Extension 7 protection pipeline result, projected to a target" },
+  { name: "selagraph_verify_chain", what: "the chain anchor verification: parents, signer, payload hash, signature, timestamps" },
+  { name: "selagraph_describe", what: "model.describe(<type>) and the class's JSON Schema" },
+  { name: "selagraph_types", what: "the available type values (from a document or the built-in modules)" },
+  { name: "selagraph_import_lml", what: "the deterministic canonical LML form, construct coverage, profile requirements and diagnostics of canonical LML 1.0 text" },
+  { name: "selagraph_export_lml", what: "the canonical LML export of a Selagraph document (load → dump fixed point)" },
+  { name: "selagraph_profile_info", what: "the manifest, model and capabilities of a built-in canonical LML profile (selm, primmel)" },
+  { name: "selagraph_profile_validate", what: "validation of a profile manifest, a profile-aware canonical LML document or a .selm model" },
+  { name: "selagraph_evaluator_check", what: "delegation of check, coverage, verdict or evaluation to the external Primmel evaluator; degraded SG-Evaluator-001 when unavailable, no verdict fabricated" },
 ];
+
+/** The resources served by tools/list's companion resources endpoints. */
+export const MCP_RESOURCES = [
+  "selagraph://docs/index and selagraph://docs/{id} — the specification series index and each document as Markdown",
+  "selagraph://models, selagraph://models/{name} and selagraph://types — the built-in models, their classes, enums and title regions, and every built-in type value",
+  "selagraph://profiles, selagraph://profiles/{profile} and selagraph://profiles/{profile}/model — the built-in selm and primmel profiles: manifest, capability declaration and published model",
+  "selagraph://diagnostics and selagraph://diagnostics/{code} — the diagnostic catalogue of the en, ja and fr catalogues",
+];
+
+/** The prompts of prompts/list. */
+export const MCP_PROMPTS = ["validate", "fix", "project", "convert", "protect", "review"];
+
+/** What the released 0.0.19 server carried, against the merged server. */
+export const MCP_RELEASED = {
+  version: "0.0.19",
+  tools: 8,
+  protocolVersion: "2024-11-05",
+};
 
 /** A client configuration example for MCP. */
 export const MCP_CONFIG = {
@@ -133,54 +167,74 @@ export const MCP_CONFIG = {
 export const MCP_PROTOCOL = {
   transport: "stdio",
   messages: "newline-delimited JSON-RPC 2.0",
-  protocolVersion: "2024-11-05",
-  methods: ["initialize", "notifications/initialized", "ping", "tools/list", "tools/call", "shutdown", "exit"],
+  protocolVersion: "2025-11-25",
+  versions: ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"],
+  methods: [
+    "initialize",
+    "notifications/initialized",
+    "ping",
+    "tools/list",
+    "tools/call",
+    "resources/list",
+    "resources/templates/list",
+    "resources/read",
+    "prompts/list",
+    "prompts/get",
+    "shutdown",
+    "exit",
+  ],
 };
 
 export const MCP_NOTES = [
   "The server is a local stdio process: it opens no network listener, has no authentication layer, and runs with the permissions of the user who starts it.",
-  "Each document tool takes `file` (a path) or `text` (the document text) and an optional `base` directory for model imports; selagraph_test takes a suite directory.",
-  "Diagnostics carry the same {file, code, path, slot, value, message, span} shape as `selagraph check --format json`.",
-  "Key material, capabilities and the evaluation instant are not read from the environment or a key store; security options are options of the CLI verbs.",
+  "The server is stateless: requests need no session. It negotiates the protocol version in initialize and answers an unknown version with the latest version it speaks (2025-11-25).",
+  "Each document tool takes `file` (a path) or `text` (the document text) and an optional `base` directory for model imports; selagraph_test takes a suite directory or an in-memory file map; when the server is started with `--root`, file and import paths are confined to those directories.",
+  "Every tool result is a structured JSON object in `structuredContent` and the same JSON in a text content block; diagnostics carry the same {file, code, path, slot, value, constraint, message, suggestion, span} shape as `selagraph check --format json`.",
+  "Key material, capabilities and the evaluation instant are not read from the environment or a key store; security options are options of the CLI verbs and the protect/render tools.",
   "Treat documents and model files from untrusted sources as untrusted input; the threat model and hardening work is tracked in selagraph/selagraph-rs#152.",
 ];
 
-/** The LML and profile surface: shipped entry points and the open program. */
+/** The LML and profile surface: merged on main and in progress toward the next release. */
 export const LML_PROFILE_SURFACE = {
   status: "in progress",
   heading: "LML interchange and profile negotiation",
   lead:
-    "The canonical LML interchange program defines the profile, manifest and evaluator surface for Selagraph and Primmel. It is in progress and none of the new verbs, exports or tools below are in selagraph-cli 0.0.19; the shipped LML entry points are listed first.",
+    "The canonical LML interchange is implemented on the main branch (selagraph/selagraph-rs#166, #167; selagraph/testsuite#18) and in progress toward the next release; it is not in selagraph-cli 0.0.19. The LML entry points released in 0.0.19 are listed first, then the merged surface.",
   shipped: [
     "the lml projection target and LML data files",
     "LML model import from a .lml model file and .selm model files",
     "the model registry and selagraph.lock",
     "selagraph fmt and selagraph round-trip",
   ],
+  merged: [
+    "canonical LML 1.0 import, validation and export — selagraph import and selagraph export, the LML interchange API and the selagraph_import_lml / selagraph_export_lml C ABI and wasm entry points; project --target lml keeps its legacy-compatible instance-text form",
+    "the selm and primmel profiles — selagraph profile list|info|validate|model|manifest, canonical LML Profile manifests, require and namespace declarations, capability negotiation, lossless foreign-profile preservation (SG-Profile-001..004) and the published profile model libraries in selagraph/selagraph-models",
+    "Primmel embedding and the evaluator adapter — selagraph evaluator check|coverage|verdict|evaluate over the selagraph-evaluator/1 protocol, with degraded SG-Evaluator-001 and no fabricated verdict when the evaluator is unavailable",
+    "the conformance proof — 23 canonical LML interchange cases in 7 clause files of the 508-case suite across 16 documents, all passing on main",
+    "the 24-tool MCP server (selagraph/selagraph-rs#160, #166) — 19 engine tools plus 5 canonical LML, profile and evaluator tools, with resources and prompts and protocol versions 2024-11-05 to 2025-11-25",
+  ],
   rows: [
     {
       surface: "CLI verbs",
-      today: "project --target lml, fmt, round-trip, lock, check",
-      planned:
-        "canonical LML import and export and profile validation and info verbs, keeping project --target lml compatible or clearly versioned",
+      today:
+        "0.0.19: project --target lml, fmt, round-trip, lock, check; merged on main: import, export, profile list|info|validate|model|manifest, evaluator check|coverage|verdict|evaluate (27 verbs)",
+      planned: "in the next release",
       ref: "selagraph/selagraph-rs#165",
       href: "https://github.com/selagraph/selagraph-rs/issues/165",
     },
     {
       surface: "C ABI and wasm",
       today:
-        "selagraph_parse, selagraph_project, selagraph_materialize, selagraph_fmt, selagraph_round_trip",
-      planned:
-        "LML and profile interchange entry points and versioned ABI documentation, with smoke tests and wasm parity",
+        "0.0.19: parse, project, materialize, fmt, round_trip; merged on main: selagraph_import_lml, selagraph_export_lml, selagraph_lml_round_trip, selagraph_profile_info, selagraph_profile_validate, selagraph_evaluator_check, with wasm parity",
+      planned: "in the next release",
       ref: "selagraph/selagraph-rs#165",
       href: "https://github.com/selagraph/selagraph-rs/issues/165",
     },
     {
       surface: "MCP server",
       today:
-        "8 tools over stdio — parse, check, evaluate, project, describe, matrix, round-trip and test",
-      planned:
-        "LML and profile interchange tools, resources and prompts, profile manifests, and Primmel evaluator diagnostics when configured",
+        "0.0.19: 8 tools over stdio; merged on main: 24 tools (19 engine tools plus 5 canonical LML, profile and evaluator tools), specification/model/type/diagnostic/profile resources, 6 prompts and protocol versions 2024-11-05 to 2025-11-25",
+      planned: "in the next release",
       ref: "selagraph/selagraph-rs#165",
       href: "https://github.com/selagraph/selagraph-rs/issues/165",
     },
@@ -194,17 +248,17 @@ export const LML_PROFILE_SURFACE = {
     },
     {
       surface: "Evaluator adapter and capability negotiation",
-      today: "none — Selagraph runs only its own evaluation",
-      planned:
-        "an optional adapter that invokes an external Primmel evaluator (CLI and/or MCP/FFI) and returns structured diagnostics and results with provenance; absent or unavailable, it preserves data, reports a diagnostic and returns no verdict",
+      today:
+        "0.0.19: none — Selagraph runs only its own evaluation; merged on main: the external evaluator adapter, capability negotiation, SG-Evaluator-001..003 and SG-Profile-001..004",
+      planned: "in the next release",
       ref: "selagraph/selagraph-rs#164",
       href: "https://github.com/selagraph/selagraph-rs/issues/164",
     },
     {
       surface: "Profile manifests",
-      today: "none",
-      planned:
-        "machine-readable profile manifests and capability declarations: which profile versions the processor owns, and which evaluator identifiers it implements or delegates",
+      today:
+        "0.0.19: none; merged on main: canonical LML Profile manifests, the selm and primmel profile models published in selagraph/selagraph-models, and profile validation",
+      planned: "in the next release",
       ref: "selagraph/docs#63",
       href: "https://github.com/selagraph/docs/issues/63",
     },
@@ -212,7 +266,7 @@ export const LML_PROFILE_SURFACE = {
   negotiation: [
     "A profile manifest declares the profile name, version, namespace, URI, construct list and an optional evaluator identifier.",
     "A processor publishes a machine-readable capability record: the profile versions it owns and the evaluator identifiers it implements or can delegate to. Absence of a declaration is not a claim of support.",
-    "Execution is delegated only when explicitly enabled; otherwise the processor refuses with a structured diagnostic naming the profile, version, namespace, URI and evaluator.",
+    "Execution is delegated only when explicitly enabled; an unavailable evaluator is explicitly degraded (SG-Evaluator-001) with no verdict fabricated, and a foreign profile is preserved losslessly with its semantics refused (SG-Profile-003).",
     "A foreign profile is still parsed, preserved and canonicalized; the refusal applies to execution only.",
     "Selagraph never reimplements Primmel semantics and never fabricates a verdict: when the evaluator is unavailable it preserves the data and reports the gap.",
   ],

@@ -44,7 +44,7 @@ export const SELAGRAPH_POSITION = {
     "The document is a typed model graph; the vocabulary is data; introspection (types.available, model.describe) and machine-readable model descriptions are built in.",
   license: "MIT for the engine, CLI and runtime packages; specifications and site prose CC BY 4.0.",
   maturity:
-    `Engine ${engine.version} released on crates.io (pre-1.0); 485 of 485 conformance cases across 15 edition-5 documents; 27 working-draft specifications; runtime packages on PyPI, RubyGems and npm.`,
+    `Engine ${engine.version} released on crates.io (pre-1.0); 508 of 508 conformance cases across 16 documents on main (485 of 485 in released 0.0.19, 23 canonical LML interchange cases); 27 working-draft specifications; runtime packages on PyPI, RubyGems and npm.`,
 };
 
 export const COMPARISONS = [
@@ -377,22 +377,22 @@ export const MIGRATION = {
   interchange: {
     heading: "Canonical LML interchange",
     body:
-      "Document conversion is one direction of interoperability; model exchange is the other. Canonical LML (RS 3001 and RS 3010) is the interchange interface between Selagraph, Primmel and other LML tools. The canonical LML interchange program is an open program, in progress: it is not part of selagraph 0.0.19 and its issues are listed below.",
+      "Document conversion is one direction of interoperability; model exchange is the other. Canonical LML (RS 3001 and RS 3010) is the interchange interface between Selagraph, Primmel and other LML tools. The Selagraph side is merged on main (selagraph/selagraph-rs#166–#167, selagraph/testsuite#18, selagraph/selagraph-models#6) and in progress toward the next release: the 508-case conformance suite carries 23 interchange cases and the selm and primmel profile models are published. It is not part of selagraph 0.0.19; the remaining open items are listed below.",
     points: [
       "A profile is a canonical LML model package plus a manifest in a reserved namespace: primmel (urn:primmel:vocab:) and selm (https://www.selagraph.org/ns/selm#). No new LML keywords are added.",
-      "A .selm model today is LML plus Selagraph extension declarations; the program defines the Selagraph profile as canonical LML so it round-trips losslessly and exports deterministically.",
-      "Selagraph embeds Primmel models as canonical LML external model libraries through the normal model import and registry, preserves Primmel-only constructs, and delegates Primmel executable semantics through an evaluator adapter without reimplementing them.",
+      "On main a .selm model compiles to canonical LML and round-trips losslessly through the Selagraph profile; the canonical LML export is selagraph export (project --target lml keeps its legacy-compatible instance-text form).",
+      "Selagraph embeds Primmel models as canonical LML external model libraries through the normal model import and registry, preserves Primmel-only constructs (SG-Profile-004), and delegates Primmel executable semantics through the external evaluator adapter (degraded SG-Evaluator-001 when unavailable) without reimplementing them.",
     ],
     issues: [
       {
         ref: "selagraph/selagraph#38",
         href: "https://github.com/selagraph/selagraph/issues/38",
-        text: "Canonical LML interchange program: Selagraph and Primmel — open.",
+        text: "Canonical LML interchange: Selagraph and Primmel — Selagraph side merged on main, umbrella open.",
       },
       {
         ref: "selagraph/selagraph-rs#161",
         href: "https://github.com/selagraph/selagraph-rs/issues/161",
-        text: "Full canonical LML 1.0 support in the engine: parse, import, materialize and canonical export — open.",
+        text: "Full canonical LML 1.0 support in the engine: parse, import, materialize and canonical export — merged in selagraph/selagraph-rs#166.",
       },
       {
         ref: "lutaml/docs#27",
@@ -402,7 +402,7 @@ export const MIGRATION = {
       {
         ref: "primmel/spec#108",
         href: "https://github.com/primmel/spec/issues/108",
-        text: "Canonical LML interchange program: Primmel and Selagraph — open.",
+        text: "Canonical LML interchange: Primmel and Selagraph — open on the Primmel side.",
       },
     ],
   },

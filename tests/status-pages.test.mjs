@@ -15,12 +15,18 @@ import {
 import { CONFORMANCE } from "../src/data/conformance.mjs";
 import { allDocuments } from "../src/data/specifications.mjs";
 
-test("the conformance record matches the 0.0.19 suite counts and R8 classes", () => {
-  assert.equal(CONFORMANCE.cases, 485);
-  assert.equal(CONFORMANCE.passed, 485);
-  assert.equal(CONFORMANCE.documents, 15);
+test("the conformance record matches the merged 508-case suite and the released 485-case suite", () => {
+  assert.equal(CONFORMANCE.cases, 508);
+  assert.equal(CONFORMANCE.passed, 508);
+  assert.equal(CONFORMANCE.documents, 16);
+  assert.equal(CONFORMANCE.interchangeCases, 23);
+  assert.equal(CONFORMANCE.interchangeFiles, 7);
   assert.equal(CONFORMANCE.samples, 21);
-  assert.equal(CONFORMANCE.updated, "2026-12-31");
+  assert.equal(CONFORMANCE.updated, "2027-01-01");
+  assert.equal(CONFORMANCE.released.version, "0.0.19");
+  assert.equal(CONFORMANCE.released.cases, 485);
+  assert.equal(CONFORMANCE.released.passed, 485);
+  assert.equal(CONFORMANCE.released.documents, 15);
   assert.equal(CONFORMANCE.r8Href, "https://www.selagraph.org/docs/documents/r8/document.html");
   assert.deepEqual(
     CONFORMANCE.classes.map((entry) => [entry.name, entry.cases]),
@@ -29,7 +35,7 @@ test("the conformance record matches the 0.0.19 suite counts and R8 classes", ()
       ["evaluator", 38],
       ["validator", 101],
       ["projector", 137],
-      ["engine", 485],
+      ["engine", 508],
     ]
   );
   let previous = 0;
@@ -81,7 +87,9 @@ test("the status, conformance, roadmap and status.json pages share the data", ()
   }
   const conformance = readFileSync("src/pages/conformance.astro", "utf8");
   assert.match(conformance, /CONFORMANCE/);
-  assert.match(conformance, /485/);
+  assert.match(conformance, /CONFORMANCE\.cases/);
+  assert.match(conformance, /CONFORMANCE\.interchangeCases/);
+  assert.match(conformance, /CONFORMANCE\.released/);
   assert.match(conformance, /--class/);
   assert.match(conformance, /CONFORMANCE\.updated/);
   assert.match(conformance, /CONFORMANCE\.runtimes/);
