@@ -5,7 +5,7 @@
 // quoted from that design, and the `Design` component renders them with their
 // own label so a reader can always tell a design contract from a corpus
 // excerpt. The evaluation layer the figures describe is released in the engine
-// from 0.0.18.
+// from 0.0.19.
 
 export const design = {
   module_decl: {
