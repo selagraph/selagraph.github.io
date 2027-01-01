@@ -2,7 +2,7 @@
   "name": "org.selagraph/selagraph",
   "title": "Selagraph",
   "description": "Model Context Protocol server for the Selagraph engine: parse, check, fmt, diff, merge, review, evaluate, materialize, project, render, convert, matrix, round-trip, lock, test, protect, verify-chain, describe, types, canonical LML import/export, profile inspection/validation and evaluator delegation over stdio.",
-  "version": "0.0.20",
+  "version": "0.0.21",
   "websiteUrl": "https://www.selagraph.org/tools/#mcp",
   "repository": {
     "url": "https://github.com/selagraph/selagraph-rs",

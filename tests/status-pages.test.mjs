@@ -15,7 +15,7 @@ import {
 import { CONFORMANCE } from "../src/data/conformance.mjs";
 import { allDocuments } from "../src/data/specifications.mjs";
 
-test("the conformance record matches the merged 527-case suite and the released 508-case suite", () => {
+test("the conformance record matches the 527-case suite on main and in the released 0.0.21 engine", () => {
   assert.equal(CONFORMANCE.cases, 527);
   assert.equal(CONFORMANCE.passed, 527);
   assert.equal(CONFORMANCE.documents, 16);
@@ -23,16 +23,16 @@ test("the conformance record matches the merged 527-case suite and the released 
   assert.equal(CONFORMANCE.interchangeFiles, 7);
   assert.equal(CONFORMANCE.samples, 21);
   assert.equal(CONFORMANCE.updated, "2027-01-01");
-  assert.equal(CONFORMANCE.released.version, "0.0.20");
-  assert.equal(CONFORMANCE.released.cases, 508);
-  assert.equal(CONFORMANCE.released.passed, 508);
+  assert.equal(CONFORMANCE.released.version, "0.0.21");
+  assert.equal(CONFORMANCE.released.cases, 527);
+  assert.equal(CONFORMANCE.released.passed, 527);
   assert.equal(CONFORMANCE.released.documents, 16);
   assert.deepEqual(CONFORMANCE.released.classes, {
-    reader: 18,
-    evaluator: 38,
-    validator: 101,
-    projector: 137,
-    engine: 508,
+    reader: 25,
+    evaluator: 49,
+    validator: 114,
+    projector: 151,
+    engine: 527,
   });
   assert.equal(CONFORMANCE.r8Href, "https://www.selagraph.org/docs/documents/r8/document.html");
   assert.deepEqual(
@@ -123,8 +123,8 @@ test("the status, conformance, roadmap and status.json pages share the data", ()
   for (const key of ["schemaVersion", "version", "updated", "conformance", "capabilities"]) {
     assert.ok(schema.required.includes(key), `schema missing required ${key}`);
   }
-  assert.equal(engine.version, "0.0.20");
-  assert.equal(crates.find((entry) => entry.id === "cli").version, "0.0.20");
+  assert.equal(engine.version, "0.0.21");
+  assert.equal(crates.find((entry) => entry.id === "cli").version, "0.0.21");
   assert.equal(packages.length, 3);
   assert.equal(allDocuments.length, 27);
 });

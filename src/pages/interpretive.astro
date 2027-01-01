@@ -23,7 +23,7 @@ const toc = [
 <Page
   title="Evaluation"
   kicker="The language"
-  lede={`A Selagraph document is also a program over its own model graph: expressions read the graph, contexts name where the program is standing, introspection asks what the document contains, rules derive content, and assert checks the document against its own statements. The design is specified in Core II and implemented in the engine from ${engine.version} (${interpretive.ref}).`}
+  lede={`A Selagraph document is also a program over its own model graph: expressions read the graph, contexts name where the program is standing, introspection asks what the document contains, rules derive content, and assert checks the document against its own statements. The design is specified in Core II and implemented in the engine from ${interpretive.since} (${interpretive.ref}).`}
   toc={toc}
 >
   <h2 id="evaluation">Evaluation</h2>
@@ -104,7 +104,7 @@ const toc = [
     Ractor-safe.
   </p>
 
-  <h2 id="landing">Released in {engine.name} {engine.version}</h2>
+  <h2 id="landing">Released in {engine.name} {interpretive.since}</h2>
 
   <p>
     <strong>{interpretive.name[0].toUpperCase() + interpretive.name.slice(1)}</strong> is {interpretive.where}

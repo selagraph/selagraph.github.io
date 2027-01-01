@@ -11,7 +11,7 @@ import { capabilities, crates, engine, packages } from "./status.mjs";
 const cratesById = Object.fromEntries(crates.map((entry) => [entry.id, entry]));
 const packagesById = Object.fromEntries(packages.map((entry) => [entry.id, entry]));
 
-/** The 30 CLI verbs of selagraph-cli 0.0.20, grouped as the help prints them. */
+/** The 30 CLI verbs of selagraph-cli 0.0.21, grouped as the help prints them. */
 export const CLI_VERBS = [
   { group: "Document", verb: "parse", usage: "parse [--locale <tag>] <file>", what: "Print the parsed model graph as JSON." },
   { group: "Document", verb: "check", usage: "check [--format text|json|sarif] [--locale <tag>] [--watch] <file...>", what: "Validate documents against their loaded models; static checking runs before evaluation." },
@@ -84,7 +84,7 @@ export const RUNTIME_SDKS = [
   },
 ];
 
-/** The C ABI exports of selagraph-ffi 0.0.20. */
+/** The C ABI exports of selagraph-ffi 0.0.21. */
 export const FFI_EXPORTS = [
   { name: "selagraph_version", what: "the engine version" },
   { name: "selagraph_parse", what: "parse a document; {\"ok\":true} or diagnostics" },
@@ -160,9 +160,9 @@ export const MCP_RESOURCES = [
 /** The prompts of prompts/list. */
 export const MCP_PROMPTS = ["validate", "fix", "project", "convert", "protect", "review"];
 
-/** What the released 0.0.20 server carries, against the previous release. */
+/** What the released 0.0.21 server carries (unchanged from 0.0.20), against the 0.0.19 baseline. */
 export const MCP_RELEASED = {
-  version: "0.0.20",
+  version: "0.0.21",
   tools: 24,
   protocolVersion: "2025-11-25",
   previous: {
@@ -228,7 +228,7 @@ export const LML_PROFILE_SURFACE = {
     "canonical LML 1.0 import, validation and export — selagraph import and selagraph export, the LML interchange API and the selagraph_import_lml / selagraph_export_lml C ABI and wasm entry points; project --target lml keeps its legacy-compatible instance-text form",
     "the selm and primmel profiles — selagraph profile list|info|validate|model|manifest, canonical LML Profile manifests, require and namespace declarations, capability negotiation, lossless foreign-profile preservation (SG-Profile-001..004) and the published profile model libraries in selagraph/selagraph-models",
     "Primmel embedding and the evaluator adapter — selagraph evaluator check|coverage|verdict|evaluate over the selagraph-evaluator/1 protocol, with degraded SG-Evaluator-001 and no fabricated verdict when the evaluator is unavailable",
-    "the conformance proof — 23 canonical LML interchange cases in 7 clause files of the 527-case suite across 16 documents on main (508 cases in the 0.0.20 release), all passing",
+    "the conformance proof — 23 canonical LML interchange cases in 7 clause files of the 527-case suite across 16 documents on main and in the 0.0.21 release, all passing",
     "the 24-tool MCP server (selagraph/selagraph-rs#160, #166) — 19 engine tools plus 5 canonical LML, profile and evaluator tools, with resources and prompts and protocol versions 2024-11-05 to 2025-11-25",
   ],
   rows: [

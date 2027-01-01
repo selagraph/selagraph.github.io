@@ -436,7 +436,7 @@ const REQUIRED_ROUTES = [
       "Per-runtime matrix",
       "Update timestamp",
       "527 / 527",
-      "508 / 508 in released 0.0.20",
+      "527 / 527 in released 0.0.21",
     ],
   },
   {
@@ -477,7 +477,7 @@ const REQUIRED_FILES = [
   { file: "llms.txt", min: 800, label: "llms.txt", contains: ["# Selagraph", "## Start", "/llms-full.txt", "/start/index.md"] },
   { file: "llms-full.txt", min: 20000, label: "llms-full.txt", contains: ["# Selagraph", "canonical_url:", "## "] },
   { file: "sitemap.md", min: 1500, label: "Markdown sitemap", contains: ["# Selagraph sitemap", "last updated", "Markdown"] },
-  { file: "status.json", min: 1000, label: "status.json", contains: ['"schemaVersion"', '"version": "0.0.20"', '"conformance"', '"capabilities"'] },
+  { file: "status.json", min: 1000, label: "status.json", contains: ['"schemaVersion"', '"version": "0.0.21"', '"conformance"', '"capabilities"'] },
   { file: "search-index.json", min: 1000, label: "search index", contains: ['"entries"', "www.selagraph.org/about/"] },
   { file: "schemas/status.schema.json", min: 500, label: "status JSON Schema", contains: ["$schema", "capabilities"] },
   { file: "og-image.svg", min: 300, label: "Open Graph image", contains: ["<svg", "Selagraph"] },
@@ -954,13 +954,18 @@ for (const file of STATUS_PAGES) {
 // date; a reference page may not go stale.
 {
   const problems = [];
+  // A capability keeps the release it shipped from: "from X.Y.Z" is valid
+  // when X.Y.Z is the current release or a release recorded as a capability's
+  // `since` in src/data/status.mjs. "the current release is X.Y.Z" is always
+  // today's engine version.
+  const shippedFrom = new Set([engine.version, ...capabilities.map((entry) => entry.since)]);
   for (const file of REQUIRED_PAGES) {
     const full = join(siteDir, file);
     if (!existsSync(full)) continue;
     const html = readFileSync(full, "utf8");
     for (const [, version] of html.matchAll(/\bfrom (\d+\.\d+\.\d+)/g)) {
-      if (version !== engine.version) {
-        problems.push(`${file}: says from ${version}, not ${engine.version}`);
+      if (!shippedFrom.has(version)) {
+        problems.push(`${file}: says from ${version}, not a recorded release (${[...shippedFrom].join(", ")})`);
       }
     }
     for (const [, version] of html.matchAll(/current release is (\d+\.\d+\.\d+)/g)) {
@@ -1297,7 +1302,7 @@ if (offenders.length) {
     "cargo install selagraph-cli",
     `v${engine.version}`,
     "527 / 527",
-    "508 / 508 in released 0.0.20",
+    "527 / 527 in released 0.0.21",
     "SG-Security-010 stubs",
     "2027",
     "working drafts",
@@ -2026,7 +2031,7 @@ function distFileForSitePath(pathname) {
   } else {
     for (const needle of [
       "527 / 527",
-      "508 / 508",
+      "527 / 527 in released 0.0.21",
       `${CONFORMANCE.interchangeCases} canonical LML interchange cases`,
       CONFORMANCE.updated,
       "selagraph test --conformance testsuite/",
