@@ -1,6 +1,6 @@
 ---
 title: "The Selagraph specifications, edition 5"
-description: "The first announcement of the Selagraph specifications, edition 5 — since reorganized into a Core of three documents, eleven extensions, eight references and five guides, published at selagraph.org/docs and indexed at selagraph.org/specifications/."
+description: "The Selagraph edition-5 specifications: Core 0 to Core II, eleven extensions, eight references and five guides, published as 27 working drafts."
 pubDate: 2026-12-27
 author: Selagraph
 tags:
@@ -19,7 +19,7 @@ tags:
 > series is at [Specifications](/specifications/) and the implementation
 > state is on [Status](/status/).
 
-The Selagraph specifications are published as a series of 24 documents, one concern each. Every document is readable at [selagraph.org/docs](https://www.selagraph.org/docs/), and the series is indexed at [selagraph.org/specifications/](/specifications/). The sources are in [selagraph/docs](https://github.com/selagraph/docs).
+The Selagraph specifications are published as a series of 24 documents, one concern each. You can read every document at [selagraph.org/docs](https://www.selagraph.org/docs/), browse the series at [selagraph.org/specifications/](/specifications/), and follow the sources in [selagraph/docs](https://github.com/selagraph/docs).
 
 The series is the edition-5 specification of the language. A Selagraph document is a typed model-text-graph; the vocabulary that types it is data, written in LML; and every output is a projection of the same graph. The documents state that design once, then take each layer of it in turn.
 
@@ -87,6 +87,18 @@ Core/extension split draws exactly that line: the Core is what every
 Selagraph document can rely on, and each extension is one place where a
 model can extend it.
 
+A document in the language declares its modules, names the type of each block, and reads its own values:
+
+```
+use iso-standard
+use glossarist
+
+~~ Introspection
+type: iso-standard.section.clause
+
+This clause is at { this.path } and is of type { this.type }.
+```
+
 ## References and guides
 
 Six references stand beside the normative documents: a syntax reference card (R1), a Rosetta from AsciiDoc, Markdown and RST (R2), a diagnostics catalogue (R3), a projection matrix (R4), a model library catalogue (R5) and a glossary (R6).
@@ -111,12 +123,12 @@ file conventions.
 
 ## Reading order
 
-The series states an order for a reader who is starting, and it is not the
-numeric one: G2, a document in ten minutes, first; then Core 0, Core I and
+Where should you start? The series states an order for you, and it is not
+the numeric one: G2, a document in ten minutes, first; then Core 0, Core I and
 Core II in sequence; then Extension 1 for model import and vocabulary,
 Extension 6 for types and values, and Extension 3 for projections and
 output; and then G4, the sample corpus. Three Core documents, three
-extensions and two guides carry a reader from a first document to the model
+extensions and two guides carry you from a first document to the model
 layer and out the other side; the rest is reference, arranged to be reached
 for rather than read through.
 
@@ -145,7 +157,7 @@ One sample per feature is also a discipline on the specification itself: a
 feature that cannot be shown in a file of its own is a feature the series has
 not finished describing.
 
-## What this does not change
+## Limitations and implementation status
 
 The specification is published as working drafts. The implementation status is unchanged: the markup layer is released inside the `ceradoc` gem, and the interpretive layer and LML schema import are in progress. The [Status](/status/) page keeps the inventory.
 

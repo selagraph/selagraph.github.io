@@ -1,6 +1,6 @@
 ---
-title: "The Selagraph team wishes the community a happy New Year and summarizes the progress of 2026"
-description: "The Selagraph team wishes the community a happy New Year. In 2026 the project introduced a model-authoring language with two modes, published the edition-5 specification series as 27 working drafts, and shipped the reference engine and its runtimes through 0.0.7–0.0.19 with the standard model library, the Extension 7 protection pipeline, the document profile, the diagnostics, the value algebra and a 485-case conformance suite that the engine passes 485 of 485. The 2027 programme carries the canonical LML interchange and editor support, and the boundaries are recorded."
+title: "Selagraph in 2026: edition 5, engine 0.0.19 and the 2027 programme"
+description: "The Selagraph team wishes you a happy New Year and reviews 2026: edition 5, engine 0.0.19, 485 conformance cases and the 2027 programme."
 pubDate: 2027-01-01
 author: Selagraph
 tags:
@@ -8,7 +8,7 @@ tags:
   - selagraph
 ---
 
-As 2026 closes and 2027 begins, the Selagraph team thanks everyone who read the specification drafts, ran the engine and its runtimes, reported issues and contributed changes during the year, and wishes the community a happy New Year. The year introduced Selagraph as a model-authoring language with two modes, published the edition-5 specification series as 27 working drafts, and took the reference implementation from its first release to `selagraph` and `selagraph-cli` 0.0.19, with the standard model library, the Extension 7 protection pipeline, the document profile, the diagnostics, the value algebra and a conformance suite of 485 cases that the engine passes 485 of 485.
+As 2026 closes and 2027 begins, the Selagraph team thanks everyone who read the specification drafts, ran the engine and its runtimes, reported issues and contributed changes during the year, and wishes you a happy New Year. The year introduced Selagraph as a model-authoring language with two modes, published the edition-5 specification series as 27 working drafts, and took the reference implementation from its first release to `selagraph` and `selagraph-cli` 0.0.19, with the standard model library, the Extension 7 protection pipeline, the document profile, the diagnostics, the value algebra and a conformance suite of 485 cases that the engine passes 485 of 485.
 
 ## The year 2026 introduced Selagraph and published the edition-5 specifications
 
@@ -38,15 +38,17 @@ The 2027 work is recorded on the project's [Roadmap](/roadmap/) page, where each
 
 The specification series itself remains a set of working drafts, and there is no approved standard yet. Specification work is tracked in [selagraph/docs issues](https://github.com/selagraph/docs/issues) and the site's own work in [selagraph/selagraph.github.io issues](https://github.com/selagraph/selagraph.github.io/issues).
 
-## The boundaries that remain are recorded with the work
+## Limitations of the current releases
 
-The project states the limits of the current releases in the same place as the accomplishments. The R3 diagnostic catalogue has **82 of 83 codes emitted**; `SG-Ref-002` is documented as catalogued but unemitted, because no model construct forbids a reference cycle. The runtime packages remain at their released versions — Python 0.0.7, Ruby 0.0.8, TypeScript 0.0.7 — and each binds the engine through the C ABI or its WebAssembly build. The browser playground reads no model files or registry, so documents there are checked against the engine's built-in vocabulary. The canonical LML interchange and editor support are not yet in a release, the editor repositories are not yet published as packages, and the edition-5 series is a set of working drafts rather than an approved standard. The edition-4 corpus remains the source of the syntax excerpts quoted on this site; `rice.sel` is the edition-5 model fill-in.
+The project states the limits of the current releases in the same place as the accomplishments. The R3 diagnostic catalogue has **82 of 83 codes emitted**; `SG-Ref-002` is documented as catalogued but unemitted, because no model construct forbids a reference cycle. The runtime packages remain at their released versions — Python 0.0.7, Ruby 0.0.8, TypeScript 0.0.7 — and each binds the engine through the C ABI or its WebAssembly build. If you check documents against your own models, use the CLI: the browser playground reads no model files or registry, so documents there are checked against the engine's built-in vocabulary. The canonical LML interchange and editor support are not yet in a release, the editor repositories are not yet published as packages, and the edition-5 series is a set of working drafts rather than an approved standard. The edition-4 corpus remains the source of the syntax excerpts quoted on this site; `rice.sel` is the edition-5 model fill-in.
 
 ## The Selagraph team thanks the community and wishes a happy New Year
 
 The Selagraph team is grateful to the readers who reviewed specification drafts, the users who ran the engine and the bindings on their own documents, and the contributors who filed issues and pull requests at the end of the year. The team wishes the community a happy New Year and a productive 2027. The project enters the year with the same rule that guided its first release: measured evidence and complete sentences about limits come before claims.
 
 ## Where to start
+
+Want to try the released engine on your own documents? Start here:
 
 - Website, specifications and status: [selagraph.org](https://www.selagraph.org), [Specifications](/specifications/), [Status](/status/), [Conformance](/conformance/), [Roadmap](/roadmap/) and [the machine-readable status](/status.json).
 - Install the engine and try the runtime packages:
