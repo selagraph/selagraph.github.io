@@ -1,6 +1,6 @@
 ---
 title: "Introducing Selagraph: a model-authoring language with two modes"
-description: "Selagraph is a model-authoring language for textual documents: a document declares the semantic vocabularies it uses, types its blocks, and — in interpretive mode — becomes a program over its own model. This introduction covers the syntax, the two modes, Ceradoc, and what exists today."
+description: "Selagraph is a model-authoring language for textual documents in two modes: markup stays inert; interpretive makes the document a program over its own model."
 pubDate: 2026-12-25
 author: Selagraph
 tags:
@@ -33,7 +33,7 @@ Selagraph's position is that the semantics of a document should be stated in the
 
 Selagraph is a model-authoring language for textual documents with declared semantics, with two modes. It is the syntax of the Ceradoc family: Ceradoc is the document model those documents map onto, and Selagraph is the form an author writes.
 
-The two modes are chosen by the document itself, in a preamble directive:
+Which mode does a document use? The document itself chooses, in a preamble directive:
 
 - **`mode: markup`** is the default. It is inert: the sigils, the braces and the parentheses are literal text, and nothing evaluates. A document written in markup mode is a human-readable document — the text you write is the text you ship.
 - **`mode: interpretive`** reads the same constructs as live. The document is also a program over its own model: `{ … }` is an expression that reads the document's own tree, its types and its modules; rules derive content from the model; asserts check properties of the document.
@@ -134,7 +134,7 @@ Selagraph is specified, its markup layer is released, and its interpretive layer
 - **The released mode.** Markup: modules imported and configured, typed sections, metadata blocks, interpolation carried as text, method calls carried as nodes, review annotations, terms, cross-references and tables — and nothing evaluates.
 - **The interpretive layer.** Specified and in progress in ceradoc-ruby#630: the mode directive, module declaration (`type`, `meta`, `fn`), evaluation, contexts, introspection, rules and derivation, and `assert`.
 
-Honest status matters here: the interpretive layer is a design contract today, not a shipped feature. The pages for modes, model authoring and the interpretive layer are the contract; the Status page records what has landed in the gem and where to follow the rest.
+The limitations of the edition-4 launch are stated plainly: the interpretive layer is a design contract today, not a shipped feature. The pages for modes, model authoring and the interpretive layer are the contract; the Status page records what has landed in the gem and where you can follow the rest.
 
 ## Getting started
 
