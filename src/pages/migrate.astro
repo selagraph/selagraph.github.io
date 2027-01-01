@@ -7,7 +7,6 @@ import {
   MIGRATION,
   ROUND_TRIP_CLASSES,
 } from "../data/comparisons.mjs";
-import { engine } from "../data/status.mjs";
 
 const toc = [
   { id: "walkthrough", label: "Migration walkthrough" },
@@ -30,7 +29,7 @@ const toc = [
 >
   <h2 id="walkthrough">Migration walkthrough</h2>
   <p>
-    The converter is released in the engine from {engine.version}. It reads
+    The converter is released in the engine from 0.0.20. It reads
     AsciiDoc, Markdown and Pandoc JSON as surfaces into the model graph and
     projects Selagraph back to AsciiDoc and Markdown. It reports every
     difference it cannot carry — nothing is dropped silently.

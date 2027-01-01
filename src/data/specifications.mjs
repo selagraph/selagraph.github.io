@@ -420,7 +420,7 @@ export const learnLessons = [
     number: "09",
     title: "Read the conformance record",
     summary:
-      "The one conformance suite every runtime runs (R8): 527 cases across the 16 documents of the manifest on main (23 canonical LML interchange cases; 508 cases in released 0.0.20), the clause/SHALL traceability lock and coverage report, the per-runtime conformance matrix, the five cumulative conformance classes, and how to run them.",
+      "The one conformance suite every runtime runs (R8): 527 cases across the 16 documents of the manifest on main (23 canonical LML interchange cases; 527 cases in released 0.0.21), the clause/SHALL traceability lock and coverage report, the per-runtime conformance matrix, the five cumulative conformance classes, and how to run them.",
     links: [
       { label: "Conformance", href: "/conformance/" },
       { label: "R8: Conformance suite", href: document("r8"), kind: "doc" },

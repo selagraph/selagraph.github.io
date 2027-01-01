@@ -31,14 +31,14 @@ test("the interchange contract keeps the reserved namespaces and the grammar inv
   assert.match(contract, /lossless|without dropping/i);
   assert.match(contract, /fixed-point|fixed point|C\(C\(d\)\)/);
   assert.match(contract, /delegat/i);
-  assert.match(INTEROP.today.lead, /0\.0\.20/);
+  assert.match(INTEROP.today.lead, /0\.0\.21/);
   assert.match(INTEROP.today.lead, /released/);
   assert.match(INTEROP.today.boundary, /remains open/);
-  assert.match(INTEROP.today.boundary, /508-case suite/);
+  assert.match(INTEROP.today.boundary, /527-case suite/);
   assert.match(INTEROP.conformance.proved.body, /527 of 527/);
   assert.match(INTEROP.conformance.proved.body, /16 documents/);
   assert.match(INTEROP.conformance.proved.body, /23 canonical LML interchange cases/);
-  assert.match(INTEROP.conformance.proved.body, /508-case suite/);
+  assert.match(INTEROP.conformance.proved.body, /527-case suite/);
   assert.match(INTEROP.conformance.gaps, /primmel\/primmel-ts#327/);
   assert.match(INTEROP.conformance.gaps, /ships in 0\.0\.20/);
 });
@@ -209,8 +209,8 @@ test("the interchange page and descriptors are present in the sources", () => {
     assert.equal(descriptor.conformance?.cases, 527, `${file}: conformance cases`);
     assert.equal(descriptor.conformance?.documents, 16, `${file}: conformance documents`);
     assert.equal(descriptor.conformance?.interchangeCases, 23, `${file}: interchange cases`);
-    assert.equal(descriptor.conformance?.released?.version, "0.0.20", `${file}: released conformance version`);
-    assert.equal(descriptor.conformance?.released?.cases, 508, `${file}: released conformance cases`);
+    assert.equal(descriptor.conformance?.released?.version, "0.0.21", `${file}: released conformance version`);
+    assert.equal(descriptor.conformance?.released?.cases, 527, `${file}: released conformance cases`);
     assert.equal(descriptor.interchange?.interchangeCases, 23, `${file}: interchange document cases`);
     assert.match(descriptor.interchange?.state ?? "", /released in selagraph 0\.0\.20/);
     assert.ok(descriptor.interchange?.profileModels?.selm, `${file}: selm profile model`);

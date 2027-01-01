@@ -193,10 +193,10 @@ test("every use case follows problem, example, today, proof, next step", () => {
   }
 });
 
-test("use-case claims stay inside what status.mjs records for 0.0.20", () => {
+test("use-case claims stay inside what status.mjs records for the current release", () => {
   const raw = readFileSync("src/data/use-cases.mjs", "utf8");
   assert.match(raw, /527 \/ 527/);
-  assert.match(raw, /508 \/ 508 in released 0\.0\.20/);
+  assert.match(raw, /527 \/ 527 in released 0\.0\.21/);
   assert.match(raw, /pure-Rust/);
   assert.doesNotMatch(raw, /classifies and validates only/);
   assert.doesNotMatch(raw, /reports SG-Security-010 for cryptographic/);
@@ -260,9 +260,9 @@ test("licence and maturity claims name their sources honestly", () => {
   const rst = COMPARISONS.find((entry) => entry.id === "rst-latex");
   assert.match(rst.incumbent.license, /LPPL/);
   assert.match(SELAGRAPH_POSITION.license, /MIT/);
-  assert.match(SELAGRAPH_POSITION.maturity, /0\.0\.20/);
+  assert.match(SELAGRAPH_POSITION.maturity, /0\.0\.21/);
   assert.match(SELAGRAPH_POSITION.maturity, /527 of 527/);
-  assert.match(SELAGRAPH_POSITION.maturity, /508 of 508 in released 0\.0\.20/);
+  assert.match(SELAGRAPH_POSITION.maturity, /released 0\.0\.21/);
   assert.match(SELAGRAPH_POSITION.maturity, /working-draft/);
 });
 
@@ -290,7 +290,7 @@ test("the migration guide lifts G1/R2 and the convert surfaces", () => {
 
 // --- tools ------------------------------------------------------------------
 
-test("the CLI inventory is the 30 verbs of selagraph-cli 0.0.20", () => {
+test("the CLI inventory is the 30 verbs of selagraph-cli 0.0.21", () => {
   assert.equal(CLI_VERBS.length, 30);
   const verbs = CLI_VERBS.map((entry) => entry.verb);
   assert.equal(new Set(verbs).size, verbs.length, "a CLI verb is listed twice");
@@ -394,15 +394,15 @@ test("the machine-readable descriptors agree with status.mjs and tools.mjs", () 
   assert.equal(descriptor.conformance.passed, 527);
   assert.equal(descriptor.conformance.documents, 16);
   assert.equal(descriptor.conformance.interchangeCases, 23);
-  assert.equal(descriptor.conformance.released.version, "0.0.20");
-  assert.equal(descriptor.conformance.released.cases, 508);
-  assert.equal(descriptor.conformance.released.passed, 508);
+  assert.equal(descriptor.conformance.released.version, "0.0.21");
+  assert.equal(descriptor.conformance.released.cases, 527);
+  assert.equal(descriptor.conformance.released.passed, 527);
   assert.deepEqual(descriptor.conformance.released.classes, {
-    reader: 18,
-    evaluator: 38,
-    validator: 101,
-    projector: 137,
-    engine: 508,
+    reader: 25,
+    evaluator: 49,
+    validator: 114,
+    projector: 151,
+    engine: 527,
   });
   assert.equal(descriptor.specification.status, "working-draft");
   assert.equal(descriptor.cli.verbs, 30);

@@ -2,7 +2,7 @@
   "name": "Selagraph",
   "description": "A model graph authoring language: a document is a typed, executable model graph that imports its vocabulary as a model, checks itself by assertion, and projects the same source to every output form.",
   "url": "https://www.selagraph.org",
-  "version": "0.0.20",
+  "version": "0.0.21",
   "license": "MIT",
   "repository": "https://github.com/selagraph/selagraph-rs",
   "conformance": {
@@ -13,16 +13,16 @@
     "samples": 21,
     "suite": "https://github.com/selagraph/testsuite",
     "released": {
-      "version": "0.0.20",
-      "cases": 508,
-      "passed": 508,
+      "version": "0.0.21",
+      "cases": 527,
+      "passed": 527,
       "documents": 16,
       "classes": {
-        "reader": 18,
-        "evaluator": 38,
-        "validator": 101,
-        "projector": 137,
-        "engine": 508
+        "reader": 25,
+        "evaluator": 49,
+        "validator": 114,
+        "projector": 151,
+        "engine": 527
       }
     }
   },
@@ -44,7 +44,7 @@
       "primmel": "https://github.com/primmel/spec/issues/108",
       "lml": "https://github.com/lutaml/docs/issues/27"
     },
-    "state": "released in selagraph 0.0.20 (selagraph/selagraph-rs#166, #167; selagraph/testsuite#18)",
+    "state": "released in selagraph 0.0.20 and in 0.0.21 (selagraph/selagraph-rs#166, #167; selagraph/testsuite#18)",
     "interchangeCases": 23,
     "interchangeFiles": 7,
     "profileModels": {
@@ -62,13 +62,13 @@
   "crates": [
     {
       "name": "selagraph",
-      "version": "0.0.20",
+      "version": "0.0.21",
       "install": "cargo add selagraph",
       "url": "https://crates.io/crates/selagraph"
     },
     {
       "name": "selagraph-cli",
-      "version": "0.0.20",
+      "version": "0.0.21",
       "install": "cargo install selagraph-cli",
       "url": "https://crates.io/crates/selagraph-cli"
     }
@@ -81,7 +81,7 @@
       "version": "0.0.8",
       "install": "pip install selagraph",
       "url": "https://pypi.org/project/selagraph/",
-      "binds": "the C ABI (libselagraph) through ctypes; the platform wheel bundles the engine library"
+      "binds": "the C ABI (libselagraph) through ctypes; the platform wheel bundles the engine 0.0.20 library"
     },
     {
       "language": "Ruby",
@@ -90,7 +90,7 @@
       "version": "0.0.9",
       "install": "gem install selagraph",
       "url": "https://rubygems.org/gems/selagraph",
-      "binds": "the engine crate through magnus, a native Ruby extension; the platform gem bundles the engine"
+      "binds": "the engine crate through magnus, a native Ruby extension; the platform gem bundles the engine 0.0.20"
     },
     {
       "language": "TypeScript",
@@ -99,12 +99,12 @@
       "version": "0.0.8",
       "install": "npm install selagraph",
       "url": "https://www.npmjs.com/package/selagraph",
-      "binds": "the wasm build of the engine (selagraph.wasm)"
+      "binds": "the wasm build of the engine 0.0.20 (selagraph.wasm)"
     }
   ],
   "cli": {
     "name": "selagraph-cli",
-    "version": "0.0.20",
+    "version": "0.0.21",
     "verbs": 30,
     "verbList": [
       "parse",
@@ -189,8 +189,8 @@
   "wasm": {
     "path": "/wasm/selagraph.wasm",
     "url": "https://www.selagraph.org/wasm/selagraph.wasm",
-    "sha256": "8a84c6ffc1b7402d5b1bdd50c9875bc5e0c8545a84fc409693f26bf40737117c",
-    "release": "https://github.com/selagraph/selagraph-rs/releases/tag/selagraph-v0.0.20"
+    "sha256": "256eab0ccbf9e075326b2d04876e05e4e53e185629b985f8cb158b8958304691",
+    "release": "https://github.com/selagraph/selagraph-rs/releases/tag/selagraph-v0.0.21"
   },
   "links": {
     "start": "https://www.selagraph.org/start/",

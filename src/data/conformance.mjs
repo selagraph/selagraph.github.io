@@ -1,17 +1,16 @@
 // The conformance record of selagraph, in one place.
 //
 // The suite is selagraph/testsuite (Selagraph R8): on the engine's main branch
-// (selagraph/selagraph-rs, testsuite#21) it holds 527 cases across the 16
-// edition-5 documents, including the 23 canonical LML interchange cases in 7
-// clause files, the clause/SHALL traceability lock and coverage report
-// (traceability/) and the per-runtime conformance matrix (matrix/). The
-// released 0.0.20 engine pins the previous suite: 508 cases across the same 16
-// documents. The class counts are computed from the suite's cases with the R8
-// cumulative class rules (reader ⊂ evaluator ⊂ validator ⊂ projector ⊂
-// engine): reader 25, evaluator 49, validator 114, projector 151, engine 527
-// on main (18, 38, 101, 137 and 508 on the released suite). The Status,
-// Conformance and Roadmap pages and /status.json all render from this module
-// and src/data/status.mjs.
+// and in the released 0.0.21 engine (selagraph/selagraph-rs, testsuite#21,
+// commit 1d69270) it holds 527 cases across the 16 edition-5 documents,
+// including the 23 canonical LML interchange cases in 7 clause files, the
+// clause/SHALL traceability lock and coverage report (traceability/) and the
+// per-runtime conformance matrix (matrix/). The class counts are computed from
+// the suite's cases with the R8 cumulative class rules (reader ⊂ evaluator ⊂
+// validator ⊂ projector ⊂ engine): reader 25, evaluator 49, validator 114,
+// projector 151, engine 527 — on main and in the released 0.0.21 suite. The
+// Status, Conformance and Roadmap pages and /status.json all render from this
+// module and src/data/status.mjs.
 
 import { engine, packages } from "./status.mjs";
 import { document } from "./specifications.mjs";
@@ -29,18 +28,18 @@ export const CONFORMANCE = {
   interchangeFiles: 7,
   samples: 21,
   updated: "2027-01-01",
-  /** The suite the released 0.0.20 engine pins. */
+  /** The suite the released 0.0.21 engine pins (testsuite commit 1d69270). */
   released: {
-    version: "0.0.20",
-    cases: 508,
-    passed: 508,
+    version: "0.0.21",
+    cases: 527,
+    passed: 527,
     documents: 16,
     classes: {
-      reader: 18,
-      evaluator: 38,
-      validator: 101,
-      projector: 137,
-      engine: 508,
+      reader: 25,
+      evaluator: 49,
+      validator: 114,
+      projector: 151,
+      engine: 527,
     },
   },
   suiteRepo: SUITE_REPO,
@@ -110,7 +109,7 @@ export const CONFORMANCE = {
     {
       label: "Run the full suite",
       command: "selagraph test --conformance testsuite/",
-      note: "The engine class: all 527 cases across the 16 documents of the suite on main (23 of them canonical LML interchange cases); the released 0.0.20 engine pins the 508-case suite.",
+      note: "The engine class: all 527 cases across the 16 documents of the suite on main (23 of them canonical LML interchange cases); the released 0.0.21 engine pins the same 527-case suite.",
     },
     {
       label: "Run one conformance class",
