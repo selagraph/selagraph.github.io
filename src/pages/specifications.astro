@@ -6,6 +6,10 @@ import { capabilities, engine, landing, shipped } from "../data/status.mjs";
 import {
   DOCS,
   SAMPLES,
+  SERIES_EDITION,
+  SERIES_EDITION_LABEL,
+  SERIES_REVDATE,
+  SERIES_STATUS_LABEL,
   SOURCES,
   START_HERE,
   document,
@@ -15,12 +19,16 @@ import {
   references,
   samples,
   specifications,
+  statements,
 } from "../data/specifications.mjs";
+import { MODEL_LIBRARY } from "../data/models.mjs";
 
 const toc = [
   { id: "start", label: "Start with G2" },
   { id: "series", label: "The specification series" },
   { id: "references", label: "References and guides" },
+  { id: "policy", label: "Policy and alignment" },
+  { id: "models", label: "The model library (R5)" },
   { id: "samples", label: "The sample corpus" },
   { id: "reading", label: "Reading order" },
   { id: "sources", label: "Where the sources live" },
@@ -43,8 +51,8 @@ const sampleHref = (file) => {
 
 <Page
   title="Specifications"
-  kicker="The edition-5 series · working drafts"
-  lede="Selagraph is specified in a Core of three documents and eleven extension documents, one concern each, with eight references and five guides beside them. The 27 documents are published as working drafts at selagraph.org/docs, served by the selagraph/docs collection; this page is the website's catalogue and guided entry point. Start with G2: A document in ten minutes."
+  kicker="The edition-5 series · Edition 1.0 (published)"
+  lede={`Selagraph is specified in a Core of three documents and twelve extension documents, one concern each, with eight references, eleven guides, the policy P1 and the alignment statement A1 beside them. The 36 documents of ${SERIES_EDITION_LABEL} (revision ${SERIES_REVDATE}) are published at selagraph.org/docs, served by the selagraph/docs collection; this page is the website's catalogue and guided entry point. Start with G2: A document in ten minutes.`}
   toc={toc}
 >
   <h2 id="start">Start with G2</h2>
@@ -77,9 +85,13 @@ const sampleHref = (file) => {
   </div>
 
   <p class="text-[14px] leading-relaxed text-dim">
-    All 27 documents of the edition-5 series are <strong>working drafts</strong>:
-    they describe the edition-5 language and are not yet approved standards.
-    Every document is published in HTML, PDF, XML and RXL by
+    All 36 documents of the edition-5 series are published as{" "}
+    <strong>{SERIES_EDITION_LABEL}</strong> (revision {SERIES_REVDATE}, status{" "}
+    {SERIES_STATUS_LABEL.toLowerCase()}): 3 Core documents, 12 Extensions, 8
+    references, 11 guides, the policy P1 and the alignment statement A1. The
+    policy P1 records the edition metadata, the stability promises and the
+    errata and change-request process. Every document is published in HTML,
+    PDF, XML and RXL by
     <a href={DOCS} class="text-struct hover:underline">selagraph.org/docs</a>,
     the Metanorma collection deployed from
     <a href={SOURCES} class="text-struct hover:underline">selagraph/docs</a>.
@@ -96,9 +108,9 @@ const sampleHref = (file) => {
   </p>
 
   <p>
-    Each document carries a <strong>working draft</strong> status and is
-    published in HTML, PDF, XML and RXL. The tables below link all four forms
-    and the source of each document.
+    Each document carries the {SERIES_EDITION_LABEL} (status{" "}
+    {SERIES_STATUS_LABEL.toLowerCase()}) and is published in HTML, PDF, XML and
+    RXL. The tables below link all four forms and the source of each document.
   </p>
 
   {
@@ -190,8 +202,8 @@ const sampleHref = (file) => {
 
   <p>
     The references are the apparatus of the series, and the guides are where a
-    reader starts. Both are published as working drafts alongside the Core and
-    the Extensions.
+    reader starts. Both are published with {SERIES_EDITION_LABEL} alongside the
+    Core and the Extensions.
   </p>
 
   <table>
@@ -276,6 +288,71 @@ const sampleHref = (file) => {
     </tbody>
   </table>
 
+  <h2 id="policy">Policy and alignment</h2>
+
+  <p>
+    Two statements stand beside the series: the policy P1, <i>Versioning,
+    stability and change control</i>, and the alignment statement A1,{" "}
+    <i>Standards alignment and roadmap</i>. Both are published with{" "}
+    {SERIES_EDITION_LABEL}.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Ref.</th>
+        <th>Document</th>
+        <th>Status</th>
+        <th>Formats</th>
+        <th>What it holds</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        statements.map((entry) => (
+          <tr>
+            <td class="font-mono text-[12.5px]">{entry.label}</td>
+            <td>
+              <a href={entry.href} class="text-struct hover:underline">
+                {entry.title}
+              </a>
+              <span class="text-faint"> · <a href={entry.sourceHref} class="hover:underline">source</a></span>
+            </td>
+            <td class="font-mono text-[11px] uppercase tracking-wider text-faint">
+              {entry.statusLabel}
+            </td>
+            <td class="font-mono text-[12px]">
+              {entry.formats.map((format, index) => (
+                <>
+                  {index > 0 ? " · " : ""}
+                  <a href={format.href} class="text-struct hover:underline">
+                    {format.label}
+                  </a>
+                </>
+              ))}
+            </td>
+            <td>{entry.summary}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2 id="models">The model library (R5)</h2>
+
+  <p>
+    The vocabulary of Selagraph is data. Selagraph R5, <i>Model library
+    catalogue</i>, names {MODEL_LIBRARY.rows} models with their root classes and
+    the document of the series that specifies each; the standard model library
+    (<a href={MODEL_LIBRARY.repositoryHref} class="text-struct hover:underline">selagraph/selagraph-models</a>)
+    publishes every row as {MODEL_LIBRARY.moduleEntries} registry module entries
+    plus the selm and primmel profile packages — {MODEL_LIBRARY.registryEntries}{" "}
+    registry entries in all, with sha3-256 checksums and provenance.{" "}
+    <a href="/models/" class="text-struct hover:underline">The model library page</a>{" "}
+    renders the whole catalogue, with the registry link and the root-class
+    notes of every model.
+  </p>
+
   <h2 id="samples">The sample corpus</h2>
 
   <p>
@@ -335,7 +412,7 @@ const sampleHref = (file) => {
             <i>{entry.title}</i>
           </a>
           <span class="text-dim"> — {entry.summary}</span>
-          <span class="ml-2 font-mono text-[11px] text-faint">working draft</span>
+          <span class="ml-2 font-mono text-[11px] text-faint">published</span>
         </li>
       ))
     }
@@ -350,8 +427,10 @@ const sampleHref = (file) => {
     the collection manifest, and the edition-4 sources preserved under
     <code>archive/</code> — are in
     <a href={SOURCES} class="text-struct hover:underline">selagraph/docs</a>.
-    Every document is a working draft; draft status and any approved revision
-    are recorded in the programme in that repository. The per-document source
-    links above point at <code>sources/&lt;id&gt;/document.adoc</code>.
+    Every document is published as {SERIES_EDITION_LABEL} (revision{" "}
+    {SERIES_REVDATE}); the edition metadata, stability policy and errata
+    process are recorded in Selagraph P1, and the errata register in that
+    repository. The per-document source links above point at{" "}
+    <code>sources/&lt;id&gt;/document.adoc</code>.
   </p>
 </Page>

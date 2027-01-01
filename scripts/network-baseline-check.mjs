@@ -91,6 +91,31 @@ const REQUIRED_ROUTES = [
     routes: ["/lml-interchange/"],
   },
   {
+    id: "models",
+    label: "/models/",
+    routes: ["/models/"],
+  },
+  {
+    id: "compliance",
+    label: "/compliance/",
+    routes: ["/compliance/"],
+  },
+  {
+    id: "showcase",
+    label: "/showcase/",
+    routes: ["/showcase/"],
+  },
+  {
+    id: "benchmarks",
+    label: "/benchmarks/",
+    routes: ["/benchmarks/"],
+  },
+  {
+    id: "trust",
+    label: "/trust/",
+    routes: ["/trust/"],
+  },
+  {
     id: "llms",
     label: "/llms.txt and /llms-full.txt",
     routes: ["/llms.txt", "/llms-full.txt"],

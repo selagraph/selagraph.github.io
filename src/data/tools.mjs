@@ -20,7 +20,7 @@ export const CLI_VERBS = [
   { group: "Document", verb: "materialize", usage: "materialize [--locale <tag>] <file> --to <target>", what: "Project a document through a model's mappings; accepts the view options --view, --holder, --capability, --key and --now." },
   { group: "Document", verb: "project", usage: "project [--locale <tag>] <file> --target <target>", what: "Evaluate and print a projection to standard output; accepts the view options." },
   { group: "Document", verb: "render", usage: "render [--locale <tag>] <file> --target <target> [--out <dir>] [--watch] [--theme <t>] [--highlight] [--source-map] [--stream]", what: "Render a document to a target, with HTML themes, source maps and streaming." },
-  { group: "Document", verb: "convert", usage: "convert <file> --from <surface> [--to <surface>] [--out <file>] [--round-trip]", what: "Convert between surfaces (sel, asciidoc, markdown, pandoc-json) and report losses." },
+  { group: "Document", verb: "convert", usage: "convert <file> [--from <surface>] [--to <surface>] [--out <file>] [--round-trip]", what: "Convert between surfaces (sel, asciidoc, markdown, rst, cham, pandoc-json, niso-sts, jats, dita, s1000d, iirds, aas-json, linkml, shacl, owl, xliff) and report losses; the surface is inferred from the file extension or content when --from is omitted." },
   { group: "Change", verb: "diff", usage: "diff <left> <right> [--format text|json] [--canonical]", what: "Semantic diff of two documents by node identity and slot (Extension 10)." },
   { group: "Change", verb: "merge", usage: "merge <base> <ours> <theirs> [--out <file>] [--format text|json] [--policy ours|theirs|both]", what: "Three-way merge with conflict reports." },
   { group: "Change", verb: "review", usage: "review <file> [--format text|json]", what: "List a document's review annotations and validate their resolution states." },
@@ -42,14 +42,13 @@ export const CLI_VERBS = [
   { group: "LML interchange and profiles", verb: "evaluator", usage: "evaluator <check|coverage|verdict|evaluate> [--provider <provider>] [--root <dir>]... <file>", what: "Delegate check, coverage, verdict or evaluation to the external Primmel evaluator; degraded SG-Evaluator-001 with no fabricated verdict when unavailable." },
   { group: "Accessibility, localization and provenance", verb: "a11y", usage: "a11y [--locale <tag>] <file> [--target <html|svg|pdf|epub|all>] [--format text|json|acr]", what: "Run the accessibility conformance checks of a document's projections (WCAG 2.2 AA, PDF/UA-2, EPUB 3) and print the ACR report." },
   { group: "Accessibility, localization and provenance", verb: "l10n", usage: "l10n <xliff <file> | import <file> <xliff> [--out <file>] | mf2 <file> --locale <tag> | guide>", what: "Export or import XLIFF 2.2, print MessageFormat 2 bundles and the localization guide." },
-  { group: "Accessibility, localization and provenance", verb: "provenance", usage: "provenance <create <file> --target <t> [--out <projection>] | verify <manifest.json>>", what: "Create and verify signed content provenance manifests aligned with NISO TRACE and C2PA." },
+  { group: "Accessibility, localization and provenance", verb: "provenance", usage: "provenance create <file> --target <t> [--out <projection>] [--manifest <file>] [--sign-key <file>] [--ai-used] [--ai-model <name>] [--ai-purpose <text>] [--human-reviewed] | verify <manifest.json> [--projection <file>] [--document <file>] [--public-key <file>]", what: "Create and verify signed content provenance manifests aligned with NISO TRACE and C2PA: source PID and hash, component IDs, projection hash, signature and optional AI-use disclosure." },
 ];
 
 export const CLI_GROUPS = [...new Set(CLI_VERBS.map((entry) => entry.group))];
 
 /** The runtime SDKs, with install commands and versions from status.mjs. */
-export const RUNTIME_SDKS = [
-  {
+export const RUNTIME_SDKS = [  {
     id: "python",
     language: "Python",
     registry: packagesById.python.registry,

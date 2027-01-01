@@ -72,7 +72,8 @@ export const crates = [
  *
  * `currentVersion` is what the registry serves today; `pendingVersion` is the
  * patch release being published and is reported as in progress until it is
- * visible on the registry.
+ * visible on the registry; `engineVersion` is the engine release the published
+ * package binds (it trails the engine until the runtime patch lands).
  */
 export const packages = [
   {
@@ -82,6 +83,7 @@ export const packages = [
     registry: "PyPI",
     currentVersion: "0.0.8",
     pendingVersion: "0.0.8",
+    engineVersion: "0.0.20",
     install: "pip install selagraph",
     href: "https://pypi.org/project/selagraph/",
     binds:
@@ -94,6 +96,7 @@ export const packages = [
     registry: "RubyGems",
     currentVersion: "0.0.9",
     pendingVersion: "0.0.9",
+    engineVersion: "0.0.20",
     install: "gem install selagraph",
     href: "https://rubygems.org/gems/selagraph",
     binds:
@@ -106,11 +109,15 @@ export const packages = [
     registry: "npm",
     currentVersion: "0.0.8",
     pendingVersion: "0.0.8",
+    engineVersion: "0.0.20",
     install: "npm install selagraph",
     href: "https://www.npmjs.com/package/selagraph",
     binds: "the wasm build of the engine 0.0.20 (<code>selagraph.wasm</code>)",
   },
 ];
+
+/** The engine release the published runtime packages bind (trails the engine). */
+export const RUNTIME_ENGINE_VERSION = packages[0].engineVersion;
 
 export const capabilities = [
   {
@@ -457,8 +464,8 @@ export const capabilities = [
     mention: null,
     where: "released in the engine from 0.0.20",
     what: [
-      "<code>selagraph convert</code> imports AsciiDoc, Markdown and Pandoc JSON as surfaces and projects Selagraph to AsciiDoc and Markdown",
-      "round-trip classes and loss reports for every difference (Extension 2)",
+      "<code>selagraph convert</code> imports AsciiDoc, Markdown and Pandoc JSON as surfaces and projects Selagraph to AsciiDoc and Markdown, with round-trip classes and loss reports for every difference (Extension 2)",
+      "interoperability adapters for NISO STS, JATS 1.4, DITA 1.3/2.0 preview, S1000D Issue 6/7, iiRDS 1.3/H, AAS JSON (IDTA 02004/02099-1), LinkML, SHACL 1.2, OWL/Turtle and XLIFF 2.2 — import and export with a loss report, reachable from <code>selagraph convert</code>, the <code>selagraph_convert</code> C ABI verb, the browser bundle and the projection targets; the mappings and fidelity notes are in <code>docs/interop.md</code>",
     ],
   },
   {
@@ -527,7 +534,24 @@ export const capabilities = [
     what: [
       "diagnostic message catalogs in <code>en</code>, <code>ja</code> and <code>fr</code>, selected by the document locale, <code>check --locale</code> or the LSP locale; code, path, slot and value stay locale-neutral",
       "HTML projections with <code>lang</code> on text-bearing elements, <code>dir=\"rtl\"</code> for RTL locales, localized titles and alt text, table header scope and accessible landmarks",
-      "the accessibility and localization tools — <code>selagraph a11y</code> (conformance checks and an ACR report), <code>selagraph l10n</code> (XLIFF 2.2 export/import, MF2 bundles and the localization guide), and <code>selagraph provenance</code> (signed content provenance manifests aligned with NISO TRACE and C2PA)",
+      "the accessibility and localization tools — <code>selagraph a11y</code> (WCAG 2.2 AA and PDF/UA-2 structural checks, EPUB 3 checks and an ACR report), <code>selagraph l10n</code> (XLIFF 2.2 export/import, MF2 bundles and the localization guide), and the <code>epub</code> target with EPUB Accessibility 1.1 metadata; the measured PDF gaps and the accessibility notes are in <code>docs/accessibility.md</code>",
+    ],
+  },
+  {
+    id: "provenance",
+    category: "Security",
+    since: "0.0.20",
+    runtime: "Rust engine, CLI",
+    name: "content provenance",
+    state: RELEASED,
+    ref: "selagraph/selagraph-rs#151",
+    href: "https://github.com/selagraph/selagraph-rs/issues/151",
+    mention: "(?:provenance manifest|content provenance|selagraph provenance)",
+    where: "released in the engine from 0.0.20",
+    what: [
+      "signed content provenance manifests — <code>selagraph provenance create|verify</code> and the provenance API: the source PID and SHA3-256 hash of the canonical graph, component and clause identifiers with hashes, the projection hash, the generation timestamp and engine version, an optional AI-use disclosure, and an ML-DSA signature through the Extension 7 crypto boundary",
+      "the machine-readable compatibility mapping to the NISO TRACE Minimum Provenance Payload and C2PA-style content credentials; <code>selagraph project --provenance &lt;manifest.json&gt; [--sign-key &lt;key.pem&gt;]</code> writes the manifest beside the projection",
+      "verification — <code>selagraph provenance verify</code> re-checks the manifest shape, projection and source hashes and the signature, printing <code>{valid, signature_verified, checks}</code>; see <a href=\"https://github.com/selagraph/selagraph-rs/blob/main/docs/trust.md\">docs/trust.md</a> and the Trust and provenance page",
     ],
   },
   {
@@ -542,9 +566,9 @@ export const capabilities = [
     mention: null,
     where: "released in selagraph/selagraph-models",
     what: [
-      "seven model families — iso-standard, relaton, glossarist, pubid, unitsml, edoxen, CHAM — with namespaces, classes, attributes, mappings, regions and profiles",
-      "the <code>selm</code> and <code>primmel</code> canonical LML profile model libraries (<code>registry/selm/1.0/</code>, <code>registry/primmel/1.0/</code>), each with its canonical LML <code>manifest.lml</code> (selagraph-models#6)",
-      "the registry layout <code>registry/&lt;module&gt;/&lt;version&gt;/model.selm</code>, an index with checksums, and the 527-case conformance suite on main and in the 0.0.21 release",
+      "the 27 rows of Selagraph R5 published as 31 module entries — iso-standard, requirement/modspec, glossarist, relaton, pubid, genericode, math/plurimath, units/unitsml, chem, date, era, han, version, diagram, vector, raster, matrix, claricle, font, gml, edoxen, annotation, cham, security, collection, language, namespace and surface — with three family aliases (modspec, plurimath, unitsml) and the selm and primmel profile packages: 33 registry entries with sha3-256 checksums, licence, provenance and a hash-chained transparency record",
+      "the registry layout <code>registry/&lt;module&gt;/&lt;version&gt;/model.selm</code>, an index with checksums and a catalogue lock (<code>registry/catalogue.yaml</code>) mapping every R5 row to its modules and root classes; <a href=\"/models/\">the model library page</a> renders the catalogue",
+      "the 527-case conformance suite on main and in the 0.0.21 release exercises the model library per domain (iso-standard, relaton, glossarist, pubid, unitsml, edoxen, CHAM and the selm and primmel profile models)",
     ],
   },
   {

@@ -7,29 +7,51 @@ import { brand } from "../src/data/brand.mjs";
 import { RICE_EDITION4, EDITION5_REWRITE } from "../src/data/provenance.mjs";
 import {
   DOCS,
+  SERIES_EDITION,
+  SERIES_EDITION_LABEL,
+  SERIES_REVDATE,
   SERIES_STATUS,
+  SERIES_STATUS_LABEL,
   START_HERE,
   allDocuments,
   formats,
   specifications,
   references,
   guides,
+  statements,
   learnLessons,
 } from "../src/data/specifications.mjs";
 import { SAMPLES } from "../src/data/samples.mjs";
 
-test("the docs hub carries 27 working drafts with four formats each", () => {
-  assert.equal(allDocuments.length, 27);
-  assert.equal(specifications.length, 14);
+test("the docs hub carries 36 Edition 1.0 documents with four formats each", () => {
+  assert.equal(allDocuments.length, 36);
+  assert.equal(specifications.length, 15);
   assert.equal(references.length, 8);
-  assert.equal(guides.length, 5);
-  assert.equal(SERIES_STATUS, "working draft");
+  assert.equal(guides.length, 11);
+  assert.equal(statements.length, 2);
+  assert.equal(SERIES_STATUS, "published");
+  assert.equal(SERIES_STATUS_LABEL, "Published");
+  assert.equal(SERIES_EDITION, "1.0");
+  assert.equal(SERIES_EDITION_LABEL, "Edition 1.0");
+  assert.equal(SERIES_REVDATE, "2027-01-01");
   assert.equal(START_HERE.id, "g2");
   assert.equal(START_HERE.title, "A document in ten minutes");
   assert.equal(START_HERE.href, "https://www.selagraph.org/docs/documents/g2/document.html");
+  const ids = allDocuments.map((doc) => doc.id);
+  for (const id of [
+    "core-0", "core-1", "core-2",
+    "ext-model", "ext-interchange",
+    "r1", "r8",
+    "g1", "g5", "g6", "g7", "g8", "g9", "g10", "g11",
+    "policy", "alignment",
+  ]) {
+    assert.ok(ids.includes(id), `catalogue misses ${id}`);
+  }
   for (const doc of allDocuments) {
-    assert.equal(doc.status, "working draft", `${doc.id} status`);
-    assert.equal(doc.statusLabel, "Working draft");
+    assert.equal(doc.status, "published", `${doc.id} status`);
+    assert.equal(doc.statusLabel, "Published");
+    assert.equal(doc.edition, "1.0");
+    assert.equal(doc.revdate, "2027-01-01");
     assert.deepEqual(doc.formats.map((format) => format.label), ["HTML", "PDF", "XML", "RXL"]);
     for (const format of doc.formats) {
       assert.match(format.href, new RegExp(`/documents/${doc.id}/document\\.${format.ext}$`));
@@ -40,27 +62,35 @@ test("the docs hub carries 27 working drafts with four formats each", () => {
 });
 
 test("the /learn/ path is ordered and links docs, playground and examples", () => {
-  assert.ok(learnLessons.length >= 8);
+  assert.ok(learnLessons.length >= 11);
   assert.deepEqual(learnLessons.map((lesson) => lesson.number), learnLessons.map((_, index) => String(index + 1).padStart(2, "0")));
   const hrefs = learnLessons.flatMap((lesson) => lesson.links.map((link) => link.href));
   assert.ok(hrefs.some((href) => href.startsWith("https://www.selagraph.org/docs/")));
   assert.ok(hrefs.some((href) => href.startsWith("/playground/")));
   assert.ok(hrefs.some((href) => href === "/examples/"));
+  for (const route of ["/models/", "/compliance/", "/showcase/", "/benchmarks/", "/trust/"]) {
+    assert.ok(hrefs.includes(route), `learn path misses ${route}`);
+  }
   const learn = readFileSync("src/pages/learn.astro", "utf8");
   assert.match(learn, /learnLessons/);
   assert.match(learn, /Start with G2/);
 });
 
-test("draft wording is honest on /specifications/ and /about/, and /docs/ is not shadowed", () => {
+test("edition wording is honest on /specifications/ and /about/, and /docs/ is not shadowed", () => {
   const spec = readFileSync("src/pages/specifications.astro", "utf8");
-  assert.match(spec, /working draft/i);
+  assert.match(spec, /Edition 1\.0/);
+  assert.match(spec, /published/i);
+  assert.doesNotMatch(spec, /working draft/i);
   assert.doesNotMatch(spec, /normative series/i);
   assert.doesNotMatch(spec, /Every document is published at/);
   assert.match(spec, /Start with G2/);
   assert.match(spec, /does not define a\s+<code>\/docs\/<\/code> route/);
+  assert.match(spec, /\/models\//);
   assert.equal(DOCS, "https://www.selagraph.org/docs/");
   const about = readFileSync("src/pages/about.astro", "utf8");
-  assert.match(about, /27 working drafts/);
+  assert.match(about, /36 documents/);
+  assert.match(about, /SERIES_EDITION_LABEL/);
+  assert.doesNotMatch(about, /working drafts/);
   assert.doesNotMatch(about, /edition-5 specification is published —/);
   assert.doesNotMatch(about, /programmative/i);
   assert.doesNotMatch(brand.name.thesis, /programmative/i);

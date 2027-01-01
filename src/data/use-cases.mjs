@@ -55,7 +55,7 @@ This document specifies minimum requirements and test methods for rice
         "a converter for AsciiDoc, Markdown and Pandoc JSON surfaces, with round-trip classes and loss reports",
       ],
       boundary:
-        "The interoperability adapters ship in 0.0.20 — NISO STS, JATS, DITA, S1000D, iiRDS, AAS, LinkML, SHACL, OWL and XLIFF 2.2; the alignment roadmap and the rice.sel standards-as-code case study are tracked in the open issues below.",
+        "The interoperability adapters ship in 0.0.20 — NISO STS, JATS, DITA, S1000D, iiRDS, AAS, LinkML, SHACL, OWL and XLIFF 2.2. Selagraph A1, Standards alignment and roadmap, is the published Edition 1.0 alignment statement; the showcase artifacts (standards-alignment.md, rice-case-study.md, measurement-protocol.md) are proposals and measurement plans in selagraph/selagraph/showcase, and no case study or partner is published yet (selagraph/selagraph#42).",
     },
     embedding: {
       title: "Embedding Primmel models",
@@ -87,9 +87,9 @@ This document specifies minimum requirements and test methods for rice
         href: EDITION5_REWRITE.href,
       },
       {
-        value: "7",
-        label: "standard model families in selagraph/selagraph-models",
-        href: "/status/",
+        value: "27",
+        label: "models in the R5 model library catalogue (33 registry entries in selagraph/selagraph-models)",
+        href: "/models/",
       },
       {
         value: engine.version,
@@ -111,19 +111,34 @@ This document specifies minimum requirements and test methods for rice
       {
         label: "Read the specification series",
         href: "/specifications/",
-        text: "Core 0, Core I and Core II, Extensions 1–11 and the references and guides — published as working drafts.",
+        text: "Core 0, Core I and Core II, Extensions 1–12, references R1–R8, guides G1–G11, policy P1 and alignment A1 — 36 documents of Edition 1.0 (revision 2027-01-01).",
       },
       {
         label: "LML interchange and Primmel embedding",
         href: "/lml-interchange/",
         text: "The canonical LML profile contract, the selm profile and Primmel interoperability — released in selagraph 0.0.20.",
       },
+      {
+        label: "The model library (R5)",
+        href: "/models/",
+        text: "The 27 published models, their root classes and registry modules.",
+      },
+      {
+        label: "Standards showcase",
+        href: "/showcase/",
+        text: "The standards-alignment analysis, the rice.sel case-study plan and the partner programme proposals.",
+      },
     ],
     issues: [
       {
         ref: "selagraph/selagraph#34",
         href: "https://github.com/selagraph/selagraph/issues/34",
-        text: "Standards-as-code showcase: the ISO SMART / NISO STS alignment and the rice.sel case study.",
+        text: "Standards-as-code showcase: the ISO SMART / NISO STS alignment and the rice.sel case study — artifacts merged in selagraph/selagraph#40; no published case study yet.",
+      },
+      {
+        ref: "selagraph/selagraph#42",
+        href: "https://github.com/selagraph/selagraph/issues/42",
+        text: "Execute compliance-kit design partners, case studies and owner-approved engagement — open.",
       },
       {
         ref: "selagraph/selagraph-rs#149",
@@ -197,7 +212,7 @@ Determine the mass fraction of moisture in accordance with ISO 712.
         "deterministic projections to html, pdf, svg, json, yaml, xml and jsonld, plus the json-schema target and canonical graph serialization",
       ],
       boundary:
-        "There is no off-the-shelf EU regulation model or compliance kit yet: the EU Machinery, Digital Product Passport / Battery, CRA and AI Act kits are tracked in the open issues below. The engine gives you the model layer and the iiRDS and AAS handover adapters (released in 0.0.20) to author them.",
+        "The 2027 compliance kits — EU Machinery, Battery passport / DPP and CRA — exist as proposal artifacts in selagraph/selagraph/compliance-kits: models, assertions, checklists, projections and 29 proposed conformance cases, not yet registry models or suite cases (selagraph/selagraph#42, selagraph-models#11, testsuite#22). The engine gives you the model layer and the iiRDS, AAS and standards-XML adapters released in 0.0.20.",
     },
     metrics: [
       {
@@ -237,12 +252,22 @@ Determine the mass fraction of moisture in accordance with ISO 712.
         href: document("ext-security"),
         text: "Classification, protected content, chain anchors and materialization views.",
       },
+      {
+        label: "Compliance kits",
+        href: "/compliance/",
+        text: "The EU Machinery, Battery passport / DPP and CRA proposal kits: models, assertions, checklists and proposed cases.",
+      },
     ],
     issues: [
       {
         ref: "selagraph/selagraph#33",
         href: "https://github.com/selagraph/selagraph/issues/33",
-        text: "Build 2027 compliance kits: EU Machinery, Digital Product Passport / Battery and the Cyber Resilience Act — open.",
+        text: "Build 2027 compliance kits: EU Machinery, Digital Product Passport / Battery and the Cyber Resilience Act — artifacts merged in selagraph/selagraph#40; proposals for owner review.",
+      },
+      {
+        ref: "selagraph/selagraph#42",
+        href: "https://github.com/selagraph/selagraph/issues/42",
+        text: "Execute compliance-kit design partners, case studies and owner-approved engagement — open.",
       },
       {
         ref: "selagraph/selagraph-rs#149",
@@ -297,7 +322,7 @@ designation { text: paddy, locale: "en", status: preferred }
       lead: "The model layer is released in the engine from 0.0.20:",
       points: [
         "LML model import through lutaml-rs — `use <module> from \"<path>.lml\"` — and Selagraph model files (.selm) with profile blocks, regions, documentation comments and @since / @deprecated annotations",
-        "seven model families in the standard library: iso-standard, relaton, glossarist, pubid, unitsml, edoxen and CHAM",
+        "the 27-model R5 catalogue published as 33 registry entries in selagraph/selagraph-models: iso-standard, requirement/modspec, relaton, glossarist, pubid, genericode, math/plurimath, units/unitsml, chem, date, era, han, version, diagram, vector, raster, matrix, claricle, font, gml, edoxen, annotation, cham, security, collection, language, namespace and surface, with the selm and primmel profile packages",
         "the model registry and selagraph.lock lockfile: use <module>@<version> resolves through SELAGRAPH_REGISTRY, and every load verifies the sha3-256 checksum",
         "schema import from XSD (including include/import, groups, substitution groups, unions and lists) and JSON Schema (composition, conditionals, tuples, constants and bounds)",
         "materialization through the schema's own mappings to json, yaml, xml and toml; projections to json-schema (draft 2020-12), jsonld, rdf, skos, lml, urn and the value-algebra targets; model.describe and types.available introspection",
@@ -308,9 +333,9 @@ designation { text: paddy, locale: "en", status: preferred }
     },
     metrics: [
       {
-        value: "7",
-        label: "model families in the standard model library",
-        href: "https://github.com/selagraph/selagraph-models",
+        value: "27",
+        label: "models in the R5 catalogue, published as 33 registry entries in selagraph/selagraph-models",
+        href: "/models/",
       },
       {
         value: "sha3-256",
@@ -343,6 +368,11 @@ designation { text: paddy, locale: "en", status: preferred }
         label: "Read Core 0: The model graph",
         href: document("core-0"),
         text: "The normative account of the one graph and its projections.",
+      },
+      {
+        label: "The model library (R5)",
+        href: "/models/",
+        text: "The 27 published models with their root classes, specification links and registry modules.",
       },
       {
         label: "Get started",
@@ -408,9 +438,10 @@ The clause is confidential.
         "the CLI verbs selagraph protect and selagraph verify-chain, with --view, --holder, --capability, --key and --now",
         "Extension 7 protection on WebAssembly — pure-Rust authenticated encryption, capability and view materialization, signed chain anchors and protected merge, with no cryptographic SG-Security-010 stubs",
         "the native build delegates cryptography and the content-addressed store to the native enprot crate (Botan 3 and librnp)",
+        "signed content provenance manifests — selagraph provenance create and verify, selagraph project --provenance: source PID and SHA3-256 hash, component and clause hashes, projection hash, generation timestamp, engine version, optional AI-use disclosure, an ML-DSA signature and the NISO TRACE / C2PA compatibility mapping (selagraph/selagraph-rs#151; docs/trust.md)",
       ],
       boundary:
-        "Alignment with NISO TRACE Minimum Provenance Payload and C2PA-style text credentials is a tracked enhancement, not a shipped claim. Keys are options, never read from a file, device or network during evaluation.",
+        "The signed provenance manifests aligned with the NISO TRACE Minimum Provenance Payload and C2PA-style credentials are released in the engine from 0.0.20 (selagraph provenance create and verify); a chain anchor is not a C2PA credential and not an eIDAS qualified electronic signature, and manifest timestamps are self-reported. Keys are options, never read from a file, device or network during evaluation.",
     },
     metrics: [
       {
@@ -422,6 +453,11 @@ The clause is confidential.
         value: "0",
         label: "SG-Security-010 stubs in the WebAssembly build — pure-Rust Extension 7 crypto",
         href: capability("security").href,
+      },
+      {
+        value: "SHA3-256",
+        label: "content provenance manifests — source, component and projection hashes, ML-DSA signature, NISO TRACE and C2PA mapping",
+        href: "/trust/",
       },
       {
         value: "527 / 527",
@@ -450,6 +486,11 @@ The clause is confidential.
         href: "/start/cli/",
         text: "Install selagraph-cli and protect a document.",
       },
+      {
+        label: "Trust and provenance",
+        href: "/trust/",
+        text: "The provenance manifest, its NISO TRACE and C2PA mapping, its limits and the release supply chain.",
+      },
     ],
     issues: [
       {
@@ -460,7 +501,7 @@ The clause is confidential.
       {
         ref: "selagraph/selagraph-rs#151",
         href: "https://github.com/selagraph/selagraph-rs/issues/151",
-        text: "Content provenance: signed manifests aligned with NISO TRACE and C2PA-style credentials — open.",
+        text: "Content provenance: signed manifests aligned with NISO TRACE and C2PA-style credentials — closed; released in the engine from 0.0.20.",
       },
     ],
   },
@@ -567,7 +608,12 @@ export const useCaseBySlug = (slug) => USE_CASES.find((entry) => entry.slug === 
 
 /** The documents and guides every use-case page may link. */
 export const USE_CASE_RESOURCES = [
-  { label: "The specification series", href: "/specifications/", text: "27 working-draft documents: Core 0–II, Extensions 1–11, references R1–R8 and guides G1–G5." },
+  { label: "The specification series", href: "/specifications/", text: "36 Edition 1.0 documents (revision 2027-01-01): Core 0–II, Extensions 1–12, references R1–R8, guides G1–G11, policy P1 and alignment A1." },
   { label: "The published documents", href: DOCS, text: "The edition-5 series as published at selagraph.org/docs." },
   { label: "The reference corpus", href: EDITION5_REWRITE.href, text: "rice.sel, the 1,444-line edition-5 model fill-in of an ISO standard." },
+  { label: "The model library (R5)", href: "/models/", text: "The 27 published models, their root classes and the 33 registry entries of selagraph/selagraph-models." },
+  { label: "Compliance kits", href: "/compliance/", text: "The EU Machinery, Battery passport / DPP and CRA proposal kits and their status." },
+  { label: "Standards showcase", href: "/showcase/", text: "The standards-alignment analysis, the rice.sel case-study plan and the partner and community proposals." },
+  { label: "Benchmarks", href: "/benchmarks/", text: "The reproducible benchmark harness and report pipeline of selagraph-rs." },
+  { label: "Trust and provenance", href: "/trust/", text: "Signed content provenance manifests, Extension 7 security and the release supply chain." },
 ];

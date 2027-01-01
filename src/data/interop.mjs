@@ -378,6 +378,16 @@ namespace PrimmelNamespace {
       text: "RS 3001 LutaML Language and RS 3010 LutaML LML declarations, the canonical LML core.",
     },
     {
+      label: "Extension 12: Canonical LML profiles and interchange",
+      href: document("ext-interchange"),
+      text: "The normative specification of the canonical LML profile model, the selm profile and the Primmel external model library.",
+    },
+    {
+      label: "G6: Canonical LML interchange and Primmel interoperability",
+      href: document("g6"),
+      text: "The worked path through Extension 12: profiles, preservation, export and the .selm round trip.",
+    },
+    {
       label: "Extension 1: Model import and vocabulary",
       href: document("ext-model"),
       text: "How a Selagraph document imports an LML or .selm model and fills it.",

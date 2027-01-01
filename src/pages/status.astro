@@ -2,7 +2,8 @@
 import Page from "../layouts/Page.astro";
 import Code from "../components/Code.astro";
 import { excerpts } from "../data/excerpts.mjs";
-import { capabilities, crates, engine, landing, packages, shipped } from "../data/status.mjs";
+import { capabilities, crates, engine, landing, packages, RUNTIME_ENGINE_VERSION, shipped } from "../data/status.mjs";
+import { allDocuments } from "../data/specifications.mjs";
 
 const toc = [
   { id: "stands", label: "Where the implementation stands" },
@@ -79,7 +80,8 @@ npm install selagraph`}</code></pre>
     The engine and the command line are released on crates.io; the runtime
     packages for Python, Ruby and TypeScript are published on PyPI, RubyGems
     and npm and bind the engine. The released runtime packages bind engine
-    0.0.20; the engine and the command line on crates.io are at {engine.version}.
+    {RUNTIME_ENGINE_VERSION}; the engine and the command line on crates.io are
+    at {engine.version}.
   </p>
 
   <table>
@@ -140,7 +142,8 @@ npm install selagraph`}</code></pre>
     ) : (
       <p>
         The runtime packages serve the versions listed above and bind engine
-        0.0.20; the engine and the command line on crates.io are at {engine.version}.
+        {RUNTIME_ENGINE_VERSION}; the engine and the command line on crates.io
+        are at {engine.version}.
       </p>
     )
   }
@@ -365,13 +368,23 @@ npm install selagraph`}</code></pre>
     </li>
     <li>
       <a href="/specifications/">The Selagraph specifications</a> — the
-      edition-5 series: Core 0, Core I and Core II, Extensions 1–11,
-      references R1–R8 and guides G1–G5, all published as working drafts; the
-      documents are served at
+      edition-5 series published as Edition 1.0 (revision 2027-01-01): Core 0,
+      Core I and Core II, Extensions 1–12, references R1–R8, guides G1–G11,
+      the policy P1 and the alignment statement A1 ({allDocuments.length}{" "}
+      documents); the documents are served at
       <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a>, and
       <a href="https://github.com/selagraph/docs">selagraph/docs</a> holds the
       sources. Start with <a href="/learn/">Learn</a> or
-      <a href="/examples/">Examples</a>.
+      <a href="/examples/">Examples</a>; the model library catalogue is on
+      <a href="/models/">Model library</a>.
+    </li>
+    <li>
+      <a href="/trust/">Trust and provenance</a> — signed content provenance
+      manifests, Extension 7 security and the release supply chain;
+      <a href="/benchmarks/">Benchmarks</a> — the reproducible performance
+      harness; <a href="/compliance/">Compliance kits</a> and
+      <a href="/showcase/">Standards showcase</a> — the 2027 programme
+      proposals.
     </li>
     <li>
       <a href="https://github.com/selagraph/selagraph">selagraph/selagraph</a>

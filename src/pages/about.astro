@@ -6,6 +6,7 @@ import { excerpts } from "../data/excerpts.mjs";
 import { design } from "../data/design.mjs";
 import { brand } from "../data/brand.mjs";
 import { capabilities, crates, engine, landing, packages, shipped } from "../data/status.mjs";
+import { SERIES_EDITION_LABEL, SERIES_REVDATE } from "../data/specifications.mjs";
 
 const capability = (id) => capabilities.find((entry) => entry.id === id);
 const capitalise = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
@@ -25,6 +26,7 @@ const toc = [
   { id: "model", label: "The model behind it: Ceradoc" },
   { id: "status", label: "Status" },
   { id: "who", label: "Who builds it" },
+  { id: "programmes", label: "Programmes and community" },
   { id: "licence", label: "Licence" },
   { id: "links", label: "Where to find it" },
 ];
@@ -321,9 +323,10 @@ const toc = [
     has — and the grammar was derived from it. The corpus is now rewritten as
     an edition-5 model fill-in: 1,444 lines filling the terminology, document
     and bibliographic models (selagraph/selagraph#22). The specification
-    followed: the edition-5 series of 27 documents — Core 0, Core I and Core
-    II, Extensions 1–11, references R1–R8 and guides G1–G5 — published as
-    working drafts at
+    followed: the edition-5 series of 36 documents — Core 0, Core I and Core
+    II, Extensions 1–12, references R1–R8, guides G1–G11, the policy P1 and
+    the alignment statement A1 — published as {SERIES_EDITION_LABEL} (revision{" "}
+    {SERIES_REVDATE}) at
     <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a> and
     catalogued at <a href="/specifications/">/specifications/</a>, with the
     syntax in Core I and the grammar reference in R7. The reference implementation is
@@ -362,10 +365,12 @@ const toc = [
 
   <h2 id="status">Status</h2>
   <p>
-    The edition-5 specification series is published as 27 working drafts — the
-    Core of three documents, eleven extensions, eight references and five
-    guides, <a href="/specifications/">catalogued here</a>; none is an approved
-    standard yet. The reference
+    The edition-5 specification series is published as {SERIES_EDITION_LABEL}{" "}
+    (revision {SERIES_REVDATE}) — 36 documents: the Core of three documents,
+    twelve extensions, eight references, eleven guides, the policy P1 and the
+    alignment statement A1, <a href="/specifications/">catalogued here</a>.
+    The policy P1 records the edition metadata, the stability promises and the
+    errata process. The reference
     implementation is <a href={engine.repositoryHref}>selagraph/selagraph-rs</a>,
     released on crates.io as <a href={engine.crateHref}>{engine.name} {engine.version}</a>
     and <a href={engine.cliCrateHref}>{engine.cliName} {engine.cliVersion}</a>,
@@ -438,6 +443,51 @@ const toc = [
     and its hub-and-spoke library.
   </p>
 
+  <h2 id="programmes">Programmes and community</h2>
+  <p>
+    The 2027 programme artifacts are proposals and measurement plans in
+    <a href="https://github.com/selagraph/selagraph">selagraph/selagraph</a>{" "}
+    (<code>compliance-kits/</code>, <code>showcase/</code> and{" "}
+    <code>programs/</code>); the site pages state what exists and what is still
+    a proposal:
+  </p>
+  <ul>
+    <li>
+      <a href="/compliance/">Compliance kits</a> — the EU Machinery, Battery
+      passport / DPP and CRA kits: proposal artifacts for owner review, not
+      registry models or conformance-suite cases yet.
+    </li>
+    <li>
+      <a href="/showcase/">Standards showcase</a> — the ISO SMART / NISO STS
+      alignment analysis, the rice.sel case-study plan and measurement
+      protocol, and the design-partner, governance and community proposals. No
+      partner has been identified or contacted and no external engagement has
+      occurred.
+    </li>
+    <li>
+      <a href="/benchmarks/">Benchmarks</a> — the reproducible benchmark
+      harness and report pipeline of selagraph-rs; the report files are CI
+      artifacts and the history publication is tracked in
+      selagraph/selagraph-rs#184.
+    </li>
+    <li>
+      <a href="/trust/">Trust and provenance</a> — signed content provenance
+      manifests, Extension 7 security and the release supply chain.
+    </li>
+    <li>
+      <a href="/models/">Model library</a> — Selagraph R5: the 27 published
+      models, their root classes and the 33 registry entries of
+      selagraph/selagraph-models.
+    </li>
+  </ul>
+  <p class="text-[13px] leading-snug text-faint">
+    External engagement proposals: <a href="https://github.com/selagraph/selagraph/blob/main/programs/design-partners.md">design partners</a>,{" "}
+    <a href="https://github.com/selagraph/selagraph/blob/main/programs/governance-and-rfc.md">governance and RFC</a>,{" "}
+    <a href="https://github.com/selagraph/selagraph/blob/main/programs/conformance-seal.md">conformance seal</a> and{" "}
+    <a href="https://github.com/selagraph/selagraph/blob/main/programs/engagement-plan.md">engagement plan</a>;
+    execution is tracked in <a href="https://github.com/selagraph/selagraph/issues/42">selagraph/selagraph#42</a>.
+  </p>
+
   <h2 id="licence">Licence</h2>
   <p>
     The reference implementation (<a href={engine.repositoryHref}>selagraph/selagraph-rs</a>,
@@ -452,8 +502,8 @@ const toc = [
   <h2 id="links">Where to find it</h2>
   <ul>
     <li><a href="https://github.com/selagraph/selagraph">selagraph/selagraph</a> — the design statement and the reference corpus</li>
-    <li><a href="/specifications/">Selagraph specifications</a> — the edition-5 series of 27 working-draft documents: Core 0, Core I and Core II, Extensions 1–11, references R1–R8 and guides G1–G5</li>
-    <li><a href="https://github.com/selagraph/docs">selagraph/docs</a> — the sources of the series, published as working drafts at <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a></li>
+    <li><a href="/specifications/">Selagraph specifications</a> — the edition-5 series of 36 {SERIES_EDITION_LABEL} documents: Core 0, Core I and Core II, Extensions 1–12, references R1–R8, guides G1–G11, policy P1 and alignment A1</li>
+    <li><a href="https://github.com/selagraph/docs">selagraph/docs</a> — the sources of the series, published as {SERIES_EDITION_LABEL} (revision {SERIES_REVDATE}) at <a href="https://www.selagraph.org/docs/">selagraph.org/docs</a></li>
     <li><a href="https://www.ceradoc.org/docs/">Ceradoc specifications</a> — the specifications Selagraph builds on</li>
     <li><a href={engine.repositoryHref}>selagraph/selagraph-rs</a> — the reference implementation</li>
     <li><a href={engine.crateHref}>{engine.name}</a> and <a href={engine.cliCrateHref}>{engine.cliName}</a> — the engine and command line on crates.io</li>

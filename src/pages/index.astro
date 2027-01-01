@@ -109,9 +109,14 @@ const trust = [
     href: capability("conformance").href,
   },
   {
-    value: "27",
-    label: "edition-5 specifications published as working drafts",
+    value: "36",
+    label: "specification documents published as Edition 1.0 (revision 2027-01-01)",
     href: "/specifications/",
+  },
+  {
+    value: "27",
+    label: "models in the R5 model library catalogue (33 registry entries)",
+    href: "/models/",
   },
   {
     value: "82 / 83",
@@ -534,8 +539,8 @@ const sections = [
     <p class="mt-3 max-w-3xl text-dim">
       Every figure here is recorded once in the site's status data and rendered
       from it; the conformance suite is the one suite every runtime runs. The
-      specifications are working drafts, and the status page says exactly what
-      is released and what is in progress.
+      specifications are published as Edition 1.0 (revision 2027-01-01), and
+      the status page says exactly what is released and what is in progress.
     </p>
     <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
@@ -554,7 +559,13 @@ const sections = [
     <p class="mt-6 max-w-3xl text-[14px] leading-relaxed text-dim">
       Read the full inventory on <a href="/status/" class="text-struct hover:underline">Status</a>,
       the <a href="/specifications/" class="text-struct hover:underline">specification series</a>,
+      the <a href="/models/" class="text-struct hover:underline">model library</a>,
       or the <a href={capability("conformance").href} class="text-struct hover:underline">conformance suite</a>.
+      The reproducible performance harness is on <a href="/benchmarks/" class="text-struct hover:underline">Benchmarks</a>,
+      the signed provenance record on <a href="/trust/" class="text-struct hover:underline">Trust and provenance</a>,
+      and the 2027 compliance kits and showcase on
+      <a href="/compliance/" class="text-struct hover:underline">Compliance kits</a> and
+      <a href="/showcase/" class="text-struct hover:underline">Standards showcase</a>.
     </p>
   </section>
 
@@ -835,7 +846,7 @@ const sections = [
         <a href={capability("lml-interchange").href} class="text-struct hover:underline">canonical LML interchange cases</a> across {CONFORMANCE.documents} documents; the released{" "}
         {CONFORMANCE.released.version} engine passes the {CONFORMANCE.released.cases}-case suite it
         pins) with all 21 syntax-v2 samples, and the edition-5
-        specifications are published as working drafts at
+        specifications are published as Edition 1.0 (revision 2027-01-01) at
         <a href="https://www.selagraph.org/docs/" class="text-struct hover:underline">selagraph.org/docs</a>.
         The <a href="/playground/" class="text-struct hover:underline">browser playground</a>
         (<a href={capability("playground").href} class="text-struct hover:underline">{capability("playground").ref}</a>)

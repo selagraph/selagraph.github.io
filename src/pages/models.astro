@@ -1,0 +1,255 @@
+---
+import Page from "../layouts/Page.astro";
+import StatusStrip from "../components/StatusStrip.astro";
+import CopyableCode from "../components/CopyableCode.astro";
+import {
+  MODEL_GROUPS,
+  MODEL_LIBRARY,
+  MODEL_ROWS,
+  PROFILE_MODELS,
+  extraRootClasses,
+} from "../data/models.mjs";
+import { CONFORMANCE } from "../data/conformance.mjs";
+import { document } from "../data/specifications.mjs";
+
+const toc = [
+  ...MODEL_GROUPS.map((group) => ({ id: group.id, label: group.label })),
+  { id: "profiles", label: "Interchange profile models" },
+  { id: "registry", label: "The registry" },
+  { id: "conformance", label: "Conformance" },
+];
+---
+
+<Page
+  title={MODEL_LIBRARY.title}
+  kicker="Selagraph R5 · the 27-model catalogue"
+  lede={`The 27 models of Selagraph R5, their root classes, the document of the series that specifies each, and the registry modules of the standard model library (selagraph/selagraph-models) that publish them — ${MODEL_LIBRARY.moduleEntries} module entries across the 27 rows, plus the two interchange profile models, ${MODEL_LIBRARY.registryEntries} registry entries in all.`}
+  description="The Selagraph model library catalogue (R5): the 27 published models with their root classes, specification links, registry modules and the selm and primmel interchange profile models."
+  toc={toc}
+  schemaType="TechArticle"
+  section="Reference"
+  tags={["model library", "R5", "models", "registry", "root classes"]}
+>
+  <p class="font-mono text-[12px] uppercase tracking-widest text-faint">
+    <a href="/specifications/" class="text-struct hover:underline">Specifications</a>
+    <span class="mx-2">·</span>
+    <a href={MODEL_LIBRARY.r5Href} class="text-struct hover:underline">R5: Model library catalogue</a>
+    <span class="mx-2">·</span>
+    <a href={MODEL_LIBRARY.repositoryHref} class="text-struct hover:underline">selagraph/selagraph-models</a>
+  </p>
+
+  <p>
+    The vocabulary of Selagraph is data. A model is a Selagraph model file
+    (<code>.selm</code>: a LutaML LML model plus the Selagraph model
+    extension); its classes become the type values of a document and its
+    attributes become slots. Selagraph R5, <i>Model library catalogue</i>, names
+    27 models and the document of the series that specifies each; the standard
+    model library publishes every row in the registry
+    (layout <code>registry/&lt;module&gt;/&lt;version&gt;/model.selm</code>)
+    with a sha3-256 checksum, licence and provenance record.
+  </p>
+  <p>
+    The tables below render the R5 rows: the model names, the root classes R5
+    names, the scope, the specification clause and the published registry
+    modules. Where the published model declares further root classes or names
+    a class differently, the row notes it — the mapping is locked in
+    <a href={MODEL_LIBRARY.catalogueHref} class="text-struct hover:underline">registry/catalogue.yaml</a>.
+  </p>
+
+  {
+    MODEL_GROUPS.map((group) => {
+      const rows = MODEL_ROWS.filter((row) => row.group === group.id);
+      return (
+        <>
+          <h2 id={group.id}>{group.label}</h2>
+          <p class="text-dim">{group.blurb}</p>
+          <div class="my-4 overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Root classes</th>
+                  <th>Scope</th>
+                  <th>Spec</th>
+                  <th>Published modules</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => {
+                  const extra = extraRootClasses(row);
+                  return (
+                    <tr>
+                      <td class="font-mono text-[12.5px]">{row.models}</td>
+                      <td>
+                        {row.rootClasses.map((name, index) => (
+                          <>
+                            {index > 0 ? ", " : ""}
+                            <code>{name}</code>
+                          </>
+                        ))}
+                        {row.aliases && (
+                          <span class="block text-[12px] text-faint">
+                            R5 name → declared class:{" "}
+                            {Object.entries(row.aliases)
+                              .map(([from, to]) => `${from} → ${to}`)
+                              .join(", ")}
+                          </span>
+                        )}
+                        {extra.length > 0 && (
+                          <span class="block text-[12px] text-faint">
+                            Also declares:{" "}
+                            {extra.map((name, index) => (
+                              <>
+                                {index > 0 ? ", " : ""}
+                                <code>{name}</code>
+                              </>
+                            ))}
+                          </span>
+                        )}
+                        {row.notes && (
+                          <span class="block text-[12px] text-faint">
+                            {row.notes.map((note) => `${note.className}: ${note.note}`).join(" ")}
+                          </span>
+                        )}
+                      </td>
+                      <td>{row.scope}</td>
+                      <td>
+                        <a href={row.href} class="text-struct hover:underline">
+                          {row.spec.label}
+                        </a>
+                      </td>
+                      <td class="font-mono text-[12px]">
+                        {row.moduleLinks.map((link, index) => (
+                          <>
+                            {index > 0 ? " · " : ""}
+                            <a href={link.href} class="text-struct hover:underline">
+                              {link.module}
+                            </a>
+                            {link.alias ? <span class="text-faint"> (alias)</span> : null}
+                          </>
+                        ))}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      );
+    })
+  }
+
+  <h2 id="profiles">Interchange profile models</h2>
+  <p>
+    The canonical LML interchange (Extension 12) has two profile models: a
+    profile is a versioned canonical LML model package in a reserved namespace
+    with a <code>&lt;prefix&gt;::Profile</code> manifest. They are published in
+    the same registry under <code>registry/selm/1.0/</code> and
+    <code>registry/primmel/1.0/</code>.
+  </p>
+  <div class="my-4 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Profile</th>
+          <th>Namespace</th>
+          <th>Root classes</th>
+          <th>Spec</th>
+          <th>Library</th>
+        </tr>
+      </thead>
+      <tbody>
+        {PROFILE_MODELS.map((profile) => (
+          <tr>
+            <td class="font-mono text-[12.5px]">
+              <code>{profile.name}</code> — {profile.title}
+            </td>
+            <td><code>{profile.namespace}</code></td>
+            <td>
+              {profile.rootClasses.map((name, index) => (
+                <>
+                  {index > 0 ? ", " : ""}
+                  {name}
+                </>
+              ))}
+            </td>
+            <td>
+              <a href={document(profile.spec.id)} class="text-struct hover:underline">
+                {profile.spec.label}
+              </a>
+              {profile.externalSpec && (
+                <>
+                  {" · "}
+                  <a href={profile.externalSpec.href} class="text-struct hover:underline">
+                    {profile.externalSpec.label}
+                  </a>
+                </>
+              )}
+            </td>
+            <td class="font-mono text-[12px]">
+              <a href={profile.library} class="text-struct hover:underline">
+                registry/{profile.name}/1.0/
+              </a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="registry">The registry</h2>
+  <p>
+    The standard model library, <a href={MODEL_LIBRARY.repositoryHref} class="text-struct hover:underline">selagraph/selagraph-models</a>,
+    publishes {MODEL_LIBRARY.registryEntries} registry entries: {MODEL_LIBRARY.moduleEntries}{" "}
+    module entries across the 27 R5 rows — including three family aliases
+    (<code>modspec</code> → <code>requirement</code>, <code>plurimath</code> →
+    <code>math</code>, <code>unitsml</code> → <code>units</code>) — and the two
+    profile packages <code>selm</code> and <code>primmel</code>. Every entry
+    records its namespace IRI, root classes, licence, provenance and
+    sha3-256 checksum in
+    <a href={MODEL_LIBRARY.indexHref} class="text-struct hover:underline">registry/index.yaml</a>;
+    <a href={MODEL_LIBRARY.provenanceHref} class="text-struct hover:underline">registry/PROVENANCE.md</a>{" "}
+    records the licence and provenance of every package and the transparency
+    record is hash-chained.
+  </p>
+  <div class="my-4">
+    <CopyableCode
+      code={`export SELAGRAPH_REGISTRY=/path/to/selagraph-models/registry
+selagraph check document.sel
+selagraph lock document.sel
+selagraph matrix document.sel`}
+      label="Use the registry"
+      language="sh"
+    />
+  </div>
+  <p>
+    A document imports a model by name or by path — <code>use relaton@1.0.0</code>{" "}
+    or <code>use relaton from "registry/relaton/1.0.0/model.selm"</code>;{" "}
+    <code>selagraph lock</code> records the resolved version, location and
+    checksum in <code>selagraph.lock</code> and every later load verifies it.
+    See <a href={document("ext-model")} class="text-struct hover:underline">Extension 1, Model import and vocabulary</a>.
+  </p>
+
+  <h2 id="conformance">Conformance</h2>
+  <p>
+    Every row of the catalogue is published as a registry module, and the
+    conformance suite exercises the library per domain: the {CONFORMANCE.cases}-case
+    suite on main and in the released {CONFORMANCE.released.version} engine
+    imports the models and fills a Relaton bibliographic item, a glossarist
+    concept, a pubid identifier, a unitsml quantity, an edoxen decision, a CHAM
+    annotation piece and an iso-standard document clause, reports their
+    constraint violations, and reports their declarations through{" "}
+    <code>model.describe</code> and the JSON-LD projection. The{" "}
+    <a href={document("r5")} class="text-struct hover:underline">R5 catalogue</a>{" "}
+    is the reference; where it and a specification differ, the specification
+    governs.
+  </p>
+  <p class="text-[13.5px] leading-relaxed text-faint">
+    See also <a href="/conformance/" class="text-struct hover:underline">Conformance</a>,{" "}
+    <a href="/model-authoring/" class="text-struct hover:underline">Authoring a model</a> and{" "}
+    <a href="/specifications/" class="text-struct hover:underline">Specifications</a>.
+  </p>
+
+  <StatusStrip />
+</Page>
