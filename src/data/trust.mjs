@@ -127,14 +127,14 @@ export const TRUST = {
       { name: "SHA256SUMS + SHA256SUMS.bundle", what: "The checksums of the release archives (and wasm / crates) and their keyless Sigstore signature bundle, attached to the selagraph-cli-v* and selagraph-v* releases." },
       { name: "selagraph-cli.cdx.json + .bundle", what: "The CycloneDX SBOM of the CLI release and its Sigstore bundle; selagraph-rs.cdx.json and selagraph-wasm.cdx.json cover the crate and wasm releases." },
       { name: "selagraph-<version>.crate(.bundle)", what: "The published crate files with keyless signatures; the wasm and archive releases carry their own checksums and SBOMs." },
-      { name: "cargo install selagraph-cli / cargo add selagraph", what: "The crates.io releases: selagraph and selagraph-cli at 0.0.21." },
+      { name: "cargo install selagraph-cli / cargo add selagraph", what: "The crates.io releases: selagraph and selagraph-cli at 0.0.22." },
     ],
     channels: [
       { name: "curl install script", status: "in the repository", detail: "install.sh detects the platform, downloads the release archive, verifies SHA-256 against SHA256SUMS, verifies the keyless Sigstore signature with cosign when installed, and installs selagraph into $HOME/.local/bin. Tested in CI against a local release fixture.", href: "https://github.com/selagraph/selagraph-rs/blob/main/install.sh" },
       { name: "Docker image", status: "built by workflow", detail: "The Dockerfile builds a multi-stage image with the native selagraph CLI, selagraph.wasm and selagraph-cli.wasm; the docker workflow smoke-tests it and pushes ghcr.io/selagraph/selagraph on main pushes (:main) and releases (:latest and :<version>).", href: "https://github.com/selagraph/selagraph-rs/blob/main/Dockerfile" },
       { name: "Homebrew formula", status: "formula source in the repository", detail: "packaging/homebrew/Formula/selagraph.rb and scripts/update-homebrew-formula.py generate the formula from the release digests; the homebrew workflow validates it and opens a PR against selagraph/homebrew-tap when the tap repository exists and the token has write access. The tap repository is not created yet.", href: "https://github.com/selagraph/selagraph-rs/tree/main/packaging/homebrew" },
       { name: "GitHub Action selagraph/action-check", status: "action source in the repository", detail: "action-check/action.yml and check.sh install the pinned CLI, run selagraph check --format sarif and upload the SARIF report. The source is in selagraph-rs; the standalone selagraph/action-check repository is not created yet.", href: "https://github.com/selagraph/selagraph-rs/tree/main/action-check" },
-      { name: "PyPI, RubyGems and npm", status: "released", detail: "The Python, Ruby and TypeScript runtime packages (0.0.8, 0.0.9 and 0.0.8) bind the engine 0.0.20 through the C ABI or the wasm build; their patch releases binding engine 0.0.21 are tracked in selagraph-py#21, selagraph-ruby#23 and selagraph-ts#20.", href: "/tools/#runtimes" },
+      { name: "PyPI, RubyGems and npm", status: "released", detail: "The Python, Ruby and TypeScript runtime packages (0.0.9, 0.0.10 and 0.0.9) bind the engine 0.0.21 through the C ABI or the wasm build.", href: "/tools/#runtimes" },
     ],
     docsHref: "https://github.com/selagraph/selagraph-rs/blob/main/docs/distribution.md",
     workflowHref:
@@ -155,17 +155,17 @@ export const TRUST = {
     {
       ref: "selagraph/selagraph-rs#185",
       href: "https://github.com/selagraph/selagraph-rs/issues/185",
-      text: "Exercise release supply chain and refresh distribution artifacts for 0.0.21+ — open.",
+      text: "Exercise release supply chain and refresh distribution artifacts for 0.0.21+ — closed; released in the engine 0.0.22.",
     },
     {
       ref: "selagraph/selagraph-rs#177",
       href: "https://github.com/selagraph/selagraph-rs/issues/177",
-      text: "Add SELAGRAPH_ABI_VERSION and enforce the C ABI compatibility contract — open; P1 declares the macro, the header does not define it yet.",
+      text: "Add SELAGRAPH_ABI_VERSION and enforce the C ABI compatibility contract — closed; released in the engine 0.0.22 (SELAGRAPH_ABI_VERSION, selagraph_abi_version and selagraph --abi-version).",
     },
     {
       ref: "selagraph/selagraph-rs#181",
       href: "https://github.com/selagraph/selagraph-rs/issues/181",
-      text: "Complete accessibility conformance validation: PDF/UA-2, WCAG, EPUB, XLIFF/MF2 — open; the engine ships the a11y and l10n checks and documents the measured PDF gaps in docs/accessibility.md.",
+      text: "Complete accessibility conformance validation: PDF/UA-2, WCAG, EPUB, XLIFF/MF2 — closed; released in the engine 0.0.22 (the a11y and l10n checks, the external a11y gate and docs/accessibility-acr.md).",
     },
   ],
 

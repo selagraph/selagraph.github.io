@@ -77,8 +77,8 @@ This document specifies minimum requirements and test methods for rice
     },
     metrics: [
       {
-        value: "527 / 527",
-        label: "conformance cases pass on main across 16 documents, 23 of them canonical LML interchange (527 / 527 in released 0.0.21)",
+        value: "686 / 686",
+        label: "conformance cases pass on main across 16 documents, 23 of them canonical LML interchange (686 / 686 in released 0.0.22)",
         href: capability("conformance").href,
       },
       {
@@ -106,7 +106,7 @@ This document specifies minimum requirements and test methods for rice
       {
         label: "Try the playground",
         href: "/playground/",
-        text: "Run the selagraph 0.0.21 engine in the browser — no install.",
+        text: "Run the selagraph 0.0.22 engine in the browser — no install.",
       },
       {
         label: "Read the specification series",
@@ -226,8 +226,8 @@ Determine the mass fraction of moisture in accordance with ISO 712.
         href: capability("security").href,
       },
       {
-        value: "527 / 527",
-        label: "conformance cases pass on main across 16 documents (527 / 527 in released 0.0.21)",
+        value: "686 / 686",
+        label: "conformance cases pass on main across 16 documents (686 / 686 in released 0.0.22)",
         href: capability("conformance").href,
       },
       {
@@ -348,8 +348,8 @@ designation { text: paddy, locale: "en", status: preferred }
         href: capability("json-schema").href,
       },
       {
-        value: "527 / 527",
-        label: "conformance cases pass on main across 16 documents (527 / 527 in released 0.0.21)",
+        value: "686 / 686",
+        label: "conformance cases pass on main across 16 documents (686 / 686 in released 0.0.22)",
         href: capability("conformance").href,
       },
     ],
@@ -460,8 +460,8 @@ The clause is confidential.
         href: "/trust/",
       },
       {
-        value: "527 / 527",
-        label: "conformance cases pass on main across 16 documents (527 / 527 in released 0.0.21)",
+        value: "686 / 686",
+        label: "conformance cases pass on main across 16 documents (686 / 686 in released 0.0.22)",
         href: capability("conformance").href,
       },
       {
@@ -538,25 +538,25 @@ assert count(sections[? type ~= "*.clause"]) >= 1`,
     today: {
       lead: "The interactive and agent tools are released in the engine from 0.0.20:",
       points: [
-        "selagraph mcp — the Model Context Protocol server over stdio: 0.0.21 ships 24 tools (unchanged from 0.0.20; parse, check, fmt, diff, merge, review, evaluate, materialize, project, render, convert, matrix, round-trip, lock, test, protect, verify-chain, describe, types, import_lml, export_lml, profile_info, profile_validate and evaluator_check), with specification/model/type/diagnostic/profile resources and 6 prompts (0.0.19 shipped 8 tools)",
+        "selagraph mcp — the Model Context Protocol server over stdio: 0.0.22 ships 25 tools (parse, check, fmt, diff, merge, review, evaluate, materialize, project, render, convert, matrix, round-trip, lock, registry, test, protect, verify-chain, describe, types, import_lml, export_lml, profile_info, profile_validate and evaluator_check), with specification/model/type/diagnostic/profile resources and 6 prompts (24 tools shipped in 0.0.20 and 8 in 0.0.19)",
         "every document tool takes file or text and an optional base directory; results are structured JSON in structuredContent and a text content block, and diagnostics carry the same {file, code, path, slot, value, constraint, message, suggestion, span} shape as the CLI",
         "selagraph repl and selagraph explain for interactive inspection of an expression or slot",
         "typed graph exports: json, jsonld, yaml, xml, json-schema (draft 2020-12) and canonical graph serialization; model.describe and types.available introspection",
         "pure evaluation — the same graph and options give the same output; assertions and static checking run without evaluating the document",
-        "the C ABI (selagraph-ffi 0.0.21), the browser wasm build and the runtime packages on PyPI, RubyGems and npm (bound to engine 0.0.20)",
+        "the C ABI (selagraph-ffi 0.0.22), the browser wasm build and the runtime packages on PyPI, RubyGems and npm (bound to engine 0.0.21)",
       ],
       boundary:
-        "The MCP server is a local stdio process with no network listener and no authentication; it runs with the invoking user's permissions. The 24-tool MCP server (selagraph/selagraph-rs#160) and the canonical LML tools (#166) ship in 0.0.20. The threat model and hardening are in selagraph/selagraph-rs#152. There is no hosted MCP service.",
+        "The MCP server is a local stdio process with no network listener and no authentication; it runs with the invoking user's permissions. The MCP server (selagraph/selagraph-rs#160), the canonical LML tools (#166) and the registry tool (#190) ship in 0.0.22. The threat model and hardening are in selagraph/selagraph-rs#152. There is no hosted MCP service.",
     },
     metrics: [
       {
-        value: "24",
-        label: "MCP tools over stdio in 0.0.21 (24 since 0.0.20; 8 shipped in 0.0.19)",
+        value: "25",
+        label: "MCP tools over stdio in 0.0.22 (24 since 0.0.20; 8 shipped in 0.0.19)",
         href: "/tools/#mcp",
       },
       {
-        value: "527 / 527",
-        label: "conformance cases the engine passes on main, shared by every runtime (527 / 527 in released 0.0.21)",
+        value: "686 / 686",
+        label: "conformance cases the engine passes on main, shared by every runtime (686 / 686 in released 0.0.22)",
         href: capability("conformance").href,
       },
       {

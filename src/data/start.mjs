@@ -169,7 +169,7 @@ export const QUICKSTARTS = [
     registry: "crates.io",
     href: crate("cli").href,
     binds:
-      "The command line is the engine's document, change, security, model and agent verbs: 30 verbs, including parse, check, fmt, evaluate, materialize, project, render, convert, diff, merge, review, protect, verify-chain, matrix, round-trip, lock, test --conformance, lsp, mcp, repl, explain, new and completions.",
+      "The command line is the engine's document, change, security, model and agent verbs: 31 verbs, including parse, check, fmt, evaluate, materialize, project, render, convert, diff, merge, review, protect, verify-chain, matrix, round-trip, lock, registry, test --conformance, lsp, mcp, repl, explain, new and completions.",
     snippet: `# install the CLI
 cargo install selagraph-cli
 
@@ -215,7 +215,7 @@ selagraph render hello/document.sel --target html --out out/`,
     registry: pkg("python").registry,
     href: pkg("python").href,
     binds:
-      "Binds the C ABI (libselagraph) through ctypes; a platform wheel (py3-none-<platform>) bundles the engine 0.0.20 library, so no separate engine install is needed.",
+      "Binds the C ABI (libselagraph) through ctypes; a platform wheel (py3-none-<platform>) bundles the engine 0.0.21 library, so no separate engine install is needed.",
     snippet: `import selagraph
 
 DOC = """~~ A notebook-style document
@@ -233,7 +233,7 @@ print(selagraph.project(DOC, "json")["output"])`,
     steps: [
       {
         title: "Install",
-        body: "`pip install selagraph` installs the released package (0.0.8) from PyPI. The platform wheel bundles the engine library; `SELAGRAPH_LIB` can point at another engine library when developing.",
+        body: "`pip install selagraph` installs the released package (0.0.9) from PyPI. The platform wheel bundles the engine library; `SELAGRAPH_LIB` can point at another engine library when developing.",
       },
       {
         title: "Call the engine",
@@ -261,7 +261,7 @@ print(selagraph.project(DOC, "json")["output"])`,
     registry: pkg("ruby").registry,
     href: pkg("ruby").href,
     binds:
-      "Binds the engine 0.0.20 crate through magnus, a native Ruby extension; the platform gem (x86_64-linux) ships the precompiled extension and the source gem builds it with cargo at install time.",
+      "Binds the engine 0.0.21 crate through magnus, a native Ruby extension; the platform gem (x86_64-linux) ships the precompiled extension and the source gem builds it with cargo at install time.",
     snippet: `require "selagraph"
 
 doc = <<~SEL
@@ -279,7 +279,7 @@ p Selagraph.project(doc, "json")["output"]`,
     steps: [
       {
         title: "Install",
-        body: "`gem install selagraph` installs the released gem (0.0.9). The source gem needs a Rust toolchain and builds the extension with cargo at install time; `gem install selagraph --platform x86_64-linux` installs the precompiled platform gem.",
+        body: "`gem install selagraph` installs the released gem (0.0.10). The source gem needs a Rust toolchain and builds the extension with cargo at install time; `gem install selagraph --platform x86_64-linux` installs the precompiled platform gem.",
       },
       {
         title: "Call the engine",
@@ -307,7 +307,7 @@ p Selagraph.project(doc, "json")["output"]`,
     registry: pkg("typescript").registry,
     href: pkg("typescript").href,
     binds:
-      "Binds the wasm build of engine 0.0.20 (selagraph.wasm) — no native library and no re-implemented rule of the language.",
+      "Binds the wasm build of engine 0.0.21 (selagraph.wasm) — no native library and no re-implemented rule of the language.",
     snippet: `import { load } from "selagraph";
 
 const engine = await load();
@@ -323,7 +323,7 @@ console.log(engine.project(doc, "json").output);`,
     steps: [
       {
         title: "Install",
-        body: "`npm install selagraph` installs the released package (0.0.8) from npm. The package ships the wasm build and its TypeScript declarations.",
+        body: "`npm install selagraph` installs the released package (0.0.9) from npm. The package ships the wasm build and its TypeScript declarations.",
       },
       {
         title: "Load the engine",
@@ -347,7 +347,7 @@ console.log(engine.project(doc, "json").output);`,
     title: "Quickstart: C ABI and wasm",
     kicker: "Quickstart · C ABI and WebAssembly",
     lede:
-      "Bind the engine from any language through selagraph-ffi 0.0.21, or run the same engine in a browser or WASI sandbox with the wasm build pinned to selagraph 0.0.21.",
+      "Bind the engine from any language through selagraph-ffi 0.0.22, or run the same engine in a browser or WASI sandbox with the wasm build pinned to selagraph 0.0.22.",
     install: ["cargo build -p selagraph-ffi --release"],
     version: engine.version,
     registry: "source release",
@@ -372,7 +372,7 @@ selagraph_string_free(result);`,
     steps: [
       {
         title: "The C ABI",
-        body: "selagraph-ffi 0.0.21 exposes the engine verbs as JSON: selagraph_version, selagraph_parse, selagraph_parse_json, selagraph_check, selagraph_diagnostics, selagraph_evaluate, selagraph_project, selagraph_materialize, selagraph_matrix, selagraph_round_trip, selagraph_describe, selagraph_types, selagraph_fmt, selagraph_test, selagraph_test_files and selagraph_install_files, with the expanded verbs diff, merge, review, convert, render, protect, verify-chain and lock, and the canonical LML exports selagraph_import_lml, selagraph_export_lml, selagraph_lml_round_trip, selagraph_profile_info, selagraph_profile_validate and selagraph_evaluator_check. Every string returned is freed with selagraph_string_free.",
+        body: "selagraph-ffi 0.0.22 exposes the engine verbs as JSON: selagraph_version, selagraph_abi_version, selagraph_parse, selagraph_parse_json, selagraph_check, selagraph_diagnostics, selagraph_evaluate, selagraph_project, selagraph_materialize, selagraph_matrix, selagraph_round_trip, selagraph_describe, selagraph_types, selagraph_fmt, selagraph_test, selagraph_test_files, selagraph_install_files, selagraph_lock_options, selagraph_registry_resolve, selagraph_registry_verify and selagraph_registry_cache, with the expanded verbs diff, merge, review, convert, render, protect, verify-chain and lock, and the canonical LML exports selagraph_import_lml, selagraph_export_lml, selagraph_lml_round_trip, selagraph_profile_info, selagraph_profile_validate and selagraph_evaluator_check. Every string returned is freed with selagraph_string_free.",
       },
       {
         title: "The wasm build",

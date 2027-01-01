@@ -2,27 +2,27 @@
   "name": "Selagraph",
   "description": "A model graph authoring language: a document is a typed, executable model graph that imports its vocabulary as a model, checks itself by assertion, and projects the same source to every output form.",
   "url": "https://www.selagraph.org",
-  "version": "0.0.21",
+  "version": "0.0.22",
   "license": "MIT",
   "repository": "https://github.com/selagraph/selagraph-rs",
   "conformance": {
-    "cases": 527,
-    "passed": 527,
+    "cases": 686,
+    "passed": 686,
     "documents": 16,
     "interchangeCases": 23,
     "samples": 21,
     "suite": "https://github.com/selagraph/testsuite",
     "released": {
-      "version": "0.0.21",
-      "cases": 527,
-      "passed": 527,
+      "version": "0.0.22",
+      "cases": 686,
+      "passed": 686,
       "documents": 16,
       "classes": {
         "reader": 25,
-        "evaluator": 49,
-        "validator": 114,
-        "projector": 151,
-        "engine": 527
+        "evaluator": 54,
+        "validator": 131,
+        "projector": 197,
+        "engine": 686
       }
     }
   },
@@ -46,7 +46,7 @@
       "primmel": "https://github.com/primmel/spec/issues/108",
       "lml": "https://github.com/lutaml/docs/issues/27"
     },
-    "state": "released in selagraph 0.0.20 and in 0.0.21 (selagraph/selagraph-rs#166, #167; selagraph/testsuite#18)",
+    "state": "released in selagraph 0.0.20 and in 0.0.22 (selagraph/selagraph-rs#166, #167; selagraph/testsuite#18)",
     "interchangeCases": 23,
     "interchangeFiles": 7,
     "profileModels": {
@@ -64,13 +64,13 @@
   "crates": [
     {
       "name": "selagraph",
-      "version": "0.0.21",
+      "version": "0.0.22",
       "install": "cargo add selagraph",
       "url": "https://crates.io/crates/selagraph"
     },
     {
       "name": "selagraph-cli",
-      "version": "0.0.21",
+      "version": "0.0.22",
       "install": "cargo install selagraph-cli",
       "url": "https://crates.io/crates/selagraph-cli"
     }
@@ -80,34 +80,34 @@
       "language": "Python",
       "registry": "PyPI",
       "name": "selagraph",
-      "version": "0.0.8",
+      "version": "0.0.9",
       "install": "pip install selagraph",
       "url": "https://pypi.org/project/selagraph/",
-      "binds": "the C ABI (libselagraph) through ctypes; the platform wheel bundles the engine 0.0.20 library"
+      "binds": "the C ABI (libselagraph) through ctypes; the platform wheel bundles the engine 0.0.21 library"
     },
     {
       "language": "Ruby",
       "registry": "RubyGems",
       "name": "selagraph",
-      "version": "0.0.9",
+      "version": "0.0.10",
       "install": "gem install selagraph",
       "url": "https://rubygems.org/gems/selagraph",
-      "binds": "the engine crate through magnus, a native Ruby extension; the platform gem bundles the engine 0.0.20"
+      "binds": "the engine crate through magnus, a native Ruby extension; the platform gem bundles the engine 0.0.21"
     },
     {
       "language": "TypeScript",
       "registry": "npm",
       "name": "selagraph",
-      "version": "0.0.8",
+      "version": "0.0.9",
       "install": "npm install selagraph",
       "url": "https://www.npmjs.com/package/selagraph",
-      "binds": "the wasm build of the engine 0.0.20 (selagraph.wasm)"
+      "binds": "the wasm build of the engine 0.0.21 (selagraph.wasm)"
     }
   ],
   "cli": {
     "name": "selagraph-cli",
-    "version": "0.0.21",
-    "verbs": 30,
+    "version": "0.0.22",
+    "verbs": 31,
     "verbList": [
       "parse",
       "check",
@@ -125,6 +125,7 @@
       "matrix",
       "round-trip",
       "lock",
+      "registry",
       "test",
       "lsp",
       "mcp",
@@ -151,7 +152,7 @@
       "2025-03-26",
       "2024-11-05"
     ],
-    "releasedTools": 24,
+    "releasedTools": 25,
     "descriptor": "https://www.selagraph.org/server.json",
     "tools": [
       "selagraph_parse",
@@ -168,6 +169,7 @@
       "selagraph_matrix",
       "selagraph_round_trip",
       "selagraph_lock",
+      "selagraph_registry",
       "selagraph_test",
       "selagraph_protect",
       "selagraph_verify_chain",
@@ -191,8 +193,8 @@
   "wasm": {
     "path": "/wasm/selagraph.wasm",
     "url": "https://www.selagraph.org/wasm/selagraph.wasm",
-    "sha256": "256eab0ccbf9e075326b2d04876e05e4e53e185629b985f8cb158b8958304691",
-    "release": "https://github.com/selagraph/selagraph-rs/releases/tag/selagraph-v0.0.21"
+    "sha256": "0cac13d510bb510ca5c1a5cdb0e99abdd810d84adeae2493c1f17112f2501101",
+    "release": "https://github.com/selagraph/selagraph-rs/releases/tag/selagraph-v0.0.22"
   },
   "links": {
     "start": "https://www.selagraph.org/start/",

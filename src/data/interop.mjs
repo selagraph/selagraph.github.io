@@ -2,10 +2,10 @@
 //
 // Canonical LML (RS 3001 and RS 3010) is the interchange interface between
 // Selagraph, Primmel and other LML tools. The Selagraph side was released in
-// 0.0.20 and is in the released 0.0.21 engine (selagraph/selagraph-rs#166,
+// 0.0.20 and is in the released 0.0.22 engine (selagraph/selagraph-rs#166,
 // #167; selagraph/testsuite#18; selagraph/selagraph-models#6;
-// selagraph/docs#64): 23 canonical LML interchange cases in the 527-case
-// conformance suite on main and in the 0.0.21 release, 16 documents. This
+// selagraph/docs#64): 23 canonical LML interchange cases in the 686-case
+// conformance suite on main and in the 0.0.22 release, 16 documents. This
 // module states the architecture, the proof and the open items.
 //
 // src/pages/lml-interchange.astro renders it; the home page, the standards use
@@ -23,7 +23,7 @@ export const INTEROP = {
   kicker: "Interoperability · canonical LML",
   lede: `Canonical LML (RS 3001 and RS 3010) is the interchange interface between Selagraph, Primmel and other LML tools. The Selagraph side is released in ${engine.name} ${engine.version} (PRs selagraph/selagraph-rs#166–#167, selagraph/testsuite#18, selagraph/selagraph-models#6). This page states the architecture, the proof (${CONFORMANCE.passed} of ${CONFORMANCE.cases} conformance cases on main, ${CONFORMANCE.interchangeCases} interchange cases; ${CONFORMANCE.released.passed} of ${CONFORMANCE.released.cases} in the ${CONFORMANCE.released.version} release) and what the issues still track.`,
   description:
-    "Canonical LML interchange: the RS 3001 and RS 3010 profile contract, the selm and primmel profile namespaces, how .lml, .selm and Primmel packages exchange, the proof in the 527-case conformance suite on main and in released 0.0.21 (23 interchange cases), and the remaining open items.",
+    "Canonical LML interchange: the RS 3001 and RS 3010 profile contract, the selm and primmel profile namespaces, how .lml, .selm and Primmel packages exchange, the proof in the 686-case conformance suite on main and in released 0.0.22 (23 interchange cases), and the remaining open items.",
 
   /** The merged pull requests that landed the Selagraph side of the interchange. */
   merged: [
@@ -182,11 +182,11 @@ namespace PrimmelNamespace {
       "The Selagraph profile selm (https://www.selagraph.org/ns/selm#) and the Primmel profile primmel (urn:primmel:vocab:) — canonical LML Profile manifests, require \"<profile>/<version>\" and namespace declarations, capability negotiation, lossless foreign-profile preservation and the lossless .selm round trip.",
       "The Primmel profile model embedded as an external canonical LML model library (use primmel, vocabulary, model.describe); Primmel constructs are preserved and delegated (SG-Profile-004) through the external evaluator adapter (selagraph evaluator check|coverage|verdict|evaluate, the selagraph-evaluator/1 protocol, degraded SG-Evaluator-001, no fabricated verdict), never reimplemented.",
       "Published: the selm and primmel profile model packages and canonical LML manifests in selagraph/selagraph-models (registry/selm/1.0/, registry/primmel/1.0/, selagraph-models#6).",
-      "Proven: 23 canonical LML interchange cases in 7 clause files of the 527-case conformance suite on main and in the 0.0.21 release across 16 documents (selagraph/testsuite#18) — core LML, the canonical form and fixed point, the selm and primmel profiles, the mixed-profile capabilities, unknown-profile refusal and the profile manifest diagnostics SG-Profile-001, SG-Profile-002 and SG-Profile-003.",
+      "Proven: 23 canonical LML interchange cases in 7 clause files of the 686-case conformance suite on main and in the 0.0.22 release across 16 documents (selagraph/testsuite#18) — core LML, the canonical form and fixed point, the selm and primmel profiles, the mixed-profile capabilities, unknown-profile refusal and the profile manifest diagnostics SG-Profile-001, SG-Profile-002 and SG-Profile-003.",
       "In 0.0.19: LML model import through lutaml-rs, Selagraph model files (.selm) with the typed model extension (profile blocks, region blocks, documentation comments, annotations), the lml projection target, the model registry and selagraph.lock, selagraph fmt and selagraph round-trip, and the introspection surface (types.available, modules.loaded, model.describe).",
     ],
     boundary:
-      "What remains open is on the Primmel side and in the shared contract evidence: the Primmel-side migration to canonical LML, the cross-language round-trip fixtures and the contract's executable evidence across implementations, tracked in the open issues below. The Selagraph side of the interchange ships in 0.0.20 and in the 0.0.21 release, which pins the 527-case suite.",
+      "What remains open is on the Primmel side and in the shared contract evidence: the Primmel-side migration to canonical LML, the cross-language round-trip fixtures and the contract's executable evidence across implementations, tracked in the open issues below. The Selagraph side of the interchange ships in 0.0.20 and in the 0.0.22 release, which pins the 686-case suite.",
   },
 
   execution: {
@@ -224,8 +224,8 @@ namespace PrimmelNamespace {
   conformance: {
     heading: "Conformance proof",
     proved: {
-      label: "Proved on main and in the 0.0.21 release",
-      body: "The R8 conformance suite passes 527 of 527 cases across the 16 documents of the manifest on main, in the five cumulative classes (reader 25, evaluator 49, validator 114, projector 151 and engine 527), with the 21 syntax-v2 samples, the clause/SHALL traceability lock and coverage report, and the per-runtime conformance matrix. It includes the 23 canonical LML interchange cases in 7 clause files — core LML, the canonical form and fixed point, the selm and primmel profiles, the mixed-profile capabilities, unknown-profile refusal and the profile manifests (SG-Profile-001, SG-Profile-002, SG-Profile-003). The released 0.0.21 engine passes the same 527-case suite it pins (16 documents, in the classes reader 25, evaluator 49, validator 114, projector 151 and engine 527).",
+      label: "Proved on main and in the 0.0.22 release",
+      body: "The R8 conformance suite passes 686 of 686 cases across the 16 documents of the manifest on main, in the five cumulative classes (reader 25, evaluator 54, validator 131, projector 197 and engine 686), with the 21 syntax-v2 samples, the clause/SHALL traceability lock and coverage report, and the per-runtime conformance matrix. It includes the 23 canonical LML interchange cases in 7 clause files — core LML, the canonical form and fixed point, the selm and primmel profiles, the mixed-profile capabilities, unknown-profile refusal and the profile manifests (SG-Profile-001, SG-Profile-002, SG-Profile-003). The released 0.0.22 engine passes the same 686-case suite it pins (16 documents, in the classes reader 25, evaluator 54, validator 131, projector 197 and engine 686).",
     },
     planned: {
       label: "Remaining open items",
@@ -236,7 +236,7 @@ namespace PrimmelNamespace {
       ],
     },
     gaps:
-      "The Selagraph-side interchange ships in 0.0.20 and in the 0.0.21 release: 23 interchange cases in the 527-case suite on main and in the 0.0.21 release, and the selm and primmel profile model libraries published in selagraph/selagraph-models. What remains open is the Primmel-side migration and the cross-implementation contract evidence (primmel/primmel-ts#327, lutaml/lutaml#2111, lutaml/lutaml-rs#205).",
+      "The Selagraph-side interchange ships in 0.0.20 and in the 0.0.22 release: 23 interchange cases in the 686-case suite on main and in the 0.0.22 release, and the selm and primmel profile model libraries published in selagraph/selagraph-models. What remains open is the Primmel-side migration and the cross-implementation contract evidence (primmel/primmel-ts#327, lutaml/lutaml#2111, lutaml/lutaml-rs#205).",
   },
 
   program: {
@@ -405,7 +405,7 @@ namespace PrimmelNamespace {
     {
       label: "Tools",
       href: "/tools/",
-      text: "The tool surface: what 0.0.21 ships, including the interchange surface.",
+      text: "The tool surface: what 0.0.22 ships, including the interchange surface.",
     },
     {
       label: "Status",

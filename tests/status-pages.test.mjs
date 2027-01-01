@@ -15,34 +15,34 @@ import {
 import { CONFORMANCE } from "../src/data/conformance.mjs";
 import { allDocuments } from "../src/data/specifications.mjs";
 
-test("the conformance record matches the 527-case suite on main and in the released 0.0.21 engine", () => {
-  assert.equal(CONFORMANCE.cases, 527);
-  assert.equal(CONFORMANCE.passed, 527);
+test("the conformance record matches the 686-case suite on main and in the released 0.0.22 engine", () => {
+  assert.equal(CONFORMANCE.cases, 686);
+  assert.equal(CONFORMANCE.passed, 686);
   assert.equal(CONFORMANCE.documents, 16);
   assert.equal(CONFORMANCE.interchangeCases, 23);
   assert.equal(CONFORMANCE.interchangeFiles, 7);
   assert.equal(CONFORMANCE.samples, 21);
   assert.equal(CONFORMANCE.updated, "2027-01-01");
-  assert.equal(CONFORMANCE.released.version, "0.0.21");
-  assert.equal(CONFORMANCE.released.cases, 527);
-  assert.equal(CONFORMANCE.released.passed, 527);
+  assert.equal(CONFORMANCE.released.version, "0.0.22");
+  assert.equal(CONFORMANCE.released.cases, 686);
+  assert.equal(CONFORMANCE.released.passed, 686);
   assert.equal(CONFORMANCE.released.documents, 16);
   assert.deepEqual(CONFORMANCE.released.classes, {
     reader: 25,
-    evaluator: 49,
-    validator: 114,
-    projector: 151,
-    engine: 527,
+    evaluator: 54,
+    validator: 131,
+    projector: 197,
+    engine: 686,
   });
   assert.equal(CONFORMANCE.r8Href, "https://www.selagraph.org/docs/documents/r8/document.html");
   assert.deepEqual(
     CONFORMANCE.classes.map((entry) => [entry.name, entry.cases]),
     [
       ["reader", 25],
-      ["evaluator", 49],
-      ["validator", 114],
-      ["projector", 151],
-      ["engine", 527],
+      ["evaluator", 54],
+      ["validator", 131],
+      ["projector", 197],
+      ["engine", 686],
     ]
   );
   let previous = 0;
@@ -123,8 +123,8 @@ test("the status, conformance, roadmap and status.json pages share the data", ()
   for (const key of ["schemaVersion", "version", "updated", "conformance", "capabilities"]) {
     assert.ok(schema.required.includes(key), `schema missing required ${key}`);
   }
-  assert.equal(engine.version, "0.0.21");
-  assert.equal(crates.find((entry) => entry.id === "cli").version, "0.0.21");
+  assert.equal(engine.version, "0.0.22");
+  assert.equal(crates.find((entry) => entry.id === "cli").version, "0.0.22");
   assert.equal(packages.length, 3);
   assert.equal(allDocuments.length, 36);
 });

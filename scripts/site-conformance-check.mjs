@@ -524,8 +524,8 @@ const REQUIRED_ROUTES = [
       "How to run the suite",
       "Per-runtime matrix",
       "Update timestamp",
-      "527 / 527",
-      "527 / 527 in released 0.0.21",
+      "686 / 686",
+      "686 / 686 in released 0.0.22",
     ],
   },
   {
@@ -547,7 +547,7 @@ const REQUIRED_ROUTES = [
     route: locale.route,
     file: `${locale.id}/index.html`,
     listing: false,
-    headings: [TRANSLATIONS[locale.id].ctaStart, "527 / 527 conformance cases"],
+    headings: [TRANSLATIONS[locale.id].ctaStart, "686 / 686 conformance cases"],
   })),
 ];
 
@@ -566,7 +566,7 @@ const REQUIRED_FILES = [
   { file: "llms.txt", min: 800, label: "llms.txt", contains: ["# Selagraph", "## Start", "/llms-full.txt", "/start/index.md"] },
   { file: "llms-full.txt", min: 20000, label: "llms-full.txt", contains: ["# Selagraph", "canonical_url:", "## "] },
   { file: "sitemap.md", min: 1500, label: "Markdown sitemap", contains: ["# Selagraph sitemap", "last updated", "Markdown"] },
-  { file: "status.json", min: 1000, label: "status.json", contains: ['"schemaVersion"', '"version": "0.0.21"', '"conformance"', '"capabilities"'] },
+  { file: "status.json", min: 1000, label: "status.json", contains: ['"schemaVersion"', '"version": "0.0.22"', '"conformance"', '"capabilities"'] },
   { file: "search-index.json", min: 1000, label: "search index", contains: ['"entries"', "www.selagraph.org/about/"] },
   { file: "schemas/status.schema.json", min: 500, label: "status JSON Schema", contains: ["$schema", "capabilities"] },
   { file: "og-image.svg", min: 300, label: "Open Graph image", contains: ["<svg", "Selagraph"] },
@@ -1391,8 +1391,8 @@ if (offenders.length) {
     "Try the playground",
     "cargo install selagraph-cli",
     `v${engine.version}`,
-    "527 / 527",
-    "527 / 527 in released 0.0.21",
+    "686 / 686",
+    "686 / 686 in released 0.0.22",
     "SG-Security-010 stubs",
     "2027",
     "Edition 1.0",
@@ -2278,8 +2278,8 @@ function distFileForSitePath(pathname) {
     problems.push("missing /conformance/");
   } else {
     for (const needle of [
-      "527 / 527",
-      "527 / 527 in released 0.0.21",
+      "686 / 686",
+      "686 / 686 in released 0.0.22",
       `${CONFORMANCE.interchangeCases} canonical LML interchange cases`,
       CONFORMANCE.updated,
       "selagraph test --conformance testsuite/",

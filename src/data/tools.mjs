@@ -11,7 +11,7 @@ import { capabilities, crates, engine, packages } from "./status.mjs";
 const cratesById = Object.fromEntries(crates.map((entry) => [entry.id, entry]));
 const packagesById = Object.fromEntries(packages.map((entry) => [entry.id, entry]));
 
-/** The 30 CLI verbs of selagraph-cli 0.0.21, grouped as the help prints them. */
+/** The 31 CLI verbs of selagraph-cli 0.0.22, grouped as the help prints them. */
 export const CLI_VERBS = [
   { group: "Document", verb: "parse", usage: "parse [--locale <tag>] <file>", what: "Print the parsed model graph as JSON." },
   { group: "Document", verb: "check", usage: "check [--format text|json|sarif] [--locale <tag>] [--watch] <file...>", what: "Validate documents against their loaded models; static checking runs before evaluation." },
@@ -29,6 +29,7 @@ export const CLI_VERBS = [
   { group: "Model", verb: "matrix", usage: "matrix <file>", what: "Print the projection matrix declared by the loaded models." },
   { group: "Model", verb: "round-trip", usage: "round-trip <file>", what: "Format, reparse and report every difference between the two graphs." },
   { group: "Model", verb: "lock", usage: "lock <file>", what: "Resolve model imports and write selagraph.lock with version, location and checksum." },
+  { group: "Model", verb: "registry", usage: "registry <resolve|verify|cache|info> [args]", what: "Resolve one model through the lockfile pin, the local and remote registry and the content-addressed cache; verify the registry index, transparency record and model checksum; inspect the cache." },
   { group: "Suite and interop", verb: "test", usage: "test --conformance <dir> [--class <reader|evaluator|validator|projector|engine>]", what: "Run the conformance suite (R8), optionally one conformance class." },
   { group: "Suite and interop", verb: "lsp", usage: "lsp", what: "Run the language server over stdin and stdout." },
   { group: "Agent and interactive", verb: "mcp", usage: "mcp", what: "Run the Model Context Protocol server over stdio." },
@@ -83,9 +84,10 @@ export const RUNTIME_SDKS = [  {
   },
 ];
 
-/** The C ABI exports of selagraph-ffi 0.0.21. */
+/** The C ABI exports of selagraph-ffi 0.0.22. */
 export const FFI_EXPORTS = [
   { name: "selagraph_version", what: "the engine version" },
+  { name: "selagraph_abi_version", what: "the C ABI major version the library implements (SELAGRAPH_ABI_VERSION, 1 for Edition 1.0)" },
   { name: "selagraph_parse", what: "parse a document; {\"ok\":true} or diagnostics" },
   { name: "selagraph_parse_json", what: "parse to the model graph as JSON" },
   { name: "selagraph_check", what: "parse, statically check and evaluate assertions" },
@@ -107,6 +109,10 @@ export const FFI_EXPORTS = [
   { name: "selagraph_profile_info", what: "the manifest, model and capabilities of a built-in canonical LML profile" },
   { name: "selagraph_profile_validate", what: "validation of a profile manifest, a profile-aware canonical LML document or a .selm model" },
   { name: "selagraph_evaluator_check", what: "delegation of check, coverage, verdict or evaluation to the external Primmel evaluator" },
+  { name: "selagraph_lock_options", what: "the resolved lockfile text and entries with registry options (registry, registry_url, cache_dir, offline)" },
+  { name: "selagraph_registry_resolve", what: "resolve one model through the lockfile pin, the local and remote registry and the content-addressed cache" },
+  { name: "selagraph_registry_verify", what: "verify the registry index, its transparency record and (where named) the model checksum" },
+  { name: "selagraph_registry_cache", what: "list the content-addressed cache entries and registry indexes and report corrupt entries" },
 ];
 
 export const FFI_EXPANDED = [
@@ -120,7 +126,7 @@ export const FFI_EXPANDED = [
   "lock",
 ];
 
-/** The 24 tools of the merged selagraph mcp server (selagraph/selagraph-rs#160, #166), as tools/list returns them. */
+/** The 25 tools of the merged selagraph mcp server (selagraph/selagraph-rs#160, #166, #190), as tools/list returns them. */
 export const MCP_TOOLS = [
   { name: "selagraph_parse", what: "the model graph JSON and the parse diagnostics" },
   { name: "selagraph_check", what: "the diagnostics of parsing, static checking and evaluation" },
@@ -136,6 +142,7 @@ export const MCP_TOOLS = [
   { name: "selagraph_matrix", what: "the projection matrix rows of the loaded models" },
   { name: "selagraph_round_trip", what: "the loss report of the canonical round trip" },
   { name: "selagraph_lock", what: "the resolved lockfile text and entries (verified against selagraph.lock)" },
+  { name: "selagraph_registry", what: "model registry lookup, cache and verification: resolve a model, verify the registry index, transparency record and model checksum, inspect the content-addressed cache" },
   { name: "selagraph_test", what: "the conformance suite report from a directory or an in-memory file map, optionally one class" },
   { name: "selagraph_protect", what: "the Extension 7 protection pipeline result, projected to a target" },
   { name: "selagraph_verify_chain", what: "the chain anchor verification: parents, signer, payload hash, signature, timestamps" },
@@ -159,10 +166,10 @@ export const MCP_RESOURCES = [
 /** The prompts of prompts/list. */
 export const MCP_PROMPTS = ["validate", "fix", "project", "convert", "protect", "review"];
 
-/** What the released 0.0.21 server carries (unchanged from 0.0.20), against the 0.0.19 baseline. */
+/** What the released 0.0.22 server carries (25 tools, adding the registry tool), against the 0.0.19 baseline. */
 export const MCP_RELEASED = {
-  version: "0.0.21",
-  tools: 24,
+  version: "0.0.22",
+  tools: 25,
   protocolVersion: "2025-11-25",
   previous: {
     version: "0.0.19",
@@ -227,14 +234,14 @@ export const LML_PROFILE_SURFACE = {
     "canonical LML 1.0 import, validation and export — selagraph import and selagraph export, the LML interchange API and the selagraph_import_lml / selagraph_export_lml C ABI and wasm entry points; project --target lml keeps its legacy-compatible instance-text form",
     "the selm and primmel profiles — selagraph profile list|info|validate|model|manifest, canonical LML Profile manifests, require and namespace declarations, capability negotiation, lossless foreign-profile preservation (SG-Profile-001..004) and the published profile model libraries in selagraph/selagraph-models",
     "Primmel embedding and the evaluator adapter — selagraph evaluator check|coverage|verdict|evaluate over the selagraph-evaluator/1 protocol, with degraded SG-Evaluator-001 and no fabricated verdict when the evaluator is unavailable",
-    "the conformance proof — 23 canonical LML interchange cases in 7 clause files of the 527-case suite across 16 documents on main and in the 0.0.21 release, all passing",
+    "the conformance proof — 23 canonical LML interchange cases in 7 clause files of the 686-case suite across 16 documents on main and in the 0.0.22 release, all passing",
     "the 24-tool MCP server (selagraph/selagraph-rs#160, #166) — 19 engine tools plus 5 canonical LML, profile and evaluator tools, with resources and prompts and protocol versions 2024-11-05 to 2025-11-25",
   ],
   rows: [
     {
       surface: "CLI verbs",
       today:
-        "0.0.20: 30 verbs including import, export, profile list|info|validate|model|manifest and evaluator check|coverage|verdict|evaluate alongside project --target lml, fmt, round-trip, lock and check",
+        "0.0.22: 31 verbs including import, export, profile list|info|validate|model|manifest, evaluator check|coverage|verdict|evaluate and registry resolve|verify|cache|info alongside project --target lml, fmt, round-trip, lock and check",
       planned: "released in 0.0.20",
       ref: "selagraph/selagraph-rs#165",
       href: "https://github.com/selagraph/selagraph-rs/issues/165",
@@ -250,7 +257,7 @@ export const LML_PROFILE_SURFACE = {
     {
       surface: "MCP server",
       today:
-        "0.0.20: 24 tools (19 engine tools plus 5 canonical LML, profile and evaluator tools), specification/model/type/diagnostic/profile resources, 6 prompts and protocol versions 2024-11-05 to 2025-11-25",
+        "0.0.22: 25 tools (19 engine tools plus 5 canonical LML, profile and evaluator tools plus the registry tool), specification/model/type/diagnostic/profile resources, 6 prompts and protocol versions 2024-11-05 to 2025-11-25",
       planned: "released in 0.0.20",
       ref: "selagraph/selagraph-rs#165",
       href: "https://github.com/selagraph/selagraph-rs/issues/165",

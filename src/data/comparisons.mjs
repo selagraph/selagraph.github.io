@@ -28,7 +28,7 @@ export const DIMENSIONS = [
   { id: "maturity", label: "Maturity" },
 ];
 
-/** Selagraph's position, for engine 0.0.21. */
+/** Selagraph's position, for engine 0.0.22. */
 export const SELAGRAPH_POSITION = {
   semantics:
     "Types are values declared by imported models: a section, note or requirement states its type; the parser knows no domain keyword.",
@@ -44,7 +44,7 @@ export const SELAGRAPH_POSITION = {
     "The document is a typed model graph; the vocabulary is data; introspection (types.available, model.describe) and machine-readable model descriptions are built in.",
   license: "MIT for the engine, CLI and runtime packages; specifications and site prose CC BY 4.0.",
   maturity:
-    `Engine ${engine.version} released on crates.io (pre-1.0); 527 of 527 conformance cases across 16 documents on main and in the released ${engine.version} engine (23 canonical LML interchange cases); 36 specification documents of Edition 1.0 (revision 2027-01-01); 27 models in the R5 model library catalogue; runtime packages on PyPI, RubyGems and npm.`,
+    `Engine ${engine.version} released on crates.io (pre-1.0); 686 of 686 conformance cases across 16 documents on main and in the released ${engine.version} engine (23 canonical LML interchange cases); 36 specification documents of Edition 1.0 (revision 2027-01-01); 27 models in the R5 model library catalogue; runtime packages on PyPI, RubyGems and npm.`,
 };
 
 export const COMPARISONS = [
@@ -246,7 +246,7 @@ export const COMPARISONS = [
 
 export const comparisonBySlug = (slug) => COMPARISONS.find((entry) => entry.slug === slug);
 
-/** The surfaces selagraph convert reads and writes (engine 0.0.21). */
+/** The surfaces selagraph convert reads and writes (engine 0.0.22). */
 export const CONVERT_SURFACES = [
   {
     id: "asciidoc",
@@ -377,7 +377,7 @@ export const MIGRATION = {
   interchange: {
     heading: "Canonical LML interchange",
     body:
-      "Document conversion is one direction of interoperability; model exchange is the other. Canonical LML (RS 3001 and RS 3010) is the interchange interface between Selagraph, Primmel and other LML tools. The Selagraph side is released in 0.0.20 (selagraph/selagraph-rs#166–#167, selagraph/testsuite#18, selagraph/selagraph-models#6): the 527-case conformance suite on main and in the 0.0.21 release carries 23 interchange cases and the selm and primmel profile models are published. The remaining open items are listed below.",
+      "Document conversion is one direction of interoperability; model exchange is the other. Canonical LML (RS 3001 and RS 3010) is the interchange interface between Selagraph, Primmel and other LML tools. The Selagraph side is released in 0.0.20 (selagraph/selagraph-rs#166–#167, selagraph/testsuite#18, selagraph/selagraph-models#6): the 686-case conformance suite on main and in the 0.0.22 release carries 23 interchange cases and the selm and primmel profile models are published. The remaining open items are listed below.",
     points: [
       "A profile is a canonical LML model package plus a manifest in a reserved namespace: primmel (urn:primmel:vocab:) and selm (https://www.selagraph.org/ns/selm#). No new LML keywords are added.",
       "From 0.0.20 a .selm model compiles to canonical LML and round-trips losslessly through the Selagraph profile; the canonical LML export is selagraph export (project --target lml keeps its legacy-compatible instance-text form).",

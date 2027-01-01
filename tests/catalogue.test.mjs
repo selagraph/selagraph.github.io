@@ -181,18 +181,18 @@ test("the footer and use-case resources link the new pages", () => {
   }
 });
 
-test("runtime versions and package bindings stay accurate with the engine at 0.0.21", () => {
-  assert.equal(engine.version, "0.0.21");
-  assert.equal(engine.cliVersion, "0.0.21");
-  assert.deepEqual(packages.map((entry) => entry.currentVersion), ["0.0.8", "0.0.9", "0.0.8"]);
-  assert.deepEqual(packages.map((entry) => entry.engineVersion), ["0.0.20", "0.0.20", "0.0.20"]);
-  assert.equal(RUNTIME_ENGINE_VERSION, "0.0.20");
+test("runtime versions and package bindings stay accurate with the engine at 0.0.22", () => {
+  assert.equal(engine.version, "0.0.22");
+  assert.equal(engine.cliVersion, "0.0.22");
+  assert.deepEqual(packages.map((entry) => entry.currentVersion), ["0.0.9", "0.0.10", "0.0.9"]);
+  assert.deepEqual(packages.map((entry) => entry.engineVersion), ["0.0.21", "0.0.21", "0.0.21"]);
+  assert.equal(RUNTIME_ENGINE_VERSION, "0.0.21");
   for (const pkg of packages) {
-    assert.match(pkg.binds, /0\.0\.20/, `${pkg.id} binds copy`);
+    assert.match(pkg.binds, /0\.0\.21/, `${pkg.id} binds copy`);
   }
   const status = readFileSync("src/pages/status.astro", "utf8");
   assert.match(status, /RUNTIME_ENGINE_VERSION/);
-  assert.doesNotMatch(status, /bind engine\s+0\.0\.20/);
+  assert.doesNotMatch(status, /bind engine\s+0\.0\.21/);
   const provenance = capabilityById.provenance;
   assert.ok(provenance, "no provenance capability");
   assert.equal(provenance.state, "released");
@@ -201,7 +201,7 @@ test("runtime versions and package bindings stay accurate with the engine at 0.0
   assert.match(provenance.where, /^released/);
   assert.match(provenance.what.join(" "), /NISO TRACE/);
   assert.match(provenance.what.join(" "), /ML-DSA/);
-  assert.equal(crates.find((entry) => entry.id === "cli").version, "0.0.21");
+  assert.equal(crates.find((entry) => entry.id === "cli").version, "0.0.22");
 });
 
 test("the agent surface carries the new catalogue and pages", () => {
@@ -231,9 +231,9 @@ test("the agent surface carries the new catalogue and pages", () => {
   }
   for (const file of ["public/well-known/selagraph.json", "public/.well-known/selagraph.json"]) {
     const descriptor = JSON.parse(readFileSync(file, "utf8"));
-    assert.equal(descriptor.version, "0.0.21");
-    assert.equal(descriptor.cli.verbs, 30);
-    assert.equal(descriptor.mcp.releasedTools, 24);
+    assert.equal(descriptor.version, "0.0.22");
+    assert.equal(descriptor.cli.verbs, 31);
+    assert.equal(descriptor.mcp.releasedTools, 25);
     assert.equal(descriptor.specification.documents, 36);
     assert.equal(descriptor.specification.edition, "1.0");
     assert.equal(descriptor.specification.status, "published");
