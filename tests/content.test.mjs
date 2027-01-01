@@ -115,14 +115,14 @@ test("the wasm crypto claim is consistent and names the real 0.0.19 behaviour", 
   }
   assert.match(securityText, /AES-256-GCM/);
   assert.match(securityText, /ML-DSA/);
-  assert.match(engineCapability.where, /selagraph 0\.0\.21/);
+  assert.match(engineCapability.where, /selagraph 0\.0\.22/);
   const raw = readFileSync("src/data/status.mjs", "utf8");
   assert.doesNotMatch(raw, /classifies and validates only/);
   assert.doesNotMatch(raw, /reports <code>SG-Security-010<\/code> for cryptographic/);
-  assert.equal(engine.version, "0.0.21");
+  assert.equal(engine.version, "0.0.22");
   const conformance = capabilities.find((entry) => entry.id === "conformance");
-  assert.match(conformance.what.join(" "), /527/);
-  assert.match(conformance.where, /527-case suite/);
+  assert.match(conformance.what.join(" "), /686/);
+  assert.match(conformance.where, /686-case suite/);
   assert.match(conformance.what.join(" "), /23 canonical LML interchange cases/);
 });
 

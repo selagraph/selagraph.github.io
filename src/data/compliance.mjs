@@ -3,7 +3,7 @@
 //
 // They are proposals and runnable artifacts for owner review (selagraph/selagraph
 // PR #40, issue #33) — not legal advice, not registry models and not part of
-// the 527-case conformance suite. This module states what each kit contains,
+// the 686-case conformance suite. This module states what each kit contains,
 // what runs today and what is proposed; src/pages/compliance.astro renders it.
 
 export const COMPLIANCE = {
@@ -189,12 +189,12 @@ export const COMPLIANCE = {
     {
       label: "Proposed conformance cases",
       state: "proposed",
-      detail: `The ${29} proposed cases (12 Machinery, 9 Battery passport, 8 CRA) are cases.proposed.yaml files, not part of the 527-case suite. Tracked in selagraph/testsuite#22.`,
+      detail: `The ${29} proposed cases (12 Machinery, 9 Battery passport, 8 CRA) are cases.proposed.yaml files, not part of the 686-case suite. Tracked in selagraph/testsuite#22.`,
     },
     {
       label: "Model fill-in validation and HTML/PDF/JSON-LD/JSON projections",
       state: "runs today",
-      detail: "The kit examples check clean and project through the model's own projections on the released engine; the artifacts were exercised on engine 0.0.19 and have not been re-run in CI on 0.0.21.",
+      detail: "The kit examples check clean and project through the model's own projections on the released engine; the artifacts were exercised on engine 0.0.19 and have not been re-run in CI on 0.0.22.",
     },
     {
       label: "Primmel obligations",
@@ -244,7 +244,7 @@ export const COMPLIANCE = {
     {
       ref: "selagraph/testsuite#22",
       href: "https://github.com/selagraph/testsuite/issues/22",
-      text: "Add conformance cases for 0.0.20–0.0.21 features and compliance kits — open.",
+      text: "Add conformance cases for 0.0.20–0.0.22 features and compliance kits — open.",
     },
     {
       ref: "selagraph/selagraph-rs#151",
