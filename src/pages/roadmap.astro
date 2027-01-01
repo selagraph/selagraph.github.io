@@ -16,7 +16,7 @@ const capitalise = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
   title="Roadmap"
   kicker="Roadmap"
   lede={`What is in progress and what has just shipped in the Selagraph reference implementation. The roadmap is rendered from the same status data as /status/ and /status.json: a capability is in progress until its release is recorded, with the issue that tracks it.`}
-  description="Selagraph roadmap: capabilities in progress with tracking issues, recently shipped 0.0.19 work and how to follow development."
+  description="Selagraph roadmap: capabilities in progress with tracking issues, recently shipped 0.0.20 work and how to follow development."
   toc={toc}
   schemaType="TechArticle"
   section="Roadmap"
@@ -72,7 +72,7 @@ const capitalise = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
 
   <ul>
     {
-      shipped.slice(0, 12).map((entry) => (
+      shipped.map((entry) => (
         <li>
           <strong>{capitalise(entry.name)}</strong> — {entry.where} (<a href={entry.href}>{entry.ref}</a>)
         </li>
@@ -92,7 +92,7 @@ const capitalise = (text) => `${text[0].toUpperCase()}${text.slice(1)}`;
     </li>
     <li>
       <a href="/conformance/" class="text-struct hover:underline">Conformance</a> —
-      the 508-case suite on main (485 in released 0.0.19) and the R8 classes.
+      the 527-case suite on main (508 in released 0.0.20) and the R8 classes.
     </li>
     <li>
       <a href="https://github.com/selagraph/selagraph-rs/issues" class="text-struct hover:underline">selagraph/selagraph-rs issues</a>

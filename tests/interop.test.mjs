@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { INTEROP, INTEROP_ISSUES, INTEROP_MERGED } from "../src/data/interop.mjs";
-import { capabilities, IN_PROGRESS, landing } from "../src/data/status.mjs";
+import { capabilities, IN_PROGRESS, landing, RELEASED, shipped } from "../src/data/status.mjs";
 import { FOOTER_GROUPS } from "../src/data/navigation.mjs";
 import { USE_CASES } from "../src/data/use-cases.mjs";
 import { MIGRATION } from "../src/data/comparisons.mjs";
@@ -31,16 +31,16 @@ test("the interchange contract keeps the reserved namespaces and the grammar inv
   assert.match(contract, /lossless|without dropping/i);
   assert.match(contract, /fixed-point|fixed point|C\(C\(d\)\)/);
   assert.match(contract, /delegat/i);
-  assert.match(INTEROP.today.lead, /0\.0\.19/);
-  assert.match(INTEROP.today.lead, /merged on main/);
-  assert.match(INTEROP.today.boundary, /not ship in selagraph 0\.0\.19/);
-  assert.match(INTEROP.today.boundary, /485-case suite/);
-  assert.match(INTEROP.conformance.proved.body, /508 of 508/);
+  assert.match(INTEROP.today.lead, /0\.0\.20/);
+  assert.match(INTEROP.today.lead, /released/);
+  assert.match(INTEROP.today.boundary, /remains open/);
+  assert.match(INTEROP.today.boundary, /508-case suite/);
+  assert.match(INTEROP.conformance.proved.body, /527 of 527/);
   assert.match(INTEROP.conformance.proved.body, /16 documents/);
   assert.match(INTEROP.conformance.proved.body, /23 canonical LML interchange cases/);
-  assert.match(INTEROP.conformance.proved.body, /485-case suite/);
+  assert.match(INTEROP.conformance.proved.body, /508-case suite/);
   assert.match(INTEROP.conformance.gaps, /primmel\/primmel-ts#327/);
-  assert.match(INTEROP.conformance.gaps, /not yet in a release/);
+  assert.match(INTEROP.conformance.gaps, /ships in 0\.0\.20/);
 });
 
 test("the interchange page lists the merged pull requests that landed the proof", () => {
@@ -97,25 +97,26 @@ test("the interchange issue map names every program issue with a resolvable link
   }
 });
 
-test("status.mjs records canonical LML interchange as in progress, not shipped", () => {
+test("status.mjs records canonical LML interchange as released from 0.0.20", () => {
   const capability = byId["lml-interchange"];
   assert.ok(capability, "no lml-interchange capability");
-  assert.equal(capability.state, IN_PROGRESS);
+  assert.equal(capability.state, RELEASED);
+  assert.equal(capability.since, "0.0.20");
   assert.equal(capability.ref, "selagraph/selagraph#38");
   assert.equal(capability.href, "https://github.com/selagraph/selagraph/issues/38");
-  assert.match(capability.where, /^[a-z]/);
-  assert.match(capability.where, /implemented on main/);
-  assert.match(capability.where, /0\.0\.19/);
-  assert.ok(capability.notYet && capability.notYetClause);
-  assert.doesNotMatch(`${capability.where} ${capability.notYet} ${capability.what.join(" ")}`, /^released/);
+  assert.match(capability.where, /^released/);
+  assert.match(capability.where, /0\.0\.20/);
+  assert.equal(capability.notYet, undefined);
+  assert.equal(capability.notYetClause, undefined);
   assert.ok(capability.what.join(" ").includes("23 canonical LML interchange cases"));
-  assert.ok(capability.what.join(" ").includes("508-case suite"));
+  assert.ok(capability.what.join(" ").includes("527-case suite"));
   assert.ok(capability.what.join(" ").includes("registry/selm/1.0/"));
-  assert.ok(landing.includes(capability));
+  assert.ok(shipped.includes(capability));
+  assert.ok(!landing.includes(capability));
   assert.doesNotThrow(() => new RegExp(capability.mention, "i"));
 });
 
-test("the interchange copy never claims a shipped interchange profile", () => {
+test("the interchange copy never claims a pending release", () => {
   const pages = [
     "src/data/interop.mjs",
     "src/data/status.mjs",
@@ -130,16 +131,15 @@ test("the interchange copy never claims a shipped interchange profile", () => {
     "src/pages/index.astro",
   ];
   const pending = /\bLML\b[^.]{0,32}(?:is in progress|is unreleased|is not released|is not yet released|is still pending|does not exist yet)/i;
-  const shipped = /canonical LML interchange[^.]{0,32}(?:is released|is shipped|has shipped|is available|ships today)/i;
   for (const path of pages) {
     const raw = readFileSync(path, "utf8");
     assert.doesNotMatch(raw, pending, `${path}: claims an LML state the status data does not have`);
-    assert.doesNotMatch(raw, shipped, `${path}: claims the interchange program is shipped`);
   }
+  assert.match(readFileSync("src/pages/lml-interchange.astro", "utf8"), /released in \{engine\.name\}/);
 });
 
 test("tools, use cases, migration, navigation and learn carry the interchange links", () => {
-  assert.equal(LML_PROFILE_SURFACE.status, IN_PROGRESS);
+  assert.equal(LML_PROFILE_SURFACE.status, "released");
   assert.ok(LML_PROFILE_SURFACE.rows.length >= 5);
   const surfaces = LML_PROFILE_SURFACE.rows.map((row) => row.surface).join(" | ");
   for (const needle of ["CLI verbs", "C ABI and wasm", "MCP server", "Runtime SDKs", "Evaluator adapter", "Profile manifests"]) {
@@ -159,7 +159,7 @@ test("tools, use cases, migration, navigation and learn carry the interchange li
   assert.equal(standards.embedding.title, "Embedding Primmel models");
   assert.match(standards.embedding.body, /Primmel/);
   assert.match(standards.embedding.body, /canonical LML/i);
-  assert.match(standards.embedding.points.join(" "), /in progress/);
+  assert.match(standards.embedding.points.join(" "), /Released in 0\.0\.20/);
   assert.match(standards.embedding.body, /urn:primmel:vocab:/);
   assert.ok(standards.embedding.links.some((link) => link.href === "https://github.com/selagraph/selagraph/issues/38"));
   assert.ok(standards.issues.some((issue) => issue.ref === "selagraph/selagraph#38"));
@@ -168,7 +168,7 @@ test("tools, use cases, migration, navigation and learn carry the interchange li
 
   assert.ok(MIGRATION.interchange, "the migration guide has no interchange block");
   assert.equal(MIGRATION.interchange.heading, "Canonical LML interchange");
-  assert.match(MIGRATION.interchange.body, /in progress/);
+  assert.match(MIGRATION.interchange.body, /released in 0\.0\.20/);
   for (const ref of ["selagraph/selagraph#38", "lutaml/docs#27", "primmel/spec#108"]) {
     assert.ok(MIGRATION.interchange.issues.some((issue) => issue.ref === ref), `migration misses ${ref}`);
   }
@@ -202,16 +202,17 @@ test("the interchange page and descriptors are present in the sources", () => {
   }
   for (const file of ["public/well-known/selagraph.json", "public/.well-known/selagraph.json"]) {
     const descriptor = JSON.parse(readFileSync(file, "utf8"));
-    assert.equal(descriptor.interchange?.status, IN_PROGRESS, `${file}: interchange status`);
+    assert.equal(descriptor.interchange?.status, RELEASED, `${file}: interchange status`);
     assert.equal(descriptor.links?.interchange, "https://www.selagraph.org/lml-interchange/");
     assert.equal(descriptor.interchange?.profiles?.selm, "https://www.selagraph.org/ns/selm#");
     assert.equal(descriptor.interchange?.profiles?.primmel, "urn:primmel:vocab:");
-    assert.equal(descriptor.conformance?.cases, 508, `${file}: conformance cases`);
+    assert.equal(descriptor.conformance?.cases, 527, `${file}: conformance cases`);
     assert.equal(descriptor.conformance?.documents, 16, `${file}: conformance documents`);
     assert.equal(descriptor.conformance?.interchangeCases, 23, `${file}: interchange cases`);
-    assert.equal(descriptor.conformance?.released?.cases, 485, `${file}: released conformance cases`);
+    assert.equal(descriptor.conformance?.released?.version, "0.0.20", `${file}: released conformance version`);
+    assert.equal(descriptor.conformance?.released?.cases, 508, `${file}: released conformance cases`);
     assert.equal(descriptor.interchange?.interchangeCases, 23, `${file}: interchange document cases`);
-    assert.match(descriptor.interchange?.state ?? "", /implemented on main/);
+    assert.match(descriptor.interchange?.state ?? "", /released in selagraph 0\.0\.20/);
     assert.ok(descriptor.interchange?.profileModels?.selm, `${file}: selm profile model`);
     assert.ok(descriptor.interchange?.profileModels?.primmel, `${file}: primmel profile model`);
   }

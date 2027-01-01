@@ -173,7 +173,7 @@ const REQUIRED_ROUTES = [
       "Rules and derivation",
       "Executable conformance",
       "Purity",
-      "Released in selagraph 0.0.19",
+      "Released in selagraph 0.0.20",
     ],
   },
   {
@@ -398,7 +398,7 @@ const REQUIRED_ROUTES = [
       "Machine-readable discovery",
       "selagraph mcp",
       "selagraph lsp",
-      "23 verbs",
+      `${CLI_VERBS.length} verbs`,
       ...MCP_TOOLS.map((tool) => tool.name),
       LML_PROFILE_SURFACE.heading,
     ],
@@ -435,7 +435,8 @@ const REQUIRED_ROUTES = [
       "How to run the suite",
       "Per-runtime matrix",
       "Update timestamp",
-      "508 / 508",
+      "527 / 527",
+      "508 / 508 in released 0.0.20",
     ],
   },
   {
@@ -457,7 +458,7 @@ const REQUIRED_ROUTES = [
     route: locale.route,
     file: `${locale.id}/index.html`,
     listing: false,
-    headings: [TRANSLATIONS[locale.id].ctaStart, "508 / 508 conformance cases"],
+    headings: [TRANSLATIONS[locale.id].ctaStart, "527 / 527 conformance cases"],
   })),
 ];
 
@@ -476,7 +477,7 @@ const REQUIRED_FILES = [
   { file: "llms.txt", min: 800, label: "llms.txt", contains: ["# Selagraph", "## Start", "/llms-full.txt", "/start/index.md"] },
   { file: "llms-full.txt", min: 20000, label: "llms-full.txt", contains: ["# Selagraph", "canonical_url:", "## "] },
   { file: "sitemap.md", min: 1500, label: "Markdown sitemap", contains: ["# Selagraph sitemap", "last updated", "Markdown"] },
-  { file: "status.json", min: 1000, label: "status.json", contains: ['"schemaVersion"', '"version": "0.0.19"', '"conformance"', '"capabilities"'] },
+  { file: "status.json", min: 1000, label: "status.json", contains: ['"schemaVersion"', '"version": "0.0.20"', '"conformance"', '"capabilities"'] },
   { file: "search-index.json", min: 1000, label: "search index", contains: ['"entries"', "www.selagraph.org/about/"] },
   { file: "schemas/status.schema.json", min: 500, label: "status JSON Schema", contains: ["$schema", "capabilities"] },
   { file: "og-image.svg", min: 300, label: "Open Graph image", contains: ["<svg", "Selagraph"] },
@@ -1295,8 +1296,8 @@ if (offenders.length) {
     "Try the playground",
     "cargo install selagraph-cli",
     `v${engine.version}`,
-    "508 / 508",
-    "485 / 485 in released 0.0.19",
+    "527 / 527",
+    "508 / 508 in released 0.0.20",
     "SG-Security-010 stubs",
     "2027",
     "working drafts",
@@ -1624,7 +1625,7 @@ if (offenders.length) {
     }
     if (!text.includes(LML_PROFILE_SURFACE.heading)) problems.push("/tools/: missing the LML interchange section heading");
     if (!html.includes('href="/lml-interchange/"')) problems.push("/tools/: no link to /lml-interchange/");
-    if (!text.includes(LML_PROFILE_SURFACE.status)) problems.push("/tools/: interchange surface does not say in progress");
+    if (!text.includes(LML_PROFILE_SURFACE.status)) problems.push("/tools/: interchange surface does not state its status");
     for (const row of LML_PROFILE_SURFACE.rows) {
       if (!text.includes(row.surface)) problems.push(`/tools/: missing interchange surface ${row.surface}`);
       if (!text.includes(row.planned)) problems.push(`/tools/: missing interchange plan for ${row.surface}`);
@@ -1852,8 +1853,8 @@ function distFileForSitePath(pathname) {
     if (!interchange) {
       problems.push("status.mjs has no lml-interchange capability");
     } else {
-      if (interchange.state !== IN_PROGRESS) problems.push("lml-interchange is not recorded as in progress");
-      if (!saysState(text, interchange)) problems.push("/lml-interchange/ does not say in progress");
+      if (interchange.state !== RELEASED) problems.push("lml-interchange is not recorded as released");
+      if (!saysState(text, interchange)) problems.push("/lml-interchange/ does not say released");
       if (!html.includes(interchange.href)) problems.push(`/lml-interchange/ does not link ${interchange.ref}`);
     }
     for (const needle of [
@@ -1913,12 +1914,12 @@ function distFileForSitePath(pathname) {
       problems.push(`${rel}: no link to ${href}`);
     }
   }
-  // The agent-facing descriptor records the program as in progress.
+  // The agent-facing descriptor records the program's state.
   const descriptorFile = join(siteDir, "well-known/selagraph.json");
   if (existsSync(descriptorFile)) {
     try {
       const descriptor = JSON.parse(readFileSync(descriptorFile, "utf8"));
-      if (descriptor.interchange?.status !== IN_PROGRESS) problems.push("descriptor interchange status is not in progress");
+      if (descriptor.interchange?.status !== RELEASED) problems.push("descriptor interchange status is not released");
       if (!descriptor.links?.interchange) problems.push("descriptor lacks links.interchange");
       for (const namespace of Object.values(descriptor.interchange?.profiles ?? {})) {
         if (!INTEROP.profiles.reserved.some((profile) => profile.namespace === namespace)) {
@@ -2024,8 +2025,8 @@ function distFileForSitePath(pathname) {
     problems.push("missing /conformance/");
   } else {
     for (const needle of [
+      "527 / 527",
       "508 / 508",
-      "485 / 485",
       `${CONFORMANCE.interchangeCases} canonical LML interchange cases`,
       CONFORMANCE.updated,
       "selagraph test --conformance testsuite/",

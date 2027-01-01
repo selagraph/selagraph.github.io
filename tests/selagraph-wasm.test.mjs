@@ -89,7 +89,7 @@ test("the engine projects to every target the playground offers", async () => {
 
   const pdf = wasm.project(DOCUMENT, "pdf");
   assert.equal(pdf.ok, true);
-  assert.match(pdf.output, /^%PDF-1\.4/);
+  assert.match(pdf.output, /^%PDF-2\.0/);
   const svg = wasm.project(DOCUMENT, "svg");
   assert.equal(svg.ok, true);
   assert.match(svg.output, /<svg/);

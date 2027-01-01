@@ -51,7 +51,7 @@ const stack = [
   {
     id: "abi",
     name: "C ABI and WebAssembly",
-    install: "selagraph-ffi 0.0.19 · selagraph.wasm",
+    install: "selagraph-ffi 0.0.20 · selagraph.wasm",
     version: engine.version,
     detail: "The C ABI cdylib and header, the pinned wasm build, the browser bundle and the WASI command line.",
     href: "/start/c-abi-wasm/",
@@ -831,8 +831,8 @@ const sections = [
       </p>
       <p class="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-dim">
         The <a href={capability("conformance").href} class="text-struct hover:underline">conformance suite</a>
-        passes {CONFORMANCE.passed} of {CONFORMANCE.cases} cases on main ({CONFORMANCE.interchangeCases}
-        canonical LML interchange cases across {CONFORMANCE.documents} documents; the released{" "}
+        passes {CONFORMANCE.passed} of {CONFORMANCE.cases} cases on main ({CONFORMANCE.interchangeCases}{" "}
+        <a href={capability("lml-interchange").href} class="text-struct hover:underline">canonical LML interchange cases</a> across {CONFORMANCE.documents} documents; the released{" "}
         {CONFORMANCE.released.version} engine passes the {CONFORMANCE.released.cases}-case suite it
         pins) with all 21 syntax-v2 samples, and the edition-5
         specifications are published as working drafts at

@@ -17,7 +17,7 @@ const toc = [
 <Page
   title="Conformance"
   kicker="The executable specification"
-  lede={`Selagraph's conformance suite (R8) holds ${CONFORMANCE.cases} cases across the ${CONFORMANCE.documents} edition-5 documents on the engine's main branch, including ${CONFORMANCE.interchangeCases} canonical LML interchange cases; the reference engine passes ${CONFORMANCE.passed} of ${CONFORMANCE.cases} on main. The released engine ${engine.version} passes the ${CONFORMANCE.released.cases}-case suite it pins. Every runtime binds the same engine and runs the same suite.`}
+  lede={`Selagraph's conformance suite (R8) holds ${CONFORMANCE.cases} cases across the ${CONFORMANCE.documents} edition-5 documents on the engine's main branch, including ${CONFORMANCE.interchangeCases} canonical LML interchange cases; the reference engine passes ${CONFORMANCE.passed} of ${CONFORMANCE.cases} on main. The released engine ${engine.version} passes the ${CONFORMANCE.released.cases}-case suite it pins (in the classes reader ${CONFORMANCE.released.classes.reader}, evaluator ${CONFORMANCE.released.classes.evaluator}, validator ${CONFORMANCE.released.classes.validator}, projector ${CONFORMANCE.released.classes.projector} and engine ${CONFORMANCE.released.classes.engine}). Every runtime binds the same engine and runs the same suite.`}
   description={`Selagraph conformance: ${CONFORMANCE.passed} of ${CONFORMANCE.cases} cases across ${CONFORMANCE.documents} documents on main (${CONFORMANCE.interchangeCases} interchange cases); the released ${CONFORMANCE.released.version} suite is ${CONFORMANCE.released.passed} of ${CONFORMANCE.released.cases}. The five cumulative R8 classes, how to run the suite and the per-runtime matrix.`}
   toc={toc}
   schemaType="TechArticle"
@@ -28,7 +28,7 @@ const toc = [
   <dl class="not-prose my-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     <div class="rounded-lg border border-line bg-panel p-5">
       <dt class="font-mono text-xl font-bold text-sigil">{CONFORMANCE.passed} / {CONFORMANCE.cases}</dt>
-      <dd class="mt-2 text-[13px] leading-snug text-dim">cases pass on main (next release); the released {CONFORMANCE.released.version} passes {CONFORMANCE.released.passed} / {CONFORMANCE.released.cases}</dd>
+      <dd class="mt-2 text-[13px] leading-snug text-dim">cases pass on main (next release); {CONFORMANCE.released.passed} / {CONFORMANCE.released.cases} in released {CONFORMANCE.released.version}</dd>
     </div>
     <div class="rounded-lg border border-line bg-panel p-5">
       <dt class="font-mono text-xl font-bold text-sigil">{CONFORMANCE.documents}</dt>

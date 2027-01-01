@@ -31,10 +31,10 @@ export const EDITION5_REWRITE = {
 /** The grammar source quoted by the grammar excerpts. */
 export const GRAMMAR_SOURCE = {
   repository: "https://github.com/selagraph/selagraph-rs",
-  tag: "selagraph-v0.0.19",
+  tag: "selagraph-v0.0.20",
   path: "selagraph/grammar/selagraph.parg",
-  href: "https://github.com/selagraph/selagraph-rs/blob/selagraph-v0.0.19/selagraph/grammar/selagraph.parg",
+  href: "https://github.com/selagraph/selagraph-rs/blob/selagraph-v0.0.20/selagraph/grammar/selagraph.parg",
   artifactHref:
-    "https://github.com/selagraph/selagraph-rs/blob/selagraph-v0.0.19/selagraph/grammar/selagraph.artifact.json",
-  label: "selagraph.parg at selagraph-v0.0.19",
+    "https://github.com/selagraph/selagraph-rs/blob/selagraph-v0.0.20/selagraph/grammar/selagraph.artifact.json",
+  label: "selagraph.parg at selagraph-v0.0.20",
 };

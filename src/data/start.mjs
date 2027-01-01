@@ -347,7 +347,7 @@ console.log(engine.project(doc, "json").output);`,
     title: "Quickstart: C ABI and wasm",
     kicker: "Quickstart · C ABI and WebAssembly",
     lede:
-      "Bind the engine from any language through selagraph-ffi 0.0.19, or run the same engine in a browser or WASI sandbox with the wasm build pinned to selagraph 0.0.19.",
+      "Bind the engine from any language through selagraph-ffi 0.0.20, or run the same engine in a browser or WASI sandbox with the wasm build pinned to selagraph 0.0.20.",
     install: ["cargo build -p selagraph-ffi --release"],
     version: engine.version,
     registry: "source release",
@@ -372,7 +372,7 @@ selagraph_string_free(result);`,
     steps: [
       {
         title: "The C ABI",
-        body: "selagraph-ffi 0.0.19 exposes the engine verbs as JSON: selagraph_version, selagraph_parse, selagraph_parse_json, selagraph_check, selagraph_diagnostics, selagraph_evaluate, selagraph_project, selagraph_materialize, selagraph_matrix, selagraph_round_trip, selagraph_describe, selagraph_types, selagraph_fmt, selagraph_test, selagraph_test_files and selagraph_install_files, with the expanded verbs diff, merge, review, convert, render, protect, verify-chain and lock. Every string returned is freed with selagraph_string_free.",
+        body: "selagraph-ffi 0.0.20 exposes the engine verbs as JSON: selagraph_version, selagraph_parse, selagraph_parse_json, selagraph_check, selagraph_diagnostics, selagraph_evaluate, selagraph_project, selagraph_materialize, selagraph_matrix, selagraph_round_trip, selagraph_describe, selagraph_types, selagraph_fmt, selagraph_test, selagraph_test_files and selagraph_install_files, with the expanded verbs diff, merge, review, convert, render, protect, verify-chain and lock, and the canonical LML exports selagraph_import_lml, selagraph_export_lml, selagraph_lml_round_trip, selagraph_profile_info, selagraph_profile_validate and selagraph_evaluator_check. Every string returned is freed with selagraph_string_free.",
       },
       {
         title: "The wasm build",
