@@ -78,7 +78,7 @@
       "language": "Python",
       "registry": "PyPI",
       "name": "selagraph",
-      "version": "0.0.7",
+      "version": "0.0.8",
       "install": "pip install selagraph",
       "url": "https://pypi.org/project/selagraph/",
       "binds": "the C ABI (libselagraph) through ctypes; the platform wheel bundles the engine library"
@@ -87,7 +87,7 @@
       "language": "Ruby",
       "registry": "RubyGems",
       "name": "selagraph",
-      "version": "0.0.8",
+      "version": "0.0.9",
       "install": "gem install selagraph",
       "url": "https://rubygems.org/gems/selagraph",
       "binds": "the engine crate through magnus, a native Ruby extension; the platform gem bundles the engine"
@@ -96,7 +96,7 @@
       "language": "TypeScript",
       "registry": "npm",
       "name": "selagraph",
-      "version": "0.0.7",
+      "version": "0.0.8",
       "install": "npm install selagraph",
       "url": "https://www.npmjs.com/package/selagraph",
       "binds": "the wasm build of the engine (selagraph.wasm)"
