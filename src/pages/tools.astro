@@ -54,7 +54,7 @@ const editorCapability = TOOL_LINKS.editorSupport;
 <Page
   title="Tools"
   kicker="Toolchain"
-  lede={`The engine's tool surface at version ${engine.version}: 23 CLI verbs, the Python, Ruby and TypeScript runtimes, the C ABI and WebAssembly builds, the language server and editor support, and the Model Context Protocol server.`}
+  lede={`The engine's tool surface at version ${engine.version}: ${CLI_VERBS.length} CLI verbs, the Python, Ruby and TypeScript runtimes, the C ABI and WebAssembly builds, the language server and editor support, and the Model Context Protocol server.`}
   description="Selagraph tools: CLI verbs, Python/Ruby/TypeScript runtime SDKs, C ABI and wasm, editors and LSP, MCP server setup and machine-readable discovery."
   toc={toc}
 >
@@ -291,10 +291,12 @@ const editorCapability = TOOL_LINKS.editorSupport;
     ))}.
   </p>
   <p>
-    The merged server on main (selagraph/selagraph-rs#160, #166) exposes{" "}
-    {MCP_TOOLS.length} tools; selagraph-cli {MCP_RELEASED.version} shipped{" "}
-    {MCP_RELEASED.tools} tools at protocol version{" "}
-    <code>{MCP_RELEASED.protocolVersion}</code>.
+    The server exposes {MCP_TOOLS.length} tools at protocol version{" "}
+    <code>{MCP_RELEASED.protocolVersion}</code>, released in selagraph-cli{" "}
+    {MCP_RELEASED.version} (selagraph/selagraph-rs#160, #166); selagraph-cli{" "}
+    {MCP_RELEASED.previous.version} shipped {MCP_RELEASED.previous.tools} tools
+    at protocol version{" "}
+    <code>{MCP_RELEASED.previous.protocolVersion}</code>.
   </p>
   <h3>Server command</h3>
   <div class="my-4">
@@ -362,7 +364,7 @@ const editorCapability = TOOL_LINKS.editorSupport;
   <ul>
     {MCP_NOTES.map((note) => <li>{note}</li>)}
     <li>
-      The MCP server upgrade is merged in
+      The MCP server upgrade is released in
       <a href="https://github.com/selagraph/selagraph-rs/pull/160">selagraph/selagraph-rs#160</a>
       and the canonical LML tools in
       <a href="https://github.com/selagraph/selagraph-rs/pull/166">selagraph/selagraph-rs#166</a>;
@@ -378,20 +380,20 @@ const editorCapability = TOOL_LINKS.editorSupport;
 
   <h2 id="interchange">{LML_PROFILE_SURFACE.heading}</h2>
   <p>{LML_PROFILE_SURFACE.lead}</p>
-  <h3>Released in {engine.version}</h3>
+  <h3>LML foundation — released in 0.0.19</h3>
   <ul>
     {LML_PROFILE_SURFACE.shipped.map((item) => <li>{item}</li>)}
   </ul>
-  <h3>Merged on main — next release</h3>
+  <h3>Interchange surface — released in {engine.version}</h3>
   <ul>
-    {LML_PROFILE_SURFACE.merged.map((item) => <li>{item}</li>)}
+    {LML_PROFILE_SURFACE.released.map((item) => <li>{item}</li>)}
   </ul>
   <div class="my-4 overflow-x-auto">
     <table>
       <thead>
         <tr>
           <th>Surface</th>
-          <th>In {engine.version} / merged on main</th>
+          <th>In {engine.version}</th>
           <th>Status</th>
           <th>Tracking issue</th>
         </tr>

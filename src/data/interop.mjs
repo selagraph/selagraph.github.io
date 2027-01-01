@@ -1,12 +1,12 @@
 // Canonical LML interchange and Primmel interoperability.
 //
 // Canonical LML (RS 3001 and RS 3010) is the interchange interface between
-// Selagraph, Primmel and other LML tools. The Selagraph side is merged on the
-// main branch (selagraph/selagraph-rs#166, #167; selagraph/testsuite#18;
+// Selagraph, Primmel and other LML tools. The Selagraph side was released in
+// 0.0.20 (selagraph/selagraph-rs#166, #167; selagraph/testsuite#18;
 // selagraph/selagraph-models#6; selagraph/docs#64): 23 canonical LML
-// interchange cases in the 508-case conformance suite, 16 documents, all
-// passing on main; the released 0.0.19 engine still pins the 485-case suite.
-// This module states the architecture, the merged proof and the open items.
+// interchange cases in the 527-case conformance suite on main (508 cases in
+// the 0.0.20 release), 16 documents. This module states the architecture, the
+// proof and the open items.
 //
 // src/pages/lml-interchange.astro renders it; the home page, the standards use
 // case, Tools, Compare, Migrate and Learn link to it. The capability is
@@ -21,9 +21,9 @@ export const INTEROP = {
   route: "/lml-interchange/",
   title: "LML interchange",
   kicker: "Interoperability · canonical LML",
-  lede: `Canonical LML (RS 3001 and RS 3010) is the interchange interface between Selagraph, Primmel and other LML tools. The Selagraph side is implemented on the main branch (merged PRs selagraph/selagraph-rs#166–#167, selagraph/testsuite#18, selagraph/selagraph-models#6) and in progress toward the next release; selagraph ${engine.version} ships the LML foundation only. This page states the architecture, the merged proof on main (${CONFORMANCE.passed} of ${CONFORMANCE.cases} conformance cases, ${CONFORMANCE.interchangeCases} interchange cases) and what the issues still track.`,
+  lede: `Canonical LML (RS 3001 and RS 3010) is the interchange interface between Selagraph, Primmel and other LML tools. The Selagraph side is released in ${engine.name} ${engine.version} (PRs selagraph/selagraph-rs#166–#167, selagraph/testsuite#18, selagraph/selagraph-models#6). This page states the architecture, the proof (${CONFORMANCE.passed} of ${CONFORMANCE.cases} conformance cases on main, ${CONFORMANCE.interchangeCases} interchange cases; ${CONFORMANCE.released.passed} of ${CONFORMANCE.released.cases} in the 0.0.20 release) and what the issues still track.`,
   description:
-    "Canonical LML interchange: the RS 3001 and RS 3010 profile contract, the selm and primmel profile namespaces, how .lml, .selm and Primmel packages exchange, what is merged on main and proven by the 508-case conformance suite (23 interchange cases), what selagraph 0.0.19 ships, and the remaining open items.",
+    "Canonical LML interchange: the RS 3001 and RS 3010 profile contract, the selm and primmel profile namespaces, how .lml, .selm and Primmel packages exchange, the proof in the 527-case conformance suite on main (508 in released 0.0.20, 23 interchange cases), and the remaining open items.",
 
   /** The merged pull requests that landed the Selagraph side of the interchange. */
   merged: [
@@ -111,7 +111,7 @@ export const INTEROP = {
           "Selagraph document and model-graph constructs: typed nodes and slots, regions, profiles, types, templates and views, rules and assertions, surfaces, projections, security and evaluation metadata.",
       },
     ],
-    note: "A reserved prefix is bound to its reserved URI and to no other; a profile that is not listed uses a namespace it owns. The profile model libraries are published in selagraph/selagraph-models (registry/selm/1.0/ and registry/primmel/1.0/) and the reserved namespaces are implemented on main; they are not yet in a release (0.0.19).",
+    note: "A reserved prefix is bound to its reserved URI and to no other; a profile that is not listed uses a namespace it owns. The profile model libraries are published in selagraph/selagraph-models (registry/selm/1.0/ and registry/primmel/1.0/), and the reserved namespaces are implemented in the engine from 0.0.20.",
   },
 
   exchange: {
@@ -125,11 +125,11 @@ export const INTEROP = {
       },
       {
         name: ".selm",
-        what: "The Selagraph authoring surface: LML plus Selagraph extension declarations (profile blocks, regions, documentation and annotations), parsed by the engine from 0.0.19. On main the Selagraph profile compiles a .selm model to canonical LML and round-trips it without semantic loss (selagraph/selagraph-rs#166); 0.0.19 does not.",
+        what: "The Selagraph authoring surface: LML plus Selagraph extension declarations (profile blocks, regions, documentation and annotations), parsed by the engine since 0.0.19. From 0.0.20 the Selagraph profile compiles a .selm model to canonical LML and round-trips it without semantic loss (selagraph/selagraph-rs#166).",
       },
       {
         name: "Primmel package",
-        what: "A canonical LML package in the primmel profile: the profile model package with its manifest, published in selagraph/selagraph-models (registry/primmel/1.0/) and consumed like any other LML model library; Selagraph embeds it on main.",
+        what: "A canonical LML package in the primmel profile: the profile model package with its manifest, published in selagraph/selagraph-models (registry/primmel/1.0/) and consumed like any other LML model library; Selagraph embeds it from 0.0.20.",
       },
     ],
     steps: [
@@ -151,7 +151,7 @@ export const INTEROP = {
       },
       {
         title: "Delegate execution explicitly",
-        body: "Where a document asks for Primmel checks or evaluation, Selagraph delegates to the external Primmel evaluator over the versioned selagraph-evaluator/1 protocol on main (selagraph evaluator check|coverage|verdict|evaluate). Where the evaluator is absent or unavailable, Selagraph preserves the data, reports the explicit degraded diagnostic SG-Evaluator-001 and returns no verdict.",
+        body: "Where a document asks for Primmel checks or evaluation, Selagraph delegates to the external Primmel evaluator over the versioned selagraph-evaluator/1 protocol (selagraph evaluator check|coverage|verdict|evaluate), released in 0.0.20. Where the evaluator is absent or unavailable, Selagraph preserves the data, reports the explicit degraded diagnostic SG-Evaluator-001 and returns no verdict.",
       },
       {
         title: "Export canonically",
@@ -160,7 +160,7 @@ export const INTEROP = {
     ],
     sketch: {
       label:
-        "The profile-document shape — implemented on main (selagraph/selagraph-rs#166); not part of 0.0.19",
+        "The profile-document shape — released in 0.0.20 (selagraph/selagraph-rs#166)",
       language: "lml",
       code: `require "primmel/1.0"
 
@@ -176,17 +176,17 @@ namespace PrimmelNamespace {
 
   today: {
     heading: "What Selagraph provides today",
-    lead: `In ${engine.name} ${engine.version}, released, the LML foundation is in place; the canonical LML interchange is merged on main (selagraph/selagraph-rs#166–#167, selagraph/testsuite#18) for the next release and is in progress there.`,
+    lead: `In ${engine.name} ${engine.version}, released, the canonical LML interchange is part of the engine: canonical LML 1.0 import and export, the selm and primmel profiles, Primmel embedding and the evaluator adapter (selagraph/selagraph-rs#166–#167, selagraph/testsuite#18).`,
     points: [
-      "On main: canonical LML 1.0 import, validation, construct coverage and export through lutaml-rs — selagraph import and selagraph export, the LML interchange API and the selagraph_import_lml / selagraph_export_lml C ABI and wasm entry points — with the deterministic canonical form and fixed-point verification; project --target lml keeps its legacy-compatible instance-text form.",
-      "On main: the Selagraph profile selm (https://www.selagraph.org/ns/selm#) and the Primmel profile primmel (urn:primmel:vocab:) — canonical LML Profile manifests, require \"<profile>/<version>\" and namespace declarations, capability negotiation, lossless foreign-profile preservation and the lossless .selm round trip.",
-      "On main: the Primmel profile model embedded as an external canonical LML model library (use primmel, vocabulary, model.describe); Primmel constructs are preserved and delegated (SG-Profile-004) through the external evaluator adapter (selagraph evaluator check|coverage|verdict|evaluate, the selagraph-evaluator/1 protocol, degraded SG-Evaluator-001, no fabricated verdict), never reimplemented.",
+      "Canonical LML 1.0 import, validation, construct coverage and export through lutaml-rs — selagraph import and selagraph export, the LML interchange API and the selagraph_import_lml / selagraph_export_lml C ABI and wasm entry points — with the deterministic canonical form and fixed-point verification; project --target lml keeps its legacy-compatible instance-text form.",
+      "The Selagraph profile selm (https://www.selagraph.org/ns/selm#) and the Primmel profile primmel (urn:primmel:vocab:) — canonical LML Profile manifests, require \"<profile>/<version>\" and namespace declarations, capability negotiation, lossless foreign-profile preservation and the lossless .selm round trip.",
+      "The Primmel profile model embedded as an external canonical LML model library (use primmel, vocabulary, model.describe); Primmel constructs are preserved and delegated (SG-Profile-004) through the external evaluator adapter (selagraph evaluator check|coverage|verdict|evaluate, the selagraph-evaluator/1 protocol, degraded SG-Evaluator-001, no fabricated verdict), never reimplemented.",
       "Published: the selm and primmel profile model packages and canonical LML manifests in selagraph/selagraph-models (registry/selm/1.0/, registry/primmel/1.0/, selagraph-models#6).",
-      "Proven on main: 23 canonical LML interchange cases in 7 clause files of the 508-case conformance suite across 16 documents (selagraph/testsuite#18) — core LML, the canonical form and fixed point, the selm and primmel profiles, the mixed-profile capabilities, unknown-profile refusal and the profile manifest diagnostics SG-Profile-001, SG-Profile-002 and SG-Profile-003.",
-      "In 0.0.19 (released): LML model import through lutaml-rs, Selagraph model files (.selm) with the typed model extension (profile blocks, region blocks, documentation comments, annotations), the lml projection target, the model registry and selagraph.lock, selagraph fmt and selagraph round-trip, and the introspection surface (types.available, modules.loaded, model.describe).",
+      "Proven: 23 canonical LML interchange cases in 7 clause files of the 527-case conformance suite on main (508 cases in the 0.0.20 release) across 16 documents (selagraph/testsuite#18) — core LML, the canonical form and fixed point, the selm and primmel profiles, the mixed-profile capabilities, unknown-profile refusal and the profile manifest diagnostics SG-Profile-001, SG-Profile-002 and SG-Profile-003.",
+      "In 0.0.19: LML model import through lutaml-rs, Selagraph model files (.selm) with the typed model extension (profile blocks, region blocks, documentation comments, annotations), the lml projection target, the model registry and selagraph.lock, selagraph fmt and selagraph round-trip, and the introspection surface (types.available, modules.loaded, model.describe).",
     ],
     boundary:
-      "What does not ship in selagraph 0.0.19: complete canonical LML 1.0 import and export, a lossless Selagraph (selm) profile round trip, profile manifests and capability negotiation, Primmel model embedding, the evaluator adapter, the 23 interchange conformance cases and the 24-tool MCP server. Those are merged on main for the next release; 0.0.19 remains the released engine and pins the 485-case suite. The remaining open items are on the Primmel side and the shared contract evidence below.",
+      "What remains open is on the Primmel side and in the shared contract evidence: the Primmel-side migration to canonical LML, the cross-language round-trip fixtures and the contract's executable evidence across implementations, tracked in the open issues below. The Selagraph side of the interchange ships in the 0.0.20 release, which pins the 508-case suite.",
   },
 
   execution: {
@@ -224,8 +224,8 @@ namespace PrimmelNamespace {
   conformance: {
     heading: "Conformance proof",
     proved: {
-      label: "Proved on main",
-      body: "The R8 conformance suite passes 508 of 508 cases across the 16 documents of the manifest on main, in the five cumulative classes (reader 18, evaluator 38, validator 101, projector 137 and engine 508), with the 21 syntax-v2 samples and the standard and profile model libraries. It includes the 23 canonical LML interchange cases in 7 clause files — core LML, the canonical form and fixed point, the selm and primmel profiles, the mixed-profile capabilities, unknown-profile refusal and the profile manifests (SG-Profile-001, SG-Profile-002, SG-Profile-003). The released 0.0.19 engine passes the 485-case suite it pins (15 documents); the 508-case suite lands with the next release.",
+      label: "Proved on main and in the 0.0.20 release",
+      body: "The R8 conformance suite passes 527 of 527 cases across the 16 documents of the manifest on main, in the five cumulative classes (reader 25, evaluator 49, validator 114, projector 151 and engine 527), with the 21 syntax-v2 samples, the clause/SHALL traceability lock and coverage report, and the per-runtime conformance matrix. It includes the 23 canonical LML interchange cases in 7 clause files — core LML, the canonical form and fixed point, the selm and primmel profiles, the mixed-profile capabilities, unknown-profile refusal and the profile manifests (SG-Profile-001, SG-Profile-002, SG-Profile-003). The released 0.0.20 engine passes the 508-case suite it pins (16 documents, in the classes reader 18, evaluator 38, validator 101, projector 137 and engine 508).",
     },
     planned: {
       label: "Remaining open items",
@@ -236,23 +236,23 @@ namespace PrimmelNamespace {
       ],
     },
     gaps:
-      "The Selagraph-side interchange proof is merged on main: 23 interchange cases in the 508-case suite and the selm and primmel profile model libraries published in selagraph/selagraph-models. What remains open is the Primmel-side migration and the cross-implementation contract evidence (primmel/primmel-ts#327, lutaml/lutaml#2111, lutaml/lutaml-rs#205), and the release itself: the interchange is not yet in a release (0.0.19 ships the 485-case suite).",
+      "The Selagraph-side interchange ships in 0.0.20 and on main: 23 interchange cases in the suite (527 cases on main; 508 in the 0.0.20 release) and the selm and primmel profile model libraries published in selagraph/selagraph-models. What remains open is the Primmel-side migration and the cross-implementation contract evidence (primmel/primmel-ts#327, lutaml/lutaml#2111, lutaml/lutaml-rs#205).",
   },
 
   program: {
-    heading: "The interchange program (in progress)",
+    heading: "The interchange program",
     lead:
-      "The Selagraph side of the canonical LML interchange programme is merged on main (see the merged pull requests above); the remaining open items are listed here, each with the issue that tracks it. The umbrellas are selagraph/selagraph#38 for Selagraph and primmel/spec#108 for Primmel.",
+      "The Selagraph side of the canonical LML interchange programme is released in 0.0.20 (see the merged pull requests above); the remaining open items are listed here, each with the issue that tracks it. The umbrellas are selagraph/selagraph#38 for Selagraph and primmel/spec#108 for Primmel.",
     groups: [
       {
         id: "selagraph",
         label: "Selagraph",
         summary:
-          "The engine, specification, conformance suite and model registry work for full canonical LML support and the Selagraph profile — merged on main (PRs selagraph/selagraph-rs#166–#167, testsuite#18, selagraph-models#6, docs#64).",
+          "The engine, specification, conformance suite and model registry work for full canonical LML support and the Selagraph profile — released in 0.0.20 (PRs selagraph/selagraph-rs#166–#167, testsuite#18, selagraph-models#6, docs#64).",
         umbrella: {
           ref: "selagraph/selagraph#38",
           href: "https://github.com/selagraph/selagraph/issues/38",
-          title: "Canonical LML interchange program: Selagraph and Primmel (umbrella, open)",
+          title: "Canonical LML interchange program: Selagraph and Primmel (umbrella, closed)",
         },
         items: [
           {
@@ -301,7 +301,7 @@ namespace PrimmelNamespace {
         id: "primmel",
         label: "Primmel",
         summary:
-          "Primmel becomes a canonical LML profile and keeps ownership of executable smart-standards semantics — open (the canonical LML profile model is published in selagraph/selagraph-models and embedded by Selagraph on main).",
+          "Primmel becomes a canonical LML profile and keeps ownership of executable smart-standards semantics — open on the Primmel side (the canonical LML profile model is published in selagraph/selagraph-models and embedded by Selagraph from 0.0.20).",
         umbrella: {
           ref: "primmel/spec#108",
           href: "https://github.com/primmel/spec/issues/108",
@@ -395,7 +395,7 @@ namespace PrimmelNamespace {
     {
       label: "Tools",
       href: "/tools/",
-      text: "The tool surface: what 0.0.19 ships and the interchange surface merged on main.",
+      text: "The tool surface: what 0.0.20 ships, including the interchange surface.",
     },
     {
       label: "Status",

@@ -4,7 +4,7 @@
 // /compare/ and /compare/<slug>/ render from COMPARISONS; /migrate/ renders
 // from MIGRATION. Both are held to scripts/site-conformance-check.mjs and
 // tests/comparisons.test.mjs. The claims about Selagraph are limited to what
-// src/data/status.mjs records for engine 0.0.19, and the claims about a
+// src/data/status.mjs records for engine 0.0.20, and the claims about a
 // missing importer link the open issue that tracks it.
 
 import { capabilities, engine } from "./status.mjs";
@@ -28,7 +28,7 @@ export const DIMENSIONS = [
   { id: "maturity", label: "Maturity" },
 ];
 
-/** Selagraph's position, for engine 0.0.19. */
+/** Selagraph's position, for engine 0.0.20. */
 export const SELAGRAPH_POSITION = {
   semantics:
     "Types are values declared by imported models: a section, note or requirement states its type; the parser knows no domain keyword.",
@@ -44,7 +44,7 @@ export const SELAGRAPH_POSITION = {
     "The document is a typed model graph; the vocabulary is data; introspection (types.available, model.describe) and machine-readable model descriptions are built in.",
   license: "MIT for the engine, CLI and runtime packages; specifications and site prose CC BY 4.0.",
   maturity:
-    `Engine ${engine.version} released on crates.io (pre-1.0); 508 of 508 conformance cases across 16 documents on main (485 of 485 in released 0.0.19, 23 canonical LML interchange cases); 27 working-draft specifications; runtime packages on PyPI, RubyGems and npm.`,
+    `Engine ${engine.version} released on crates.io (pre-1.0); 527 of 527 conformance cases across 16 documents on main (508 of 508 in released 0.0.20, 23 canonical LML interchange cases); 27 working-draft specifications; runtime packages on PyPI, RubyGems and npm.`,
 };
 
 export const COMPARISONS = [
@@ -87,7 +87,7 @@ export const COMPARISONS = [
     migration:
       "`selagraph convert --from asciidoc` reads headings, paragraphs, lists, tables and code blocks losslessly; inline formatting roles with no graph equivalent are reported as losses. Selagraph projects back to AsciiDoc with `--from sel --to asciidoc --round-trip`.",
     missing: {
-      text: "DocBook, DITA, RST and LaTeX are not direct surfaces of selagraph convert; the AsciiDoc surface is released in 0.0.19 and the wider interop adapters are tracked.",
+      text: "DocBook, DITA, RST and LaTeX are not direct surfaces of selagraph convert; the AsciiDoc surface is released in 0.0.20, and the NISO STS, JATS, DITA, S1000D, iiRDS, AAS, LinkML, SHACL, OWL and XLIFF 2.2 adapters are released in 0.0.20.",
       ref: "selagraph/selagraph-rs#149",
       href: "https://github.com/selagraph/selagraph-rs/issues/149",
     },
@@ -135,7 +135,7 @@ export const COMPARISONS = [
     migration:
       "`selagraph convert --from markdown` reads headings of depth one to six, paragraphs, lists and code losslessly; a heading deeper than six is reported as a loss, and raw HTML is kept as a raw block (normalized). A Selagraph document round-trips to Markdown with `--from sel --to markdown --round-trip`.",
     missing: {
-      text: "The Markdown surface is released in 0.0.19. Interpretation of other schema ecosystems (LinkML, SHACL, OWL) is tracked in the open issue.",
+      text: "The Markdown surface is released in 0.0.20. The LinkML, SHACL and OWL adapters are released in 0.0.20; further interpretation of other schema ecosystems is tracked in the open issue.",
       ref: "selagraph/selagraph-rs#149",
       href: "https://github.com/selagraph/selagraph-rs/issues/149",
     },
@@ -246,7 +246,7 @@ export const COMPARISONS = [
 
 export const comparisonBySlug = (slug) => COMPARISONS.find((entry) => entry.slug === slug);
 
-/** The surfaces selagraph convert reads and writes (engine 0.0.19). */
+/** The surfaces selagraph convert reads and writes (engine 0.0.20). */
 export const CONVERT_SURFACES = [
   {
     id: "asciidoc",
@@ -319,7 +319,7 @@ export const MIGRATION = {
     {
       id: "convert",
       title: "Convert the source with selagraph convert",
-      body: "Run selagraph convert with the surface as --from. It reads the file into the model graph and writes Selagraph with --to sel. The converter is released in the engine from 0.0.19 for AsciiDoc, Markdown and Pandoc JSON.",
+      body: "Run selagraph convert with the surface as --from. It reads the file into the model graph and writes Selagraph with --to sel. The converter is released in the engine from 0.0.20 for AsciiDoc, Markdown and Pandoc JSON.",
     },
     {
       id: "loss",
@@ -377,17 +377,17 @@ export const MIGRATION = {
   interchange: {
     heading: "Canonical LML interchange",
     body:
-      "Document conversion is one direction of interoperability; model exchange is the other. Canonical LML (RS 3001 and RS 3010) is the interchange interface between Selagraph, Primmel and other LML tools. The Selagraph side is merged on main (selagraph/selagraph-rs#166–#167, selagraph/testsuite#18, selagraph/selagraph-models#6) and in progress toward the next release: the 508-case conformance suite carries 23 interchange cases and the selm and primmel profile models are published. It is not part of selagraph 0.0.19; the remaining open items are listed below.",
+      "Document conversion is one direction of interoperability; model exchange is the other. Canonical LML (RS 3001 and RS 3010) is the interchange interface between Selagraph, Primmel and other LML tools. The Selagraph side is released in 0.0.20 (selagraph/selagraph-rs#166–#167, selagraph/testsuite#18, selagraph/selagraph-models#6): the 527-case conformance suite on main (508 cases in the 0.0.20 release) carries 23 interchange cases and the selm and primmel profile models are published. The remaining open items are listed below.",
     points: [
       "A profile is a canonical LML model package plus a manifest in a reserved namespace: primmel (urn:primmel:vocab:) and selm (https://www.selagraph.org/ns/selm#). No new LML keywords are added.",
-      "On main a .selm model compiles to canonical LML and round-trips losslessly through the Selagraph profile; the canonical LML export is selagraph export (project --target lml keeps its legacy-compatible instance-text form).",
+      "From 0.0.20 a .selm model compiles to canonical LML and round-trips losslessly through the Selagraph profile; the canonical LML export is selagraph export (project --target lml keeps its legacy-compatible instance-text form).",
       "Selagraph embeds Primmel models as canonical LML external model libraries through the normal model import and registry, preserves Primmel-only constructs (SG-Profile-004), and delegates Primmel executable semantics through the external evaluator adapter (degraded SG-Evaluator-001 when unavailable) without reimplementing them.",
     ],
     issues: [
       {
         ref: "selagraph/selagraph#38",
         href: "https://github.com/selagraph/selagraph/issues/38",
-        text: "Canonical LML interchange: Selagraph and Primmel — Selagraph side merged on main, umbrella open.",
+        text: "Canonical LML interchange: Selagraph and Primmel — Selagraph side released in 0.0.20, umbrella closed.",
       },
       {
         ref: "selagraph/selagraph-rs#161",
@@ -408,17 +408,17 @@ export const MIGRATION = {
   },
   missing: {
     title: "Missing importers and adapters",
-    text: "Direct DocBook, DITA, RST and LaTeX surfaces are not built yet; RST, LaTeX and DocBook reach Selagraph through Pandoc JSON. The interop adapters (NISO STS, JATS, DITA, S1000D, iiRDS/H, AAS, LinkML/SHACL/OWL) are tracked in the open issue; the converter's own release is tracked by the engine reference issue.",
+    text: "The interop adapters (NISO STS, JATS, DITA, S1000D, iiRDS, AAS, LinkML, SHACL, OWL and XLIFF 2.2) are released in 0.0.20; direct DocBook, RST and LaTeX authoring surfaces are not separate targets (RST, LaTeX and DocBook reach Selagraph through Pandoc JSON). The further adapters are tracked in the open issue; the converter's own release is tracked by the engine reference issue.",
     issues: [
       {
         ref: "selagraph/selagraph-rs#149",
         href: "https://github.com/selagraph/selagraph-rs/issues/149",
-        text: "Interoperability adapters for NISO STS, JATS, DITA, S1000D, iiRDS/H, AAS and LinkML/SHACL/OWL — open.",
+        text: "Interoperability adapters for NISO STS, JATS, DITA, S1000D, iiRDS/H, AAS, LinkML/SHACL/OWL and XLIFF 2.2 — released in 0.0.20.",
       },
       {
         ref: capability("converter").ref,
         href: capability("converter").href,
-        text: "The converter (AsciiDoc, Markdown and Pandoc JSON surfaces) — released in the engine from 0.0.19.",
+        text: "The converter (AsciiDoc, Markdown and Pandoc JSON surfaces) — released in the engine from 0.0.20.",
       },
     ],
   },

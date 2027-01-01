@@ -193,15 +193,15 @@ test("every use case follows problem, example, today, proof, next step", () => {
   }
 });
 
-test("use-case claims stay inside what status.mjs records for 0.0.19", () => {
+test("use-case claims stay inside what status.mjs records for 0.0.20", () => {
   const raw = readFileSync("src/data/use-cases.mjs", "utf8");
-  assert.match(raw, /508 \/ 508/);
-  assert.match(raw, /485 \/ 485 in released 0\.0\.19/);
+  assert.match(raw, /527 \/ 527/);
+  assert.match(raw, /508 \/ 508 in released 0\.0\.20/);
   assert.match(raw, /pure-Rust/);
   assert.doesNotMatch(raw, /classifies and validates only/);
   assert.doesNotMatch(raw, /reports SG-Security-010 for cryptographic/);
   for (const useCase of USE_CASES) {
-    assert.ok(useCase.today.lead.includes("0.0.19") || useCase.today.points.join(" ").includes("0.0.19"), `${useCase.id}: does not name the released version`);
+    assert.ok(useCase.today.lead.includes("0.0.20") || useCase.today.points.join(" ").includes("0.0.20"), `${useCase.id}: does not name the released version`);
   }
   const security = capabilities.find((entry) => entry.id === "security");
   assert.match(security.what.join(" "), /pure-Rust authenticated encryption/);
@@ -260,9 +260,9 @@ test("licence and maturity claims name their sources honestly", () => {
   const rst = COMPARISONS.find((entry) => entry.id === "rst-latex");
   assert.match(rst.incumbent.license, /LPPL/);
   assert.match(SELAGRAPH_POSITION.license, /MIT/);
-  assert.match(SELAGRAPH_POSITION.maturity, /0\.0\.19/);
-  assert.match(SELAGRAPH_POSITION.maturity, /508 of 508/);
-  assert.match(SELAGRAPH_POSITION.maturity, /485 of 485 in released 0\.0\.19/);
+  assert.match(SELAGRAPH_POSITION.maturity, /0\.0\.20/);
+  assert.match(SELAGRAPH_POSITION.maturity, /527 of 527/);
+  assert.match(SELAGRAPH_POSITION.maturity, /508 of 508 in released 0\.0\.20/);
   assert.match(SELAGRAPH_POSITION.maturity, /working-draft/);
 });
 
@@ -290,18 +290,19 @@ test("the migration guide lifts G1/R2 and the convert surfaces", () => {
 
 // --- tools ------------------------------------------------------------------
 
-test("the CLI inventory is the 23 verbs of selagraph-cli 0.0.19", () => {
-  assert.equal(CLI_VERBS.length, 23);
+test("the CLI inventory is the 30 verbs of selagraph-cli 0.0.20", () => {
+  assert.equal(CLI_VERBS.length, 30);
   const verbs = CLI_VERBS.map((entry) => entry.verb);
   assert.equal(new Set(verbs).size, verbs.length, "a CLI verb is listed twice");
   for (const required of [
     "parse", "check", "fmt", "evaluate", "materialize", "project", "render", "convert",
     "diff", "merge", "review", "protect", "verify-chain", "matrix", "round-trip",
     "lock", "test", "lsp", "mcp", "repl", "explain", "new", "completions",
+    "import", "export", "profile", "evaluator", "a11y", "l10n", "provenance",
   ]) {
     assert.ok(verbs.includes(required), `CLI inventory misses ${required}`);
   }
-  assert.equal(CLI_GROUPS.length, 6);
+  assert.equal(CLI_GROUPS.length, 8);
   assert.ok(CLI_VERBS.every((entry) => entry.usage && entry.what));
 });
 
@@ -389,13 +390,22 @@ test("the machine-readable descriptors agree with status.mjs and tools.mjs", () 
   const descriptor = JSON.parse(readFileSync("public/well-known/selagraph.json", "utf8"));
   assert.equal(descriptor.version, engine.version);
   assert.equal(descriptor.license, engine.license);
-  assert.equal(descriptor.conformance.cases, 508);
-  assert.equal(descriptor.conformance.passed, 508);
+  assert.equal(descriptor.conformance.cases, 527);
+  assert.equal(descriptor.conformance.passed, 527);
   assert.equal(descriptor.conformance.documents, 16);
   assert.equal(descriptor.conformance.interchangeCases, 23);
-  assert.equal(descriptor.conformance.released.cases, 485);
+  assert.equal(descriptor.conformance.released.version, "0.0.20");
+  assert.equal(descriptor.conformance.released.cases, 508);
+  assert.equal(descriptor.conformance.released.passed, 508);
+  assert.deepEqual(descriptor.conformance.released.classes, {
+    reader: 18,
+    evaluator: 38,
+    validator: 101,
+    projector: 137,
+    engine: 508,
+  });
   assert.equal(descriptor.specification.status, "working-draft");
-  assert.equal(descriptor.cli.verbs, 23);
+  assert.equal(descriptor.cli.verbs, 30);
   assert.deepEqual(descriptor.cli.verbList, CLI_VERBS.map((entry) => entry.verb));
   assert.deepEqual(descriptor.mcp.tools, MCP_TOOLS.map((entry) => entry.name));
   assert.equal(descriptor.mcp.protocolVersion, MCP_PROTOCOL.protocolVersion);

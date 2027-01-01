@@ -2,21 +2,28 @@
   "name": "Selagraph",
   "description": "A model graph authoring language: a document is a typed, executable model graph that imports its vocabulary as a model, checks itself by assertion, and projects the same source to every output form.",
   "url": "https://www.selagraph.org",
-  "version": "0.0.19",
+  "version": "0.0.20",
   "license": "MIT",
   "repository": "https://github.com/selagraph/selagraph-rs",
   "conformance": {
-    "cases": 508,
-    "passed": 508,
+    "cases": 527,
+    "passed": 527,
     "documents": 16,
     "interchangeCases": 23,
     "samples": 21,
     "suite": "https://github.com/selagraph/testsuite",
     "released": {
-      "version": "0.0.19",
-      "cases": 485,
-      "passed": 485,
-      "documents": 15
+      "version": "0.0.20",
+      "cases": 508,
+      "passed": 508,
+      "documents": 16,
+      "classes": {
+        "reader": 18,
+        "evaluator": 38,
+        "validator": 101,
+        "projector": 137,
+        "engine": 508
+      }
     }
   },
   "specification": {
@@ -26,7 +33,7 @@
     "url": "https://www.selagraph.org/docs/"
   },
   "interchange": {
-    "status": "in progress",
+    "status": "released",
     "page": "https://www.selagraph.org/lml-interchange/",
     "profiles": {
       "selm": "https://www.selagraph.org/ns/selm#",
@@ -37,7 +44,7 @@
       "primmel": "https://github.com/primmel/spec/issues/108",
       "lml": "https://github.com/lutaml/docs/issues/27"
     },
-    "state": "implemented on main (selagraph/selagraph-rs#166, #167; selagraph/testsuite#18); in progress toward the next release; not in 0.0.19",
+    "state": "released in selagraph 0.0.20 (selagraph/selagraph-rs#166, #167; selagraph/testsuite#18)",
     "interchangeCases": 23,
     "interchangeFiles": 7,
     "profileModels": {
@@ -55,13 +62,13 @@
   "crates": [
     {
       "name": "selagraph",
-      "version": "0.0.19",
+      "version": "0.0.20",
       "install": "cargo add selagraph",
       "url": "https://crates.io/crates/selagraph"
     },
     {
       "name": "selagraph-cli",
-      "version": "0.0.19",
+      "version": "0.0.20",
       "install": "cargo install selagraph-cli",
       "url": "https://crates.io/crates/selagraph-cli"
     }
@@ -97,8 +104,8 @@
   ],
   "cli": {
     "name": "selagraph-cli",
-    "version": "0.0.19",
-    "verbs": 23,
+    "version": "0.0.20",
+    "verbs": 30,
     "verbList": [
       "parse",
       "check",
@@ -122,7 +129,14 @@
       "repl",
       "explain",
       "new",
-      "completions"
+      "completions",
+      "import",
+      "export",
+      "profile",
+      "evaluator",
+      "a11y",
+      "l10n",
+      "provenance"
     ]
   },
   "mcp": {
@@ -135,7 +149,7 @@
       "2025-03-26",
       "2024-11-05"
     ],
-    "releasedTools": 8,
+    "releasedTools": 24,
     "descriptor": "https://www.selagraph.org/server.json",
     "tools": [
       "selagraph_parse",
@@ -175,8 +189,8 @@
   "wasm": {
     "path": "/wasm/selagraph.wasm",
     "url": "https://www.selagraph.org/wasm/selagraph.wasm",
-    "sha256": "c480a2338acf0256794f032b040b6b0ced8c528ba1651f16da8d1be69a45b0d6",
-    "release": "https://github.com/selagraph/selagraph-rs/releases/tag/selagraph-v0.0.19"
+    "sha256": "8a84c6ffc1b7402d5b1bdd50c9875bc5e0c8545a84fc409693f26bf40737117c",
+    "release": "https://github.com/selagraph/selagraph-rs/releases/tag/selagraph-v0.0.20"
   },
   "links": {
     "start": "https://www.selagraph.org/start/",

@@ -3,6 +3,7 @@ import Page from "../layouts/Page.astro";
 import CopyableCode from "../components/CopyableCode.astro";
 import StatusStrip from "../components/StatusStrip.astro";
 import { INTEROP } from "../data/interop.mjs";
+import { CONFORMANCE } from "../data/conformance.mjs";
 import { capabilities, engine } from "../data/status.mjs";
 
 const capability = (id) => capabilities.find((entry) => entry.id === id);
@@ -43,19 +44,20 @@ const toc = [
   <div class="my-6 rounded-lg border border-line bg-panel p-5">
     <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">Status</p>
     <p class="mt-2 text-[14px] leading-relaxed text-dim">
-      The canonical LML interchange is implemented on the main branch and in
-      progress toward the next release. It is not part of {engine.name}{" "}
-      {engine.version}; track the umbrella in
+      The canonical LML interchange is released in {engine.name}{" "}
+      {engine.version} ({interchange.where}); track the umbrella in
       <a href={interchange.href} class="text-struct hover:underline">{interchange.ref}</a>.
-      The merged proof is 23 canonical LML interchange cases in the 508-case
-      conformance suite; the LML foundation released in {engine.version} is
+      The proof is 23 canonical LML interchange cases in the {CONFORMANCE.cases}-case
+      conformance suite on main ({CONFORMANCE.released.cases} cases in the
+      {CONFORMANCE.released.version} release); the LML foundation released in
+      0.0.19 is
       recorded in
       <a href={lmlImport.href} class="text-struct hover:underline">{lmlImport.ref}</a> ({lmlImport.where}).
     </p>
   </div>
 
   <div class="my-6 rounded-lg border border-line bg-panel p-5">
-    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">Merged on main</p>
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">Merged pull requests</p>
     <ul class="mt-2">
       {
         INTEROP.merged.map((entry) => (
@@ -148,7 +150,7 @@ const toc = [
   </ul>
   <div class="my-6 rounded-lg border border-line bg-panel p-5">
     <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">
-      What is not in {engine.version} yet
+      What remains open
     </p>
     <p class="mt-2 text-[14px] leading-relaxed text-dim">{INTEROP.today.boundary}</p>
   </div>
@@ -225,8 +227,8 @@ const toc = [
     Open issues are listed under <a href="#program" class="text-struct hover:underline">the interchange program</a>
     above, with the umbrella issues <a href={interchange.href}>{interchange.ref}</a> and
     <a href="https://github.com/primmel/spec/issues/108">primmel/spec#108</a>. The
-    Selagraph side is merged on main in the pull requests listed at the top of
-    this page.
+    Selagraph side is released in {engine.version} in the pull requests listed at
+    the top of this page.
   </p>
   <ul>
     {
