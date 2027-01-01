@@ -104,6 +104,11 @@ test("every internal navigation and footer link resolves to a known route", () =
     "/compare/",
     "/migrate/",
     "/tools/",
+    "/models/",
+    "/compliance/",
+    "/showcase/",
+    "/benchmarks/",
+    "/trust/",
     "/ja/",
     "/fr/",
     ...QUICKSTARTS.map((entry) => entry.route),
@@ -263,7 +268,9 @@ test("licence and maturity claims name their sources honestly", () => {
   assert.match(SELAGRAPH_POSITION.maturity, /0\.0\.21/);
   assert.match(SELAGRAPH_POSITION.maturity, /527 of 527/);
   assert.match(SELAGRAPH_POSITION.maturity, /released 0\.0\.21/);
-  assert.match(SELAGRAPH_POSITION.maturity, /working-draft/);
+  assert.match(SELAGRAPH_POSITION.maturity, /Edition 1\.0/);
+  assert.match(SELAGRAPH_POSITION.maturity, /27 models in the R5/);
+  assert.doesNotMatch(SELAGRAPH_POSITION.maturity, /working-draft/);
 });
 
 test("the migration guide lifts G1/R2 and the convert surfaces", () => {
@@ -404,7 +411,13 @@ test("the machine-readable descriptors agree with status.mjs and tools.mjs", () 
     projector: 151,
     engine: 527,
   });
-  assert.equal(descriptor.specification.status, "working-draft");
+  assert.equal(descriptor.specification.status, "published");
+  assert.equal(descriptor.specification.edition, "1.0");
+  assert.equal(descriptor.specification.revdate, "2027-01-01");
+  assert.equal(descriptor.specification.documents, 36);
+  for (const key of ["models", "compliance", "showcase", "benchmarks", "trust"]) {
+    assert.ok(descriptor.links[key], `descriptor links miss ${key}`);
+  }
   assert.equal(descriptor.cli.verbs, 30);
   assert.deepEqual(descriptor.cli.verbList, CLI_VERBS.map((entry) => entry.verb));
   assert.deepEqual(descriptor.mcp.tools, MCP_TOOLS.map((entry) => entry.name));

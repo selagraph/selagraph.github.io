@@ -1,0 +1,180 @@
+---
+import Page from "../layouts/Page.astro";
+import StatusStrip from "../components/StatusStrip.astro";
+import CopyableCode from "../components/CopyableCode.astro";
+import { BENCHMARKS } from "../data/benchmarks.mjs";
+
+const toc = [
+  { id: "measured", label: "What is measured" },
+  { id: "method", label: "Methodology" },
+  { id: "artifacts", label: "Report artifacts" },
+  { id: "workflow", label: "The benchmark workflow" },
+  { id: "incumbent", label: "Incumbent comparison" },
+  { id: "status", label: "Status" },
+  { id: "issues", label: "Issues and references" },
+];
+---
+
+<Page
+  title={BENCHMARKS.title}
+  kicker={BENCHMARKS.kicker}
+  lede={BENCHMARKS.lede}
+  description={BENCHMARKS.description}
+  toc={toc}
+  schemaType="TechArticle"
+  section="Benchmarks"
+  tags={["benchmarks", "performance", "parse", "evaluate", "project", "LSP"]}
+>
+  <p class="font-mono text-[12px] uppercase tracking-widest text-faint">
+    <a href="/specifications/" class="text-struct hover:underline">Specifications</a>
+    <span class="mx-2">·</span>
+    <a href={BENCHMARKS.repositoryHref} class="text-struct hover:underline">selagraph/selagraph-rs</a>
+    <span class="mx-2">·</span>
+    <a href={BENCHMARKS.readmeHref} class="text-struct hover:underline">benchmarks/README.md</a>
+  </p>
+
+  <h2 id="measured">What is measured</h2>
+  <p>
+    The benchmark kernel is <code>selagraph/examples/bench_report.rs</code> and
+    the report driver is <code>scripts/bench-report.py</code>. The report
+    records:
+  </p>
+  <div class="my-4 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Operation</th>
+          <th>What is timed</th>
+        </tr>
+      </thead>
+      <tbody>
+        {BENCHMARKS.measured.map((entry) => (
+          <tr>
+            <td class="font-mono text-[12.5px]">{entry.title}</td>
+            <td>{entry.what}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="method">Methodology</h2>
+  <p>{BENCHMARKS.method.heading}:</p>
+  <ul>
+    {BENCHMARKS.method.points.map((point) => (
+      <li>{point}</li>
+    ))}
+  </ul>
+  <div class="my-6 rounded-lg border border-line bg-panel p-5">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">Regression threshold</p>
+    <p class="mt-2 text-[14px] leading-relaxed text-dim">{BENCHMARKS.method.threshold}</p>
+  </div>
+  <div class="my-4">
+    <CopyableCode
+      code={`cargo build --release -p selagraph --example bench_report
+cargo build --release -p selagraph-cli --bin selagraph
+python3 scripts/bench-report.py --max-iterations 50 --min-ms 25 --lsp-iterations 5 --update-history`}
+      label="Reproduce the report locally"
+      language="sh"
+    />
+  </div>
+
+  <h2 id="artifacts">Report artifacts</h2>
+  <p>
+    The workflow produces four files and uploads them as the{" "}
+    <code>benchmark-report</code> artifact:
+  </p>
+  <div class="my-4 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>What it is</th>
+        </tr>
+      </thead>
+      <tbody>
+        {BENCHMARKS.artifacts.map((entry) => (
+          <tr>
+            <td class="font-mono text-[12.5px]">{entry.file}</td>
+            <td>{entry.what}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-[13px] leading-snug text-faint">
+    The repository on main carries <code>benchmarks/README.md</code>, the
+    kernel and the scripts; the four report files are produced by the workflow
+    runs, not committed to main. <a href={BENCHMARKS.workflowRunsHref} class="text-struct hover:underline">Recent runs</a>{" "}
+    list their artifacts.
+  </p>
+
+  <h2 id="workflow">The benchmark workflow</h2>
+  <ul>
+    {BENCHMARKS.workflow.points.map((point) => (
+      <li>{point}</li>
+    ))}
+  </ul>
+  <p>
+    <a href={BENCHMARKS.workflowHref} class="text-struct hover:underline">.github/workflows/benchmark.yml</a>{" "}
+    is the workflow; <a href={BENCHMARKS.kernelHref} class="text-struct hover:underline">bench_report.rs</a>{" "}
+    the kernel and <a href={BENCHMARKS.driverHref} class="text-struct hover:underline">bench-report.py</a>{" "}
+    the driver.
+  </p>
+
+  <h2 id="incumbent">Incumbent-toolchain comparison</h2>
+  <p>{BENCHMARKS.incumbent.body}</p>
+  <div class="my-6 rounded-lg border border-line bg-panel p-5">
+    <p class="mt-0 text-[14px] leading-relaxed text-dim">{BENCHMARKS.incumbent.note}</p>
+  </div>
+
+  <h2 id="status">Status</h2>
+  <div class="my-4 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Status</th>
+          <th>Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        {BENCHMARKS.status.map((entry) => (
+          <tr>
+            <td>{entry.label}</td>
+            <td class="font-mono text-[12px]">{entry.state}</td>
+            <td>{entry.detail}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="my-6 rounded-lg border border-line bg-panel p-5">
+    <ul>
+      {BENCHMARKS.boundaries.map((line) => (
+        <li class="text-[14px] leading-relaxed text-dim">{line}</li>
+      ))}
+    </ul>
+  </div>
+
+  <h2 id="issues">Issues and references</h2>
+  <ul>
+    {BENCHMARKS.issues.map((issue) => (
+      <li>
+        <a href={issue.href} class="font-mono text-[12.5px] text-struct hover:underline">
+          {issue.ref}
+        </a>{" "}
+        — {issue.text}
+      </li>
+    ))}
+  </ul>
+  <ul class="mt-4">
+    {BENCHMARKS.links.map((link) => (
+      <li>
+        <a href={link.href} class="text-struct hover:underline">{link.label}</a>
+      </li>
+    ))}
+  </ul>
+
+  <StatusStrip />
+</Page>

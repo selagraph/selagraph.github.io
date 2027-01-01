@@ -129,6 +129,19 @@ export function pageDates() {
       gitDate("src/data/specifications.mjs")
     );
   }
+  for (const [route, module] of [
+    ["/", "src/data/models.mjs"],
+    ["/specifications/", "src/data/models.mjs"],
+    ["/models/", "src/data/models.mjs"],
+    ["/compliance/", "src/data/compliance.mjs"],
+    ["/showcase/", "src/data/showcase.mjs"],
+    ["/benchmarks/", "src/data/benchmarks.mjs"],
+    ["/trust/", "src/data/trust.mjs"],
+    ["/tools/", "src/data/trust.mjs"],
+    ["/about/", "src/data/specifications.mjs"],
+  ]) {
+    dates[normalizeRoute(route)] = newest(dates[normalizeRoute(route)], gitDate(module));
+  }
 
   // Locale landing pages.
   for (const locale of ["ja", "fr"]) {

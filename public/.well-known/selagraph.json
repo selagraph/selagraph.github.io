@@ -28,8 +28,10 @@
   },
   "specification": {
     "series": "edition 5",
-    "documents": 27,
-    "status": "working-draft",
+    "edition": "1.0",
+    "revdate": "2027-01-01",
+    "documents": 36,
+    "status": "published",
     "url": "https://www.selagraph.org/docs/"
   },
   "interchange": {
@@ -213,6 +215,11 @@
     "llmsFull": "https://www.selagraph.org/llms-full.txt",
     "sitemapMd": "https://www.selagraph.org/sitemap.md",
     "searchIndex": "https://www.selagraph.org/search-index.json",
-    "feedJson": "https://www.selagraph.org/feed.json"
+    "feedJson": "https://www.selagraph.org/feed.json",
+    "models": "https://www.selagraph.org/models/",
+    "compliance": "https://www.selagraph.org/compliance/",
+    "showcase": "https://www.selagraph.org/showcase/",
+    "benchmarks": "https://www.selagraph.org/benchmarks/",
+    "trust": "https://www.selagraph.org/trust/"
   }
 }

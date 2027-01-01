@@ -1,14 +1,17 @@
 // The Selagraph specification series, in one place.
 //
-// The Core and its Extension documents, with the references and guides, are
-// published by selagraph/docs as a Metanorma collection at /docs/. The website
-// owns this catalogue at /specifications/ and the guided path at /learn/; it
-// does not serve a /docs/ route, because that URL belongs to the deployed
-// Metanorma collection. Every link below resolves to a document of that site;
-// the sources are in the docs repository.
+// The Core and its Extension documents, with the references, guides, the
+// policy and the alignment statement, are published by selagraph/docs as a
+// Metanorma collection at /docs/. The website owns this catalogue at
+// /specifications/ and the guided path at /learn/; it does not serve a /docs/
+// route, because that URL belongs to the deployed Metanorma collection. Every
+// link below resolves to a document of that site; the sources are in the docs
+// repository.
 //
-// All 27 documents are published as WORKING DRAFTS. They are the edition-5
-// specification series, not approved standards; the copy on the site says so.
+// All 36 documents are published as Edition 1.0 (revision 2027-01-01,
+// status published): 3 Core documents, 12 Extensions, 8 references, 11 guides,
+// the policy P1 and the alignment statement A1. The edition is recorded in
+// src/data/specifications.mjs once and every page renders it from here.
 
 import { SAMPLES_META, playgroundUrlForSample } from "./samples.mjs";
 
@@ -16,9 +19,14 @@ export const DOCS = "https://www.selagraph.org/docs/";
 export const SOURCES = "https://github.com/selagraph/docs";
 export const SAMPLES = `${SOURCES}/tree/main/samples`;
 
-/** The status every document of the edition-5 series carries today. */
-export const SERIES_STATUS = "working draft";
-export const SERIES_STATUS_LABEL = "Working draft";
+/** The published edition of the series. */
+export const SERIES_EDITION = "1.0";
+export const SERIES_EDITION_LABEL = "Edition 1.0";
+export const SERIES_REVDATE = "2027-01-01";
+
+/** The status every document of the series carries in Edition 1.0. */
+export const SERIES_STATUS = "published";
+export const SERIES_STATUS_LABEL = "Published";
 
 /** The four published formats of every document of the series. */
 export const DOCUMENT_FORMATS = [
@@ -45,11 +53,13 @@ export const formats = (id) =>
 /** The source of one document of the series. */
 export const source = (id) => `${SOURCES}/blob/main/sources/${id}/document.adoc`;
 
-/** Replace the documented record with the format links and status. */
+/** Replace the documented record with the format links, edition and status. */
 const withDocumentMeta = (entry) => ({
   ...entry,
   status: SERIES_STATUS,
   statusLabel: SERIES_STATUS_LABEL,
+  edition: SERIES_EDITION,
+  revdate: SERIES_REVDATE,
   sourceHref: source(entry.id),
   href: document(entry.id),
   formats: formats(entry.id),
@@ -78,9 +88,9 @@ export const groups = [
   {
     id: "extensions",
     label: "Extensions",
-    range: "1–11",
+    range: "1–12",
     blurb:
-      "The points at which the language is extended by models: vocabulary, surfaces, projections, templates and views, rules and validation, types and values, security, annotation profiles, domain models, change and review, and collections.",
+      "The points at which the language is extended by models: vocabulary, surfaces, projections, templates and views, rules and validation, types and values, security, annotation profiles, domain models, change and review, collections, and canonical LML profiles and interchange.",
   },
 ];
 
@@ -197,6 +207,14 @@ const specificationEntries = [
     summary:
       "The collection manifest with its member documents, roles and order, the cross-document reference, and the publication projection.",
   },
+  {
+    id: "ext-interchange",
+    number: "Extension 12",
+    title: "Canonical LML profiles and interchange",
+    group: "extensions",
+    summary:
+      "The interchange interface: canonical LML 1.0, versioned canonical LML profile models in reserved namespaces, the Selagraph profile (selm:) and the Primmel profile embedded as an external model library, with lossless foreign-profile preservation and evaluator delegation.",
+  },
 ];
 
 const referenceEntries = [
@@ -281,19 +299,82 @@ const guideEntries = [
     title: "The toolchain",
     summary: "The parser artifact, the formatter, the validator, the language server, the playground and the file conventions.",
   },
+  {
+    id: "g6",
+    label: "G6",
+    title: "Canonical LML interchange and Primmel interoperability",
+    summary:
+      "The worked path through Extension 12: requiring the selm and primmel profiles, filling a Primmel model, preserving Primmel-only data, delegating executable semantics, exporting canonical LML and round-tripping a .selm file.",
+  },
+  {
+    id: "g7",
+    label: "G7",
+    title: "Learning paths",
+    summary:
+      "A guided entry point for each audience — the standards author, regulated documentation, the knowledge model author, the agent builder and the developer-docs migrator.",
+  },
+  {
+    id: "g8",
+    label: "G8",
+    title: "Coming from DITA and S1000D",
+    summary:
+      "Construct mappings from DITA and S1000D to Selagraph fill-ins, what imports, what is lost and what remains XML-only, with a migration procedure and runnable examples.",
+  },
+  {
+    id: "g9",
+    label: "G9",
+    title: "Security guide",
+    summary:
+      "The worked path through Extension 7: classification, protection, keys, the full, protected and sanitized views, chain anchors and the threat model.",
+  },
+  {
+    id: "g10",
+    label: "G10",
+    title: "Accessibility guide",
+    summary:
+      "The worked path for accessible output: graph structure as target structure, alternative text, language, the WCAG 2.2 AA and PDF/UA checklist and the ACR worksheet.",
+  },
+  {
+    id: "g11",
+    label: "G11",
+    title: "Localization guide",
+    summary:
+      "The worked path for a multilingual document: locale, localized values, messages, ruby annotations, transliteration, the diagnostic catalogs and XLIFF 2.2 and MF2 mapping.",
+  },
 ];
 
-/** The specification documents, each with its status and format links. */
+/** The policy P1 and the alignment statement A1 stand beside the series. */
+const statementEntries = [
+  {
+    id: "policy",
+    label: "P1",
+    title: "Versioning, stability and change control",
+    summary:
+      "How the specifications are editioned, revised and frozen: status metadata, the stability policy for the language, models, suite, diagnostics, C ABI and CLI, the C ABI version macro, errata and change requests, and the versioned URLs of an edition.",
+  },
+  {
+    id: "alignment",
+    label: "A1",
+    title: "Standards alignment and roadmap",
+    summary:
+      "The standards and ecosystems Selagraph aligns with — ISO SMART and NISO STS, JATS, DITA, S1000D, iiRDS/H, LinkML/SHACL/OWL, XLIFF 2.2 and MF2, WCAG 2.2 AA and PDF/UA — and the interoperability commitments and open roadmap items.",
+  },
+];
+
+/** The specification documents, each with its edition and format links. */
 export const specifications = specificationEntries.map(withDocumentMeta);
 
-/** The references R1–R8, each with its status and format links. */
+/** The references R1–R8, each with its edition and format links. */
 export const references = referenceEntries.map(withDocumentMeta);
 
-/** The guides G1–G5, each with its status and format links. */
+/** The guides G1–G11, each with its edition and format links. */
 export const guides = guideEntries.map(withDocumentMeta);
 
-/** Every document of the series, in catalogue order. */
-export const allDocuments = [...specifications, ...references, ...guides];
+/** The policy P1 and the alignment statement A1. */
+export const statements = statementEntries.map(withDocumentMeta);
+
+/** Every document of the series, in catalogue order (36). */
+export const allDocuments = [...specifications, ...references, ...guides, ...statements];
 
 /** The sample corpus, one sample per feature (mirrored in src/data/samples/). */
 export const samples = SAMPLES_META;
@@ -371,6 +452,7 @@ export const learnLessons = [
       "A vocabulary is written in the language: classes become types, attributes become slots. Import an LML or .selm model and fill it in a document.",
     links: [
       { label: "Authoring a model", href: "/model-authoring/" },
+      { label: "The model library (R5)", href: "/models/" },
       { label: "LML interchange", href: "/lml-interchange/" },
       { label: "G3: Authoring a model in LML", href: document("g3"), kind: "doc" },
       { label: "Extension 1: Model import and vocabulary", href: document("ext-model"), kind: "doc" },
@@ -399,6 +481,7 @@ export const learnLessons = [
     links: [
       { label: "Extension 3: Projections and output", href: document("ext-projections"), kind: "doc" },
       { label: "R4: Projection matrix", href: document("r4"), kind: "doc" },
+      { label: "G10: Accessibility guide", href: document("g10"), kind: "doc" },
       { label: "Tools: CLI and runtimes", href: "/tools/" },
     ],
   },
@@ -412,6 +495,7 @@ export const learnLessons = [
       { label: "Migrate", href: "/migrate/" },
       { label: "Compare", href: "/compare/" },
       { label: "G1: Coming from AsciiDoc, Markdown, and RST", href: document("g1"), kind: "doc" },
+      { label: "G8: Coming from DITA and S1000D", href: document("g8"), kind: "doc" },
       { label: "R2: Rosetta", href: document("r2"), kind: "doc" },
     ],
   },
@@ -432,12 +516,29 @@ export const learnLessons = [
     number: "10",
     title: "Keep the references at hand",
     summary:
-      "The syntax card, Rosetta, diagnostics, projection matrix, model library, glossary, grammar reference and the toolchain guide.",
+      "The syntax card, Rosetta, diagnostics, projection matrix, model library, glossary, grammar reference, the policy and the guides.",
     links: [
       { label: "Specifications catalogue", href: "/specifications/" },
+      { label: "G7: Learning paths", href: document("g7"), kind: "doc" },
       { label: "R7: Grammar reference", href: document("r7"), kind: "doc" },
       { label: "G5: The toolchain", href: document("g5"), kind: "doc" },
+      { label: "P1: Versioning, stability and change control", href: document("policy"), kind: "doc" },
       { label: "Search the site", href: "/search/" },
+    ],
+  },
+  {
+    id: "evidence",
+    number: "11",
+    title: "Show the evidence: compliance, benchmarks and provenance",
+    summary:
+      "The 2027 compliance kits, the standards showcase, the reproducible benchmark harness and the signed provenance record — what exists as a proposal, what runs today, and what each tracks.",
+    links: [
+      { label: "Compliance kits", href: "/compliance/" },
+      { label: "Standards showcase", href: "/showcase/" },
+      { label: "Benchmarks", href: "/benchmarks/" },
+      { label: "Trust and provenance", href: "/trust/" },
+      { label: "G9: Security guide", href: document("g9"), kind: "doc" },
+      { label: "A1: Standards alignment and roadmap", href: document("alignment"), kind: "doc" },
     ],
   },
 ];

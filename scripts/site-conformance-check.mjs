@@ -20,7 +20,7 @@ import { excerpts } from "../src/data/excerpts.mjs";
 import { grammarExcerpts } from "../src/data/grammar-excerpts.mjs";
 import { design } from "../src/data/design.mjs";
 import { brand } from "../src/data/brand.mjs";
-import { capabilities, crates, engine, IN_PROGRESS, landing, packages, RELEASED, STATES } from "../src/data/status.mjs";
+import { capabilities, crates, engine, IN_PROGRESS, landing, packages, RELEASED, RUNTIME_ENGINE_VERSION, STATES } from "../src/data/status.mjs";
 import { FOOTER_GROUPS, GET_STARTED, PRIMARY_NAV } from "../src/data/navigation.mjs";
 import { USE_CASES } from "../src/data/use-cases.mjs";
 import {
@@ -49,6 +49,8 @@ import { INTEROP, INTEROP_ISSUES, INTEROP_MERGED } from "../src/data/interop.mjs
 import { HELLO_WORLD, INSTALL_TABS, QUICKSTARTS, START_PATHS } from "../src/data/start.mjs";
 import {
   DOCS,
+  SERIES_EDITION_LABEL,
+  SERIES_REVDATE,
   START_HERE,
   allDocuments,
   document,
@@ -56,7 +58,13 @@ import {
   specifications,
   references,
   guides,
+  statements,
 } from "../src/data/specifications.mjs";
+import { MODEL_GROUPS, MODEL_LIBRARY, MODEL_ROWS, PROFILE_MODELS } from "../src/data/models.mjs";
+import { COMPLIANCE } from "../src/data/compliance.mjs";
+import { SHOWCASE } from "../src/data/showcase.mjs";
+import { BENCHMARKS } from "../src/data/benchmarks.mjs";
+import { DISTRIBUTION, TRUST } from "../src/data/trust.mjs";
 import { SAMPLES, playgroundUrlForSample } from "../src/data/samples.mjs";
 import { CONFORMANCE } from "../src/data/conformance.mjs";
 import { LOCALES, TRANSLATIONS } from "../src/data/i18n.mjs";
@@ -203,9 +211,89 @@ const REQUIRED_ROUTES = [
       "Start with G2",
       "The specification series",
       "References and guides",
+      "Policy and alignment",
+      "The model library (R5)",
       "The sample corpus",
       "Reading order",
       "Where the sources live",
+    ],
+  },
+  {
+    id: "models",
+    route: "/models/",
+    file: "models/index.html",
+    listing: false,
+    headings: [
+      MODEL_LIBRARY.title,
+      ...MODEL_GROUPS.map((group) => group.label),
+      "Interchange profile models",
+      "The registry",
+      "Conformance",
+    ],
+  },
+  {
+    id: "compliance",
+    route: COMPLIANCE.route,
+    file: "compliance/index.html",
+    listing: false,
+    headings: [
+      COMPLIANCE.title,
+      "The three kits",
+      "What a kit contains",
+      "Status: what runs today and what is proposed",
+      "Honest boundaries",
+      "Issues and references",
+      ...COMPLIANCE.kits.map((kit) => kit.name),
+    ],
+  },
+  {
+    id: "showcase",
+    route: SHOWCASE.route,
+    file: "showcase/index.html",
+    listing: false,
+    headings: [
+      SHOWCASE.title,
+      "The showcase artifacts",
+      "Standards alignment",
+      "The flagship rice.sel",
+      "Design partners, governance and community",
+      "Status",
+      "Honest boundaries",
+      "References",
+    ],
+  },
+  {
+    id: "benchmarks",
+    route: BENCHMARKS.route,
+    file: "benchmarks/index.html",
+    listing: false,
+    headings: [
+      BENCHMARKS.title,
+      "What is measured",
+      "Methodology",
+      "Report artifacts",
+      "The benchmark workflow",
+      "Incumbent-toolchain comparison",
+      "Status",
+      "Issues and references",
+      ...BENCHMARKS.measured.map((entry) => entry.title),
+    ],
+  },
+  {
+    id: "trust",
+    route: TRUST.route,
+    file: "trust/index.html",
+    listing: false,
+    headings: [
+      TRUST.title,
+      "What a provenance manifest is",
+      "Commands and API",
+      TRUST.traceMapping.heading,
+      "C2PA-style content credential",
+      "Limits",
+      "The security layer (Extension 7)",
+      "Release supply chain",
+      "Issues and references",
     ],
   },
   {
@@ -395,6 +483,7 @@ const REQUIRED_ROUTES = [
       "C ABI and WebAssembly",
       "Editors and LSP",
       "MCP server",
+      "Distribution and supply chain",
       "Machine-readable discovery",
       "selagraph mcp",
       "selagraph lsp",
@@ -554,7 +643,8 @@ const GROUP_USE_CASES = "Use cases are complete and accurate";
 const GROUP_COMPARE = "Comparisons and migration are complete";
 const GROUP_START = "Quickstarts match the package channels";
 const GROUP_TOOLS = "Tools surface matches status.mjs";
-const GROUP_DOCS = "Docs hub, learn path and working-draft claims";
+const GROUP_DOCS = "Docs hub, learn path and edition claims";
+const GROUP_CATALOGUE = "Model library, compliance, showcase, benchmarks and trust pages";
 const GROUP_INTEROP = "LML interchange page matches the program data";
 const GROUP_EXAMPLES = "Examples gallery and playground presets";
 const GROUP_STATUS_SPLIT = "Status, conformance, roadmap and status.json";
@@ -1305,7 +1395,8 @@ if (offenders.length) {
     "527 / 527 in released 0.0.21",
     "SG-Security-010 stubs",
     "2027",
-    "working drafts",
+    "Edition 1.0",
+    "36",
   ]) {
     if (!text.includes(needle)) problems.push(`missing "${needle}"`);
   }
@@ -1793,9 +1884,10 @@ function distFileForSitePath(pathname) {
   const specHtml = existsSync(specFile) ? readFileSync(specFile, "utf8") : "";
   const specText = pageText(specHtml);
   if (!specHtml) problems.push("missing /specifications/");
-  for (const needle of ["Start with G2", START_HERE.title, "working draft", "Working draft", "HTML", "PDF", "XML", "RXL"]) {
+  for (const needle of ["Start with G2", START_HERE.title, "Edition 1.0", "Published", "HTML", "PDF", "XML", "RXL"]) {
     if (!specText.includes(needle)) problems.push(`/specifications/ missing "${needle}"`);
   }
+  if (/working draft/i.test(specText)) problems.push("/specifications/ still says working draft");
   for (const doc of allDocuments) {
     if (!specText.includes(doc.title)) problems.push(`/specifications/ missing title "${doc.title}"`);
     for (const href of [doc.href, doc.sourceHref, ...doc.formats.map((format) => format.href)]) {
@@ -1807,6 +1899,7 @@ function distFileForSitePath(pathname) {
   }
   if (!specHtml.includes('href="/learn/"')) problems.push("/specifications/ does not link /learn/");
   if (!specHtml.includes('href="/examples/"')) problems.push("/specifications/ does not link /examples/");
+  if (!specHtml.includes('href="/models/"')) problems.push("/specifications/ does not link /models/");
 
   // /docs/ belongs to the deployed Metanorma collection; the site must not shadow it.
   if (existsSync(join(siteDir, "docs")) || existsSync(join(siteDir, "docs/index.html"))) {
@@ -1819,9 +1912,14 @@ function distFileForSitePath(pathname) {
   const aboutFile = join(siteDir, "about/index.html");
   const aboutHtml = existsSync(aboutFile) ? readFileSync(aboutFile, "utf8") : "";
   const aboutText = pageText(aboutHtml);
-  if (!/working drafts/i.test(aboutText)) problems.push("/about/ lacks working-draft wording");
-  if (/edition-5 specification is published\b/i.test(aboutText)) problems.push("/about/ says the specification is published without working-draft status");
+  if (!/36 documents/.test(aboutText)) problems.push("/about/ lacks the 36-document count");
+  if (!/Edition 1\.0/.test(aboutText)) problems.push("/about/ lacks the Edition 1.0 claim");
+  if (/working drafts/i.test(aboutText)) problems.push("/about/ still says working drafts");
+  if (!/Edition 1\.0/.test(aboutText) || !aboutText.includes(SERIES_REVDATE)) problems.push("/about/ lacks the edition revision date");
   if (/programmative/i.test(aboutHtml)) problems.push("/about/ contains the programmative typo");
+  for (const href of ['href="/models/"', 'href="/compliance/"', 'href="/showcase/"', 'href="/benchmarks/"', 'href="/trust/"']) {
+    if (!aboutHtml.includes(href)) problems.push(`/about/ does not link ${href}`);
+  }
 
   const learnFile = join(siteDir, "learn/index.html");
   const learnHtml = existsSync(learnFile) ? readFileSync(learnFile, "utf8") : "";
@@ -1839,9 +1937,159 @@ function distFileForSitePath(pathname) {
     }
   }
   if (problems.length) {
-    fail(GROUP_DOCS, "docs hub, learn path and working-draft claims", problems.slice(0, 8).join(" | "));
+    fail(GROUP_DOCS, "docs hub, learn path and edition claims", problems.slice(0, 8).join(" | "));
   } else {
-    pass(GROUP_DOCS, "docs hub, learn path and working-draft claims", `${allDocuments.length} documents, ${learnLessons.length} lessons`);
+    pass(GROUP_DOCS, "docs hub, learn path and edition claims", `${allDocuments.length} documents, ${learnLessons.length} lessons`);
+  }
+}
+
+// 12a. The model library (R5), compliance kits, standards showcase,
+// benchmarks and trust pages render their data with honest status claims.
+{
+  const problems = [];
+
+  // The model library page: all 27 rows, their root classes, specification
+  // links and registry modules, and the two interchange profile models.
+  const modelsFile = join(siteDir, "models/index.html");
+  const modelsHtml = existsSync(modelsFile) ? readFileSync(modelsFile, "utf8") : "";
+  if (!modelsHtml) {
+    problems.push("missing /models/");
+  } else {
+    const text = pageText(modelsHtml);
+    for (const needle of [MODEL_LIBRARY.title, String(MODEL_LIBRARY.rows), String(MODEL_LIBRARY.registryEntries), "selm", "primmel"]) {
+      if (!text.includes(needle)) problems.push(`/models/ missing "${needle}"`);
+    }
+    for (const row of MODEL_ROWS) {
+      for (const rootClass of row.rootClasses) {
+        if (!text.includes(rootClass)) problems.push(`/models/ missing root class ${rootClass} (${row.id})`);
+      }
+      if (!modelsHtml.includes(`href="${row.href}"`)) problems.push(`/models/ missing spec link ${row.href} (${row.id})`);
+      for (const link of row.moduleLinks) {
+        if (!modelsHtml.includes(`href="${link.href}"`)) problems.push(`/models/ missing registry link ${link.href}`);
+      }
+    }
+    for (const profile of PROFILE_MODELS) {
+      if (!modelsHtml.includes(`href="${profile.library}"`)) problems.push(`/models/ missing profile link ${profile.library}`);
+      if (!text.includes(profile.namespace)) problems.push(`/models/ missing namespace ${profile.namespace}`);
+    }
+    for (const href of [MODEL_LIBRARY.r5Href, MODEL_LIBRARY.repositoryHref, MODEL_LIBRARY.catalogueHref, MODEL_LIBRARY.indexHref]) {
+      if (!modelsHtml.includes(`href="${href}"`)) problems.push(`/models/ missing link ${href}`);
+    }
+  }
+
+  // The compliance kits page: the three kits, their deadlines, modules and the
+  // proposal boundaries (not registry models, not suite cases, not legal advice).
+  const complianceFile = join(siteDir, "compliance/index.html");
+  const complianceHtml = existsSync(complianceFile) ? readFileSync(complianceFile, "utf8") : "";
+  if (!complianceHtml) {
+    problems.push("missing /compliance/");
+  } else {
+    const text = pageText(complianceHtml);
+    for (const kit of COMPLIANCE.kits) {
+      for (const needle of [kit.name, kit.instrument, kit.deadline, kit.module, kit.namespace]) {
+        if (!text.includes(needle)) problems.push(`/compliance/ missing "${needle.slice(0, 40)}"`);
+      }
+      if (!complianceHtml.includes(`href="${kit.dirHref}"`)) problems.push(`/compliance/ missing ${kit.dirHref}`);
+      for (const link of kit.links) {
+        if (!complianceHtml.includes(`href="${link.href}"`)) problems.push(`/compliance/ missing link ${link.href}`);
+      }
+    }
+    for (const needle of ["proposal artifacts", "not legal advice", "29 proposed", "selagraph/selagraph#42", "selagraph-models#11", "testsuite#22"]) {
+      if (!text.includes(needle)) problems.push(`/compliance/ missing "${needle}"`);
+    }
+    for (const issue of COMPLIANCE.issues) {
+      if (!complianceHtml.includes(`href="${issue.href}"`)) problems.push(`/compliance/ missing issue ${issue.ref}`);
+    }
+  }
+
+  // The standards showcase page: the three artifacts and the partner
+  // programme — proposals only, no partner or case study claimed.
+  const showcaseFile = join(siteDir, "showcase/index.html");
+  const showcaseHtml = existsSync(showcaseFile) ? readFileSync(showcaseFile, "utf8") : "";
+  if (!showcaseHtml) {
+    problems.push("missing /showcase/");
+  } else {
+    const text = pageText(showcaseHtml);
+    for (const artifact of SHOWCASE.artifacts) {
+      if (!text.includes(artifact.title)) problems.push(`/showcase/ missing artifact ${artifact.title.slice(0, 40)}`);
+      if (!showcaseHtml.includes(`href="${artifact.href}"`)) problems.push(`/showcase/ missing link ${artifact.href}`);
+    }
+    for (const doc of SHOWCASE.partners.documents) {
+      if (!showcaseHtml.includes(`href="${doc.href}"`)) problems.push(`/showcase/ missing partner document ${doc.href}`);
+    }
+    for (const needle of ["No partner has been identified", "No published case study", "proposal", "selagraph/selagraph#42"]) {
+      if (!text.includes(needle)) problems.push(`/showcase/ missing "${needle}"`);
+    }
+    if (!showcaseHtml.includes(`href="${document("alignment")}"`)) problems.push("/showcase/ missing link to A1");
+  }
+
+  // The benchmarks page: the measured operations and the honest boundary that
+  // the report files are CI artifacts and the history is not published yet.
+  const benchFile = join(siteDir, "benchmarks/index.html");
+  const benchHtml = existsSync(benchFile) ? readFileSync(benchFile, "utf8") : "";
+  if (!benchHtml) {
+    problems.push("missing /benchmarks/");
+  } else {
+    const text = pageText(benchHtml);
+    for (const entry of BENCHMARKS.measured) {
+      if (!text.includes(entry.title)) problems.push(`/benchmarks/ missing measurement ${entry.title}`);
+    }
+    for (const needle of ["CI artifacts", "1.5x", "Asciidoctor", "selagraph/selagraph-rs#184", "benchmark-report", "ubuntu-22.04", "1.89.0"]) {
+      if (!text.includes(needle)) problems.push(`/benchmarks/ missing "${needle}"`);
+    }
+    for (const href of [BENCHMARKS.readmeHref, BENCHMARKS.workflowHref, BENCHMARKS.repositoryHref]) {
+      if (!benchHtml.includes(`href="${href}"`)) problems.push(`/benchmarks/ missing link ${href}`);
+    }
+  }
+
+  // The trust page: the manifest fields, verification, the NISO TRACE and C2PA
+  // mapping, the limits and the release supply chain.
+  const trustFile = join(siteDir, "trust/index.html");
+  const trustHtml = existsSync(trustFile) ? readFileSync(trustFile, "utf8") : "";
+  if (!trustHtml) {
+    problems.push("missing /trust/");
+  } else {
+    const text = pageText(trustHtml);
+    for (const field of TRUST.manifest.fields) {
+      if (!text.includes(field.key)) problems.push(`/trust/ missing manifest member ${field.key}`);
+    }
+    for (const [concept, member] of [...TRUST.traceMapping.rows, ...TRUST.c2paMapping.rows]) {
+      if (!text.includes(concept) || !text.includes(member)) problems.push(`/trust/ missing mapping ${concept} → ${member}`);
+    }
+    for (const needle of ["NISO TRACE", "C2PA", "ML-DSA", "SHA3-256", "Key custody", "self-reported", "selagraph provenance create", "selagraph provenance verify", "provenance manifest", "released in the engine from 0.0.20"]) {
+      if (!text.includes(needle)) problems.push(`/trust/ missing "${needle}"`);
+    }
+    for (const artifact of TRUST.release.artifacts) {
+      if (!text.includes(artifact.name)) problems.push(`/trust/ missing release artifact ${artifact.name}`);
+    }
+    for (const channel of TRUST.release.channels) {
+      if (!text.includes(channel.name)) problems.push(`/trust/ missing channel ${channel.name}`);
+    }
+    const provenance = capabilities.find((entry) => entry.id === "provenance");
+    if (!provenance) problems.push("status.mjs has no provenance capability");
+    else if (!trustHtml.includes(provenance.href)) problems.push("/trust/ does not link the provenance reference");
+  }
+
+  // The Tools page carries the distribution and supply-chain section.
+  const toolsHtml = existsSync(join(siteDir, "tools/index.html")) ? readFileSync(join(siteDir, "tools/index.html"), "utf8") : "";
+  if (toolsHtml) {
+    const text = pageText(toolsHtml);
+    for (const needle of [DISTRIBUTION.heading, "install.sh", "Dockerfile", "Homebrew", "action-check", "SHA256SUMS", "CycloneDX"]) {
+      if (!text.includes(needle)) problems.push(`/tools/ missing "${needle}"`);
+    }
+    if (!toolsHtml.includes(`href="${DISTRIBUTION.docsHref}"`)) problems.push("/tools/ missing docs/distribution.md link");
+  }
+
+  // The footer carries every new page, and the new pages are in the sitemap.
+  const footer = FOOTER_GROUPS.flatMap((group) => group.links).map((link) => link.href);
+  for (const route of ["/models/", "/compliance/", "/showcase/", "/benchmarks/", "/trust/"]) {
+    if (!footer.includes(route)) problems.push(`footer misses ${route}`);
+  }
+
+  if (problems.length) {
+    fail(GROUP_CATALOGUE, "model library, compliance, showcase, benchmarks and trust pages", problems.slice(0, 10).join(" | "));
+  } else {
+    pass(GROUP_CATALOGUE, "model library, compliance, showcase, benchmarks and trust pages", `${MODEL_ROWS.length} models, ${COMPLIANCE.kits.length} kits, ${SHOWCASE.artifacts.length} showcase artifacts`);
   }
 }
 
@@ -2074,8 +2322,11 @@ function distFileForSitePath(pathname) {
       if (data.updated !== engine.updated) problems.push(`status.json updated ${data.updated} != ${engine.updated}`);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(data.generated ?? "")) problems.push("status.json generated date invalid");
       if (data.license !== engine.license) problems.push("status.json license mismatch");
-      for (const key of ["status", "conformance", "roadmap", "release", "repository", "specifications", "llms", "descriptor", "feed", "interchange"]) {
+      for (const key of ["status", "conformance", "roadmap", "release", "repository", "specifications", "models", "llms", "descriptor", "feed", "interchange", "compliance", "showcase", "benchmarks", "trust"]) {
         if (!data.links?.[key]) problems.push(`status.json missing link ${key}`);
+      }
+      if (!statusText.includes(`bind engine ${RUNTIME_ENGINE_VERSION}`)) {
+        problems.push(`/status/ does not say the runtime packages bind engine ${RUNTIME_ENGINE_VERSION}`);
       }
       if (data.conformance?.cases !== CONFORMANCE.cases || data.conformance?.passed !== CONFORMANCE.passed) problems.push("status.json conformance counts mismatch");
       if (data.conformance?.documents !== CONFORMANCE.documents) problems.push("status.json conformance documents mismatch");
@@ -2144,9 +2395,16 @@ function distFileForSitePath(pathname) {
   }
   if (existsSync(llmsFile)) {
     const llms = readFileSync(llmsFile, "utf8");
-    for (const needle of ["# Selagraph", "## Start", "## Documentation", "## News", "/llms-full.txt", "/start/index.md", "/learn/index.md", "/examples/index.md", "/specifications/index.md", "/lml-interchange/index.md"]) {
+    for (const needle of [
+      "# Selagraph", "## Start", "## Documentation", "## News",
+      "/llms-full.txt", "/start/index.md", "/learn/index.md", "/examples/index.md",
+      "/specifications/index.md", "/lml-interchange/index.md",
+      "/models/index.md", "/compliance/index.md", "/showcase/index.md", "/benchmarks/index.md", "/trust/index.md",
+      "Edition 1.0", "36 documents", "33 registry entries", "Runtime packages",
+    ]) {
       if (!llms.includes(needle)) problems.push(`llms.txt missing "${needle}"`);
     }
+    if (/The edition-5 specification series \(27 documents\) is published as working drafts/.test(llms)) problems.push("llms.txt still says working drafts");
     for (const match of llms.matchAll(/\((https:\/\/www\.selagraph\.org\/[^)]+)\)/g)) {
       const url = new URL(match[1]);
       const target = distFileForSitePath(url.pathname);
@@ -2398,7 +2656,7 @@ function distFileForSitePath(pathname) {
     if (!existsSync(full)) continue;
     const text = pageText(readFileSync(full, "utf8"));
     if (/classifies and validates only|reports SG-Security-010 for cryptographic/i.test(text)) problems.push(`${file}: contradictory wasm crypto claim`);
-    if (!/working draft/i.test(text)) problems.push(`${file}: no working-draft status claim`);
+    if (!/Edition 1\.0/.test(text)) problems.push(`${file}: no Edition 1.0 status claim`);
   }
   if (problems.length) {
     fail(GROUP_SEARCH, "search, last-updated metadata, build provenance and content accuracy", problems.slice(0, 10).join(" | "));
@@ -2427,6 +2685,7 @@ const order = [
   GROUP_START,
   GROUP_TOOLS,
   GROUP_DOCS,
+  GROUP_CATALOGUE,
   GROUP_INTEROP,
   GROUP_EXAMPLES,
   GROUP_STATUS_SPLIT,

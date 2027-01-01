@@ -99,7 +99,7 @@ export const TRANSLATIONS = {
       "A guided path through the documents, the playground and the samples.",
     learnCta: "Open the guided path",
     docsNote:
-      "The edition-5 specification series is published as working drafts at selagraph.org/docs.",
+      "The edition-5 specification series is published as Edition 1.0 (revision 2027-01-01) at selagraph.org/docs.",
   },
   ja: {
     htmlLang: "ja",
@@ -116,7 +116,7 @@ export const TRANSLATIONS = {
       "ドキュメント、プレイグラウンド、サンプルを通じて段階的に学べるガイドです。",
     learnCta: "ガイド付きパスを開く",
     docsNote:
-      "第 5 版の仕様シリーズは working draft（作業草案）として selagraph.org/docs で公開されています。英語版が正本です。",
+      "第 5 版の仕様シリーズは Edition 1.0（2027-01-01 改訂、公開済み）として selagraph.org/docs で公開されています。英語版が正本です。",
   },
   fr: {
     htmlLang: "fr",
@@ -134,6 +134,6 @@ export const TRANSLATIONS = {
       "Un parcours guidé à travers la documentation, le playground et les exemples.",
     learnCta: "Ouvrir le parcours guidé",
     docsNote:
-      "La série de spécifications de l’édition 5 est publiée en working drafts (brouillons de travail) sur selagraph.org/docs. La version anglaise fait référence.",
+      "La série de spécifications de l’édition 5 est publiée en Edition 1.0 (révision 2027-01-01) sur selagraph.org/docs. La version anglaise fait référence.",
   },
 };

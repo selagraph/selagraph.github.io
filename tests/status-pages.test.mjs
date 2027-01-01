@@ -126,7 +126,7 @@ test("the status, conformance, roadmap and status.json pages share the data", ()
   assert.equal(engine.version, "0.0.21");
   assert.equal(crates.find((entry) => entry.id === "cli").version, "0.0.21");
   assert.equal(packages.length, 3);
-  assert.equal(allDocuments.length, 27);
+  assert.equal(allDocuments.length, 36);
 });
 
 test("the site search, feed and agent surface endpoints are wired", () => {

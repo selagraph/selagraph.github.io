@@ -1,0 +1,173 @@
+---
+import Page from "../layouts/Page.astro";
+import StatusStrip from "../components/StatusStrip.astro";
+import CopyableCode from "../components/CopyableCode.astro";
+import { SHOWCASE } from "../data/showcase.mjs";
+
+const toc = [
+  { id: "artifacts", label: "The showcase artifacts" },
+  { id: "alignment", label: "Standards alignment" },
+  { id: "flagship", label: "The flagship rice.sel" },
+  { id: "partners", label: "Design partners and community" },
+  { id: "status", label: "Status" },
+  { id: "boundaries", label: "Honest boundaries" },
+  { id: "links", label: "References" },
+];
+---
+
+<Page
+  title={SHOWCASE.title}
+  kicker={SHOWCASE.kicker}
+  lede={SHOWCASE.lede}
+  description={SHOWCASE.description}
+  toc={toc}
+  schemaType="TechArticle"
+  section="Showcase"
+  tags={["standards as code", "ISO SMART", "NISO STS", "rice.sel", "design partners", "community"]}
+>
+  <p class="font-mono text-[12px] uppercase tracking-widest text-faint">
+    <a href="/use-cases/standards-as-code/" class="text-struct hover:underline">Standards as code</a>
+    <span class="mx-2">·</span>
+    <a href={SHOWCASE.baseHref} class="text-struct hover:underline">selagraph/selagraph showcase</a>
+    <span class="mx-2">·</span>
+    <a href="/compliance/" class="text-struct hover:underline">Compliance kits</a>
+  </p>
+
+  <h2 id="artifacts">The showcase artifacts</h2>
+  <p>
+    The standards-as-code showcase is a directory of proposal artifacts and
+    measurement plans for owner review in
+    <a href={SHOWCASE.baseHref} class="text-struct hover:underline">selagraph/selagraph/showcase</a>.
+    It records alignment analysis and a case-study plan; it does not claim a
+    published case study, a measurement that has not been run, or an external
+    liaison.
+  </p>
+  <div class="my-4 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>What it holds</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {SHOWCASE.artifacts.map((entry) => (
+          <tr>
+            <td>
+              <a href={entry.href} class="text-struct hover:underline">{entry.title}</a>
+            </td>
+            <td>{entry.what}</td>
+            <td class="font-mono text-[12px]">{entry.status}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="alignment">Standards alignment</h2>
+  <p>{SHOWCASE.alignment.body}</p>
+  <div class="my-6 rounded-lg border border-line bg-panel p-5">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-sigil">What shipped after the analysis</p>
+    <p class="mt-2 text-[14px] leading-relaxed text-dim">{SHOWCASE.alignment.note}</p>
+  </div>
+  <ul>
+    {SHOWCASE.alignment.links.map((link) => (
+      <li>
+        <a href={link.href} class="text-struct hover:underline">{link.label}</a>
+      </li>
+    ))}
+  </ul>
+
+  <h2 id="flagship">The flagship rice.sel</h2>
+  <p>{SHOWCASE.flagship.body}</p>
+  <div class="my-4">
+    <CopyableCode
+      code={SHOWCASE.flagship.commands.join("\n")}
+      label="The rice.sel workflow"
+      language="sh"
+    />
+  </div>
+  <ul>
+    {SHOWCASE.flagship.links.map((link) => (
+      <li>
+        <a href={link.href} class="text-struct hover:underline">{link.label}</a>
+      </li>
+    ))}
+  </ul>
+
+  <h2 id="partners">Design partners, governance and community</h2>
+  <p>{SHOWCASE.partners.body}</p>
+  <p class="text-[13px] leading-snug text-faint">
+    <a href={SHOWCASE.partners.baseHref} class="text-struct hover:underline">selagraph/selagraph/programs</a>{" "}
+    holds the proposals:
+  </p>
+  <ul>
+    {SHOWCASE.partners.documents.map((doc) => (
+      <li>
+        <a href={doc.href} class="font-mono text-[12.5px] text-struct hover:underline">
+          {doc.label}
+        </a>{" "}
+        — {doc.what}
+      </li>
+    ))}
+  </ul>
+  <ul class="mt-4">
+    {SHOWCASE.partners.issues.map((issue) => (
+      <li>
+        <a href={issue.href} class="font-mono text-[12.5px] text-struct hover:underline">
+          {issue.ref}
+        </a>{" "}
+        — {issue.text}
+      </li>
+    ))}
+  </ul>
+
+  <h2 id="status">Status</h2>
+  <div class="my-4 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Status</th>
+          <th>Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        {SHOWCASE.status.map((entry) => (
+          <tr>
+            <td>{entry.label}</td>
+            <td class="font-mono text-[12px]">{entry.state}</td>
+            <td>{entry.detail}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="boundaries">Honest boundaries</h2>
+  <div class="my-6 rounded-lg border border-line bg-panel p-5">
+    <ul>
+      {SHOWCASE.boundaries.map((line) => (
+        <li class="text-[14px] leading-relaxed text-dim">{line}</li>
+      ))}
+    </ul>
+  </div>
+
+  <h2 id="links">References</h2>
+  <ul>
+    {SHOWCASE.links.map((link) => (
+      <li>
+        <a href={link.href} class="text-struct hover:underline">{link.label}</a>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-3 font-mono text-[12px] text-faint">
+    Sources: <a href={SHOWCASE.readmeHref} class="text-struct hover:underline">showcase/README.md</a>,{" "}
+    <a href={SHOWCASE.baseHref} class="text-struct hover:underline">showcase/</a>,
+    <a href={SHOWCASE.partners.baseHref} class="text-struct hover:underline">programs/</a>{" "}
+    and the <a href={SHOWCASE.roadmapHref} class="text-struct hover:underline">2027 roadmap</a>.
+  </p>
+
+  <StatusStrip />
+</Page>
