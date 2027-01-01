@@ -233,7 +233,7 @@ print(selagraph.project(DOC, "json")["output"])`,
     steps: [
       {
         title: "Install",
-        body: "`pip install selagraph` installs the released package (0.0.7) from PyPI. The platform wheel bundles the engine library; `SELAGRAPH_LIB` can point at another engine library when developing.",
+        body: "`pip install selagraph` installs the released package (0.0.8) from PyPI. The platform wheel bundles the engine library; `SELAGRAPH_LIB` can point at another engine library when developing.",
       },
       {
         title: "Call the engine",
@@ -279,7 +279,7 @@ p Selagraph.project(doc, "json")["output"]`,
     steps: [
       {
         title: "Install",
-        body: "`gem install selagraph` installs the released gem (0.0.8). The source gem needs a Rust toolchain and builds the extension with cargo at install time; `gem install selagraph --platform x86_64-linux` installs the precompiled platform gem.",
+        body: "`gem install selagraph` installs the released gem (0.0.9). The source gem needs a Rust toolchain and builds the extension with cargo at install time; `gem install selagraph --platform x86_64-linux` installs the precompiled platform gem.",
       },
       {
         title: "Call the engine",
@@ -323,7 +323,7 @@ console.log(engine.project(doc, "json").output);`,
     steps: [
       {
         title: "Install",
-        body: "`npm install selagraph` installs the released package (0.0.7) from npm. The package ships the wasm build and its TypeScript declarations.",
+        body: "`npm install selagraph` installs the released package (0.0.8) from npm. The package ships the wasm build and its TypeScript declarations.",
       },
       {
         title: "Load the engine",
