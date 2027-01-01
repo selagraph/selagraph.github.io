@@ -8,8 +8,8 @@
 // link below resolves to a document of that site; the sources are in the docs
 // repository.
 //
-// All 36 documents are published as Edition 1.0 (revision 2027-01-01,
-// status published): 3 Core documents, 12 Extensions, 8 references, 11 guides,
+// All 37 documents are published as Edition 1.0 (revision 2027-01-01,
+// status published): 3 Core documents, 12 Extensions, 8 references, 12 guides,
 // the policy P1 and the alignment statement A1. The edition is recorded in
 // src/data/specifications.mjs once and every page renders it from here.
 
@@ -341,6 +341,13 @@ const guideEntries = [
     summary:
       "The worked path for a multilingual document: locale, localized values, messages, ruby annotations, transliteration, the diagnostic catalogs and XLIFF 2.2 and MF2 mapping.",
   },
+  {
+    id: "g12",
+    label: "G12",
+    title: "Metanorma and MXG input",
+    summary:
+      "Authoring .sel Metanorma sources and MXG configuration documents: metadata, document profiles and localized title regions, typed blocks, includes, compilation, migration and tooling.",
+  },
 ];
 
 /** The policy P1 and the alignment statement A1 stand beside the series. */
@@ -367,13 +374,13 @@ export const specifications = specificationEntries.map(withDocumentMeta);
 /** The references R1–R8, each with its edition and format links. */
 export const references = referenceEntries.map(withDocumentMeta);
 
-/** The guides G1–G11, each with its edition and format links. */
+/** The guides G1–G12, each with its edition and format links. */
 export const guides = guideEntries.map(withDocumentMeta);
 
 /** The policy P1 and the alignment statement A1. */
 export const statements = statementEntries.map(withDocumentMeta);
 
-/** Every document of the series, in catalogue order (36). */
+/** Every document of the series, in catalogue order (37). */
 export const allDocuments = [...specifications, ...references, ...guides, ...statements];
 
 /** The sample corpus, one sample per feature (mirrored in src/data/samples/). */

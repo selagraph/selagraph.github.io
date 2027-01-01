@@ -36,14 +36,14 @@ import { USE_CASE_RESOURCES } from "../src/data/use-cases.mjs";
 const docIds = new Set(allDocuments.map((entry) => entry.id));
 const capabilityById = Object.fromEntries(capabilities.map((entry) => [entry.id, entry]));
 
-test("the specifications catalogue carries the 36 Edition 1.0 documents", () => {
-  assert.equal(allDocuments.length, 36);
+test("the specifications catalogue carries the 37 Edition 1.0 documents", () => {
+  assert.equal(allDocuments.length, 37);
   assert.equal(specifications.length, 15);
   assert.equal(references.length, 8);
-  assert.equal(guides.length, 11);
+  assert.equal(guides.length, 12);
   assert.equal(statements.length, 2);
   assert.deepEqual(statements.map((entry) => [entry.label, entry.id]), [["P1", "policy"], ["A1", "alignment"]]);
-  assert.deepEqual(guides.map((entry) => entry.id), ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10", "g11"]);
+  assert.deepEqual(guides.map((entry) => entry.id), ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10", "g11", "g12"]);
   const extension12 = specifications.find((entry) => entry.id === "ext-interchange");
   assert.ok(extension12, "Extension 12 is not in the catalogue");
   assert.equal(extension12.number, "Extension 12");
@@ -234,7 +234,7 @@ test("the agent surface carries the new catalogue and pages", () => {
     assert.equal(descriptor.version, "0.0.22");
     assert.equal(descriptor.cli.verbs, 31);
     assert.equal(descriptor.mcp.releasedTools, 25);
-    assert.equal(descriptor.specification.documents, 36);
+    assert.equal(descriptor.specification.documents, 37);
     assert.equal(descriptor.specification.edition, "1.0");
     assert.equal(descriptor.specification.status, "published");
     assert.equal(descriptor.links.models, "https://www.selagraph.org/models/");

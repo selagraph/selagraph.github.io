@@ -176,6 +176,7 @@ export const TRUST = {
     { label: "G9: Security guide", href: document("g9") },
     { label: "G10: Accessibility guide", href: document("g10") },
     { label: "G11: Localization guide", href: document("g11") },
+    { label: "G12: Metanorma and MXG input", href: document("g12") },
     { label: "Extension 7: Security, provenance and trust", href: document("ext-security") },
     { label: "Compliance kits", href: "/compliance/" },
     { label: "Benchmarks", href: "/benchmarks/" },

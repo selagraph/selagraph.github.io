@@ -415,7 +415,7 @@ test("the machine-readable descriptors agree with status.mjs and tools.mjs", () 
   assert.equal(descriptor.specification.status, "published");
   assert.equal(descriptor.specification.edition, "1.0");
   assert.equal(descriptor.specification.revdate, "2027-01-01");
-  assert.equal(descriptor.specification.documents, 36);
+  assert.equal(descriptor.specification.documents, 37);
   for (const key of ["models", "compliance", "showcase", "benchmarks", "trust"]) {
     assert.ok(descriptor.links[key], `descriptor links miss ${key}`);
   }
