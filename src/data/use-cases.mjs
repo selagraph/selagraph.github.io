@@ -111,7 +111,7 @@ This document specifies minimum requirements and test methods for rice
       {
         label: "Read the specification series",
         href: "/specifications/",
-        text: "Core 0, Core I and Core II, Extensions 1–12, references R1–R8, guides G1–G11, policy P1 and alignment A1 — 36 documents of Edition 1.0 (revision 2027-01-01).",
+        text: "Core 0, Core I and Core II, Extensions 1–12, references R1–R8, guides G1–G12, policy P1 and alignment A1 — 37 documents of Edition 1.0 (revision 2027-01-01).",
       },
       {
         label: "LML interchange and Primmel embedding",
@@ -608,7 +608,7 @@ export const useCaseBySlug = (slug) => USE_CASES.find((entry) => entry.slug === 
 
 /** The documents and guides every use-case page may link. */
 export const USE_CASE_RESOURCES = [
-  { label: "The specification series", href: "/specifications/", text: "36 Edition 1.0 documents (revision 2027-01-01): Core 0–II, Extensions 1–12, references R1–R8, guides G1–G11, policy P1 and alignment A1." },
+  { label: "The specification series", href: "/specifications/", text: "37 Edition 1.0 documents (revision 2027-01-01): Core 0–II, Extensions 1–12, references R1–R8, guides G1–G12, policy P1 and alignment A1." },
   { label: "The published documents", href: DOCS, text: "The edition-5 series as published at selagraph.org/docs." },
   { label: "The reference corpus", href: EDITION5_REWRITE.href, text: "rice.sel, the 1,444-line edition-5 model fill-in of an ISO standard." },
   { label: "The model library (R5)", href: "/models/", text: "The 27 published models, their root classes and the 33 registry entries of selagraph/selagraph-models." },

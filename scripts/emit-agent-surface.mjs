@@ -381,7 +381,7 @@ const llms = [
   "Key facts:",
   `- Engine ${engine.name} ${engine.version} (MIT), released ${engine.released}; CLI ${engine.cliName} ${engine.cliVersion}.`,
   `- Conformance suite (R8): ${CONFORMANCE.passed} of ${CONFORMANCE.cases} cases across ${CONFORMANCE.documents} documents on main (${CONFORMANCE.interchangeCases} canonical LML interchange cases); released ${CONFORMANCE.released.version} passes ${CONFORMANCE.released.passed} of ${CONFORMANCE.released.cases} cases across ${CONFORMANCE.released.documents} documents (classes reader ${CONFORMANCE.released.classes.reader}, evaluator ${CONFORMANCE.released.classes.evaluator}, validator ${CONFORMANCE.released.classes.validator}, projector ${CONFORMANCE.released.classes.projector}, engine ${CONFORMANCE.released.classes.engine}); ${CONFORMANCE.samples} syntax-v2 samples; classes reader ${CONFORMANCE.classes[0].cases}, evaluator ${CONFORMANCE.classes[1].cases}, validator ${CONFORMANCE.classes[2].cases}, projector ${CONFORMANCE.classes[3].cases}, engine ${CONFORMANCE.classes[4].cases}.`,
-  "- The edition-5 specification series (36 documents) is published as Edition 1.0 (revision 2027-01-01, status published) at https://www.selagraph.org/docs/ — 3 Core documents, 12 Extensions, 8 references, 11 guides, the policy P1 and the alignment statement A1.",
+  "- The edition-5 specification series (37 documents) is published as Edition 1.0 (revision 2027-01-01, status published) at https://www.selagraph.org/docs/ — 3 Core documents, 12 Extensions, 8 references, 12 guides, the policy P1 and the alignment statement A1.",
   `- Model library (R5): ${MODEL_LIBRARY.rows} models published as ${MODEL_LIBRARY.moduleEntries} module entries across the 27 rows plus the selm and primmel profile models — ${MODEL_LIBRARY.registryEntries} registry entries in selagraph/selagraph-models with sha3-256 checksums — https://www.selagraph.org/models/.`,
   `- Runtime packages: ${packages[0].language} ${packages[0].currentVersion}, ${packages[1].language} ${packages[1].currentVersion}, ${packages[2].language} ${packages[2].currentVersion}; each binds engine ${RUNTIME_ENGINE_VERSION} through the C ABI or the wasm build (the engine and CLI are at ${engine.version}).`,
   "- Content provenance: signed provenance manifests (selagraph provenance create|verify), NISO TRACE MPP and C2PA compatibility mapping — https://www.selagraph.org/trust/.",
@@ -400,7 +400,7 @@ llms.push(
   "## Specifications (Edition 1.0, external)",
   "",
   `- [Specifications catalogue](https://www.selagraph.org/specifications/index.md): grouped catalogue with HTML, PDF, XML and RXL links and the ${SERIES_EDITION_LABEL} (revision ${SERIES_REVDATE}) status.`,
-  `- [The edition-5 specification series](https://www.selagraph.org/docs/): the 36 documents of ${SERIES_EDITION_LABEL} served by the selagraph/docs Metanorma collection.`,
+  `- [The edition-5 specification series](https://www.selagraph.org/docs/): the 37 documents of ${SERIES_EDITION_LABEL} served by the selagraph/docs Metanorma collection.`,
   "- [Model library](https://www.selagraph.org/models/index.md): the 27 models of Selagraph R5 (root classes, specifications, registry modules) and the selm and primmel profile models.",
   "- [G2: A document in ten minutes](https://www.selagraph.org/docs/documents/g2/document.html): the recommended starting document.",
   "- [Extension 12: Canonical LML profiles and interchange](https://www.selagraph.org/docs/documents/ext-interchange/document.html): the interchange interface, the selm profile and the Primmel external model library.",
@@ -422,7 +422,7 @@ writeFileSync(join(DIST, "llms.txt"), llms.join("\n"), "utf8");
 
 // llms-full.txt: all page twins concatenated, plus the docs catalogue.
 const fullParts = [
-  `# Selagraph — full text\n\nGenerated ${BUILD_DATE} from the same source as the HTML pages. Engine ${engine.name} ${engine.version}; ${CONFORMANCE.passed}/${CONFORMANCE.cases} conformance cases; 36 specification documents of ${SERIES_EDITION_LABEL}.\n`,
+  `# Selagraph — full text\n\nGenerated ${BUILD_DATE} from the same source as the HTML pages. Engine ${engine.name} ${engine.version}; ${CONFORMANCE.passed}/${CONFORMANCE.cases} conformance cases; 37 specification documents of ${SERIES_EDITION_LABEL}.\n`,
 ];
 for (const page of pages) {
   fullParts.push(`---\n\n${twinDocument(page)}`);

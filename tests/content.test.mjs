@@ -23,11 +23,11 @@ import {
 } from "../src/data/specifications.mjs";
 import { SAMPLES } from "../src/data/samples.mjs";
 
-test("the docs hub carries 36 Edition 1.0 documents with four formats each", () => {
-  assert.equal(allDocuments.length, 36);
+test("the docs hub carries 37 Edition 1.0 documents with four formats each", () => {
+  assert.equal(allDocuments.length, 37);
   assert.equal(specifications.length, 15);
   assert.equal(references.length, 8);
-  assert.equal(guides.length, 11);
+  assert.equal(guides.length, 12);
   assert.equal(statements.length, 2);
   assert.equal(SERIES_STATUS, "published");
   assert.equal(SERIES_STATUS_LABEL, "Published");
@@ -42,7 +42,7 @@ test("the docs hub carries 36 Edition 1.0 documents with four formats each", () 
     "core-0", "core-1", "core-2",
     "ext-model", "ext-interchange",
     "r1", "r8",
-    "g1", "g5", "g6", "g7", "g8", "g9", "g10", "g11",
+    "g1", "g5", "g6", "g7", "g8", "g9", "g10", "g11", "g12",
     "policy", "alignment",
   ]) {
     assert.ok(ids.includes(id), `catalogue misses ${id}`);
@@ -88,7 +88,7 @@ test("edition wording is honest on /specifications/ and /about/, and /docs/ is n
   assert.match(spec, /\/models\//);
   assert.equal(DOCS, "https://www.selagraph.org/docs/");
   const about = readFileSync("src/pages/about.astro", "utf8");
-  assert.match(about, /36 documents/);
+  assert.match(about, /37 documents/);
   assert.match(about, /SERIES_EDITION_LABEL/);
   assert.doesNotMatch(about, /working drafts/);
   assert.doesNotMatch(about, /edition-5 specification is published —/);

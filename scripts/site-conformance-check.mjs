@@ -1396,7 +1396,7 @@ if (offenders.length) {
     "SG-Security-010 stubs",
     "2027",
     "Edition 1.0",
-    "36",
+    "37",
   ]) {
     if (!text.includes(needle)) problems.push(`missing "${needle}"`);
   }
@@ -1912,7 +1912,7 @@ function distFileForSitePath(pathname) {
   const aboutFile = join(siteDir, "about/index.html");
   const aboutHtml = existsSync(aboutFile) ? readFileSync(aboutFile, "utf8") : "";
   const aboutText = pageText(aboutHtml);
-  if (!/36 documents/.test(aboutText)) problems.push("/about/ lacks the 36-document count");
+  if (!/37 documents/.test(aboutText)) problems.push("/about/ lacks the 37-document count");
   if (!/Edition 1\.0/.test(aboutText)) problems.push("/about/ lacks the Edition 1.0 claim");
   if (/working drafts/i.test(aboutText)) problems.push("/about/ still says working drafts");
   if (!/Edition 1\.0/.test(aboutText) || !aboutText.includes(SERIES_REVDATE)) problems.push("/about/ lacks the edition revision date");
@@ -2400,7 +2400,7 @@ function distFileForSitePath(pathname) {
       "/llms-full.txt", "/start/index.md", "/learn/index.md", "/examples/index.md",
       "/specifications/index.md", "/lml-interchange/index.md",
       "/models/index.md", "/compliance/index.md", "/showcase/index.md", "/benchmarks/index.md", "/trust/index.md",
-      "Edition 1.0", "36 documents", "33 registry entries", "Runtime packages",
+      "Edition 1.0", "37 documents", "33 registry entries", "Runtime packages",
     ]) {
       if (!llms.includes(needle)) problems.push(`llms.txt missing "${needle}"`);
     }

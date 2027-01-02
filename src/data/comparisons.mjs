@@ -44,7 +44,7 @@ export const SELAGRAPH_POSITION = {
     "The document is a typed model graph; the vocabulary is data; introspection (types.available, model.describe) and machine-readable model descriptions are built in.",
   license: "MIT for the engine, CLI and runtime packages; specifications and site prose CC BY 4.0.",
   maturity:
-    `Engine ${engine.version} released on crates.io (pre-1.0); 686 of 686 conformance cases across 16 documents on main and in the released ${engine.version} engine (23 canonical LML interchange cases); 36 specification documents of Edition 1.0 (revision 2027-01-01); 27 models in the R5 model library catalogue; runtime packages on PyPI, RubyGems and npm.`,
+    `Engine ${engine.version} released on crates.io (pre-1.0); 686 of 686 conformance cases across 16 documents on main and in the released ${engine.version} engine (23 canonical LML interchange cases); 37 specification documents of Edition 1.0 (revision 2027-01-01); 27 models in the R5 model library catalogue; runtime packages on PyPI, RubyGems and npm.`,
 };
 
 export const COMPARISONS = [
